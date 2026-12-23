@@ -285,7 +285,7 @@
   // lanes: the timeline's per-power lanes are open; chgAll: the side panel lists all of this snapshot's changes, not just the largest;
   // wide: the side panel is put away; tilt: which modes show the terrain in relief, tilted;
   // reading: a story is open in the reading layout (its full text beside the map); open: the side panel's folded sections
-  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, yearA: null, snapA: -1, lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, open: { chg: false, note: false, stat: false }, tilt: { explore: false, story: true, compare: false } };
+  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, yearA: null, snapA: -1, lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, open: { chg: false, note: false, stat: false, mw: false, pre: false }, tilt: { explore: false, story: true, compare: false } };
   const STORIES = storyRows.map(ch => ({
     id: ch.id, span: ch.span, chart: ch.chart, title: ch.id, lede: "",
     steps: ch.steps.map(st => ({ ...st, t: "", b: "", evIds: (st.ev || []).map(k => EVENTS.findIndex(e => e.key === k)).filter(i => i >= 0) })),
@@ -1562,11 +1562,12 @@
     return EVENTS.filter(e => e.year <= Y && e.year > Y - windowAt(Y)).sort((a, b) => b.year - a.year || b.id - a.id)
       .filter((e, i) => i < 8 || e.id === sel).reverse();
   }
-  // an event's row in the panel; the selected one is marked (a second press lets go of it)
+  const typeMark = type => `<svg class="ev-mark" viewBox="-7 -7 14 14" role="img" aria-label="${esc(typeName(type))}"><path d="${d3.symbol(TYPES[type].sym, 60)()}"></path></svg>`;
+  // an event's row in the panel, one line; the selected one is marked and opens in place (a second press lets go of it)
   const evRow = (e, cls = "") => {
     const on = !!state.sel && state.sel.kind === "event" && state.sel.id === e.id;
-    return `<button class="row ${cls}${on ? " on" : ""}" data-act="ev" data-id="${e.id}" aria-pressed="${on}"><span class="yr">${fy(e.year)}</span>
-      <span><b>${esc(e.title)}</b><small>${esc(typeName(e.type))} · ${esc(e.note)}</small></span></button>`;
+    return `<button class="row ${cls}${on ? " on" : ""}" data-act="ev" data-id="${e.id}" aria-pressed="${on}"><span class="yr">${fy(e.year)}</span>${typeMark(e.type)}
+      <span><b>${esc(e.title)}</b>${on ? `<small>${esc(typeName(e.type))} · ${esc(e.note)}</small>` : ""}</span></button>`;
   };
   const recentRange = Y => { const a = Math.max(Y0, Y - windowAt(Y) + 1); return fyr(a || 1, Y); };
   function upcomingEvents() { return EVENTS.filter(e => e.year > state.year).slice(0, 2); }
@@ -1588,7 +1589,7 @@
       const o = ELSEWHERE[id], y = Object.keys(o.overviews).map(Number).sort((a, b) => a - b).filter(y => y <= state.year).pop();
       if (y == null || state.year > o.end) return "";
       const [t, text] = o.overviews[y];
-      return `<section class="meanwhile"><span class="tag">${esc(tr("meanwhile", { place: o.place, y: fy(y) }))}</span><b>${esc(t)}</b><p>${esc(text)}</p></section>`;
+      return `<section><h2>${foldBtn("mw", tr("meanwhile", { place: o.place }))} <span>${fy(y)} · ${esc(t)}</span></h2>${state.open.mw ? `<p class="note">${esc(text)}</p>` : ""}</section>`;
     }).join("");
   }
 
@@ -1623,22 +1624,25 @@
   }
   // Exploring, the panel opens with the snapshot's overview: what the map shows in a few sentences (locale "overviews":
   // [title, text]), its main powers to pick out on the map (overviews.json) and the chapter that tells the story.
-  function overviewSec() {
+  // card: a selected state's card, which takes the place of the text, so nothing around it moves.
+  function overviewSec(card) {
     const y = YEARS[state.snap], tx = LOC.overviews[y];
-    if (state.mode !== "explore" || !tx) return "";
+    if (state.mode !== "explore" || !tx) return card || "";
     const head = `<div class="card-top"><span class="tag">${esc(tr("overview", { y: fy(y) }))}</span></div><h4>${esc(tx[0])}</h4>`;
-    if (state.playing) return `<div class="card ov">${head}</div>`; // a caption while the map plays
+    if (state.playing) return `<div class="card ov">${head}</div>${card || ""}`; // a caption while the map plays
     const s = state.sel, ids = (OVERVIEWS[y] || []).map(id => {
       const f = feats.filter(f => f.properties.i === id).sort((a, b) => b.properties.a - a.properties.a)[0];
       return f ? `<button class="idchip" data-act="ov-id" data-id="${esc(id)}" aria-pressed="${!!s && s.kind === "ident" && s.id === id}"><i style="background:${linSwatch(id)}"></i>${esc(pname(f.properties.n))}</button>` : "";
     }).join("");
     const ch = storyFor(y);
-    return `<div class="card ov">${head}<p>${esc(tx[1])}</p>${ids ? `<div class="ov-ids">${ids}</div>` : ""}
-      ${ch ? `<button class="link" data-act="ov-story" data-i="${ch.i}" data-s="${ch.s}">${esc(tr("overview.story", { t: ch.title }))} →</button>` : ""}</div>`;
+    return `<div class="card ov">${head}${ids ? `<div class="ov-ids">${ids}</div>` : ""}
+      ${card || `<p class="ov-text">${esc(tx[1])}</p>
+      ${ch ? `<button class="link" data-act="ov-story" data-i="${ch.i}" data-s="${ch.s}">${esc(tr("overview.story", { t: ch.title }))} →</button>` : ""}`}</div>`;
   }
 
-  // body: the rest of the panel. An event whose row is listed there is shown by that row, marked, with no card.
-  function selCard(body) {
+  // body: the rest of the panel. What is listed there is shown by its row, marked, with no card of its own: an event,
+  // and in compare a state, whose card opens under its row.
+  function selCard(body = "") {
     const s = state.sel;
     if (!s) return "";
     const top = tag => `<div class="card-top"><span class="tag">${esc(tag)}</span><button class="x" data-act="close" aria-label="${esc(tr("close"))}">×</button></div>`;
@@ -1647,6 +1651,7 @@
       if (body.includes(`data-act="ev" data-id="${e.id}"`)) return "";
       return `<div class="card sel">${top(`${typeName(e.type)} · ${fy(e.year)}`)}<h4>${esc(e.title)}</h4><p>${esc(e.note)}</p></div>`;
     }
+    if (body.includes('class="card sel"')) return "";
     // compare mode describes both snapshots, left year first
     const snaps = comparing() ? [[state.snapA, featsA], [state.snap, feats]] : [[state.snap, feats]];
     if (s.kind === "lineage") {
@@ -1708,26 +1713,24 @@
 
   function eventsSec() {
     const Y = state.year, rec = recentEvents(), up = upcomingEvents();
-    const row = evRow;
-    // exploring, the list ends with the eras either side, so the next one is a click away from the reading
-    const ei = eraIndex(Y), eraBtn = (i, dir) => i < 0 || i >= ERAS.length ? "<span></span>"
-      : `<button class="era-nav ${dir}" data-act="era" data-i="${i}"><small>${esc(tr(`era.${dir}`))}</small><b>${dir === "prev" ? "‹ " : ""}${esc(LOC.eras[i])}${dir === "next" ? " ›" : ""}</b></button>`;
-    const nav = state.mode === "explore" ? `<div class="era-navs">${eraBtn(ei - 1, "prev")}${eraBtn(ei + 1, "next")}</div>` : "";
     return `<section><h2>${esc(tr("recent"))} <span class="rng">${recentRange(Y)}</span></h2>
-      ${rec.length ? rec.map(e => row(e, "")).join("") : `<p class="empty">${esc(tr("recent.none", { n: windowAt(Y) }))}</p>`}
-      ${up.length ? `<h3>${esc(tr("upcoming"))}</h3>${up.map(e => row(e, "later")).join("")}` : ""}${nav}</section>`;
+      ${rec.length ? "" : `<p class="empty">${esc(tr("recent.none", { n: windowAt(Y) }))}</p>`}
+      <div class="evs">${rec.map(e => evRow(e)).join("")}${up.length ? `<h3>${esc(tr("upcoming"))}</h3>${up.map(e => evRow(e, "later")).join("")}` : ""}</div></section>`;
   }
 
   function footer() {
-    const leg = Object.entries(TYPES).map(([type, def]) =>
-      `<span><svg viewBox="-7 -7 14 14"><path d="${d3.symbol(def.sym, 60)()}"></path></svg>${esc(typeName(type))}</span>`).join("");
+    const leg = Object.keys(TYPES).map(type => `<span>${typeMark(type)}${esc(typeName(type))}</span>`).join("") +
+      ["chg", "dep"].map(k => `<span><i class="lg-${k}"></i>${esc(tr(`legend.${k}`))}</span>`).join("");
+    const about = LOC.about ? `<button class="link" data-act="about">${esc(tr("about"))}</button>` : "";
+    return `<section class="foot"><div class="legend">${leg}</div>${about || credits()}</section>`;
+  }
+  function credits() {
     const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
     const credit = tr("credit", {
       hb: link("https://github.com/aourednik/historical-basemaps", "aourednik/historical-basemaps"),
       ne: link("https://www.naturalearthdata.com/", "Natural Earth"), n: YEARS.length, events: EVENTS.length,
     });
-    const about = LOC.about ? `<button class="link" data-act="about">${esc(tr("about"))}</button>` : "";
-    return `<section class="foot"><div class="legend">${leg}</div><p class="credit">${credit}</p>${about}<p class="keys">${tr("keys")}</p></section>`;
+    return `<p class="credit">${credit}</p><p class="keys">${tr("keys")}</p>`;
   }
 
   // "Sources and notes": the region's locale "about", a list of sections {h, p: [paragraphs], items: [[text, url?]]}
@@ -1737,7 +1740,7 @@
     aboutEl.innerHTML = `<div class="about-bar"><h2 id="about-h">${esc(tr("about"))}</h2>
       <button class="x" data-act="about-x" aria-label="${esc(tr("read.close"))}" title="${esc(tr("read.close"))}">×</button></div>` +
       LOC.about.map(sec => `<section><h3>${esc(sec.h)}</h3>${(sec.p || []).map(t => `<p>${esc(t)}</p>`).join("")}
-        ${sec.items ? `<ul>${sec.items.map(item).join("")}</ul>` : ""}</section>`).join("");
+        ${sec.items ? `<ul>${sec.items.map(item).join("")}</ul>` : ""}</section>`).join("") + `<section class="about-foot">${credits()}</section>`;
     aboutEl.showModal();
     aboutEl.scrollTop = 0;
   }
@@ -1911,16 +1914,17 @@
     if (state.reading) return renderReader();
     const rec = recentEvents(), up = upcomingEvents(), s = state.sel;
     const key = [state.snap, eraIndex(state.year), s && s.kind, s && s.id, s && s.side, rec.map(e => e.id).join(","), up.map(e => e.id).join(","),
-      state.show.chg, state.chgAll, state.open.chg, state.open.note, state.open.stat, state.playing, oneColumn.matches, state.mode, state.story ? `${state.story.ch}-${state.story.step}-${curStep().y === state.year}` : "",
+      state.show.chg, state.chgAll, state.open.chg, state.open.note, state.open.stat, state.open.mw, state.open.pre, state.playing, oneColumn.matches, state.mode, state.story ? `${state.story.ch}-${state.story.step}-${curStep().y === state.year}` : "",
       comparing() ? `${state.yearA}-${state.year}` : ""].join("|");
     if (key !== sideKey || force) {
       if (sidePressed) sidePending = true; // rebuild once the button is released, so its click still lands
       else {
         sideKey = key;
         const a = document.activeElement, refocus = a !== side && side.contains(a) ? focusSel(a) : null;
-        const body = comparing() ? compareSec() : eventsSec() + changesSec() + notesSec();
-        const ov = overviewSec(), card = selCard(body);
-        side.innerHTML = storySec() + (oneColumn.matches ? card + ov : ov + card) + (state.mode === "explore" ? eventsSec() + meanwhileSec() + changesSec() + notesSec() : state.mode === "story" && !state.story ? "" : body) + footer();
+        const body = comparing() ? compareSec() : eventsSec() + `<div class="folds">${meanwhileSec()}${changesSec()}${notesSec()}</div>`;
+        const card = selCard(body);
+        // on a phone a selected state's card comes first, where its top shows under the map
+        side.innerHTML = storySec() + (oneColumn.matches ? card + overviewSec() : overviewSec(card)) + (state.mode === "story" && !state.story ? "" : body) + footer();
         fillCharts();
         if (refocus !== null) (refocus && side.querySelector(refocus) || side.querySelector("[data-act=snext]") || side).focus({ preventScroll: true });
       }
@@ -1963,6 +1967,7 @@
     else if (act === "ya") setYearA(snapStep(state.yearA, +b.dataset.d));
     else if (act === "yb") setYear(snapStep(state.year, +b.dataset.d));
     else if (act === "cmp-id") {
+      if (b.getAttribute("aria-pressed") === "true") return select(null);
       select({ kind: "ident", id: b.dataset.id });
       const fs = feats.filter(f => f.properties.i === b.dataset.id);
       const pool = fs.length ? fs : featsA.filter(f => f.properties.i === b.dataset.id);
@@ -1980,7 +1985,6 @@
     else if (act === "ov-story") openStory(+b.dataset.i, +b.dataset.s);
     else if (act === "fold") { state.open[b.dataset.k] = !state.open[b.dataset.k]; renderSide(true); }
     else if (act === "about") openAbout();
-    else if (act === "era") { stopPlay(); setYear(eraMap(...ERAS[+b.dataset.i])); }
     else if (act === "ev") {
       const e = EVENTS[+b.dataset.id];
       if (b.getAttribute("aria-pressed") === "true") return select(null);
@@ -2010,7 +2014,7 @@
     if (!fromPlay) state.t = tf(y);
     if (y === state.year) return;
     state.year = y;
-    const i = snapIndexFor(y);
+    const i = snapIndexFor(y), newMap = i !== state.snap;
     // Exploring, a selection that the new year no longer shows is let go, or its card would stay over a map that has
     // nothing to do with it: an event that has left the list of recent events, a state that is not on the snapshot.
     const s = state.mode === "explore" && state.sel, e = s && s.kind === "event" && EVENTS[s.id];
@@ -2028,6 +2032,8 @@
     updateClock();
     movePlayhead();
     renderSide();
+    // another map: its title comes into view, unless the reader is following a list they opened from map to map
+    if (newMap && !fromPlay && state.mode === "explore" && !oneColumn.matches && !Object.values(state.open).some(Boolean)) side.scrollTop = 0;
   }
 
   function select(s) {
@@ -2037,9 +2043,12 @@
     renderEvents();
     drawTimeline();
     renderSide(true);
-    // an event picked on the map: bring its row into view in the panel (on a phone the panel is below the map; stay put)
-    const row = s && s.kind === "event" && !oneColumn.matches && side.querySelector(".row.on");
-    if (row) row.scrollIntoView({ block: "nearest" });
+    // picked on the map: bring its row or card into view in the panel (on a phone the panel is below the map; stay put)
+    const it = s && !oneColumn.matches && side.querySelector(".row.on, .card.sel");
+    if (!it) return;
+    const a = it.getBoundingClientRect(), v = side.getBoundingClientRect();
+    if (it.matches(".card") && state.mode === "explore") { if (a.top < v.top || a.top > v.bottom - 120) side.scrollTop = 0; }
+    else if (a.top < v.top || a.bottom > v.bottom) it.scrollIntoView({ block: "nearest" });
   }
 
   // the next or previous snapshot year; from a year between snapshots, "previous" is the snapshot it shows
@@ -2181,6 +2190,13 @@
     fit(); // on phones the map's height differs by mode
     applyTilt();
     refreshStory();
+    if (m !== was && !oneColumn.matches) side.scrollTop = 0;
+    if (m === "story" && !state.story) showChapter();
+  }
+  // the list of chapters opens at the one about the year on the map, the end of the one before it showing above
+  function showChapter() {
+    const ch = !oneColumn.matches && storyFor(state.year), el = ch && side.querySelector(`.chapter[data-i="${ch.i}"]`);
+    if (el) side.scrollTop = ch.i ? el.offsetTop - 44 : 0;
   }
   function refreshStory() {
     setRoutes();
@@ -2199,6 +2215,7 @@
     if (state.reading) setReading(false);
     state.story = null;
     refreshStory();
+    showChapter();
   }
   // fromScroll: the reader scrolled to this step, so its text is already in view
   function goStep(i, fromScroll) {
@@ -2317,8 +2334,9 @@
       .filter(r => Math.abs(r.d) >= 5000);
     const row = r => {
       const tag = !r.a ? tr("cmp.new") : !r.b ? tr("cmp.gone") : "";
-      return `<button class="row" data-act="cmp-id" data-id="${esc(r.id)}"><i class="sw" style="background:${linSwatch(r.id)}"></i>
-        <span><b>${esc(nameAt(r.id, r.b ? ib : ia))}</b>${esc(tag)}<small class="delta">${r.d > 0 ? "+" : "−"}${fmtArea(Math.abs(r.d))}</small></span></button>`;
+      const on = !!state.sel && state.sel.kind === "ident" && state.sel.id === r.id;
+      return `<button class="row cmp${on ? " on" : ""}" data-act="cmp-id" data-id="${esc(r.id)}" aria-pressed="${on}"><i class="sw" style="background:${linSwatch(r.id)}"></i>
+        <span><b>${esc(nameAt(r.id, r.b ? ib : ia))}</b>${esc(tag)}</span><span class="delta">${r.d > 0 ? "+" : "−"}${fmtArea(Math.abs(r.d))}</span></button>${on ? selCard() : ""}`;
     };
     const gains = rows.filter(r => r.d > 0).sort((x, y) => y.d - x.d).slice(0, 6);
     const losses = rows.filter(r => r.d < 0).sort((x, y) => x.d - y.d).slice(0, 6);
@@ -2331,12 +2349,12 @@
     return `<section><h2>${T("cmp.title")} <span>${FA} ↔ ${FB}</span></h2>
         <p class="empty">${T("cmp.help")}</p>
         <div class="cmp-steps">${stepper("ya", "cmp.left", A)}${stepper("yb", "cmp.right", B)}</div>
-        <div class="presets">${presets}</div></section>
+        ${presets ? `<div class="folds"><section><h2>${foldBtn("pre", tr("cmp.presets"))} <span>${T("cmp.presetsCount", { n: PRESETS.length })}</span></h2>${state.open.pre ? `<div class="presets">${presets}</div>` : ""}</section></div>` : ""}</section>
       <section><h2>${T("cmp.gains", { a: FA, b: FB })} <span>${T("cmp.window")}</span></h2>
         ${same ? `<p class="empty">${T("cmp.same", { y: fy(YEARS[ib]) })}</p>` : gains.map(row).join("") || `<p class="empty">${T("cmp.noGains")}</p>`}</section>
       ${same ? "" : `<section><h2>${T("cmp.losses", { a: FA, b: FB })}</h2>${losses.map(row).join("") || `<p class="empty">${T("cmp.noLosses")}</p>`}</section>`}
       <section><h2>${T("cmp.events")} <span>${T("cmp.eventsCount", { n: between.length })}</span></h2>
-        ${between.slice(0, 10).map(e => evRow(e)).join("") || `<p class="empty">${T("cmp.noEvents")}</p>`}
+        ${between.length ? `<div class="evs">${between.slice(0, 10).map(e => evRow(e)).join("")}</div>` : `<p class="empty">${T("cmp.noEvents")}</p>`}
         ${between.length > 10 ? `<p class="more">${T("cmp.moreEvents", { n: between.length - 10 })}</p>` : ""}</section>`;
   }
 

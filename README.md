@@ -136,7 +136,7 @@ The page combines two files per language: `locales/<lang>.json`, which holds the
 - `lanes`: short names for the timeline lanes. A `/` separates alternatives; narrow screens show the last one.
 - `lineages`: full names of the lineages.
 - `notes`: remarks on individual snapshots, keyed by year: what this atlas changed in the source's map. The side panel keeps them folded under "About this map".
-- `overviews`: `{year: [title, text]}`, what the map of a snapshot shows, in a few sentences. Exploring, the side panel opens with it, followed by buttons for the snapshot's main powers (`overviews.json`) and a link to the story chapter that covers the year. A region without overviews opens on the list of events.
+- `overviews`: `{year: [title, text]}`, what the map of a snapshot shows, in a few sentences. Exploring, the side panel opens with it: the title, buttons for the snapshot's main powers (`overviews.json`), the text and a link to the story chapter that covers the year. A selected state's card takes the text's place. A region without overviews opens on the list of events.
 - `profiles`: `{name key: [dates and capital, text]}`, a line such as "618–907 · capital Chang'an" and a sentence or two on who the state was. A state's card leads with its profile and folds its area chart and name history away; a state without one shows the chart as before.
 - `presets`: labels for the compare presets, keyed `"<left>-<right>"`.
 - `names`, `cities`, `rivers`, `ranges`, `seas`: place names, keyed by name key (see below).
