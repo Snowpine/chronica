@@ -112,7 +112,7 @@
   "1000": "Qocho, Khotan, the Kara-Khanids and Tsongkha are added for this atlas; the Dingnan circuit held only Xia, Sui, Yin and You, Lingzhou was Song, and the Liao's north is extended into Mongolia. Goryeo's north-east ends near Jeongpyeong, with the Jurchens beyond Hamhung; south of the Hoành Sơn pass is Champa, and the western steppe is the Tatar tribes'.",
   "1100": "Goryeo, the Liao's north, the Jurchens, Qocho and Xia's Kara-Khoto are redrawn or added; the source's 'Sukhothai' in north-west Yunnan, founded only in 1238, is removed. Goryeo's north-east ends at the Thousand-li Wall, with the Jurchens beyond Hamhung.",
   "1142": "The source has no snapshot for this year; this one starts from the 1200 layer, with the Song–Jin border of the Shaoxing peace (the Huai River and the Dasan Pass) drawn for this atlas. The source's Kamarupa in north-west Yunnan is removed, and Xining is Xia's. Goryeo's north-east ends at the Thousand-li Wall, with the Jurchens beyond Hamhung.",
-  "1279": "Goryeo is a Yuan vassal, with Dongnyeong around Pyongyang and Ssangseong in the north-east under direct Yuan rule; the Uyghur lands are Yuan's too.",
+  "1279": "Goryeo is a Yuan vassal, with Dongnyeong around Pyongyang and Ssangseong in the north-east under direct Yuan rule; the Uyghur lands are Yuan's too. Tibet is drawn as Yuan too: it submitted to the Mongols in the mid-13th century, and Kublai set up a bureau at court to govern it (renamed the Bureau of Buddhist and Tibetan Affairs, Xuanzheng Yuan, in 1288), with censuses, post stations and Sakya lamas in charge on the spot.",
   "1400": "The source still draws the Yuan in 1400; here the Ming of the 1500 layer stands in for the Ming of 1400, and the rest of the Yuan lands go to the Northern Yuan. Lan Xang, Lan Na and Hồ-dynasty Vietnam (Đại Ngu) are redrawn. The source's Northern Yuan strip over the eastern Tarim and the Qaidam goes to Moghulistan and Mongol tribes, and western Mongolia to the Oirats; the Ahom kingdom in Assam, Manipur and Nepal are added. Taiwan itself lay outside the Ming and was indigenous land; the Yuan had kept a police post (xunjiansi) on Penghu, which the early Ming closed, moving the islanders away (Penghu is too small to draw).",
   "1500": "The source puts pieces of Moghulistan in Siberia and around Chifeng; these are corrected. The Ordos is the Northern Yuan's, Hainan the Ming's, and Ryukyu is added. Nepal, Ladakh, Kashmir, Assam and Manipur are redrawn. Taiwan itself is indigenous land outside the Ming.",
   "1600": "The source carries the Ming beyond the Great Wall and the Oirats into Transbaikalia; here the land beyond the Wall is the Northern Yuan's (the Mongol tribes), the Oirats are in Dzungaria, and Russia ends at the Tara–Narym line. Nepal, Ladakh, Assam and Manipur are redrawn. Taiwan itself (the Ming's Dongfan) is still indigenous land outside the Ming's prefectures; from the late 16th century the Ming garrisoned Penghu by season (it is too small to draw).",
@@ -157,7 +157,7 @@
   ],
   "-500": [
    "Wu and Yue",
-   "Wu rises in the south-east: in 506 BC King Helü, with Wu Zixu and Sun Wu, takes the Chu capital Ying. Yue then rises behind Wu, and their struggle lasts over thirty years until Yue destroys Wu in 473 BC. In the central states power is passing to the great ministerial houses, the six ministers in Jin and the Three Huan in Lu, where Confucius now holds office."
+   "Wu rises in the south-east: in 506 BC King Helü, with Wu Zixu (and, Sima Qian says, Sun Wu), takes the Chu capital Ying. Yue then rises behind Wu, and their struggle lasts over thirty years until Yue destroys Wu in 473 BC. In the central states power is passing to the great ministerial houses, the six ministers in Jin and the Three Huan in Lu, where Confucius now holds office."
   ],
   "-453": [
    "The partition of Jin",
@@ -269,7 +269,7 @@
   ],
   "910": [
    "The Five Dynasties begin",
-   "In 907 Zhu Wen deposed the last Tang emperor and founded the Later Liang at Kaifeng, opening the age of the Five Dynasties and Ten Kingdoms. In Hedong Li Cunxu, who succeeded his father Li Keyong as Prince of Jin in 908, fights on against Liang; Wu, Wuyue, Chu, Min and Southern Han in the south and Former Shu in Sichuan are states of their own. Also in 907, Abaoji became khagan of the Khitans. In Korea, Silla has declined and the Later Three Kingdoms have begun."
+   "In 907 Zhu Wen deposed the last Tang emperor and founded the Later Liang at Kaifeng, opening the age of the Five Dynasties and Ten Kingdoms. In Hedong Li Cunxu, who succeeded his father Li Keyong as Prince of Jin in 908, fights on against Liang; Wu, Wuyue, Chu and Min in the south and Former Shu in Sichuan are states of their own, and Liu Yin holds Guangdong (labelled Southern Han on the map, though the state was proclaimed only seven years later). Also in 907, Abaoji became khagan of the Khitans. In Korea, Silla has declined and the Later Three Kingdoms have begun."
   ],
   "926": [
    "Later Tang and the Khitans",
@@ -289,7 +289,7 @@
   ],
   "970": [
    "The Song conquests",
-   "Zhao Kuangyin founded the Song in 960 and is taking the separate states one at a time, south before north: Jingnan and Hunan in 963, Later Shu in 965. Southern Han, Southern Tang, Wuyue and Northern Han still stand; Southern Han falls next year, Southern Tang in 975 and Northern Han in 979. Taizu has also talked his generals into giving up their commands over a cup of wine."
+   "Zhao Kuangyin founded the Song in 960 and is taking the separate states one at a time, south before north: Jingnan and Hunan in 963, Later Shu in 965. Southern Han, Southern Tang, Wuyue and Northern Han still stand; Southern Han falls next year, Southern Tang in 975 and Northern Han in 979. Taizu is also said to have talked his generals into giving up their commands over a cup of wine."
   ],
   "1000": [
    "Song and Liao",
@@ -305,7 +305,7 @@
   ],
   "1279": [
    "The Yuan conquers the Song",
-   "Chinggis Khan united the Mongols in 1206; he and his heirs destroyed Western Xia (1227), Jin (1234) and Dali (1253). Khubilai named his dynasty Yuan in 1271 and took Lin'an in 1276. This year the last Song fleet is destroyed at Yamen, Lu Xiufu leaps into the sea with the boy emperor on his back, and the Southern Song is no more. The Yuan rules all China, but the Mongol empire itself has split into the Yuan and several khanates."
+   "Genghis Khan united the Mongols in 1206; he and his heirs destroyed Western Xia (1227), Jin (1234) and Dali (1253). Kublai named his dynasty Yuan in 1271 and took Lin'an in 1276. This year the last Song fleet is destroyed at Yamen, Lu Xiufu leaps into the sea with the boy emperor on his back, and the Southern Song is no more. The Yuan rules all China, but the Mongol empire itself has split into the Yuan and several khanates."
   ],
   "1400": [
    "The Jingnan war",
@@ -531,7 +531,7 @@
   ],
   "Eastern Wu": [
    "222–280 · capital Jianye (Nanjing)",
-   "The state Sun Quan built on the lower Yangtze, one of the Three Kingdoms. With Liu Bei he beat Cao Cao at Red Cliffs in 208, and he became King of Wu in 222 and emperor in 229. Wu opened up the south. The Western Jin conquered it in 280."
+   "The state Sun Quan built on the lower Yangtze, one of the Three Kingdoms. With Liu Bei he beat Cao Cao at Red Cliffs in 208, and he was made King of Wu in 221, broke with Wei in 222 and became emperor in 229. Wu opened up the south. The Western Jin conquered it in 280."
   ],
   "Cao Wei": [
    "220–266 · capital Luoyang",
@@ -1634,7 +1634,12 @@
   "zhouyuan": "Zhouyuan",
   "haojing": "Haojing",
   "zhaoge": "Zhaoge",
-  "yingqiu": "Yingqiu"
+  "yingqiu": "Yingqiu",
+  "moling": "Moling",
+  "jiqing": "Jiqing",
+  "zhuojun": "Zhuojun",
+  "taihe": "Taihe",
+  "yangjumie": "Yangjumie"
  },
  "rivers": {
   "Yellow River": "Yellow River",
@@ -2583,7 +2588,7 @@
   ],
   "caizhou": [
    "Fall of the Jin",
-   "Mongol and Song armies take Caizhou; the last Jin emperor kills himself and the dynasty ends."
+   "Mongol and Song armies take Caizhou; Emperor Aizong hangs himself and the dynasty ends."
   ],
   "liangzhou-1247": [
    "Meeting at Liangzhou",
@@ -3500,7 +3505,7 @@
       "p": [
        "His ministers proposed the title Supreme August. Zheng kept 'August', added the 'Emperor' of the ancient sage rulers and called himself the First Emperor, to be followed by the Second and Third for ever. He abolished posthumous names, which let sons judge fathers and subjects their lords. The chancellor Wang Wan urged him to make his sons kings in distant Yan, Qi and Chu, but Li Si objected that the Zhou kings' kinsmen had ended up fighting one another like enemies. The realm was instead divided into 36 commanderies, each with a governor, a commander and an inspector appointed by the court. The empire's weapons were melted into twelve bronze giants at Xianyang, and 120,000 wealthy families were moved there.",
        "Unification was more than conquest. The six states had written differently; Li Si and others standardised the Qin small seal script, while clerks used the quicker clerical script for daily business. Weights and measures followed Shang Yang's standards, and official weights bore the emperor's edict of 221 BC. The knife, spade and cowrie coins of the old states gave way to gold and the round bronze banliang coin with its square hole. Carts were built to one width, and highways ran from Xianyang to the old lands of Yan, Qi, Wu and Chu. Over 1,100 bamboo slips found at Shuihudi in Hubei in 1975 show how closely Qin law ran granaries, labour service and justice.",
-       "As emperor he made five great tours, sacrificed on Mount Tai and set up inscriptions praising his deeds. In 213 BC, on Li Si's advice, he had all histories but Qin's burned, along with private copies of the Odes, the Documents and the philosophers, sparing books on medicine, divination and farming. The next year over 460 scholars and magicians accused of slandering him were buried alive at Xianyang, many of them probably magicians who had failed to find the elixir of life. Over 700,000 convicts built his palaces and his tomb at Mount Li. In 1974 farmers digging a well east of the tomb found the Terracotta Army, an estimated 8,000 figures."
+       "As emperor he made five great tours, sacrificed on Mount Tai and set up inscriptions praising his deeds. In 213 BC, on Li Si's advice, he had all histories but Qin's burned, along with private copies of the Odes, the Documents and the philosophers, sparing books on medicine, divination and farming. The next year, Sima Qian says, over 460 scholars and magicians accused of slandering him were put to death at Xianyang, by tradition buried alive; many were probably magicians, and some historians doubt the story. Over 700,000 convicts built his palaces and his tomb at Mount Li. In 1974 farmers digging a well east of the tomb found the Terracotta Army, an estimated 8,000 figures."
       ],
       "facts": [
        [
@@ -3524,7 +3529,7 @@
      {
       "p": [
        "Qin, Zhao and Yan had each built walls against the northern nomads. In 215 BC Lu Sheng, a magician sent to sea in search of immortals, came back with a book of prophecy: 'Qin will be destroyed by the Hu', the northern barbarians. The emperor at once sent Meng Tian with 300,000 men against the Xiongnu, and Qin took the grasslands of the Ordos, inside the great northern loop of the Yellow River. The next year it built 34 (some texts say 44) walled counties along the river and filled them with convict settlers. The Xiongnu ruler Touman withdrew north, and Qin's frontier reached the Yin mountains.",
-       "Meng Tian then joined and extended the old walls; Sima Qian says the result ran from Lintao to Liaodong, more than ten thousand li. It was built mostly of rammed earth and stone, and for long stretches ran north of the brick Ming wall seen today. In 212 BC Meng Tian also built the Straight Road, some 700 km from Yunyang near Xianyang to Jiuyuan on the Yellow River, so that an army could reach the frontier in days. For over a decade the Xiongnu kept away, but the building, the garrisons and the grain convoys weighed heavily on the people.",
+       "Meng Tian then joined and extended the old walls; Sima Qian says the result ran from Lintao to Liaodong, more than ten thousand li. It was built mostly of rammed earth and stone, and for long stretches ran north of the brick Ming wall seen today. In 212 BC Meng Tian also built the Straight Road, some 700 km from Yunyang near Xianyang to Jiuyuan on the Yellow River, so that an army could reach the frontier in days. Until Meng Tian's death in 210 BC the Xiongnu kept away, but the building, the garrisons and the grain convoys weighed heavily on the people.",
        "The Yue peoples lived across today's Zhejiang, Fujian, Guangdong, Guangxi and northern Vietnam. According to the Huainanzi, Qin sent 500,000 men south in five columns; their commander Tu Sui killed a chief of the Western Ou, but the Yue took to the forests, raided by night and killed Tu Sui himself. To bring up grain the official Lu dug the Lingqu canal at today's Xing'an, linking the Xiang and Li rivers and so the Yangtze and Pearl systems, a waterway used for two thousand years. In 214 BC Qin set up three commanderies, with Ren Xiao and Zhao Tuo among their officials, and sent convicts and merchants to settle among the Yue."
       ],
       "facts": [
@@ -4123,7 +4128,7 @@
      {
       "p": [
        "After Emperor Wen the Song princes killed one another. In 465 the brutal young emperor Liu Ziye was murdered and his uncle became Emperor Ming; in 466 most provinces backed another prince, and war followed. Ming won, but commanders who had backed his rival, among them Xue Andu at Pengcheng, went over to the Wei for fear of punishment. The Wei occupied Pengcheng and in the first month of 469 took Dongyang in Qingzhou: the land north of the Huai was lost, and the Huai became the frontier. Ming purged his kin again; after his death in 472 power slipped to the general Xiao Daocheng, who took the throne in 479.",
-       "Emperor Xiaowen came to the throne in 471 not yet five, and his grandmother, the Empress Dowager Feng, long ruled for him. From 484 officials drew salaries; an edict of 485 created the equal-field system, allotting land to each adult; from 486 village headmen registered every household for a new tax. The state now reached its farmers directly, and the system lasted into the mid-Tang. Feng died in 490. Pingcheng was remote, hard to supply and the old nobility's stronghold. In 493 Xiaowen marched south with 300,000 men, ostensibly against the Qi; in the autumn rains at Luoyang his ministers begged him to halt, and he declared the capital would move instead.",
+       "Emperor Xiaowen came to the throne in 471 not yet four, and his grandmother, the Empress Dowager Feng, long ruled for him. From 484 officials drew salaries; an edict of 485 created the equal-field system, allotting land to each adult; from 486 village headmen registered every household for a new tax. The state now reached its farmers directly, and the system lasted into the mid-Tang. Feng died in 490. Pingcheng was remote, hard to supply and the old nobility's stronghold. In 493 Xiaowen marched south with 300,000 men, ostensibly against the Qi; in the autumn rains at Luoyang his ministers begged him to halt, and he declared the capital would move instead.",
        "In Luoyang Xiaowen banned Xianbei dress and forbade officials under thirty to speak Xianbei at court; Xianbei who moved south were registered as natives of Luoyang and could not be buried in the north. In 496 the Tuoba became the Yuan, and other clans took Chinese names: the Qiumuling became Mu, the Helai He. Ranking the great families, he set eight Xianbei clans beside Han houses such as the Cui, Lu, Zheng and Wang and had them intermarry, fusing the two nobilities. The crown prince, who opposed the move, was deposed and killed. The Longmen caves were begun. But the soldiers left on the Six Garrisons were forgotten, storing up trouble."
       ],
       "facts": [
@@ -4400,7 +4405,7 @@
     ],
     [
      "Tibet and the provinces",
-     "To fight the rebels the Tang pulled its troops out of the north-west, and Tibet moved in. A Tibetan army briefly held Chang'an in 763; over the next decades Tibet took Longyou and the Hexi Corridor, and the cut-off garrisons of Anxi and Beiting fell. On the map of 800 Tibet reaches almost to Chang'an. Inside China military governors ran their provinces, and those in Hebei paid no taxes at all.",
+     "To fight the rebels the Tang pulled its troops out of the north-west, and Tibet moved in. It had taken Longyou by 763, when its army briefly held Chang'an; over the next decades it took the Hexi Corridor, and the cut-off garrisons of Anxi and Beiting fell. On the map of 800 Tibet reaches almost to Chang'an. Inside China military governors ran their provinces, and those in Hebei paid no taxes at all.",
      {
       "p": [
        "In the tenth month of 763, just as the rebellion ended, over 200,000 Tibetans with Tuyuhun and Tangut allies marched east, and Emperor Daizong fled. The Tibetans held Chang'an for fifteen days, set up a puppet emperor and left loaded with plunder. For decades they raided the capital region almost every autumn, and the court had to send troops each year to 'guard against the autumn'. The Hexi oases, cut off, fell one by one: Liangzhou in 764, then Ganzhou, Suzhou and Guazhou; Shazhou, modern Dunhuang, held out until about 786. Beiting, out of contact with the court, held on until about 790 and Anxi longer still.",
@@ -4692,7 +4697,7 @@
       "p": [
        "In 1129 the Jin prince Wanyan Zongbi, the Wuzhu of Chinese stories, crossed the Yangtze and took Jiankang and Lin'an, and Gaozong spent months on his ships off the Zhejiang coast. As the Jin withdrew in 1130, Han Shizhong's fleet trapped Wuzhu's army at Huangtiandang on the Yangtze for 48 days, 8,000 men against 100,000 by Song accounts, until the Jin cut a channel and escaped. The Jin then set up a puppet state of Qi under the turncoat Liu Yu as a buffer, and the Song held the Yangtze. In 1134 Yue Fei recovered Xiangyang, and in 1138 Lin'an became the 'temporary residence', in practice the capital.",
        "Yue Fei ran a famously disciplined army; the Jin were said to admit that it was easier to shake a mountain than the Yue family army. In 1140 the Jin tore up a peace made the year before and Wuzhu marched south. Yue Fei beat Wuzhu's elite cavalry at Yancheng in the seventh month and won again at Yingchang. His grandson Yue Ke wrote that the vanguard reached Zhuxian, 45 li from Kaifeng; some historians doubt it, and the battle accounts may be embellished. Still, no Southern Song army came closer to the old capital. Then, says the History of Song, Gaozong sent twelve gold-lettered orders in one day recalling him.",
-       "Gaozong feared his generals' power and wanted his mother back from captivity. In 1141 he and Qin Hui called Han Shizhong, Zhang Jun and Yue Fei to court and promoted them out of their commands, then jailed Yue Fei for treason. In the eleventh month the treaty was agreed: the Song became a Jin vassal, with the border on the Huai and at the Dasan Pass, and paid 250,000 taels of silver and 250,000 bolts of silk a year; the Jin sent back Huizong's coffin and the empress dowager. On 27 January 1142 Yue Fei was put to death. Asked for the evidence, Qin Hui is said to have replied that it 'need not exist'."
+       "Gaozong feared his generals' power and wanted his mother back from captivity. In 1141 he and Qin Hui called Han Shizhong, Zhang Jun and Yue Fei to court and promoted them out of their commands, then jailed Yue Fei for treason. In the eleventh month the treaty was agreed: the Song became a Jin vassal, with the border on the Huai and at the Dasan Pass, and paid 250,000 taels of silver and 250,000 bolts of silk a year; the Jin sent back Huizong's coffin and the empress dowager. On 27 January 1142 Yue Fei was put to death. Asked for the evidence, Qin Hui is said to have replied, 'Perhaps there is some.'"
       ],
       "facts": [
        [
@@ -4818,7 +4823,7 @@
     ],
     [
      "The Red Turbans",
-     "In 1351 the Yuan court drafted 150,000 labourers to tame the Yellow River, and the White Lotus leaders Han Shantong and Liu Futong seized the moment to rise. Their followers wore red headbands and became the Red Turbans, and the revolt spread across the Huai and the middle Yangtze. By the late 1350s the south no longer obeyed the court, though the map still shows the Yuan of 1279.",
+     "In 1351 the Yuan court drafted 150,000 labourers to tame the Yellow River, and the White Lotus leaders Han Shantong and Liu Futong seized the moment to rise. Their followers wore red headbands and became the Red Turbans, and the revolt spread across the Huai and the middle Yangtze. By the late 1350s most of the Yangtze valley had slipped from the court's control, though the map still shows the Yuan of 1279.",
      {
       "p": [
        "The late Yuan court was unstable. Around Toghon Temür's accession in 1333 the strongmen El Temür and then Bayan held power; the History of Yuan says Bayan even proposed killing everyone surnamed Zhang, Wang, Liu, Li or Zhao. Paper money issued in 1350 set off runaway inflation. In 1344 the Yellow River broke its dykes at Baimao, flooding Shandong and Henan for years and bringing famine and disease. In 1351 the chancellor Toghto put Jia Lu in charge; with 150,000 labourers and 20,000 soldiers he forced the river back into its old bed within the year, but also gathered a multitude of hungry men in one place.",
@@ -4874,7 +4879,7 @@
    "steps": [
     [
      "The Imjin War",
-     "In May 1592 Toyotomi Hideyoshi, who had just unified Japan, landed some 160,000 men at Busan. Within three weeks they held Hanseong, today's Seoul, and two months later Pyongyang. King Seonjo fled to Uiju on the Yalu and appealed to his overlord, the Ming emperor. China sent armies twice, and the war dragged on for seven years, until Hideyoshi died in 1598 and the Japanese went home.",
+     "In May 1592 Toyotomi Hideyoshi, who had just unified Japan, landed some 160,000 men at Busan. Within three weeks they held Hanseong, today's Seoul, and by late July Pyongyang. King Seonjo fled to Uiju on the Yalu and appealed to his overlord, the Ming emperor. China sent armies twice, and the war dragged on for seven years, until Hideyoshi died in 1598 and the Japanese went home.",
      {
       "p": [
        "Hideyoshi ended a century of civil war in Japan in 1590 and then declared that he would march through Korea to conquer the Ming. Joseon had known two hundred years of peace and its army was unready. The first wave of nine divisions, about 158,000 men with many matchlocks, drove north under Konishi Yukinaga and Kato Kiyomasa. The turn came at sea: Yi Sun-sin, naval commander of Left Jeolla, beat the Japanese at Okpo, Sacheon (where his turtle ships first fought), Hansando and elsewhere and cut their sea route north, while 'righteous armies' harried them on land. The Jurchen chief Nurhaci offered troops to help Korea; the Koreans politely declined.",
@@ -4954,7 +4959,7 @@
       "p": [
        "When Beijing fell, the ministers at Nanjing, the Ming southern capital, crowned the Prince of Fu as the Hongguang emperor. His court was torn by faction under Ma Shiying and Ruan Dacheng, and the four generals north of the Yangtze looked after themselves. The Qing first crushed Li Zicheng in Shaanxi, then sent Dodo south. On 20 May 1645 he took Yangzhou, defended by Shi Kefa, and the city was sacked for ten days; a survivor's account speaks of over 800,000 dead, a figure that cannot be trusted. Nanjing opened its gates in June; Hongguang was captured and later executed. Li Zicheng died the same year in Hubei; how he died is disputed.",
        "After Nanjing, Dorgon ordered every man to shave his forehead and wear the queue within ten days: keep your hair and lose your head, went the saying. Towns that had submitted rose again; Jiangyin held out for 81 days, and Jiading was massacred three times. Other Ming princes took up the cause. The Prince of Tang reigned at Fuzhou as the Longwu emperor, propped up by Zheng Zhilong; when Zheng went over to the Qing in 1646, Longwu was caught and killed. A rival court at Guangzhou lasted barely forty days. At the end of 1646 the Prince of Gui took the throne at Zhaoqing as the Yongli emperor; his court would last longest.",
-       "Zhang Xianzhong was killed in Sichuan in 1647, and his generals Sun Kewang and Li Dingguo led his army into Guizhou and Yunnan; Li Zicheng's veterans also joined the Ming, and yesterday's 'roving bandits' became the backbone of the resistance. In November 1650 Shang Kexi and Geng Jimao took Guangzhou after a ten-month siege and massacred its people; the same month Kong Youde took Guilin and captured the minister Qu Shisi, who was executed weeks later. In 1652 Sun and Li joined the Yongli court, and Li Dingguo twice beat the Qing, driving Kong Youde to suicide and killing the prince Nikan: the last great Ming counter-offensive."
+       "Zhang Xianzhong was killed in Sichuan in 1647, and his generals Sun Kewang and Li Dingguo led his army into Guizhou and Yunnan; Li Zicheng's veterans also joined the Ming, and yesterday's 'roving bandits' became the backbone of the resistance. In November 1650 Shang Kexi and Geng Jimao took Guangzhou after a ten-month siege and massacred its people; the same month Kong Youde took Guilin and captured the minister Qu Shisi, who was executed weeks later. In 1652 Sun and Li joined the Yongli court, and Li Dingguo twice beat the Qing, driving Kong Youde to suicide and killing the prince Nikan: the Southern Ming's best year in the field."
       ],
       "facts": [
        [
@@ -5582,7 +5587,7 @@
    "h": "Maps",
    "p": [
     "Borders start from the historical base maps of aourednik/historical-basemaps (GPL-3.0). That data is coarse for China, and all 54 snapshots are revised for this atlas: the extent of the Xia, Shang and Western Zhou, and the borders between the states of the Spring and Autumn and Warring States, the Northern and Southern dynasties, the Five Dynasties and other periods of division, are rough outlines after the standard historical atlases (chiefly the picture given by Tan Qixiang's Historical Atlas of China), not traced from them. Read them as sketches. In November 2026 an AI assistant also checked every snapshot against the histories, polity by polity, and corrected those the source puts in the wrong place, under the wrong name or far beyond their real extent (Nanzhao drawn in Burma, for one); the corrections too are rough outlines.",
-    "Where the histories put a border on the Huai, the Yangtze or the Yellow River between Shanxi and Shaanxi, it follows the river as drawn by Natural Earth (public domain). Rivers and coastlines are today's; their changes over time are not shown. Areas are approximate and cover only the map window."
+    "Where the histories put a border on the Huai, the Yangtze or the Yellow River between Shanxi and Shaanxi, it follows the river as drawn by Natural Earth (public domain). Rivers and coastlines are today's; their changes over time are not shown. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
    ],
    "items": [
     [
@@ -5593,6 +5598,30 @@
      "Natural Earth",
      "https://www.naturalearthdata.com/"
     ]
+   ]
+  },
+  {
+   "h": "Terrain",
+   "p": [
+    "Relief and sea depth come from Terrain Tiles (compiled by Mapzen from SRTM, GMTED2010, ETOPO1 and other data), the coastline from Natural Earth. The states' own coasts are coarse in the source, so their colours are cut at this coastline. Long straight borders, which are guesses in the source, are shown with a slight irregularity of a few to twenty kilometres; it is for the eye and adds no precision. Heights are exaggerated in the 3D view."
+   ],
+   "items": [
+    [
+     "Terrain Tiles",
+     "https://registry.opendata.aws/terrain-tiles/"
+    ]
+   ]
+  },
+  {
+   "h": "Routes",
+   "p": [
+    "The campaigns, voyages, migrations and trade routes in the stories join the places the sources name; between those places the line is mostly schematic. The Silk Road on the opening globe shows only its trunk."
+   ]
+  },
+  {
+   "h": "Pictures",
+   "p": [
+    "The chapters' pictures are works in the public domain from Wikimedia Commons; artist, date and collection are given under each. Most were made after the events, some more than a thousand years after, and show how later people imagined them."
    ]
   },
   {
@@ -5672,5 +5701,242 @@
     ]
    ]
   }
- ]
+ ],
+ "seas": {
+  "Pacific Ocean": "Pacific Ocean",
+  "East China Sea": "East China Sea",
+  "Yellow Sea": "Yellow Sea",
+  "Bohai Sea": "Bohai Sea",
+  "South China Sea": "South China Sea",
+  "Sea of Japan": "Sea of Japan",
+  "Sea of Okhotsk": "Sea of Okhotsk",
+  "Bay of Bengal": "Bay of Bengal",
+  "Arabian Sea": "Arabian Sea"
+ },
+ "routes": {
+  "zhou-march-to-muye": "King Wu marches east",
+  "zhou-moves-to-luoyi": "King Ping moves east",
+  "qin-pushes-east": "Qin pushes east",
+  "chonger-exile": "Chonger in exile",
+  "jin-to-chengpu": "Jin marches to Chengpu",
+  "chu-to-chengpu": "Chu advances north",
+  "wu-march-on-ying": "Wu marches on Ying",
+  "fuchai-to-huangchi": "Fuchai goes to Huangchi",
+  "yue-conquers-wu": "Goujian conquers Wu",
+  "qin-takes-shu": "Qin conquers Shu",
+  "zhao-pushes-north": "Zhao pushes north",
+  "yue-yi-into-qi": "Yue Yi invades Qi",
+  "tian-dan-recovers-qi": "Tian Dan recovers Qi",
+  "bai-qi-takes-ying": "Bai Qi takes Ying",
+  "chu-court-to-chen": "Chu moves to Chen",
+  "qin-to-changping": "Qin attacks Shangdang",
+  "zhao-to-changping": "Zhao holds Changping",
+  "xinling-saves-handan": "Wei relieves Handan",
+  "qin-conquers-han": "Han, 230 BC",
+  "qin-conquers-zhao": "Zhao, 228 BC",
+  "qin-conquers-wei": "Wei, 225 BC",
+  "qin-conquers-chu": "Chu, 223 BC",
+  "qin-conquers-yan": "Yan, 222 BC",
+  "qin-conquers-qi": "Qi, 221 BC",
+  "meng-tian-north": "Meng Tian strikes north",
+  "qin-lingqu-canal": "Through the Lingqu Canal",
+  "qin-to-panyu": "Over the ranges to Panyu",
+  "chen-sheng-west": "Chen Sheng's army heads west",
+  "xiang-yu-to-julu": "Xiang Yu to Julu",
+  "liu-bang-to-guanzhong": "Liu Bang enters Guanzhong",
+  "liu-bang-to-baideng": "Liu Bang marches north",
+  "modu-to-baideng": "Modu closes in",
+  "zhang-qian-out": "Zhang Qian's mission west",
+  "zhang-qian-return": "Zhang Qian's return",
+  "huo-qubing-hexi": "Huo Qubing takes Hexi",
+  "wei-qing-mobei": "Wei Qing crosses the Gobi",
+  "huo-qubing-mobei": "Huo Qubing to Langjuxu",
+  "li-guangli-dayuan": "Li Guangli to Dayuan",
+  "silk-road-south": "Silk Road, southern branch",
+  "chen-tang-north": "Northern column via Wusun",
+  "chen-tang-south": "Southern column over Pamirs",
+  "dou-xian-north": "Dou Xian marches north",
+  "south-xiongnu-join": "Southern Xiongnu join",
+  "cao-cao-south": "Cao Cao marches south",
+  "liu-bei-to-xiakou": "Liu Bei falls back",
+  "zhou-yu-upriver": "Zhou Yu sails upriver",
+  "liu-bei-to-yiling": "Liu Bei to Yiling",
+  "zhuge-liang-south": "Zhuge Liang marches south",
+  "zhuge-liang-qishan": "First northern campaign",
+  "zhuge-liang-wuzhang": "Last campaign: Wuzhang Plains",
+  "zhong-hui-hanzhong": "Zhong Hui takes Hanzhong",
+  "jiang-wei-jiange": "Jiang Wei holds Jiange",
+  "deng-ai-yinping": "Deng Ai's mountain march",
+  "wang-jun-downriver": "Wang Jun sails east",
+  "du-yu-jiangling": "Du Yu to Jiangling",
+  "wang-hun-hengjiang": "Wang Hun to Hengjiang",
+  "sima-zhou-tuzhong": "Sima Zhou to Tuzhong",
+  "li-te-into-shu": "Refugees move into Shu",
+  "exodus-east": "Eastern route south",
+  "exodus-centre": "Central route south",
+  "exodus-west": "Western route south",
+  "wang-meng-takes-yan": "Wang Meng conquers Yan",
+  "former-qin-takes-liang": "Qin conquers Liang",
+  "fu-jian-south": "Fu Jian marches south",
+  "beifu-to-fei-river": "Jin's Beifu army",
+  "liu-yu-takes-southern-yan": "Liu Yu conquers Yan",
+  "liu-yu-takes-later-qin": "Liu Yu conquers Qin",
+  "helian-takes-changan": "Helian Bobo takes Chang'an",
+  "wei-takes-tongwan": "Tongwan, 427",
+  "wei-takes-longcheng": "Longcheng, 436",
+  "wei-takes-guzang": "Guzang, 439",
+  "song-to-huatai": "Song attacks Huatai",
+  "song-to-shancheng": "Western column to Shancheng",
+  "wei-to-guabu": "Wei drives to Guabu",
+  "wei-takes-qingqi": "Wei takes Shandong",
+  "wei-moves-to-luoyang": "Court moves to Luoyang",
+  "garrison-people-hebei": "Garrison families to Hebei",
+  "erzhu-rong-to-luoyang": "Erzhu Rong seizes Luoyang",
+  "xiaowu-flees-west": "Xiaowu flees west",
+  "eastern-wei-to-ye": "Court moves to Ye",
+  "xiao-yan-east": "Xiao Yan takes Jiankang",
+  "hou-jing-south": "Hou Jing marches south",
+  "yang-su-downriver": "Yang Su sails east",
+  "yang-guang-main": "Yang Guang's main army",
+  "han-qinhu-caishi": "Han Qinhu crosses Caishi",
+  "jieli-to-wei-river": "Illig reaches the Wei",
+  "li-jing-yinshan": "Li Jing's raid",
+  "li-shiji-qikou": "Li Shiji blocks retreat",
+  "wencheng-to-tibet": "Princess Wencheng to Tibet",
+  "su-dingfang-west": "Su Dingfang marches west",
+  "wang-xiaojie-garrisons": "Four Garrisons retaken",
+  "gao-xianzhi-balur": "Over the Pamirs, 747",
+  "abbasids-to-talas": "Abbasid army advances",
+  "gao-xianzhi-talas": "Gao Xianzhi to Talas",
+  "an-lushan-south": "An Lushan marches south",
+  "xuanzong-to-shu": "Xuanzong flees to Shu",
+  "suzong-to-lingwu": "Crown prince to Lingwu",
+  "tibet-to-changan": "Tibetans take Chang'an",
+  "tibet-takes-hexi": "Tibet takes the northwest",
+  "uighur-horse-trade": "Silk-for-horses trade",
+  "huang-chao-south": "Huang Chao goes south",
+  "huang-chao-north": "Huang Chao takes Chang'an",
+  "li-keyong-south": "Li Keyong retakes Chang'an",
+  "li-cunxu-kaifeng": "Li Cunxu takes Kaifeng",
+  "later-tang-takes-shu": "Later Tang takes Shu",
+  "khitan-takes-bohai": "Khitan conquer Balhae",
+  "southern-tang-takes-min": "Southern Tang takes Min",
+  "khitan-to-kaifeng": "Khitan march on Kaifeng",
+  "liu-zhiyuan-to-kaifeng": "Liu Zhiyuan marches south",
+  "zhou-to-gaoping": "Shizong to Gaoping",
+  "northern-han-south": "Northern Han and Liao",
+  "zhou-takes-huainan": "The Huainan campaigns",
+  "zhou-against-liao": "Shizong attacks Liao",
+  "song-takes-shu": "Later Shu, 965",
+  "song-takes-southern-han": "Southern Han, 971",
+  "song-takes-southern-tang": "Southern Tang, 975",
+  "song-takes-northern-han": "Northern Han, 979",
+  "liao-to-chanzhou": "Liao marches south",
+  "zhenzong-to-chanzhou": "Zhenzong goes north",
+  "jin-destroys-liao": "Jin destroys Liao",
+  "jin-western-army": "Jin western army",
+  "jin-eastern-army": "Jin eastern army",
+  "captive-emperors-north": "Captive emperors go north",
+  "wuzhu-south": "Wuzhu crosses the Yangtze",
+  "gaozong-at-sea": "Gaozong flees by sea",
+  "yue-fei-north": "Yue Fei's northern campaign",
+  "mongols-take-zhongdu": "Zhongdu, 1215",
+  "mongols-destroy-xia": "Western Xia, 1227",
+  "tolui-through-song": "Tolui's flanking march",
+  "meng-gong-to-caizhou": "Song joins at Caizhou",
+  "mongke-to-hezhou": "Möngke attacks Hezhou",
+  "kublai-to-ezhou": "Kublai attacks Ezhou",
+  "bayan-down-han": "Bayan enters the Yangtze",
+  "kublai-to-dali": "Kublai takes Dali",
+  "bayan-to-linan": "Bayan takes Lin'an",
+  "song-court-at-sea": "Song court at sea",
+  "yuan-fleet-to-japan": "Fleet against Japan, 1281",
+  "ming-takes-shandong-henan": "First Shandong and Henan",
+  "ming-takes-dadu": "Then on to Dadu",
+  "toghon-temur-north": "Toghon Temür flees north",
+  "lan-yu-buir-lake": "Lan Yu to Buir Lake",
+  "konishi-to-pyongyang": "Konishi drives north",
+  "kato-to-hamgyong": "Kato turns northeast",
+  "yi-sun-sin-fleet": "Yi Sun-sin's fleet",
+  "li-rusong-to-korea": "Li Rusong's relief army",
+  "li-zicheng-to-beijing": "Li Zicheng takes Beijing",
+  "li-zicheng-to-shanhai": "Li Zicheng turns east",
+  "qing-enters-beijing": "Qing enters the pass",
+  "koxinga-to-taiwan": "Koxinga crosses the strait",
+  "dutch-relief-fleet": "Dutch relief fleet",
+  "wu-sangui-north": "Wu Sangui enters Hunan",
+  "zheng-jing-west": "Zheng Jing lands west",
+  "qing-to-kunming": "Qing advances on Kunming",
+  "shi-lang-to-penghu": "Shi Lang to Taiwan",
+  "opium-from-india": "Opium from India",
+  "british-fleet-1840": "British fleet, 1840",
+  "british-up-yangtze": "Up the Yangtze, 1842",
+  "taiping-to-tianjing": "From Jintian to Tianjing",
+  "taiping-northern-expedition": "Taiping northern expedition",
+  "japan-first-army": "Through Korea to Liaodong",
+  "japan-second-army": "Japan attacks Lüshun",
+  "japan-to-weihaiwei": "Japan attacks Weihaiwei",
+  "japan-occupies-taiwan": "Japan occupies Taiwan",
+  "allied-march-to-beijing": "Allied march on Beijing",
+  "cixi-to-xian": "Cixi flees west",
+  "russia-into-manchuria": "Russia occupies Manchuria"
+ },
+ "art": {
+  "xia-shang-zhou": [
+   "Boyi and Shuqi refuse the grain of Zhou (Gathering Wild Herbs, detail)",
+   "Li Tang · Southern Song, 12th century · Palace Museum, Beijing"
+  ],
+  "spring-autumn": [
+   "Duke Wen of Jin Recovering His State (detail)",
+   "Attributed to Li Tang · Southern Song, mid-12th century · The Metropolitan Museum of Art"
+  ],
+  "warring-states": [
+   "Jing Ke's attempt on the King of Qin (rubbing of a stone relief from the Wu family shrines)",
+   "Eastern Han, 2nd century · Jiaxiang, Shandong"
+  ],
+  "qin-unification": [
+   "The Epang Palace as later imagined (detail)",
+   "Yuan Yao · Qing, 18th century · Nanjing Museum"
+  ],
+  "han-xiongnu": [
+   "Zhang Qian sets out for the Western Regions (Mogao Cave 323, detail)",
+   "Early Tang, 7th century · Dunhuang"
+  ],
+  "three-kingdoms": [
+   "Guan Yu Captures General Pang De (detail)",
+   "Shang Xi · Ming, c. 1430 · Palace Museum, Beijing"
+  ],
+  "sixteen-kingdoms": [
+   "Xie An awaits news from the Fei River (detail)",
+   "Xie Bin · Qing, 17th century · Palace Museum, Beijing"
+  ],
+  "north-south": [
+   "Envoys to the Liang court (Portraits of Periodical Offering, detail)",
+   "After Xiao Yi, 6th century; Song copy · National Museum of China"
+  ],
+  "tang": [
+   "Emperor Taizong receives the Tibetan envoy Gar Tongtsen (detail)",
+   "Attributed to Yan Liben · Tang, 7th century, perhaps a Song copy · Palace Museum, Beijing"
+  ],
+  "five-dynasties": [
+   "The Night Revels of Han Xizai (detail)",
+   "After Gu Hongzhong · Southern Tang, 10th century; Song copy · Palace Museum, Beijing"
+  ],
+  "song-liao-jin": [
+   "Along the River During the Qingming Festival (detail)",
+   "Zhang Zeduan · Northern Song, early 12th century · Palace Museum, Beijing"
+  ],
+  "mongols": [
+   "Kublai Khan Hunting (detail)",
+   "Liu Guandao · Yuan, 1280 · National Palace Museum, Taipei"
+  ],
+  "ming-qing": [
+   "Ming and Korean armies besiege Ulsan, early 1598 (folding screen, detail)",
+   "Japan, Edo period · Fukuoka City Museum"
+  ],
+  "late-qing": [
+   "The iron steamer Nemesis destroys Chinese war junks, January 1841",
+   "Edward Duncan · 1843"
+  ]
+ }
 }

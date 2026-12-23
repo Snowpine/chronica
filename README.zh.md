@@ -11,14 +11,17 @@
 
 页面代码本身与地区无关：地区特有的东西都放在 `regions/` 下该地区的文件夹里。所以以后增加东亚、中东等地区时，只要在欧洲旁边新建一个文件夹，不必改页面代码。第二个地区“中华古今”（China Through the Ages）覆盖从传统纪年的夏朝开始（约公元前 2070 年）到 1912 年清朝结束时的中国及其周边：54 份边界快照（原始数据对中国较粗，每一份都经本图修改或重画）、317 条事件、88 座带历代名称的城市、14 个故事章节，每章都有全文。点左上角的标题可以切换地区。
 
+网站以一个三维地球开场，把两个地区放在同一年份、同一条时间轴上。地图画在带明暗的地形上，可以倾斜成立体视图。
+
 **在线访问：https://c.ilewen.com**
 
 ## 功能
 
+- **开场**：地球上显示中国与欧洲历代的疆域，下方两条时代带共用一条时间轴。可以播放、拖动年份、转动地球，再从当前年份进入任一地图。前 120 年到 1450 年之间画出丝绸之路。
 - **探索**：拖动时间轴或按播放，看边界变化；斜线区域是本期的领土变化。
   - 点击一个政权，看它的名称沿革和面积曲线。
   - 点击时间轴左侧的“各国疆域”按钮可以展开泳道。点一条彩色泳道，可以跟着一个谱系（比如法国、俄罗斯）看它跨越历次改名的变化。
-- **故事**：每章是一串会移动地图的步骤，例如“雅典的世纪”“拿破仑时代”。点“阅读全文”进入阅读视图：右边是全章正文，左边的地图跟着正在读的段落变化。
+- **故事**：每章是一串会移动地图的步骤，例如“雅典的世纪”“拿破仑时代”。行军、航海、迁徙和商路会在地图上逐条画出，每章配一幅历史图画。点“阅读全文”进入阅读视图：右边是全章正文，左边的地图跟着正在读的段落变化。
 - **对比**：左右两个年份并排，中间的分隔线可以拖动；侧栏列出扩张、收缩最多的政权和期间的事件。
 - **搜索**（按 `/`）：可以搜政权、谱系、城市（旧名也行）、事件和故事，也认常见俗称，比如“神罗”“一战”“HRE”“WWII”。
 - **链接**：地址栏始终反映当前视图，可以直接复制分享（见[链接](#链接)）。
@@ -31,7 +34,7 @@
 git clone https://github.com/Snowpine/chronica.git
 ```
 
-页面用 `fetch` 读取数据，不能直接双击打开，需要一个本地服务器。在任何目录下都可以运行：
+页面用 `fetch` 读取数据，不能直接双击打开，需要一个本地服务器。地形、立体视图和地球需要 WebGL 2；没有的话，地图是平面的，开场是一个简单页面。在任何目录下都可以运行：
 
 ```bash
 python3 path/to/chronica/scripts/serve.py
@@ -54,7 +57,11 @@ python3 path/to/chronica/scripts/serve.py
 
 ```
 chronica/
-  index.html                 页面和全部前端代码，不含任何地区或语言的内容
+  index.html                 页面和大部分前端代码，不含任何地区或语言的内容
+  css/atlas.css              全部样式
+  js/ground.js               地图的底面：地形、各国着色、渐变、倾斜（WebGL 2）
+  js/opening.js              开场的地球
+  globe/                     开场地球所用的数据，汇总自各地区                       —— 由脚本生成
   icon.svg                   图标原稿；favicon.svg、apple-touch-icon.png、icon-512.png 都由它生成
   site.webmanifest           添加到手机主屏幕时使用的名称和图标
   og.png                     分享链接时显示的预览图
@@ -65,10 +72,13 @@ chronica/
       region.json            地图范围、投影、初始视野和年份、时代、时间刻度、谱系颜色、对比预设
       borders.json           边界快照（TopoJSON）、每期变化、面积序列           —— 由脚本生成
       physical.json          河流、湖泊、山脉                                    —— 由脚本生成
+      relief/                该地区投影下的地形明暗、高程和海岸线                —— 由脚本生成
       events.json            事件：[键, 年份, 纬度, 经度, 类型]
       stories.json           故事章节：每一步的年份、地图范围、高亮的政权、引用的事件；可选的并立图
       cities.json            城市：[纬度, 经度, 级别, [[起始年份, 名称键], …]]
       overviews.json         每份快照的主要政权，供概述卡片使用：{年份: [政权 id, …]}
+      routes.json            可选：故事步骤里画出的行军、航海、迁徙和商路
+      art.json  art/         可选：每个故事章节一幅图画
       locales/
         en.json  zh.json     该地区的内容：各类名称、时代、事件、故事、搜索别名
       polities.py            怎样读边界数据源：用哪些快照、谱系、数据修正
@@ -78,6 +88,8 @@ chronica/
     make_data.py             从原始数据重新生成某个地区的 borders.json 或 physical.json
     build.py                 make_data.py 的一步：合并政权、计算变化和面积序列
     build_physical.py        make_data.py 的一步：挑选河流、湖泊、山脉
+    build_relief.py          生成某个地区或地球的地形图像
+    build_globe.py           汇总各地区的边界和文字，供开场地球使用
     check.py                 检查各地区和各语言有没有缺漏
     serve.py                 本地预览服务器
   wrangler.jsonc             Cloudflare 部署配置（见“部署”）
@@ -102,6 +114,7 @@ chronica/
 | `circa` | 可选。这一年以前的年份是推定的，显示为“约前1600”“c. 1600 BC”（中国：前 841 年，即共和元年，确切纪年从这一年开始）。 |
 | `denseFrom` | 可选。这一年以前，“最近发生的事件”回溯 100 年而不是 25 年，时间轴按半个世纪而不是十年统计事件。 |
 | `lineages` | `{谱系 id: [浅色主题颜色, 深色主题颜色]}`，对应 `polities.py` 里的每个谱系，顺序就是时间轴泳道的顺序。 |
+| `seas` | 可选，海域名称 `[[名称键, 经度, 纬度, 级别], …]`。1 级在任何缩放下都显示，2、3 级放大后才显示；名称会稍微挪动，保持在开阔水面上，放不下就不显示。 |
 | `presets` | 可选，对比模式的快捷年份对 `[[左, 右], …]`；说明文字写在各语言文件里。 |
 
 ## 语言文件
@@ -137,7 +150,9 @@ chronica/
 - `overviews`：`{年份: [标题, 正文]}`，用几句话说明这份快照的地图上是什么局面。在“探索”里，侧栏最上面就是它，下面是这份快照主要政权的按钮（`overviews.json`），以及讲到这一年的故事章节的入口。没有概述的地区，侧栏仍从事件列表开始。
 - `profiles`：`{名称键: [起止与都城, 正文]}`，一行像“618–907 · 都长安”这样的信息，加上一两句话的简介。有简介的政权，卡片先显示简介，面积曲线和名称变迁折叠在下面；没有简介的政权，卡片和以前一样直接显示曲线。
 - `presets`：对比预设的说明，键是 `"<左>-<右>"`。
-- `names`、`cities`、`rivers`、`ranges`：各类地名，按名称键（见下文）。
+- `names`、`cities`、`rivers`、`ranges`、`seas`：各类地名，按名称键（见下文）。
+- `routes`：`routes.json` 里各条路线的名称，按路线 id。
+- `art`：`{ 章节 id: [作品名, 作者 · 年代 · 收藏] }`，即 `art.json` 里每幅图的说明。
 - `short`（可选）：地图标注用的简称，全名放不下时才用，例如 `Polish–Lithuanian Commonwealth` → “波兰立陶宛”。名称末尾的括号注释（如“（法属）”）会自动去掉，不必另列。
 - `events`：`{ 事件键: [标题, 说明] }`。
 - `stories`：`{ 章节 id: { title, lede, steps: [[标题, 导语, 全文?], …] } }`。
@@ -208,9 +223,13 @@ chronica/
    生成时会打印每期最大的几处变化。如果有明显不合理的，通常是原始数据的标注需要在 `polities.py` 里修正。
 4. **写内容。** 加上 `events.json`、`stories.json`、`cities.json`，开始时都可以是 `[]`；再加上 `overviews.json`，开始时可以是 `{}`。再写 `locales/en.json`，至少要有 `ui`、`eras`、`lanes`、`lineages`。其他语言可以以后再加。
    多国并立时期的章节可以加一个 `chart`（并立图）：每个政权一条色带，写成 `[名称键, 起, 止, 行]`。前后相继的政权放在同一行，每一行就是一条承续线（见 `regions/china/stories.json` 的 `five-dynasties` 一章）。并立图显示在故事步骤的按钮下方和阅读视图的开头，颜色与地图一致，并标出当前步骤的年份。
+   还有两个可选文件，用来充实章节：
+   - `routes.json`：`{章节 id: {步骤（从 1 起）: [{"id", "kind", "tone"?, "path": [[经度, 纬度], …]}]}}`。`kind` 可以是 `army`（行军）、`voyage`（航海）、`trade`（商路）、`migration`（迁徙）或 `plague`（瘟疫）；`"tone": "b"` 表示另一方。路径会自动平滑，按点的先后画出。
+   - `art.json`：`{章节 id: {"file", "w", "h", "pos"?, "source"}}`，图片放在 `art/` 里，旁边另有一份供卡片用的 640 像素宽小图 `<名称>-s.webp`。`pos` 是裁切时的 CSS `object-position`，`source` 是图片来源的网页。
 5. **登记地区。** 把 id 加进 `index.html` 的 `REGIONS`，再在每个界面语言文件（`locales/<语言>.json`）的 `regions` 里写上它的名称和副标题，标题下的地区菜单会显示它们。打开 `http://localhost:8000/?region=<id>` 查看。列表里的第一个地区是默认地区。
    地区在上线前，还要把 id 加进 `UNPUBLISHED`，并在 `.assetsignore` 里加一行 `/regions/<id>/`。这样本地预览照常显示它，部署时不上传它的文件夹，线上版本也不列出、不打开它。两处不一致时 `check.py` 会报错。
-6. **检查。** 运行 `python3 scripts/check.py <id>`。它会列出这些问题：
+6. **生成地形，更新地球**（见[地形](#地形relief-和-globe)）。没有 `relief/` 时，该地区的地图是平面的。
+7. **检查。** 运行 `python3 scripts/check.py <id>`。它会列出这些问题：
    - 未翻译的名称；
    - 步数对不上的故事；
    - 不存在的事件键；
@@ -289,13 +308,30 @@ python3 scripts/make_data.py europe physical <natural-earth-vector>/geojson
 - `ne_50m_lakes`；
 - `ne_10m_geography_regions_polys`。
 
-`make_data.py physical` 按该地区的 `physical.py` 运行 `scripts/build_physical.py`：保留列出的河流和山脉，以及范围内所有湖泊，再简化打包。
+`make_data.py physical` 按该地区的 `physical.py` 运行 `scripts/build_physical.py`：保留列出的河流和山脉，以及范围内除 `MODERN_LAKES`（近代水库）以外的所有湖泊，再简化打包。`LAKE_LEVELS` 让已经萎缩的湖恢复到早先的水位（咸海取 53 米，即 20 世纪 60 年代以前的水位）。
+
+### 地形：`relief/` 和 `globe/`
+
+`scripts/build_relief.py`（需要 numpy 和 Pillow）把高程、海深和海岸线按地区的投影做成三张 WebP 图像：
+
+```bash
+python3 scripts/build_relief.py europe <高程瓦片文件夹> <ne_10m_land.geojson>
+```
+
+把地区 id 换成 `globe`，生成开场地球的图像。数据来源：
+
+- [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 的 “terrarium” 编码瓦片，`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`，存为 `<z>_<x>_<y>.png`：各地区用第 6 级，全球用第 3 级；
+- Natural Earth 的 `ne_10m_land`。
+
+各国的颜色会画过原始数据较粗的海岸，再沿这条海岸线裁齐。
+
+`python3 scripts/build_globe.py` 把各地区的边界、颜色、时代、名称和概述汇总到 `globe/`。这些内容改动后要重新运行；过期时 `check.py` 会报错。
 
 ## 部署
 
 网站全是静态文件，任何静态托管都可以。线上版本部署在 Cloudflare 上，是一个只提供静态文件的 Worker：
 - `wrangler.jsonc` 写了 Worker 的名字和自定义域名；
-- `.assetsignore` 规定只上传页面、图标和预览图，以及语言和地区数据。脚本、Python 表格、各地区自绘的源快照和 README 都不上传；
+- `.assetsignore` 规定只上传页面、样式和脚本、图标和预览图、地球数据，以及语言和地区数据。脚本、Python 表格、各地区自绘的源快照和 README 都不上传；
 - `index.html` 里 `UNPUBLISHED` 列出的地区也不上传，每个地区在 `.assetsignore` 里有一行 `/regions/<id>/`。
 
 部署自己的副本时，把 `wrangler.jsonc` 里的 `routes` 改成自己的域名（或者删掉，改用 workers.dev 地址），然后运行：
@@ -318,7 +354,9 @@ npx wrangler deploy
 本项目（代码和数据）以 [GPL-3.0](LICENSE) 发布。
 
 - 边界：[aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps)，GPL-3.0。`borders.json` 是它的衍生数据。
-- 河流、湖泊、山脉：[Natural Earth](https://www.naturalearthdata.com/)，公有领域。
+- 河流、湖泊、山脉、海岸线：[Natural Earth](https://www.naturalearthdata.com/)，公有领域。
+- 高程和海深：Mapzen 的 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)，由 SRTM、GMTED2010、ETOPO1 等数据制成（[署名说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)）。
+- 图画：公有领域作品，取自维基共享资源。每幅图的来源链接在各地区的 `art.json` 里。
 - 事件、故事、译名为本项目整理。中国部分由 AI 助手（Claude）编写，2026 年 11 月对照网上资料核对过；各地区的依据见页面上的“资料与说明”（语言文件里的 `about`）。
 - 程序库：[d3](https://d3js.org/) 和 [TopoJSON client](https://github.com/topojson/topojson-client)（均为 ISC 许可），从 cdnjs 加载。
-- 字体：Spectral、Noto Sans SC、IBM Plex Sans Condensed、站酷小薇（ZCOOL XiaoWei），来自 Google Fonts（SIL 开源字体许可）。
+- 字体：Spectral、Noto Sans SC、Noto Serif SC、IBM Plex Sans Condensed，来自 Google Fonts（SIL 开源字体许可）。

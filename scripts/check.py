@@ -8,6 +8,8 @@ Exits with status 1 if there are errors.
 """
 import json, os, re, sys
 
+import build_globe
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load = lambda p: json.load(open(p, encoding="utf-8"))
 errors, warnings = [], []
@@ -46,12 +48,50 @@ def check_deploy(regions, unpublished):
     """an unpublished region must be left out of the deployment, and a region left out of it must be unpublished"""
     lines = [l.strip() for l in open(f"{ROOT}/.assetsignore", encoding="utf-8")]
     skipped = {m.group(1) for l in lines if (m := re.fullmatch(r"/regions/([\w-]+)/", l))}
+    for d in ("css", "js", "globe"):
+        if f"!/{d}/" not in lines:
+            errors.append(f".assetsignore: add !/{d}/ (the page needs it)")
     for rid in sorted(set(unpublished) - set(regions)):
         errors.append(f"index.html UNPUBLISHED: {rid!r} is not in REGIONS")
     for rid in sorted(set(unpublished) - skipped):
         errors.append(f".assetsignore: add /regions/{rid}/ (the region is unpublished in index.html, so it must not be deployed)")
     for rid in sorted(skipped - set(unpublished)):
         errors.append(f".assetsignore: /regions/{rid}/ is not deployed, but the live site would offer it (add it to UNPUBLISHED in index.html)")
+
+
+def check_globe(regions):
+    """the opening globe's data is drawn from the regions' files: say so when they have changed since"""
+    for name in ("world.webp", "old-world.webp"):
+        if not os.path.exists(f"{ROOT}/globe/{name}"):
+            errors.append(f"globe/{name}: missing (built with scripts/build_relief.py)")
+    for name, text in build_globe.build().items():
+        path = f"{ROOT}/globe/{name}"
+        if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
+            errors.append(f"globe/{name}: out of date, run scripts/build_globe.py")
+
+
+def check_routes(where, routes, stories, window):
+    """routes.json: { chapter: { step from 1: [{ id, kind, tone?, path: [[lon, lat], ...] }] } }; returns the ids used"""
+    steps, ids = {c["id"]: len(c["steps"]) for c in stories}, set()
+    (lo0, la0), (lo1, la1) = window
+    for ch, by_step in routes.items():
+        if ch not in steps:
+            errors.append(f"{where}/routes.json: no chapter {ch!r}")
+            continue
+        for n, rows in by_step.items():
+            if not (n.isdigit() and 1 <= int(n) <= steps[ch]):
+                errors.append(f"{where}/routes.json {ch}: no step {n}")
+            for row in rows:
+                tag = f"{where}/routes.json {ch} {n} {row.get('id')}"
+                ids.add(row.get("id"))
+                if row.get("kind") not in ("army", "voyage", "trade", "migration", "plague"):
+                    errors.append(f"{tag}: kind {row.get('kind')!r}")
+                pts = row.get("path", [])
+                if len(pts) < 2 or any(len(q) != 2 for q in pts):
+                    errors.append(f"{tag}: a path needs two or more [lon, lat] points")
+                elif any(not (lo0 - 12 <= x <= lo1 + 12 and la0 - 12 <= y <= la1 + 12) for x, y in pts):
+                    errors.append(f"{tag}: a point lies far outside the region (lat and lon swapped?)")
+    return ids
 
 
 def check_region(rid, langs, types):
@@ -124,6 +164,21 @@ def check_region(rid, langs, types):
             for k in st.get("hl", []):
                 if k not in idents and k not in lineages:
                     errors.append(f"{where}/stories.json {ch['id']} step {i + 1}: {k!r} is neither a state nor a lineage")
+
+    for name in ("relief.json", "shade.webp", "height.webp", "coast.webp"):
+        if not os.path.exists(f"{rdir}/relief/{name}"):
+            errors.append(f"{where}/relief/{name}: missing (built with scripts/build_relief.py)")
+    seas = {s[0] for s in rc.get("seas", [])}
+    routes = check_routes(where, load(f"{rdir}/routes.json"), stories, rc["window"]) if os.path.exists(f"{rdir}/routes.json") else set()
+    art = load(f"{rdir}/art.json") if os.path.exists(f"{rdir}/art.json") else {}
+    for ch, a in art.items():
+        if ch not in {c["id"] for c in stories}:
+            errors.append(f"{where}/art.json: no chapter {ch!r}")
+        for f in (str(a.get("file")), "-s".join(os.path.splitext(str(a.get("file"))))):  # the picture, and the small copy for the cards
+            if not os.path.exists(f"{rdir}/art/{f}"):
+                errors.append(f"{where}/art.json {ch}: no file art/{f}")
+        if not str(a.get("source", "")).startswith("https://"):
+            errors.append(f"{where}/art.json {ch}: no source link")
 
     # every name key the page may show
     names = {"_none"} | chart_names
@@ -205,7 +260,17 @@ def check_region(rid, langs, types):
         missing = sorted(k for k in names if k not in sec("names") and k.split("|")[0] not in sec("names"))
         if missing:
             warnings.append(f"{tag} names: {len(missing)} polity names untranslated, e.g. {missing[:5]}")
-        for k, keys in (("rivers", rivers), ("ranges", ranges)):
+        for k, keys in (("routes", routes), ("art", set(art))):
+            missing = sorted(keys - set(sec(k)))
+            if missing:
+                errors.append(f"{tag} {k}: missing {missing}")
+            extra = sorted(set(sec(k)) - keys)
+            if extra:
+                warnings.append(f"{tag} {k}: {extra} are not used")
+        odd = sorted(k for k, v in sec("art").items() if not (isinstance(v, list) and len(v) == 2 and all(isinstance(t, str) and t for t in v)))
+        if odd:
+            errors.append(f"{tag} art: {odd} should be [title, artist, date and collection]")
+        for k, keys in (("rivers", rivers), ("ranges", ranges), ("seas", seas)):
             missing = sorted(keys - set(sec(k)))
             if missing:
                 warnings.append(f"{tag} {k}: missing {missing}")
@@ -232,6 +297,7 @@ def main():
     regions = sys.argv[1:] or sorted(d for d in os.listdir(f"{ROOT}/regions") if os.path.isfile(f"{ROOT}/regions/{d}/region.json"))
     check_shared(langs, page_regions)
     check_deploy(page_regions, unpublished)
+    check_globe(page_regions)
     for rid in regions:
         if rid not in page_regions:
             warnings.append(f"regions/{rid}: not listed in REGIONS in index.html")

@@ -37,3 +37,21 @@ RANGES = {
     "Ardennes": ("Ardennes", 4), "Jura": ("Jura", 5), "Böhmerwald": ("Bohemian Forest", 5),
     "Grampian Mts.": ("Grampians", 4), "Cambrian Mts.": ("Cambrian Mountains", 5), "Lebanon Mts.": ("Mount Lebanon", 4),
 }
+
+# Reservoirs of the 20th century and lakes since dried up, by a point near their centre: Natural Earth draws them as
+# they are today, so they are left out (the Aral Sea is put back at its old level, see LAKE_LEVELS)
+MODERN_LAKES = [
+    (38.1, 58.6),  # Rybinsk
+    (43.3, 33.9),  # Tharthar
+    (43.6, 32.8),  # Razazah
+    (32.7, 49.3),  # Kremenchuk
+    (34.4, 47.4),  # Kakhovka
+    (49.7, 54.7),  # Kuybyshev
+    (58.7, 45.3),  # Aral, today's remnant
+    (60.8, 46.5),  # Aral, today's remnant
+    (59.7, 46.2),  # Aral, today's remnant
+]
+
+# Lakes drawn at an earlier water level: (west, south, east, north), metres above the sea. The ground below that level
+# inside the box is water (scripts/build_relief.py). The Aral Sea stood at about 53 m until the 1960s.
+LAKE_LEVELS = [((57.5, 43.2, 62.2, 47.2), 53)]

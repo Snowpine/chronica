@@ -1,5 +1,6 @@
 # Files Cloudflare does not serve (same syntax as .gitignore). Everything at the top level is left out except the
-# page, its icons, manifest and preview image, the interface locales and the regions' data; the build tables stay out.
+# page, its styles and scripts, icons, manifest and preview image, the interface locales, the opening globe's data and
+# the regions' data; the build tables stay out.
 /*
 !/index.html
 !/favicon.svg
@@ -7,6 +8,9 @@
 !/icon-512.png
 !/site.webmanifest
 !/og.png
+!/css/
+!/js/
+!/globe/
 !/locales/
 !/regions/
 *.py

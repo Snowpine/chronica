@@ -41,3 +41,17 @@ RANGES = {
     "Paropamisus Ra.": ("", 5), "Karatau Range": ("", 5), "Bureinskiy Ra.": ("", 5), "Yam Alin’ Range": ("", 5),
     "Dzhugdzhur Range": ("", 5), "Satpura Range": ("", 5), "Arvalli Ra.": ("", 5), "Southern Ghats": ("", 5),
 }
+
+# Reservoirs of the 20th century and lakes since dried up, by a point near their centre: Natural Earth draws them as
+# they are today, so they are left out (the Aral Sea is put back at its old level, see LAKE_LEVELS)
+MODERN_LAKES = [
+    (102.7, 18.6),  # Nam Ngum
+    (102.7, 55.2),  # Bratsk
+    (68.2, 41.1),  # Shardara
+    (72.9, 41.8),  # Toktogul
+    (76.0, 32.0),  # Pong
+]
+
+# Lakes drawn at an earlier water level: (west, south, east, north), metres above the sea. The ground below that level
+# inside the box is water (scripts/build_relief.py). The Aral Sea stood at about 53 m until the 1960s.
+LAKE_LEVELS = [((57.5, 43.2, 62.2, 47.2), 53)]

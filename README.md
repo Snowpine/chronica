@@ -6,12 +6,15 @@ Chronica is a historical atlas built region by region. The first region is *Euro
 
 The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中华古今), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 54 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 317 events, 88 cities with their names through history, and 14 story chapters, all with full texts. The title at the top left switches between regions.
 
+The site opens on a 3D globe that shows both regions in the same year on one time axis. The maps are drawn on shaded terrain, which can be tilted into relief.
+
 **Try it at https://c.ilewen.com**
 
 ## What it does
 
+- **Opening**: a globe with the states of China and Europe through time, on two era strips over one axis. Play it or drag the year, turn the globe, and enter either map at the year shown. The Silk Road is drawn between 120 BC and AD 1450.
 - **Explore**: drag the timeline or press play to watch borders change. Hatched areas mark this snapshot's territorial changes. Click a state to see its name history and an area chart. Click a coloured lane (the "Powers" button left of the timeline opens them) to follow a lineage such as France or Russia across renamings.
-- **Story**: chapters such as *The Century of Athens* or *The Age of Napoleon*, each a sequence of steps that moves the map. "Read in full" opens the reading view: the chapter on the right, the map on the left following the section you are reading.
+- **Story**: chapters such as *The Century of Athens* or *The Age of Napoleon*, each a sequence of steps that moves the map. Campaigns, voyages, migrations and trade routes draw themselves on it, and each chapter opens with a historical picture. "Read in full" opens the reading view: the chapter on the right, the map on the left following the section you are reading.
 - **Compare**: two years side by side with a draggable divider, the largest gains and losses, and the events in between.
 - **Search** (`/`): states, lineages, cities (also under their former names), events and stories, including common nicknames such as *HRE*, *WWII*, 神罗, 一战.
 - **Links**: the address always reflects the view, so any view can be shared (see [Links](#links)).
@@ -24,7 +27,7 @@ There is no build step and nothing to install besides Python 3. Get the code:
 git clone https://github.com/Snowpine/chronica.git
 ```
 
-The page reads its data with `fetch`, so it needs a local web server rather than opening the file directly. From any directory:
+The page reads its data with `fetch`, so it needs a local web server rather than opening the file directly. The terrain, the tilt and the globe need WebGL 2; without it the maps are flat and the opening is a plain page. From any directory:
 
 ```bash
 python3 path/to/chronica/scripts/serve.py
@@ -47,7 +50,11 @@ The language button in the top right cycles through the languages listed in `LOC
 
 ```
 chronica/
-  index.html                 the page and all of its code; neither region- nor language-specific
+  index.html                 the page and most of its code; neither region- nor language-specific
+  css/atlas.css              all styles
+  js/ground.js               the map's ground: terrain, painted states, dissolves, tilt (WebGL 2)
+  js/opening.js              the opening globe
+  globe/                     what the opening globe draws, from all regions                 — built
   icon.svg                   the icon artwork; favicon.svg, apple-touch-icon.png and icon-512.png are made from it
   site.webmanifest           the name and icon used when the site is added to a phone's home screen
   og.png                     the image shown when a link to the site is shared
@@ -58,10 +65,13 @@ chronica/
       region.json            map window, projection, opening view and year, eras, time scale, lineage colours, compare presets
       borders.json           border snapshots (TopoJSON), territorial changes, area series     — built
       physical.json          rivers, lakes, mountain ranges                                     — built
+      relief/                hillshade, heights and coastline in the region's projection        — built
       events.json            events: [key, year, latitude, longitude, type]
       stories.json           story chapters: per step a year, a map box, highlighted states, events; optionally a chart
       cities.json            cities: [latitude, longitude, rank, [[from year, name key], …]]
       overviews.json         the main powers of each snapshot, for its overview: {year: [identity id, …]}
+      routes.json            optional: campaigns, voyages, migrations and trade drawn at story steps
+      art.json  art/         optional: one picture per story chapter
       locales/
         en.json  zh.json     the region's content: names, eras, events, stories, search aliases
       polities.py            how to read the border source: snapshots, lineages, corrections
@@ -71,6 +81,8 @@ chronica/
     make_data.py             rebuilds a region's borders.json or physical.json from the sources
     build.py                 step of make_data.py: merges polities, computes changes and series
     build_physical.py        step of make_data.py: picks rivers, lakes and ranges
+    build_relief.py          bakes the terrain images of a region or of the globe
+    build_globe.py           gathers the regions' borders and texts for the opening globe
     check.py                 checks regions and locales for gaps
     serve.py                 local preview server
   wrangler.jsonc             Cloudflare deployment (see Deploying)
@@ -95,6 +107,7 @@ Years are integers throughout, negative for BC (`-500` is 500 BC); there is no y
 | `circa` | Optional. Dates before this year are approximate and shown as "c. 1600 BC" / "约前1600" (China: 841 BC, the first year of the Gonghe regency, where the exact chronology begins). |
 | `denseFrom` | Optional. Before this year, "recent events" reach back 100 years instead of 25, and the timeline counts events per half-century instead of per decade. |
 | `lineages` | `{id: [light colour, dark colour]}` for each lineage in `polities.py`, in the order of the timeline lanes. |
+| `seas` | Optional `[[name key, longitude, latitude, rank], …]`: names of seas. Rank 1 shows at every zoom, 2 and 3 from closer in; a name moves a little to stay on open water, or is left out. |
 | `presets` | Optional `[[left year, right year], …]` shortcuts in compare mode; the locales label them. |
 
 ## Locales
@@ -126,7 +139,9 @@ The page combines two files per language: `locales/<lang>.json`, which holds the
 - `overviews`: `{year: [title, text]}`, what the map of a snapshot shows, in a few sentences. Exploring, the side panel opens with it, followed by buttons for the snapshot's main powers (`overviews.json`) and a link to the story chapter that covers the year. A region without overviews opens on the list of events.
 - `profiles`: `{name key: [dates and capital, text]}`, a line such as "618–907 · capital Chang'an" and a sentence or two on who the state was. A state's card leads with its profile and folds its area chart and name history away; a state without one shows the chart as before.
 - `presets`: labels for the compare presets, keyed `"<left>-<right>"`.
-- `names`, `cities`, `rivers`, `ranges`: place names, keyed by name key (see below).
+- `names`, `cities`, `rivers`, `ranges`, `seas`: place names, keyed by name key (see below).
+- `routes`: names of the routes in `routes.json`, by route id.
+- `art`: `{chapter id: [title, artist · date · collection]}`, the caption of each picture in `art.json`.
 - `short` (optional): shorter map labels used when a full name doesn't fit, e.g. `Polish–Lithuanian Commonwealth` → `Poland–Lithuania`. A trailing parenthesis such as "(France)" is dropped automatically and needs no entry.
 - `events`: `{event key: [title, description]}`.
 - `stories`: `{chapter id: {title, lede, steps: [[title, lead, full text?], …]}}`. The steps must match `stories.json` in number. The full text is optional and has the form `{"p": [paragraph, …], "facts": [[label, value], …]}`. A chapter that has full text on any step gets "Read in full" and the reading view. All 10 chapters of Europe have it: three paragraphs per step, about 260 words in English.
@@ -192,9 +207,13 @@ Ancient snapshots include many peoples and archaeological cultures (Celts, Urnfi
    The build prints the largest changes in each snapshot. Implausible ones usually mean a source label needs a correction in `polities.py`.
 4. **Write the content.** Add `events.json`, `stories.json` and `cities.json` (each may start as `[]`) and `overviews.json` (which may start as `{}`), then `locales/en.json` with at least `ui`, `eras`, `lanes` and `lineages`. Add other languages when ready.
    A chapter of a period with many states side by side can carry a `chart`: one bar per state, `[name key, from, to, lane]`. States that follow one another share a lane, so each lane reads as a line of succession (`regions/china/stories.json`, chapter `five-dynasties`). The chart shows below the step's buttons and at the head of the reading view, in the states' map colours, with the step's year marked.
+   Two optional files enrich the chapters:
+   - `routes.json`: `{chapter id: {step, from 1: [{"id", "kind", "tone"?, "path": [[longitude, latitude], …]}]}}`. `kind` is `army`, `voyage`, `trade`, `migration` or `plague`; `"tone": "b"` marks the other side. The path is smoothed, and drawn in the order of the points.
+   - `art.json`: `{chapter id: {"file", "w", "h", "pos"?, "source"}}`, with the file in `art/`, next to a copy 640 px wide named `<name>-s.webp` for the cards. `pos` is the CSS `object-position` of the crop and `source` the page the picture comes from.
 5. **List the region.** Add its id to `REGIONS` in `index.html`, and its name and subtitle to `regions` in each interface locale (`locales/<lang>.json`), which the region menu under the title shows. Open `http://localhost:8000/?region=<id>`. The first region in the list is the default.
    To work on a region before it goes live, also add its id to `UNPUBLISHED` and a `/regions/<id>/` line to `.assetsignore`. A local copy then shows it like the others, while the deployment leaves its folder out and the live site neither lists nor opens it. `check.py` reports it when the two lists disagree.
-6. **Check it.** Run `python3 scripts/check.py <id>`. It lists untranslated names, story steps that don't match, unknown event keys, lineage mismatches and other problems.
+6. **Bake the terrain and refresh the globe** (see [Terrain](#terrain-relief-and-globe)). Without `relief/` the region's map is flat.
+7. **Check it.** Run `python3 scripts/check.py <id>`. It lists untranslated names, story steps that don't match, unknown event keys, lineage mismatches and other problems.
 
 ## Links
 
@@ -265,13 +284,30 @@ The source is [Natural Earth](https://www.naturalearthdata.com/) (public domain)
 - `ne_50m_lakes`;
 - `ne_10m_geography_regions_polys`.
 
-`make_data.py physical` runs `scripts/build_physical.py` with the region's `physical.py`, which keeps the listed rivers and ranges and every lake in the window, then simplifies and packs the result.
+`make_data.py physical` runs `scripts/build_physical.py` with the region's `physical.py`, which keeps the listed rivers and ranges and every lake in the window except the modern reservoirs in `MODERN_LAKES`, then simplifies and packs the result. `LAKE_LEVELS` puts lakes that have shrunk back at an earlier level (the Aral Sea at 53 m, as until the 1960s).
+
+### Terrain: `relief/` and `globe/`
+
+`scripts/build_relief.py` (needs numpy and Pillow) bakes elevation, sea depth and the coastline into three WebP images per region, in the region's projection:
+
+```bash
+python3 scripts/build_relief.py europe <tiles folder> <ne_10m_land.geojson>
+```
+
+`globe` instead of a region's id makes the images of the opening. The sources are:
+
+- [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) in the "terrarium" encoding, `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`, saved as `<z>_<x>_<y>.png`: zoom 6 over the regions and zoom 3 for the whole world;
+- `ne_10m_land` from Natural Earth.
+
+The borders of states are drawn past the source's coarse coast and cut at this coastline.
+
+`python3 scripts/build_globe.py` gathers the regions' borders, colours, eras, names and overviews into `globe/`. Run it after changing any of them; `check.py` reports when it is out of date.
 
 ## Deploying
 
 The site is plain static files, so any static host will do. The live site runs on Cloudflare as a Worker that only serves static files:
 - `wrangler.jsonc` names the Worker and its custom domain;
-- `.assetsignore` leaves everything out of the upload except the page, its icon and preview image, and the locale and region data. Scripts, Python tables, the regions' own source snapshots and READMEs are not uploaded;
+- `.assetsignore` leaves everything out of the upload except the page, its styles and scripts, its icon and preview image, the globe's data, and the locale and region data. Scripts, Python tables, the regions' own source snapshots and READMEs are not uploaded;
 - regions listed in `UNPUBLISHED` in `index.html` stay out as well, each with a `/regions/<id>/` line.
 
 To deploy your own copy, change `routes` in `wrangler.jsonc` to your domain (or remove it to use a workers.dev address), then run:
@@ -294,7 +330,9 @@ Corrections and additions are welcome: open an issue or a pull request.
 The project, code and data alike, is released under [GPL-3.0](LICENSE).
 
 - Borders: [aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps), GPL-3.0. `borders.json` is derived from it.
-- Rivers, lakes and mountains: [Natural Earth](https://www.naturalearthdata.com/), public domain.
+- Rivers, lakes, mountains and coastline: [Natural Earth](https://www.naturalearthdata.com/), public domain.
+- Elevation and sea depth: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) by Mapzen, made from SRTM, GMTED2010, ETOPO1 and other data ([attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)).
+- Pictures: works in the public domain, from Wikimedia Commons. Each region's `art.json` links to the source of every picture.
 - Events, stories and translations were written for this project. China's were written by an AI assistant (Claude) and checked against online sources in November 2026; each region's Sources and notes dialog (`about` in its locales) says what they rest on.
 - Libraries: [d3](https://d3js.org/) and [TopoJSON client](https://github.com/topojson/topojson-client) (both ISC), loaded from cdnjs.
-- Fonts: Spectral, Noto Sans SC, IBM Plex Sans Condensed and ZCOOL XiaoWei from Google Fonts (SIL Open Font License).
+- Fonts: Spectral, Noto Serif SC, Noto Sans SC and IBM Plex Sans Condensed from Google Fonts (SIL Open Font License).

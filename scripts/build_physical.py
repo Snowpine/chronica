@@ -12,7 +12,7 @@ from shapely.validation import make_valid
 
 region_dir, src, out = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.path.insert(0, os.path.abspath(region_dir))
-from physical import RIVERS, EXTRA, RANGES, RIVER_LABEL_BOX
+from physical import RIVERS, EXTRA, RANGES, RIVER_LABEL_BOX, MODERN_LAKES
 
 (w, so), (e, n) = json.load(open(f"{region_dir}/region.json"))["window"]
 BBOX = box(w, so, e, n)
@@ -74,6 +74,9 @@ for key, (rank, ls) in by_label.items():
 lakes = []
 for f in load("ne_50m_lakes"):
     g = shape(f["geometry"])
+    c = g.envelope.centroid
+    if any(abs(c.x - x) < .8 and abs(c.y - y) < .8 for x, y in MODERN_LAKES):
+        continue  # a reservoir of the 20th century
     if g.intersects(BBOX) and g.area > .02:
         lakes.append({"type": "Feature", "geometry": poly_mapping(g.intersection(BBOX)), "properties": {}})
 

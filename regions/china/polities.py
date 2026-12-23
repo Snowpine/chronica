@@ -150,7 +150,8 @@ RENAMES = {
     "Manchuria": [(lambda y: y in (1920, 1930, 1945), "Republic of China")],  # the Fengtian clique; back from Manchukuo in 1945
     "Mongolia": [(lambda y: y == 1920, "Republic of China")],  # occupied by Xu Shuzheng's army from 1919 to 1921
     "China": [(lambda y: y < 1949, "Republic of China")],
-    "Tibet": [(lambda y: y > 1951, "China")],  # the 1960 layer still draws Tibet apart; the PRC took it in 1950-51
+    "Tibet": [(lambda y: y == 1279, "Great Khanate"),  # governed from Dadu, through the bureau later called Xuanzheng Yuan
+              (lambda y: y > 1951, "China")],  # the 1960 layer still draws Tibet apart; the PRC took it in 1950-51
     "Japan": [(lambda y: 1945 <= y < 1952, "Japan (USA)")],
     "White Russia": [(lambda y: y == 1930, "USSR")],  # the 1930 layer labels the whole Soviet Union "White Russia"
     "Far Eastern SSR": [(lambda y: y > 1922, "USSR")],  # merged into Soviet Russia in 1922
@@ -163,7 +164,7 @@ NOT_POLITIES = {"Hövsgöl Nuur"}  # the -100 layer draws Lake Khövsgöl as a p
 # the Southern Xiongnu submitted to the Han in 50; the 400 layer makes Persia a dependency of "Persi"
 OVERLORD_RENAMES = {"S. Xiongnu": "Han", "Persi": "Persia", "Manchu Empire": "Qing Empire"}
 # overlords the source gets wrong, by NAME: [(year test, overlord NAME, or "" for none)]. The Yuan emperor was himself the
-# Great Khan, and Tibet was governed from Dadu under the Yuan; by 1400 no Mongol Empire stood over the Northern Yuan, Tibet
+# Great Khan; by 1400 no Mongol Empire stood over the Northern Yuan, Tibet
 # or the khanates; the Dutch, not the Qing, held the Middag Kingdom in 1650; Bactria owed the Scythians nothing in 221–200 BC.
 # Also overlords for polities drawn here: the lords enfeoffed by the Western Zhou kings (and Qin, a Zhou dependency) are
 # drawn in the Zhou's paler shade until 771 BC.
@@ -171,7 +172,7 @@ fief = [(lambda y: y < -771, "Western Zhou")]
 OVERLORD_FIXES = {
     **{n: fief for n in ("Qi", "Lu", "Wey", "Song", "Yan", "Jin (Spring and Autumn)", "Qin")},
     "Great Khanate": [(lambda y: True, "")],
-    "Tibet": [(lambda y: y == 1279, "Great Khanate"), (lambda y: y == 1400, "")],
+    "Tibet": [(lambda y: y == 1400, "")],
     "Northern Yuan": [(lambda y: True, "")],
     "White Horde": [(lambda y: True, "")],
     "Moghulistan": [(lambda y: True, "")],
