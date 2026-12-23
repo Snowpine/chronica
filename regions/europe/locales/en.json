@@ -1405,6 +1405,10 @@
    "Augustine at Canterbury",
    "Pope Gregory I sends Augustine to Kent, beginning the conversion of the English."
   ],
+  "nineveh-627": [
+   "Battle of Nineveh",
+   "Emperor Heraclius defeats a Persian army deep in Mesopotamia; the next year Persia makes peace and gives back all it has conquered."
+  ],
   "yarmuk": [
    "Battle of the Yarmuk",
    "The armies of the new Arab caliphate crush the Byzantines, and Syria and Palestine pass to the caliphs."
@@ -3071,6 +3075,187 @@
     ]
    ]
   },
+  "justinian": {
+   "title": "From Justinian to the Caliphs",
+   "lede": "One emperor tried to win back Rome's lost West and almost did. A century later most of the Mediterranean's shores had new masters.",
+   "steps": [
+    [
+     "A city burned and rebuilt",
+     "After the fall of the western Empire the ruler in Constantinople still called himself emperor of the Romans. Justinian, who came to the throne in 527, meant to make the Empire great again. In January 532 trouble at the chariot races turned into a revolt that burned half the city and nearly drove him out. He put it down in blood, then began to build. Hagia Sophia rose from the ashes in less than six years.",
+     {
+      "p": [
+       "Justinian came from a farming family in the Balkans and rose through his uncle Justin, who had become emperor. His wife Theodora had been an actress; the old law forbade her to marry a man of rank, so his uncle changed it. Justinian saw to everything himself and was said hardly to sleep. From 528 he had Tribonian and other lawyers put a thousand years of Roman law in order, and within a few years they produced the Code, the Digest and the Institutes. In the West the work was later forgotten, then taught again at Bologna from the end of the 11th century, and it became the groundwork of law in much of Europe.",
+       "The capital's racing fans were divided into Blues and Greens, who usually fought each other. In January 532 they joined forces over comrades condemned to death. Shouting 'Nika', 'win', they attacked public buildings, set fires and proclaimed another emperor. The historian Procopius says that Justinian was ready to flee by ship until Theodora declared that she would sooner die in the purple. The generals Belisarius and Mundus blocked the exits of the Hippodrome, and 30,000 people are said to have been killed there.",
+       "The old Hagia Sophia had burned in the revolt. Work on a new one began within six weeks under two mathematicians, Anthemius and Isidore. When it was consecrated in December 537 its dome, more than 30 metres across, seemed to float on a ring of windows. An earthquake brought the dome down in 558, and it was rebuilt higher. The wealth of the East paid for all this: every year grain ships from Egypt fed a capital of several hundred thousand people. In 532 Justinian also bought an 'Eternal Peace' with Persia for 11,000 pounds of gold, which left him free to turn west."
+      ],
+      "facts": [
+       [
+        "Justinian becomes emperor",
+        "August 527"
+       ],
+       [
+        "Nika revolt",
+        "January 532"
+       ],
+       [
+        "Hagia Sophia consecrated",
+        "27 December 537"
+       ]
+      ]
+     }
+    ],
+    [
+     "The West regained",
+     "In 533 Belisarius crossed the sea with about 15,000 men and within months destroyed the Vandal kingdom in North Africa. In 535 he turned to Italy, and in 540 he entered Ravenna, the capital of the Ostrogoths. Rome seemed to be back. But the Goths rose again, the war dragged on for more than ten years, and Italy was left in ruins. The map shows the borders of 500, with these kingdoms still in place.",
+     {
+      "p": [
+       "The Vandals had taken Carthage in 439 and once plundered Rome itself. In 530 their old king, a friend of Constantinople, was overthrown by his cousin Gelimer, and Justinian had his pretext. His ministers remembered the expedition of 468, which had ended in disaster, but only one of them, John the Cappadocian, dared to object. Belisarius landed on the east coast of what is now Tunisia while the Vandal fleet was away putting down a revolt in Sardinia. In September he entered Carthage. Gelimer surrendered the next spring and was led in triumph through the Hippodrome.",
+       "In Italy the pretext was the murder of Queen Amalasuntha, daughter of Theodoric. Belisarius took Sicily and Naples, entered Rome in December 536 and was then besieged there for more than a year. The Goths cut the aqueducts, and Rome's great baths ran dry for good. In 540 the Goths offered to make him emperor of the West. He pretended to accept, entered Ravenna and claimed it for Justinian. That same year Persia broke the peace and sacked Antioch, one of the greatest cities of the East.",
+       "The Goths chose Totila as king, and in a few years he won back most of Italy; Rome changed hands several times. In 552 the elderly general Narses brought a large army from the Balkans round the head of the Adriatic, and Totila was defeated and killed at Taginae. Scattered resistance in the north ended only in the early 560s. In the same years imperial troops occupied the south-eastern coast of Spain. The Empire almost ringed the Mediterranean again, but its treasury was empty and Italy had lost much of its population. Rome, once a city of hundreds of thousands, now held a few tens of thousands."
+      ],
+      "facts": [
+       [
+        "Carthage entered",
+        "September 533"
+       ],
+       [
+        "Ravenna entered",
+        "May 540"
+       ],
+       [
+        "Battle of Taginae",
+        "552"
+       ]
+      ]
+     }
+    ],
+    [
+     "The plague",
+     "In 541 plague appeared at Pelusium, a port in Egypt, and the next spring it reached Constantinople by ship. Procopius says that at its worst it killed ten thousand people a day. Justinian fell ill himself and recovered. The disease spread round the whole Mediterranean and came back again and again for two hundred years.",
+     {
+      "p": [
+       "Victims ran a fever, swellings appeared within days in the groin or armpit, and many soon died. It was the first pandemic of plague on record. In this century researchers have found the genes of the plague bacterium in 6th-century graves in Bavaria, England and elsewhere, which settles the question. It was the same species that caused the Black Death eight hundred years later; see The Black Death.",
+       "In the capital the outbreak lasted about four months. When the cemeteries were full, great pits were dug across the Golden Horn, and in the end even the towers of the walls were filled with bodies. John of Ephesus writes that officials counted the dead at the gates and harbours and stopped at 230,000. Ancient figures may not be reliable, but there are records of abandoned fields, falling taxes and too few recruits. By about 543 the plague was in Italy, Gaul and Spain.",
+       "The weather was strange in these years too. In 536, historians wrote, the sun shone without brightness, like the moon, all year long. Ice cores show large volcanic eruptions at that time, and the decade that followed was one of the coldest in the northern hemisphere in two thousand years. How many people the plague killed, and whether it broke the Empire, is still argued over: some put the dead at a third or more of the Mediterranean's people, others think its effects have been exaggerated. The last outbreaks came around 750."
+      ],
+      "facts": [
+       [
+        "First reported",
+        "541, at Pelusium"
+       ],
+       [
+        "In Constantinople",
+        "spring 542"
+       ],
+       [
+        "Recurring outbreaks",
+        "about two hundred years"
+       ]
+      ]
+     }
+    ],
+    [
+     "Lombards, Avars and a pope",
+     "In 568, three years after Justinian's death, the Lombards crossed the Alps and Italy was cut into pieces again. The Empire kept mainly Ravenna, Rome and stretches of the coast. The Avars held the middle Danube, and Slavs poured into the Balkans. In Rome, Pope Gregory I found the grain and did the negotiating himself, and sent monks to distant Kent.",
+     {
+      "p": [
+       "King Alboin led the Lombards and many others, with their families, out of Pannonia. Northern Italy, worn out by war and plague, could hardly resist; only a few cities held out, Pavia for more than three years. The Lombards set up dukes in one region after another but never took all of Italy. The Empire placed a governor, the exarch, in Ravenna, joined to Rome by a narrow corridor. Italy would not be united again until 1861.",
+       "The Avars were mounted warriors from the eastern steppe. From 568 they were settled in the Carpathian Basin and demanded gold from Constantinople, more each time. Slavs sometimes fought beside them, but mostly moved south in groups of their own and settled in the Balkans, some as far as southern Greece. That most of the Balkans speaks Slavic languages today goes back to these years. In 602 the army on the Danube was ordered to spend the winter in enemy country. It mutinied, and Emperor Maurice was killed.",
+       "Gregory came from a great Roman family and was elected pope in 590. The Empire's pay often failed to arrive, so he used the Church's estates to feed the city's poor, paid the garrison and made his own peace with the Lombards. In 597 Augustine and some forty monks whom he had sent reached Kent, where King Æthelberht was already married to a Christian Frankish princess. Half a century earlier Benedict had written a rule for his monks at Monte Cassino, with set hours for prayer, reading and work. In the centuries that followed, monasteries of this kind copied many of the books of western Europe."
+      ],
+      "facts": [
+       [
+        "Lombards enter Italy",
+        "568"
+       ],
+       [
+        "Gregory I is pope",
+        "590–604"
+       ],
+       [
+        "Augustine reaches Kent",
+        "597"
+       ]
+      ]
+     }
+    ],
+    [
+     "The last Persian war",
+     "When Emperor Maurice was murdered in 602, Khosrow II of Persia went to war as his avenger, and over the next years he took Syria, Jerusalem and Egypt. In 626 Persians and Avars attacked Constantinople from either side of the strait. Emperor Heraclius did not turn back to save his capital. He struck deep into enemy country and won near Nineveh in December 627. Both empires were exhausted.",
+     {
+      "p": [
+       "In 610 Heraclius sailed from Carthage and overthrew the tyrant Phocas, but things only got worse. Damascus fell in 613 and Jerusalem in 614, and what was believed to be the cross of Jesus was carried off to Persia. Egypt was lost around 619, and with it the capital's free bread. The Church gave its gold and silver to be melted down for coin, and with this money the emperor trained a new army.",
+       "From 622 he led it himself in eastern Asia Minor and the Caucasus. In the summer of 626 the khagan of the Avars, with a great host of Slavs, attacked the land walls while a Persian army camped at Chalcedon across the water. The Roman navy held the strait and the two never joined forces. The patriarch carried holy images round the walls. After some ten days the Avars ran out of food and withdrew, and their power declined.",
+       "In 627 Heraclius allied himself with the Turks north of the Caucasus, marched into Mesopotamia in winter and on 12 December beat a Persian army near the ruins of Nineveh. The next February Khosrow II was overthrown and put to death by his own son, and Persia made peace and gave back all it had taken. In 630 Heraclius brought the cross back to Jerusalem. After four centuries of wars the border between the two empires lay almost where it had been, but their treasuries and armies were spent. In these same years, in Arabia, Muhammad had moved from Mecca to Medina in 622, and in 630 he returned to Mecca."
+      ],
+      "facts": [
+       [
+        "Fall of Jerusalem",
+        "614"
+       ],
+       [
+        "Siege of Constantinople",
+        "summer 626"
+       ],
+       [
+        "Battle of Nineveh",
+        "12 December 627"
+       ]
+      ]
+     }
+    ],
+    [
+     "Armies from Arabia",
+     "When Muhammad died in 632 most of Arabia was united under Islam. The caliphs who followed him sent armies north. In 636 they beat the Romans at the Yarmuk, soon afterwards they took Ctesiphon, the Persian capital, and in 641 Egypt surrendered. In ten years Rome lost its richest provinces and Persia almost ceased to exist. The map shows the borders of 600, when both empires still stood.",
+     {
+      "p": [
+       "The first caliph, Abu Bakr, subdued the tribes that had broken away and about 634 sent troops into Syria. In August 636, after days of facing each other by the river Yarmuk, the armies fought it out and the Romans were routed. Heraclius withdrew to Asia Minor; he is said to have bidden Syria farewell as he left. Jerusalem surrendered in 637 or 638 on terms that left its people their churches and property.",
+       "Against Persia the decisive battle was fought at al-Qadisiyya. Ctesiphon fell soon after, and its palace, full of treasure, passed to the conquerors. In 642 another Persian army was destroyed at Nahavand. The last king, Yazdegerd III, fled ever further east until he was killed near Merv in Central Asia in 651. Amr ibn al-As entered Egypt with only a few thousand men. In 641 he forced the Romans to sign a treaty, and the next year he took over Alexandria. On the Nile he founded a new city, Fustat, which later became part of Cairo.",
+       "Why so fast? The two empires had just fought each other for 26 years and had been through the plague. The Arab armies were quick, well led and sure of their cause. Many Christians in Egypt and Syria had long been under pressure from the Church in Constantinople over doctrine. Some historians think this weakened their will to fight for the Empire; others doubt it. The conquerors did not force most people to convert: Christians and Jews who paid a poll tax could keep their faith. At first even the tax registers were still written in Greek and Persian; Arabic replaced them only around 700. It took centuries for most Egyptians to become Muslims."
+      ],
+      "facts": [
+       [
+        "Death of Muhammad",
+        "632"
+       ],
+       [
+        "Battle of the Yarmuk",
+        "August 636"
+       ],
+       [
+        "Egypt surrenders",
+        "November 641"
+       ]
+      ]
+     }
+    ],
+    [
+     "Two gates of Europe",
+     "From 661 the Umayyad family ruled the caliphate from Damascus and carried it from Central Asia to the Atlantic. In 711 Tariq crossed the strait into Spain, and within a few years the Visigothic kingdom was gone. In 717 another great army closed round Constantinople by land and sea, and a year later it retreated in defeat. The map shows the borders of 700, before Spain changed hands.",
+     {
+      "p": [
+       "The Arabs soon learned to fight at sea. By the middle of the 7th century they had raided Cyprus into submission, and in 655 they crushed a Roman fleet. In 656 the third caliph was murdered and civil war broke out. Ali, Muhammad's son-in-law, was assassinated in 661; those who stood by his descendants became the Shia. In 680 his son Husayn was killed at Karbala by Umayyad troops, and he is mourned every year to this day. The victorious Umayyads pushed on westwards and took Carthage in 698.",
+       "In 711 Tariq, an officer of Musa, governor of North Africa, crossed with about 7,000 men, most of them Berbers. The rock where he landed came to be called Tariq's mountain, Jabal Tariq: Gibraltar. King Roderic hurried south, was beaten and killed. Many towns surrendered by treaty and kept their property and their faith. In a few years all of the peninsula but the northern mountains belonged to the caliph.",
+       "The siege of Constantinople began in the summer of 717. Leo III, who had only just seized the throne, closed the Golden Horn with a chain and burned the enemy's ships with Greek fire, a liquid that burned on water and whose recipe is still unknown. The winter was bitterly cold, the snow lay for months, and the besiegers ate their horses and camels. The Bulgars, who had founded their state south of the Danube only in 681, attacked them from behind. In August 718 the army withdrew. The Empire had survived, but it was reduced to Asia Minor, part of the Balkans and a few footholds in Italy, and its official language had long been Greek. In the West, Arab armies crossed the Pyrenees; for what came next, see Charlemagne."
+      ],
+      "facts": [
+       [
+        "Tariq crosses the strait",
+        "spring 711"
+       ],
+       [
+        "Siege of Constantinople",
+        "summer 717 to August 718"
+       ],
+       [
+        "Umayyad caliphate",
+        "661–750"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "charlemagne": {
    "title": "Charlemagne",
    "lede": "The Franks rebuilt an empire in the West, then divided it in three two generations later.",
@@ -3801,6 +3986,212 @@
     ]
    ]
   },
+  "sun-king": {
+   "title": "The Sun King and the Enlightenment",
+   "lede": "For more than a century the power of kings stood at its height, while their subjects began to ask what it rested on.",
+   "steps": [
+    [
+     "The Sun King",
+     "When his chief minister Mazarin died in 1661, the 22-year-old Louis XIV announced that he would have no other and would govern himself. He drew the nobles to Versailles, built the largest army in Europe and pushed his frontier north and east in a series of wars. In 1685 he revoked the Edict of Nantes, and about 200,000 Protestants fled France.",
+     {
+      "p": [
+       "Louis became king at the age of four. At ten he was smuggled out of Paris by night during the Fronde, a revolt of the high courts and the great nobles, and he never trusted either the city or the magnates again. Once in charge he sat in council every day, worked through ministers of modest birth and sent intendants into the provinces to watch over taxes and justice. His finance minister, Colbert, founded workshops, built roads and a navy, and kept out Dutch goods with high tariffs.",
+       "Versailles had been his father's hunting lodge. Building went on for decades, with more than 30,000 people at work in the busiest years, and in 1682 court and government moved in. The king's rising, dining and going to bed all had their ceremony. Great lords competed to hand him his shirt, and anyone who wanted an office or a pension had to stay in his sight. Painters, playwrights and gardeners likened him to the sun god Apollo. Courts everywhere copied his, and French became the language of polite society in Europe.",
+       "In 1672 he led an army across the Rhine into the Dutch Republic. The Dutch opened their dykes and saved Amsterdam behind the floods, and young William of Orange became his enemy for life. France gained Franche-Comté in 1678 and seized Strasbourg in 1681. In 1685 Louis decided that his kingdom should have one faith only. Protestant churches were closed, and believers were forbidden to leave. Many craftsmen, merchants and officers got away all the same, to Holland, England, Brandenburg and Geneva, and took their skills and their anger with them. By his last years constant war had left the country deep in debt."
+      ],
+      "facts": [
+       [
+        "Personal rule begins",
+        "March 1661"
+       ],
+       [
+        "Court moves to Versailles",
+        "May 1682"
+       ],
+       [
+        "Edict of Nantes revoked",
+        "October 1685"
+       ]
+      ]
+     }
+    ],
+    [
+     "Before Vienna",
+     "In July 1683 the Ottoman grand vizier Kara Mustafa surrounded Vienna with more than 100,000 men. The emperor had already fled. The garrison held out for two months. Mines had already torn gaps in the walls when King John III Sobieski of Poland arrived with a relief army. He came down from the hills on 12 September and broke the besiegers in a day. Over the next sixteen years the Ottomans lost Hungary.",
+     {
+      "p": [
+       "In the second half of the 17th century the Ottoman Empire had recovered its strength under grand viziers of the Köprülü family, and in 1669 it won Crete. Protestant nobles in Hungary rose against the Habsburgs and asked the sultan for help, and Kara Mustafa resolved to attack Vienna. It was the second time the Ottomans had stood before the city; the first was in 1529. About 15,000 soldiers and several thousand armed citizens defended it, while the besiegers dug tunnels and blew up the outworks one after another.",
+       "Emperor Leopold I appealed for help on all sides. The pope sent money, and the king of Poland, bound by a treaty, came in person. Some 70,000 allies crossed the wooded hills north-west of the city, attacked at dawn and fought until evening. At the end Sobieski led a great cavalry charge, with the winged hussars of Poland in it. The besiegers fled, leaving their tents and guns. In December, on the sultan's orders, Kara Mustafa was strangled in Belgrade.",
+       "The next year the emperor, Poland and Venice formed a Holy League, which Russia later joined. In 1686 they took Buda, which had been Ottoman for 145 years. In 1687 a Venetian army besieging Athens hit the Parthenon, where gunpowder was stored, and wrecked a building more than two thousand years old. In 1697 Prince Eugene won a great victory at Zenta. By the Treaty of Karlowitz in 1699 most of Hungary and Transylvania went to the Habsburgs. It was the first time that the Ottomans had signed away so much land, and Austria was now a great power in the east of Europe."
+      ],
+      "facts": [
+       [
+        "Siege begins",
+        "14 July 1683"
+       ],
+       [
+        "Vienna relieved",
+        "12 September 1683"
+       ],
+       [
+        "Treaty of Karlowitz",
+        "January 1699"
+       ]
+      ]
+     }
+    ],
+    [
+     "King and Parliament",
+     "England took another road. In 1688 a son was born to the Catholic king James II. A group of lords, fearing a line of Catholic kings, wrote to his son-in-law William, stadholder of the Dutch Republic. William landed with a great fleet, and James fled to France. The Bill of Rights of the next year laid down that without Parliament's consent the king could neither raise taxes nor suspend laws.",
+     {
+      "p": [
+       "The English had already fought a civil war over the king's power. They executed Charles I in 1649, lived for eleven years as a republic and called back his son in 1660. James II, who came to the throne in 1685, made Catholics officers and used the royal prerogative to get round the law. William was married to his elder daughter Mary. What he wanted above all was to bring England into the struggle against Louis XIV, so he came with some 15,000 soldiers and over 400 ships, a larger fleet than the Spanish Armada a century before.",
+       "The king's officers went over to William, and in England there was hardly any bloodshed; its supporters soon called it the Glorious Revolution. Ireland was another matter. James landed there with French help and was beaten by William at the Boyne in 1690. For generations afterwards Catholics were shut out of public office and restricted in buying land. The Bill of Rights also called for free elections, frequent parliaments and no standing army in peacetime without Parliament's consent. In 1694 the Bank of England was founded. Lenders trusted Parliament to pay them back, and within a few decades Britain could borrow for its wars more cheaply than France.",
+       "In these years the Royal Society in London brought together people who studied nature by experiment and mathematics. In 1687 Newton published his Principia, which explained the fall of an apple and the motion of the planets by one law. At the end of 1689 John Locke, just back from exile in Holland, published his Two Treatises of Government: governments rest on the consent of the governed, and if they violate life, liberty and property the people may replace them. The universe had laws, and so should states; the next century often thought in this way."
+      ],
+      "facts": [
+       [
+        "William lands at Torbay",
+        "15 November 1688 (5 November, old style)"
+       ],
+       [
+        "Bill of Rights",
+        "1689"
+       ],
+       [
+        "Principia published",
+        "1687"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Spanish inheritance",
+     "In 1700 Charles II of Spain died childless and left his whole empire to a grandson of Louis XIV. England, the Dutch and Austria would not let France grow so strong, and they fought it for more than ten years. In 1704 the Duke of Marlborough crushed a French army at Blenheim. The Peace of Utrecht in 1713 shared out the inheritance, and from then on Europe talked of a balance of power.",
+     {
+      "p": [
+       "The fight was not only for a crown but for the Netherlands, Italy and the trade of America. In the summer of 1704 Marlborough kept friend and foe in the dark and marched some 400 kilometres from the Low Countries to the Danube, where he joined Prince Eugene. On 13 August they routed the French and Bavarians at Blenheim. The losers lost over 30,000 men, more than 10,000 of them prisoners. In the same month an English and Dutch fleet took Gibraltar, which Britain has held ever since.",
+       "In 1707 England and Scotland were joined in the Kingdom of Great Britain. The Scots had lost a fortune on a failed colony in Panama and needed England's markets; the English feared that Scotland might choose a king of its own. The winter of 1708 to 1709 was so cold that rivers and wine froze. Famine followed in France, and over those two years there were some 600,000 more deaths than usual.",
+       "Under the treaties of 1713 and 1714 Louis' grandson kept Spain and its American empire, but France and Spain were never to be united. The southern Netherlands, Milan and Naples went to Austria. Britain gained Gibraltar, Menorca and Newfoundland, and also a contract from Spain to ship 4,800 enslaved Africans a year to Spanish America for thirty years. In the 18th century European ships took more than six million Africans aboard for the Americas, British ships more than any others, and many died on the way. The profits of sugar, coffee and cotton built the mansions of Liverpool, Bristol, Nantes and Bordeaux."
+      ],
+      "facts": [
+       [
+        "Battle of Blenheim",
+        "13 August 1704"
+       ],
+       [
+        "Union of England and Scotland",
+        "1 May 1707"
+       ],
+       [
+        "Peace of Utrecht",
+        "1713"
+       ]
+      ]
+     }
+    ],
+    [
+     "Peter and the North",
+     "Tsar Peter I of Russia once went under a false name to Holland to learn shipbuilding. Back home he cut off his nobles' beards and set about remaking his country on western lines. He fought Sweden for the Baltic. In 1703 he founded St Petersburg on a newly conquered marsh, and in 1709 he destroyed the army of Charles XII of Sweden at Poltava. Russia was now the leading power in the North.",
+     {
+      "p": [
+       "In 1697 Peter sent an embassy of more than 200 people to western Europe and travelled in it under an assumed name. He worked in shipyards at Zaandam and Amsterdam and visited the dockyards near London. On his return he ordered the nobles to shave and wear western dress; anyone who wanted to keep his beard had to pay a tax. The new year was moved to 1 January, and church, army and government were reorganised. The peasants paid for it. They were taxed, conscripted and sent to dig canals, and serfdom grew harsher.",
+       "In 1700 Russia, Denmark and Saxony-Poland attacked Sweden together. Charles XII, aged 18, first knocked out Denmark and then, in November, with about 10,000 men in a snowstorm, defeated over 30,000 Russians at Narva. He spent the next years fighting in Poland, while Peter rebuilt his army and took the mouth of the Neva. There he built St Petersburg. Thousands of labourers died of disease and exhaustion. From 1712 it was the capital.",
+       "In 1708 Charles invaded Russia. The Russians fell back and burned everything in his path, and then came that terrible winter. On 8 July 1709, with little powder left, the Swedes attacked at Poltava and were broken within hours. The rest of the army surrendered a few days later, and Charles escaped with a small party into Ottoman territory. The war went on for another twelve years. The Treaty of Nystad in 1721 gave Russia what is now Estonia and northern Latvia, and Peter took the title of emperor."
+      ],
+      "facts": [
+       [
+        "Peter travels west",
+        "1697–1698"
+       ],
+       [
+        "St Petersburg founded",
+        "May 1703"
+       ],
+       [
+        "Battle of Poltava",
+        "8 July 1709"
+       ]
+      ]
+     }
+    ],
+    [
+     "Frederick and Maria Theresa",
+     "Two young rulers came to power in 1740: Frederick II of Prussia, aged 28, and Maria Theresa of Austria, aged 23. Within months Frederick marched without warning into her rich province of Silesia. They fought three wars over it. The last, the Seven Years' War, drew in all the powers and was fought as far away as India and North America. Prussia came close to destruction and emerged as a great power.",
+     {
+      "p": [
+       "Maria Theresa's father had no surviving son. For years he had made concessions to other courts in return for promises that his daughter would inherit, and when he died several of them went back on their word. Frederick had been left 80,000 well-drilled soldiers and a full treasury, and in December 1740 he invaded Silesia. France and Bavaria joined in for a share. She went to Pressburg to ask the Hungarian nobles for help, and they shouted that they would give their lives and blood for her. The peace of 1748 left her most of her lands but not Silesia.",
+       "She did not accept the loss. She spent years reforming taxes and the army and allied herself with France, the old enemy, and with Russia. In August 1756 Frederick struck first, in Saxony, and the Seven Years' War began. Late in 1757 he beat a French army at Rossbach, hurried back to Silesia and within a month beat an Austrian army almost twice the size of his own at Leuthen. But Prussia had only four or five million people, and it was bleeding. In 1759 he was crushed at Kunersdorf, and the next year Russian and Austrian troops briefly occupied Berlin. In January 1762 Empress Elizabeth of Russia died. Her heir, Peter III, worshipped Frederick and made peace at once, which saved him.",
+       "The peace of 1763 left the borders of Europe where they had been before the war. Prussia kept Silesia, and hundreds of thousands of soldiers and civilians were dead. Overseas far more had changed: Britain took Canada from France and gained the upper hand in India. Both rivals then turned to repairing their countries. He promoted the potato and brought in settlers to clear new land; she opened public schools and required children to attend."
+      ],
+      "facts": [
+       [
+        "Invasion of Silesia",
+        "December 1740"
+       ],
+       [
+        "Battle of Leuthen",
+        "5 December 1757"
+       ],
+       [
+        "End of the Seven Years' War",
+        "February 1763"
+       ]
+      ]
+     }
+    ],
+    [
+     "The light of reason",
+     "From 1751 Diderot and d'Alembert published the Encyclopédie in Paris. It was meant to hold all human knowledge, the skills of craftsmen included, and to test everything by reason. On 1 November 1755 an earthquake, a tsunami and a fire destroyed Lisbon and killed tens of thousands. People asked how a good God could allow such a thing.",
+     {
+      "p": [
+       "The Encyclopédie ran to seventeen volumes of text and eleven of plates and took more than twenty years to complete. Voltaire, Montesquieu and Rousseau were among its more than 100 authors, and its articles went from political authority to the making of pins. The crown banned it twice and the pope condemned it, while the official in charge of the book trade quietly protected it. Many books that could not be printed in France were printed in Holland and Switzerland and smuggled in. People discussed them in salons, coffee houses and reading clubs.",
+       "It was All Saints' Day, and soon after nine in the morning the people of Lisbon were in church. After the shocks the sea drew back and then rushed in, and fires burned for days; most of the city was lost. The minister Pombal had the dead buried and the living fed. He then rebuilt the centre with straight streets and timber frames made to withstand earthquakes, and sent every parish a list of questions about what had happened, often called the beginning of seismology. Voltaire wrote a poem and then the novel Candide, which mocks the idea that all is for the best.",
+       "The writers of the Enlightenment quarrelled endlessly, but most of them called for tolerance, opposed torture and believed that people could improve through education. Montesquieu argued for dividing power. Rousseau declared in The Social Contract of 1762 that sovereignty belonged to the people. Beccaria attacked the death penalty. Voltaire went to Potsdam as Frederick's guest, and they parted on bad terms. In 1784 Kant summed it all up: have the courage to use your own understanding. But most people still could not read, and women, and the enslaved in the colonies, were seldom counted among those who had such rights."
+      ],
+      "facts": [
+       [
+        "First volume of the Encyclopédie",
+        "1751"
+       ],
+       [
+        "Lisbon earthquake",
+        "1 November 1755"
+       ],
+       [
+        "The Social Contract",
+        "1762"
+       ]
+      ]
+     }
+    ],
+    [
+     "Partition and an empty treasury",
+     "Catherine II of Russia wrote letters to Voltaire. She also carved up Poland with Prussia and Austria, and in 1783 she annexed Crimea. In the same year the independence of the United States was recognised. France, which had helped to win it, had emptied its treasury. Six years later Louis XVI had to call the Estates-General, which had not met for 175 years.",
+     {
+      "p": [
+       "Catherine was a princess from a small German state who in 1762 overthrew her husband, Peter III, with the help of the guards. She called an assembly to draft a new code of laws and bought Diderot's library, yet she made serfs of still more peasants. The great revolt led by Pugachev in 1773 took more than a year to put down. In 1768 she went to war with the Ottomans, and her fleet sailed from the Baltic all the way round Europe and burned the Ottoman navy at Chesme in 1770. The peace of 1774 let Russian ships into the Black Sea and freed Crimea from the sultan; nine years later Russia annexed it.",
+       "In Poland-Lithuania the nobles elected the king, and a single member could veto anything in parliament, which suited the neighbours very well. In 1772 Russia, Prussia and Austria, claiming to restore order, took about 30 per cent of its land and about a third of its people. The Poles then set about reform and in 1791 adopted one of the first written constitutions in Europe. But two more partitions followed in 1793 and 1795, and Poland vanished from the map for 123 years.",
+       "France, seeking revenge for the Seven Years' War, sent secret aid to Britain's North American colonies from 1776 and joined the war in 1778 to help them become independent. It cost more than a billion livres. By 1788 about half of state spending went to service its debts, while nobles and clergy were largely exempt from tax. That summer hail ruined the harvest, and the price of bread rose. In Britain Watt's steam engines had begun to drive mines and mills. In May 1789 the Estates-General opened at Versailles; for what came next, see The Age of Napoleon."
+      ],
+      "facts": [
+       [
+        "First Partition of Poland",
+        "August 1772"
+       ],
+       [
+        "Russia annexes Crimea",
+        "April 1783"
+       ],
+       [
+        "Peace of Paris recognises the United States",
+        "3 September 1783"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "napoleon": {
    "title": "The Age of Napoleon",
    "lede": "From the Bastille to Waterloo: twenty-six years that redrew Europe.",
@@ -3951,6 +4342,212 @@
        [
         "German Confederation",
         "39 members"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "nations": {
+   "title": "Nations and Machines",
+   "lede": "The Congress of Vienna meant Europe to stand still. Railways, revolutions and the idea of the nation drove it on for a hundred years, to the threshold of 1914.",
+   "steps": [
+    [
+     "Railways and barricades",
+     "After Napoleon's fall Austria, Prussia and Russia agreed to put down revolution wherever it broke out. In 1830 the dam cracked. Greek independence was recognised, the people of Paris drove out their king in three days, Belgium broke away from the Netherlands, and Poland rose against Russia. That September the railway from Liverpool to Manchester opened; another and longer revolution had begun. The map shows the borders of 1815.",
+     {
+      "p": [
+       "Metternich, the Austrian chancellor, stood guard over the old order. In 1821 Austrian troops crushed a rising in Naples, and two years later a French army restored the absolute power of the king of Spain. Greece was the exception. When revolt broke out there in 1821, educated Europeans saw ancient Athens come back to life, and the poet Byron died with the Greek forces in 1824. In 1827 British, French and Russian ships sank the Ottoman and Egyptian fleet at Navarino, and in February 1830 the powers recognised an independent Greece.",
+       "In July 1830 Charles X of France dissolved parliament and ended the freedom of the press. Paris put up barricades; three days later he had lost the city, and Louis-Philippe took the throne. In August an audience in Brussels came out of an opera about a revolt and took to the streets. Belgium was soon independent, and in 1839 the powers guaranteed its neutrality for ever. Warsaw rose in November and was put down by the Russians the next year; some ten thousand Poles went into exile, most of them to France. France also took Algiers that year, the start of 132 years of rule.",
+       "In 1825 Britain had opened the railway from Stockton to Darlington. The line from Liverpool to Manchester of 1830 was the first to run entirely by steam and carry passengers to a timetable. Twenty years later Britain had nearly 10,000 kilometres of track, and coal, cotton and newspapers all moved faster. Manchester's mills employed great numbers of women and children, and their workers lived in crowded, filthy streets. Only in 1833 did a law backed by inspectors keep children under nine out of most textile mills."
+      ],
+      "facts": [
+       [
+        "Battle of Navarino",
+        "20 October 1827"
+       ],
+       [
+        "July Revolution in Paris",
+        "27–29 July 1830"
+       ],
+       [
+        "Liverpool to Manchester railway opens",
+        "15 September 1830"
+       ]
+      ]
+     }
+    ],
+    [
+     "The springtime of peoples",
+     "After bad harvests, unemployment and famine, revolution spread early in 1848 from Palermo to Paris, Vienna, Berlin, Pest and Milan. People wanted constitutions and elections, and nation states of their own. Metternich fled, and Germans elected a national parliament for the first time. By the next summer armies had put the revolutions down one by one, but the questions they had raised would not go away.",
+     {
+      "p": [
+       "From 1845 a blight destroyed the potato harvest across Europe. The poor of Ireland lived on little else. Within a few years about a million people died there and more than a million left, and the island lost about a fifth of its population, while food was still being exported. On the Continent grain prices soared and craftsmen lost their work. In February 1848 the barricades went up in Paris again, the king abdicated, and the Republic gave every grown man the vote. In the same month the Communist Manifesto was printed in London; hardly anyone noticed.",
+       "In March students and workers took to the streets of Vienna, and Metternich slipped away in disguise. The Hungarians demanded self-government, Milan drove out the Austrian garrison in five days, Venice became a republic again, and in Berlin the king bared his head before the dead. In May deputies elected all over Germany met in St Paul's Church in Frankfurt and argued at length whether a united Germany should include Austria. The next year they offered the crown to the king of Prussia, who would not take it from a parliament.",
+       "The revolutionaries were divided among themselves. The propertied feared the workers, and different nations claimed the same land. In June a workers' rising in Paris was drowned in blood. In December Napoleon's nephew Louis-Napoleon was elected president, and four years later he was emperor. Radetzky retook Milan, French troops crushed the Roman Republic, and the tsar sent nearly 200,000 men to help Austria defeat Hungary. But much remained. Austria's peasants were freed from their feudal dues, Piedmont kept its constitution, and Denmark had a parliament."
+      ],
+      "facts": [
+       [
+        "February Revolution in Paris",
+        "22–24 February 1848"
+       ],
+       [
+        "Frankfurt parliament opens",
+        "18 May 1848"
+       ],
+       [
+        "Hungarian army surrenders",
+        "13 August 1849"
+       ]
+      ]
+     }
+    ],
+    [
+     "Crimea and the serfs",
+     "Russia wanted another piece of the weakened Ottoman Empire, and Britain and France went to war to stop it. In September 1854 they landed in Crimea and besieged Sevastopol for almost a year. Russia lost. Its new tsar concluded that serfdom was holding the country back, and in 1861 he freed more than twenty million serfs.",
+     {
+      "p": [
+       "It began with a quarrel over who should protect the Christian holy places in Palestine. In 1853 Russian troops occupied Moldavia and Wallachia on the Danube, and in November the Russian navy destroyed an Ottoman squadron at Sinope. Britain feared for the Straits, Napoleon III wanted prestige, and in March 1854 both declared war. Piedmont later sent 15,000 men so as to have a voice for Italy at the peace table.",
+       "The allies won a battle on the Alma but could not take the fortress at once, and had to dig trenches in the winter mud. On 25 October the British Light Brigade, sent by a muddled order, charged straight at the Russian guns. More than half a million people died in the war, most of them not in battle but of cholera, typhus and dysentery. It was also one of the first wars reported by telegraph and camera. Reports in The Times exposed the state of the army hospitals. Florence Nightingale took nurses to Scutari, and afterwards she led the reform of hospitals and nursing at home. In September 1855 the fortress fell at last.",
+       "The Treaty of Paris in 1856 forbade Russia to keep a fleet on the Black Sea. Alexander II told his nobles that it was better to abolish serfdom from above than to wait until it began to abolish itself from below. The decree of 1861 gave some 23 million serfs their personal freedom, but the land they received was often too little, and they had to pay for it over 49 years. He went on to reform the courts, set up elected local councils and bring in general conscription. Moldavia and Wallachia elected the same prince in 1859, and Romania was born."
+      ],
+      "facts": [
+       [
+        "Allies land in Crimea",
+        "14 September 1854"
+       ],
+       [
+        "Fall of Sevastopol",
+        "September 1855"
+       ],
+       [
+        "Emancipation of the serfs",
+        "3 March 1861"
+       ]
+      ]
+     }
+    ],
+    [
+     "The making of Italy",
+     "In 1859 the peninsula was still divided into seven or eight states, and Austria held Lombardy and Venetia. Cavour, prime minister of Piedmont, brought in a French army and drove the Austrians out of Lombardy. The next May Garibaldi sailed to Sicily with a little over a thousand volunteers, and four months later he was in Naples. In March 1861 the Kingdom of Italy was proclaimed. Only Venice and Rome were missing.",
+     {
+      "p": [
+       "Cavour had run a newspaper, built railways and opened up trade, and he made Piedmont the hope of Italians. In 1858 he met Napoleon III in secret and agreed on French help, at the price of Savoy and Nice. On 24 June 1859 nearly 300,000 men fought all day at Solferino. A Swiss businessman, Henry Dunant, saw thousands of wounded left without care and wrote a book about it, which led to the Red Cross and the Geneva Convention of 1864. Shocked by the losses, Napoleon III suddenly made peace, and Piedmont got only Lombardy.",
+       "The small states of central Italy then voted to join Piedmont. In May 1860 Garibaldi set out from near Genoa with about a thousand men, most of them untrained, in red shirts and with old muskets. Sicily's peasants rose to join him, the Bourbon army fell back, and on 7 September he rode into Naples by train. Cavour feared that he would go on to Rome and bring France into the war, so he sent the royal army south through the Papal States. In October Garibaldi met the king near Teano, handed over the whole South and went home to farm on his small island.",
+       "On 17 March 1861 parliament in Turin proclaimed the kingdom. Italy gained Venetia in 1866. In 1870, once the French garrison had left, the royal army broke into Rome, and until 1929 the popes called themselves prisoners in the Vatican. Unity was only a beginning. Fewer than one Italian in ten could speak standard Italian. The South resented new taxes and conscription, and up to 100,000 soldiers fought 'brigands' there for years. Many southerners later took ship for America."
+      ],
+      "facts": [
+       [
+        "Battle of Solferino",
+        "24 June 1859"
+       ],
+       [
+        "The Thousand land at Marsala",
+        "11 May 1860"
+       ],
+       [
+        "Kingdom of Italy proclaimed",
+        "17 March 1861"
+       ]
+      ]
+     }
+    ],
+    [
+     "Iron and blood",
+     "The Congress of Vienna had left Germany in 39 states. In 1862 Bismarck became prime minister of Prussia and declared that the great questions of the day would be settled by iron and blood. In three wars he defeated Denmark, Austria and France, and in January 1871 the German Empire was proclaimed at Versailles. The map shows the jigsaw of 1815; the next step shows it put together.",
+     {
+      "p": [
+       "The economy had led the way. From 1834 most German states belonged to a customs union led by Prussia, and railways tied them together. In 1864 Prussia and Austria took Schleswig and Holstein from Denmark, then fell out over the spoils. On 3 July 1866 more than 400,000 men met at Königgrätz. The Prussians moved their troops by rail, fired breech-loading rifles and won in a day. Prussia annexed Hanover and other states and founded the North German Confederation. Austria, pushed out of Germany, came to terms with the Hungarians the next year and became Austria-Hungary.",
+       "In 1870 there was a dispute over a candidate for the Spanish throne. Bismarck published a shortened version of a telegram from his king that enraged the French, and on 19 July France declared war. The south German states sided with Prussia. On 2 September Napoleon III surrendered at Sedan with about 100,000 men. Paris proclaimed a republic and held out for more than four months; its people ate even the elephants of the zoo. On 18 January 1871 princes and generals in the Hall of Mirrors at Versailles acclaimed William I of Prussia as emperor.",
+       "France gave up Alsace and part of Lorraine and paid five billion francs. Many Parisians would not accept it. In March they set up the Commune, which ran the city for 72 days until government troops broke in at the end of May; estimates of the dead run from about 6,000 to 20,000. The new empire soon became the strongest industrial power on the Continent. Its parliament was elected by all men, but its chancellor answered only to the emperor. The French did not forget the lost provinces, and the balance of Europe had shifted."
+      ],
+      "facts": [
+       [
+        "Battle of Königgrätz",
+        "3 July 1866"
+       ],
+       [
+        "Surrender at Sedan",
+        "2 September 1870"
+       ],
+       [
+        "German Empire proclaimed",
+        "18 January 1871"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Balkans on a table in Berlin",
+     "In 1876 the Ottomans put down a Bulgarian rising with great bloodshed. The next year Russia went to war to free the Slavs, as it said, and fought its way to the outskirts of Constantinople. Britain and Austria-Hungary would not let it keep all it had won. In the summer of 1878 the powers redrew the lines in Berlin. Serbia, Montenegro and Romania became independent, Bulgaria was cut in three, and Austria-Hungary was to occupy Bosnia.",
+     {
+      "p": [
+       "In 1875 peasants in Herzegovina rose against their taxes. The next spring the Bulgarians rose, and Ottoman irregulars killed somewhere between 15,000 and 30,000 people. British newspapers printed the details, and the former prime minister Gladstone wrote a furious pamphlet. Serbia and Montenegro declared war on the sultan, and Serbia was beaten. In April 1877 Russia entered the war and in June it crossed the Danube; Romanian troops joined in later that summer.",
+       "At Plevna the Ottoman general Osman Pasha dug in and held up the Russians for nearly five months. He surrendered in December after a failed attempt to break out. The Russians then crossed the Balkan mountains in the snow and in January 1878 took Adrianople. The Treaty of San Stefano in March created a big Bulgaria from the Danube to the Aegean. British warships had already entered the Sea of Marmara, and a European war was close.",
+       "Bismarck, who called himself an honest broker, presided over a congress in Berlin that June. Bulgaria proper became a self-governing principality. Eastern Rumelia to its south was to govern itself within the empire; the two united in 1885. Macedonia went back to the sultan. Russia gained southern Bessarabia, Kars and Batum, and Britain got Cyprus. Nobody asked the people who lived there. During the war hundreds of thousands of Muslims fled to Ottoman territory, and many died on the way. Russia and the Balkan states all felt cheated, and Serbia had its eye on Bosnia. That account was still open in 1914."
+      ],
+      "facts": [
+       [
+        "Plevna surrenders",
+        "10 December 1877"
+       ],
+       [
+        "Treaty of San Stefano",
+        "3 March 1878"
+       ],
+       [
+        "Congress of Berlin",
+        "13 June to 13 July 1878"
+       ]
+      ]
+     }
+    ],
+    [
+     "Centre of the world",
+     "In 1900 the world's fair in Paris drew some fifty million visits, and electric light shone on the Seine. Europeans controlled most of the world's land and sea routes, and Africa had been divided almost to the last piece. At the same time more and more Europeans were leaving home to seek a living in the Americas, and within a few years a million were going every year.",
+     {
+      "p": [
+       "The Suez Canal opened in November 1869 and cut the voyage from London to Bombay by about 40 per cent. A French company had dug it with a great many Egyptian labourers. In 1875 Britain bought the shares of Egypt's ruler, and in 1882 it occupied the country. In 1884 and 1885 fourteen states met in Berlin to agree on rules for dividing Africa; no African was invited. In 1870 Europeans had held about a tenth of the continent. By 1914 only Ethiopia and Liberia were independent. King Leopold II of Belgium ran the Congo as his private property and forced its people to gather rubber, and millions are thought to have died.",
+       "Europe itself had changed. Between 1800 and 1914 its population grew from around 200 million to more than 450 million. Pasteur and Koch found the causes of infectious diseases, cities laid sewers and water pipes, and fewer babies died. In the 1890s Germany overtook Britain in steel and led the world in chemicals and electrical goods. Workers formed unions and parties, and won part of what they asked for in working hours and pensions. In 1906 the women of Finland were the first in Europe to gain the vote.",
+       "Between 1815 and 1914 about fifty million people left Europe. At first most came from the British Isles and Germany; later more were Italians, Poles and Jews. After the tsar was assassinated in 1881 there were repeated pogroms in Russia, and some two million Jews went west over the next three decades. Steamships and railways had made the journey cheap, and the quays of Hamburg, Bremen and Naples were crowded with people carrying bundles. The money they sent home kept many villages alive."
+      ],
+      "facts": [
+       [
+        "Suez Canal opens",
+        "17 November 1869"
+       ],
+       [
+        "Berlin Conference",
+        "November 1884 to February 1885"
+       ],
+       [
+        "Emigrants from Europe",
+        "about 50 million, 1815–1914"
+       ]
+      ]
+     }
+    ],
+    [
+     "The powder keg",
+     "In the first years of the 20th century Europe was divided into two camps, and each year they spent more on arms. In 1908 Austria-Hungary formally annexed Bosnia. In October 1912 Serbia, Bulgaria, Greece and Montenegro joined forces, drove the Ottomans almost out of Europe within weeks, and then fought each other over the spoils. The map shows the borders of 1900, before the Balkans were redrawn.",
+     {
+      "p": [
+       "Germany, Austria-Hungary and Italy were joined in the Triple Alliance, and France and Russia became allies in the early 1890s. Britain had stood apart, but once Germany began to build a great battle fleet it settled its differences with France in 1904 and with Russia in 1907. In 1905 Russia lost a war against Japan and revolution broke out at home; the tsar had to promise an elected Duma. Checked in East Asia, Russia turned its eyes back to the Balkans.",
+       "In July 1908 the Young Turks forced the sultan to restore the constitution. Austria-Hungary, unwilling to wait and see, announced in October that it was annexing Bosnia, which it had occupied for thirty years. Serbia was in uproar, but Russia had not recovered its strength and had to swallow it. In 1911 Italy seized Libya from the Ottomans. The Balkan states saw their chance and, with Russian encouragement, formed a league.",
+       "War broke out in October 1912. The Bulgarians got as far as Chatalja, some 30 kilometres from Constantinople. The Greeks reached Salonica just hours before them, and the Serbs marched to the Adriatic. Peace was signed in May 1913. At the end of June Bulgaria, unhappy with its share, attacked its former allies and was beaten within a month. Serbia had almost doubled in size and in confidence. Austria-Hungary insisted on an independent Albania to keep Serbia from the sea. Each side was sure that it must not give way next time. On 28 June 1914 shots were fired in Sarajevo; see The First World War."
+      ],
+      "facts": [
+       [
+        "Annexation of Bosnia",
+        "October 1908"
+       ],
+       [
+        "First Balkan War",
+        "October 1912 to May 1913"
+       ],
+       [
+        "Second Balkan War",
+        "June to August 1913"
        ]
       ]
      }
@@ -4658,6 +5255,29 @@
     "WW2",
     "World War II",
     "Holocaust"
+   ],
+   "justinian": [
+    "Justinian the Great",
+    "Byzantine Empire",
+    "Arab conquests",
+    "Muslim conquests",
+    "Early Middle Ages"
+   ],
+   "sun-king": [
+    "Enlightenment",
+    "Age of Reason",
+    "Absolutism",
+    "Ancien régime",
+    "Louis XIV",
+    "Peter the Great"
+   ],
+   "nations": [
+    "Nineteenth century",
+    "Italian unification",
+    "Risorgimento",
+    "German unification",
+    "Nationalism",
+    "Industrial age"
    ]
   }
  },
@@ -4791,6 +5411,30 @@
   "attila-into-italy": "Attila invades Italy",
   "theodoric-to-italy": "Ostrogoths enter Italy",
   "clovis-south": "Clovis conquers Gaul",
+  "grain-to-constantinople": "Grain ships from Egypt",
+  "belisarius-to-africa": "Belisarius sails for Africa",
+  "belisarius-to-ravenna": "Belisarius through Italy",
+  "narses-to-italy": "Narses enters Italy",
+  "romans-to-spain": "To southern Spain",
+  "plague-541-sea": "By ship to Constantinople",
+  "plague-541-syria": "Into Syria",
+  "plague-541-west": "To Gaul",
+  "plague-541-spain": "To Spain",
+  "lombards-over-alps": "Lombards cross the Alps",
+  "avars-to-pannonia": "Avars move west",
+  "slavs-over-danube": "Slavs move south",
+  "augustine-to-kent": "Augustine's mission to Kent",
+  "persians-to-egypt": "Persians to Egypt",
+  "persians-to-chalcedon": "Persians to the Bosporus",
+  "avars-to-constantinople": "Avars besiege the capital",
+  "heraclius-to-nineveh": "Heraclius strikes back",
+  "arabs-to-syria": "Arabs into Syria",
+  "arabs-to-persia": "Arabs into Persia",
+  "arabs-to-egypt": "Arabs into Egypt",
+  "tariq-to-toledo": "Tariq to Toledo",
+  "maslama-to-constantinople": "Maslama's army",
+  "caliphs-fleet": "The Umayyad fleet",
+  "tervel-to-constantinople": "The Bulgars attack",
   "arabs-into-spain": "Muslim conquest of Spain",
   "abd-al-rahman-north": "Abd al-Rahman's march north",
   "charles-martel-south": "Charles Martel responds",
@@ -4857,6 +5501,36 @@
   "gustavus-to-lutzen": "North to Lützen",
   "spanish-march-north": "The Spanish march north",
   "spanish-to-corbie": "Spain takes Corbie, 1636",
+  "louis-over-the-rhine": "Louis XIV invades the Dutch, 1672",
+  "huguenots-to-holland": "Huguenots to Holland",
+  "huguenots-to-berlin": "To Brandenburg",
+  "huguenots-to-geneva": "To Geneva",
+  "kara-mustafa-to-vienna": "Kara Mustafa's march",
+  "sobieski-to-vienna": "John III Sobieski to the rescue",
+  "league-to-belgrade": "The Holy League strikes back",
+  "william-to-torbay": "William's fleet",
+  "william-to-london": "To London",
+  "james-to-ireland": "James II lands in Ireland",
+  "william-to-the-boyne": "William to the Boyne",
+  "marlborough-to-the-danube": "Marlborough's march",
+  "french-to-the-danube": "French to Bavaria",
+  "rooke-to-gibraltar": "To Gibraltar",
+  "charles-to-barcelona": "Archduke Charles to Barcelona",
+  "charles-to-narva": "Charles XII to Narva",
+  "charles-to-poltava": "Charles XII invades Russia",
+  "charles-to-bender": "Flight to the Ottomans",
+  "russians-to-the-baltic": "Russians to the Neva",
+  "frederick-to-silesia": "Into Silesia, 1740",
+  "frederick-to-prague": "Saxony to Prague, 1756–1757",
+  "frederick-to-leuthen": "Back to Leuthen, 1757",
+  "russians-to-berlin": "Russians towards Berlin",
+  "books-from-holland": "Banned books from Holland",
+  "books-from-neuchatel": "Banned books from Neuchâtel",
+  "voltaire-to-potsdam": "Voltaire to Potsdam",
+  "fleet-to-chesme": "The Russian fleet sails round Europe",
+  "russians-to-the-danube": "Russians to the Danube",
+  "russians-to-crimea": "Russians into Crimea",
+  "french-to-america": "French aid to America",
   "bonaparte-to-egypt": "The fleet to Egypt",
   "nelson-pursues": "Nelson in pursuit",
   "bonaparte-into-syria": "Into Syria",
@@ -4870,6 +5544,36 @@
   "grande-armee-to-moscow": "The advance on Moscow",
   "retreat-from-moscow": "The retreat",
   "hundred-days": "The Hundred Days",
+  "allies-to-navarino": "British, French and Russian fleets, 1827",
+  "french-to-algiers": "French to Algiers, 1830",
+  "poles-to-paris": "Polish exiles to Paris, 1831",
+  "irish-to-america": "Irish leave for America",
+  "radetzky-to-milan": "Radetzky retakes Milan",
+  "french-to-rome": "French crush the Roman Republic",
+  "russians-to-hungary": "Russians into Hungary",
+  "russians-to-silistra": "Russians to the Danube",
+  "allies-to-crimea": "Allies to Crimea",
+  "french-to-solferino": "French into Lombardy, 1859",
+  "garibaldi-to-marsala": "Garibaldi's Thousand",
+  "garibaldi-to-naples": "Sicily to Naples",
+  "piedmontese-to-teano": "The Piedmontese march south",
+  "prussians-to-dybbol": "Prussians into Denmark, 1864",
+  "prussians-to-koniggratz": "Prussians against Austria, 1866",
+  "prussians-to-paris": "Germans into France, 1870",
+  "macmahon-to-sedan": "The French to Sedan",
+  "russians-to-san-stefano": "Russians towards Constantinople",
+  "russians-to-plevna": "To Plevna",
+  "russians-to-kars": "Russians to Kars",
+  "austrians-to-sarajevo": "Austria-Hungary occupies Bosnia",
+  "muslims-from-bulgaria": "Muslim refugees flee south",
+  "steamers-to-india": "To India by Suez",
+  "emigrants-from-hamburg": "Emigrants from Hamburg",
+  "emigrants-from-naples": "Emigrants from Naples",
+  "jews-from-russia": "Jews leave Russia",
+  "bulgarians-to-chatalja": "Bulgarians near the capital",
+  "serbs-to-monastir": "Serbs south",
+  "greeks-to-salonica": "Greeks to Salonica",
+  "serbs-to-durres": "Serbs to the Adriatic",
   "german-right-wing": "The German right wing",
   "bef-to-mons": "The BEF to Mons",
   "race-to-the-sea": "Race to the Sea",
@@ -6994,6 +7698,10 @@
    "The Favourites of the Emperor Honorius",
    "John William Waterhouse · 1883 · Art Gallery of South Australia"
   ],
+  "justinian": [
+   "Justinian and his court (mosaic)",
+   "c. 547 · San Vitale, Ravenna"
+  ],
   "charlemagne": [
    "The Imperial Coronation of Charlemagne",
    "Friedrich Kaulbach · 1861 · Maximilianeum, Munich"
@@ -7014,9 +7722,17 @@
    "The Death of Gustavus Adolphus at Lützen",
    "Carl Wahlbom · 1855 · Nationalmuseum, Stockholm"
   ],
+  "sun-king": [
+   "The Palace of Versailles in 1668",
+   "Pierre Patel · 1668 · Palace of Versailles"
+  ],
   "napoleon": [
    "Napoleon's Retreat from Moscow",
    "Adolph Northen · 1851"
+  ],
+  "nations": [
+   "Rain, Steam and Speed: The Great Western Railway",
+   "J. M. W. Turner · 1844 · National Gallery, London"
   ],
   "ww1": [
    "Gassed (detail)",
