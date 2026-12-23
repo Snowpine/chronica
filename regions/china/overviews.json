@@ -157,6 +157,14 @@
   "Koguryo",
   "Samhan"
  ],
+ "229": [
+  "Cao Wei",
+  "Shu Han",
+  "Eastern Wu",
+  "Gongsun (Liaodong)",
+  "Xianbei",
+  "Koguryo"
+ ],
  "262": [
   "Cao Wei",
   "Shu Han",
@@ -263,6 +271,14 @@
   "Western Gokturk Khaganate",
   "Tuyuhun",
   "Koguryo",
+  "korea"
+ ],
+ "669": [
+  "Tang Empire",
+  "Anbei Protectorate",
+  "Kunling and Mengchi Protectorates",
+  "Andong Protectorate",
+  "Tibetan Empire",
   "korea"
  ],
  "700": [
@@ -392,6 +408,13 @@
   "Tibet"
  ],
  "1279": [
+  "yuan",
+  "chagatai",
+  "korea",
+  "vietnam",
+  "japan"
+ ],
+ "1330": [
   "yuan",
   "chagatai",
   "korea",
