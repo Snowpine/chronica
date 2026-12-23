@@ -79,8 +79,7 @@
   "rome",
   "persia",
   "Armenia",
-  "Heruli",
-  "Suren Kingdom"
+  "Heruli"
  ],
  "400": [
   "rome",
@@ -114,7 +113,8 @@
   "byzantine",
   "franks",
   "bulgaria",
-  "lombards"
+  "lombards",
+  "visigoths"
  ],
  "800": [
   "franks",
@@ -145,6 +145,8 @@
  "1100": [
   "byzantine",
   "Seljuk Empire",
+  "Seljuk Caliphate",
+  "Kingdom of Jerusalem",
   "Fatimid Caliphate",
   "Almoravid dynasty",
   "britain"
@@ -153,7 +155,8 @@
   "britain",
   "france",
   "byzantine",
-  "Fatimid Caliphate",
+  "Ayyubid Sultanate",
+  "Seljuk Caliphate",
   "Principality of Vladimir-Suzdal",
   "novgorod",
   "Cuman Khanates"
@@ -204,6 +207,8 @@
   "spain",
   "ottoman",
   "Habsburg Netherlands",
+  "hungary",
+  "transylvania",
   "two_sicilies"
  ],
  "1600": [
@@ -255,6 +260,7 @@
   "austria",
   "netherlands",
   "switzerland",
+  "Cisalpine Republic",
   "russia",
   "prussia"
  ],

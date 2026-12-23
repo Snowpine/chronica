@@ -209,7 +209,7 @@ chronica/
      - `IDENTITY_GROUPS`：哪些名称算同一个政权，改名不算领土变化；
      - 修正原始数据标注的 `RENAMES`、`GROUP_RENAMES`、`OVERLORD_RENAMES`、`OVERLORD_FIXES`（原始数据在某些年份标错的宗主，或用 `CUT`、`SPLIT` 画出的政权的宗主）、`NOT_POLITIES`；
      - `PEOPLES`、`VARIANTS`；
-     - 几何修正 `UNNAMED`、`REASSIGN`、`CUT`、`SPLIT`；
+     - 几何修正 `UNNAMED`、`REASSIGN`、`CUT`、`SPLIT`、`ASSIGN`，以及可选的 `MISSING_LAND`、`MERGE_SCRAPS`；
      - `BASE`：用另一年的源文件生成的快照（见[重画快照](#重画快照)）；
      - `MODERN`：时间线截止于今天之前的地区，用哪一年的源文件画“今日国界”图层（`None` 表示用最后一份快照）。
    - `physical.py`：要画和标注的河流、山脉，用 Natural Earth 的名称。
@@ -274,7 +274,7 @@ python3 scripts/make_data.py europe physical <natural-earth-vector>/geojson
 1. **裁剪简化。** 用 mapshaper 把 `YEARS` 里的每份快照裁剪到该地区的 `window`，并做简化。简化保留原始数据 60% 的顶点（`make_data.py` 里的 `BORDER_DETAIL`），大约每 20 公里一个。
 2. **运行 `scripts/build.py`**，按该地区的 `polities.py`：
    - 合并同一政权的多边形，生成名称键，标出谱系和宗主；
-   - 修正原始数据的已知错误（`RENAMES`、`OVERLORD_RENAMES`、`UNNAMED`、`REASSIGN`），重画边界（`CUT`、`SPLIT`）；
+   - 修正原始数据的已知错误（`RENAMES`、`OVERLORD_RENAMES`、`UNNAMED`、`REASSIGN`），重画边界（依次为 `MISSING_LAND`、`CUT`、`SPLIT`、`ASSIGN`）；
    - 计算每两份相邻快照之间各政权从各邻国得到的领土（小于 6000 km² 的不计）；
    - 生成各政权和各谱系的面积序列。
 3. **打包。** 把各年和这些元数据合并成一个 TopoJSON 文件。
@@ -288,6 +288,10 @@ python3 scripts/make_data.py europe physical <natural-earth-vector>/geojson
 - `BASE = {年份: 源年份}`：用另一年的源文件生成这一期快照，例如 `{-221: -200}`。`RENAMES` 按这一期自己的年份生效，所以前 200 年的汉可以改成秦。
 - `CUT = [(年份, 名称, 范围, 新名称)]`：把某个政权落在一个范围里的部分划给另一个政权。范围可以是经纬度点围成的多边形，也可以是另一个政权的名称，这时用它在该期快照中的轮廓（用于源图层里多边形相互重叠的情况）。`名称` 为 `None` 时指未记载的土地。
 - `SPLIT = [(年份, 名称, 边界线, {名称: [种子点]})]`：沿边界线把一个政权切开，每条线只画一次。每一块归包含其种子点的名称；没有种子点的块（例如海岛）归离它最近的那块。边界线要稍微越过政权的边缘，相交处也要彼此越过一点。如果某条线没有闭合、两个种子点落在同一块里，生成时会打印警告。
+- `ASSIGN = [(年份, 区域, 名称, [保留的名称])]`：把一圈坐标以内的土地全部归给一个政权，不论原来属谁；最后一项列出的政权除外。
+- `MISSING_LAND = [(区域, 取自哪一年, [(起始年, 结束年, 名称)])]`（可选）：有些快照整块漏掉了陆地（多为岛屿），从另一份快照的轮廓补回来。
+- `MERGE_SCRAPS = 150`（可选）：重画以后边界两侧留下的碎块，面积小于这个平方公里数的，归给接触最多的邻国。
+
 沿河而定的边界可以直接取河道：`polities.py` 里存有河道走向（中国：淮河、长江和晋陕之间的黄河，取自 Natural Earth），`*along(HUAI, a, b)` 给出离 `a`、`b` 最近两点之间的那一段。
 
 被重画的快照，应在语言文件的快照说明（`notes`）里注明。

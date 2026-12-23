@@ -193,7 +193,7 @@ Ancient snapshots include many peoples and archaeological cultures (Celts, Urnfi
      - `IDENTITY_GROUPS`: names that count as the same state, so a rename is not a territorial change;
      - corrections to source labels: `RENAMES`, `GROUP_RENAMES`, `OVERLORD_RENAMES`, `OVERLORD_FIXES` (an overlord the source gets wrong in some years, or one for a polity drawn with `CUT` or `SPLIT`), `NOT_POLITIES`;
      - `PEOPLES`, `VARIANTS`;
-     - geometry fixes: `UNNAMED`, `REASSIGN`, `CUT`, `SPLIT`;
+     - geometry fixes: `UNNAMED`, `REASSIGN`, `CUT`, `SPLIT`, `ASSIGN`, and optionally `MISSING_LAND` and `MERGE_SCRAPS`;
      - `BASE`: snapshots built from another year's source file (see [Redrawing a snapshot](#redrawing-a-snapshot));
      - `MODERN`: for a region whose timeline ends before today, the source year of the "today's borders" layer (`None`: the last snapshot).
    - `physical.py`: rivers and ranges to draw and label, by their Natural Earth names.
@@ -249,7 +249,7 @@ The source is the `geojson/world_<year>.geojson` files of https://github.com/aou
 1. **Clips and simplifies** each snapshot listed in `YEARS` to the region's `window`, using mapshaper. Simplification keeps 60% of the source's vertices (`BORDER_DETAIL` in `make_data.py`), about one every 20 km.
 2. **Runs `scripts/build.py`** with the region's `polities.py`, which:
    - merges polygons of the same polity and assigns name keys, lineages and overlords;
-   - corrects known source errors (`RENAMES`, `OVERLORD_RENAMES`, `UNNAMED`, `REASSIGN`) and redraws borders (`CUT`, `SPLIT`);
+   - corrects known source errors (`RENAMES`, `OVERLORD_RENAMES`, `UNNAMED`, `REASSIGN`) and redraws borders (`MISSING_LAND`, `CUT`, `SPLIT`, `ASSIGN`, in this order);
    - computes the territory each state gained from each neighbour between consecutive snapshots, ignoring pieces under 6,000 km²;
    - builds per-state and per-lineage area series.
 3. **Packs** all snapshots and changes into one TopoJSON file, together with that metadata.
@@ -258,11 +258,15 @@ New name keys need entries in each locale's `names`; without them the map shows 
 
 #### Redrawing a snapshot
 
-Where historical-basemaps has no snapshot for a year that matters, or draws one badly, `polities.py` can redraw it from tables, so every border stays reviewable as coordinates (`regions/china/polities.py` has worked examples):
+Where historical-basemaps has no snapshot for a year that matters, or draws one badly, `polities.py` can redraw it from tables, so every border stays reviewable as coordinates (`regions/china/polities.py` and `regions/europe/polities.py` have worked examples):
 
 - `BASE = {year: source year}` builds a snapshot from another year's file, e.g. `{-221: -200}`; `RENAMES` then apply with the snapshot's own year, so the 200 BC Han can become Qin.
 - `CUT = [(years, NAME, area, new NAME)]` moves the part of a polity inside an area to another polity. The area is a ring of longitude/latitude points, or the name of another polity, whose outline in that snapshot is used (for source layers whose polygons overlap). `NAME` may be `None` for unrecorded land.
 - `SPLIT = [(years, NAME, lines, {NAME: [seed points]})]` cuts a polity along border lines, each drawn once as a list of points; every piece goes to the name whose seed point it holds, and a piece without a seed (an island) to the piece nearest to it. Lines should run a little past the polity and past each other where they meet. The build prints a warning when a line does not close and two seeds end up in one piece.
+- `ASSIGN = [(years, area, NAME, [names to keep])]` gives all land inside a ring to one polity, whoever held it, except the polities named in the last list.
+- `MISSING_LAND = [(area, year that has it, [(first year, last year, NAME)])]` (optional) restores land that some snapshots leave out altogether, such as islands, from the outline of another snapshot.
+- `MERGE_SCRAPS = 150` (optional) gives the scraps under that many km² that redrawing leaves along a border to the neighbour they touch most.
+
 A border that followed a river can take the river's course from a trace in `polities.py` (China: the Huai, the Yangtze and the Yellow River between Shanxi and Shaanxi, from Natural Earth): `*along(HUAI, a, b)` gives the stretch between the points nearest `a` and `b`.
 
 The snapshot notes in the locales should say when a snapshot has been redrawn.

@@ -73,14 +73,22 @@
   "-700": "In this snapshot the source maps most of Europe as archaeological cultures rather than states. The kingdom of Israel had fallen to Assyria in 722 BC, so the source's 'Kingdom of David and Solomon' is shown as the Kingdom of Judah; its extent is too large.",
   "-500": "The source does not map the peoples and cultures of central and eastern Europe in this snapshot, so those areas show as unrecorded.",
   "-323": "The source leaves most of central Europe unrecorded in this snapshot, so peoples such as the Celts and Scythians come and go between neighbouring snapshots.",
+  "-300": "The source still gives Asia Minor and Syria to Antigonus. They are redrawn here as divided after the battle of Ipsus (301 BC); the lines are approximate.",
   "300": "The source splits the empire of the Tetrarchy into four parts, shown here as one Roman Empire; the Parthians had been replaced by the Sasanians in 224, so they are shown as Sasanian.",
   "400": "The empire was divided in 395, so in this snapshot's changes the Eastern Roman Empire 'gains' the eastern half. That was a division, not a conquest.",
   "500": "The source labels the Britons around Wales 'Western Roman Empire'; they are shown here as the Brittonic kingdoms.",
-  "700": "The source still shows Iran as the Sasanian Empire, which fell in 651; here it is part of the Umayyad Caliphate.",
-  "900": "The middle part that the source still labels the Carolingian Empire is shown as Middle Francia, following the Treaty of Verdun (843).",
+  "700": "The source still shows Iran as the Sasanian Empire, which fell in 651; here it is part of the Umayyad Caliphate. The source also gives most of Spain to the Arabs eleven years too early; it is shown as Visigothic.",
+  "900": "The middle part that the source still labels the Carolingian Empire is shown as Middle Francia, following the Treaty of Verdun (843). The Tulunids of Egypt and Syria and the Emirate of Crete are added here.",
+  "1100": "The source leaves out the crusader states and still gives inner Anatolia to Byzantium. Both are redrawn here after historical atlases, with approximate borders.",
+  "1200": "The source labels Egypt and Syria with the vanished Fatimids and gives inner Anatolia and southern Italy to Byzantium; these are corrected here. The crusader states and those south of the Caucasus are added, with approximate borders.",
+  "1279": "The last crusader towns on the coast, Cilician Armenia and the Latin states of Greece are missing from the source and added here, with approximate borders.",
+  "1530": "The source still draws Hungary as one kingdom. It is divided here between the two rival kings after the battle of Mohács (1526); the line is approximate.",
+  "1600": "Hungary was divided between the Habsburgs, the Ottomans and Transylvania. The source does not separate them; approximate lines are added here.",
   "1783": "From this snapshot on, the source data draws the Holy Roman Empire as its member states, so some of these changes come from that rather than from land changing hands.",
+  "1800": "The source still has the borders from before the Revolution. The Belgian and Rhineland areas that France annexed, and the Cisalpine Republic in northern Italy, are redrawn here from the treaties of the time.",
+  "1878": "The source draws Bulgaria and Greece far too large; the Balkans are redrawn here as settled at the Congress of Berlin that year.",
   "1880": "The source data shows no significant territorial change since the 1878 snapshot.",
-  "1930": "The source data labels the Soviet Union “White Russia” in this year; it is treated as the Soviet Union here.",
+  "1930": "The source data labels the Soviet Union “White Russia” in this year; it is treated as the Soviet Union here. Saudi Arabia took that name only in 1932; it is used here two years early.",
   "2000": "The source data shows no significant territorial change since the 1994 snapshot."
  },
  "overviews": {
@@ -102,7 +110,7 @@
   ],
   "-300": [
    "Kingdoms of the Successors",
-   "After Alexander's death his generals fought for more than twenty years, and from 306 BC they took the title of king: Ptolemy in Egypt, Seleucus from Babylon eastwards, Cassander in Macedon and Lysimachus in Thrace. The Kingdom of Antigonus on the map was destroyed last year at the battle of Ipsus, where Antigonus I was killed and his rivals divided his lands. In the west the Roman Republic won the Second Samnite War four years ago."
+   "After Alexander's death his generals fought for more than twenty years, and from 306 BC they took the title of king: Ptolemy in Egypt, Seleucus from Babylon eastwards, Cassander in Macedon and Lysimachus in Thrace. Last year Antigonus I, the strongest of them, was killed at Ipsus and his rivals divided Asia Minor and Syria; his son keeps only Cyprus and some islands and ports. In the west the Roman Republic won the Second Samnite War four years ago."
   ],
   "-200": [
    "Rome defeats Carthage",
@@ -110,7 +118,7 @@
   ],
   "-100": [
    "Rome in the age of Marius",
-   "The Roman Republic razed Carthage and Corinth in 146 BC. Marius, who has beaten King Jugurtha of Numidia and the invading Cimbri, is consul for the sixth time, and Julius Caesar is born this year. In the east Parthia has taken Iran and Mesopotamia; the Seleucid Kingdom, drawn too large on the map, is in fact reduced to part of Syria. Among the Anatolian kingdoms, Pontus is expanding round the Black Sea."
+   "The Roman Republic razed Carthage and Corinth in 146 BC. Marius, who has beaten King Jugurtha of Numidia and the invading Cimbri, is consul for the sixth time, and Julius Caesar is born this year. In the east Parthia has taken Iran and Mesopotamia; the Seleucid Kingdom is reduced to Syria. Among the Anatolian kingdoms, Pontus is expanding round the Black Sea."
   ],
   "-1": [
    "The empire of Augustus",
@@ -142,7 +150,7 @@
   ],
   "700": [
    "The Arab conquests",
-   "Less than seventy years after Muhammad's death the Arabs have taken Syria and Egypt, destroyed the Sasanian Empire and built the Umayyad Caliphate, which runs from North Africa to Central Asia. The map already shows Spain as theirs, but Arab armies will cross the strait only in 711. The Eastern Roman Empire has lost most of its lands, and Danube Bulgaria has appeared to its north. In the Frankish Kingdom power has passed to the mayors of the palace."
+   "Less than seventy years after Muhammad's death the Arabs have taken Syria and Egypt, destroyed the Sasanian Empire and built the Umayyad Caliphate, which runs from North Africa to Central Asia. The Visigoths still hold Spain; Arab armies will cross the strait in eleven years. The Eastern Roman Empire has lost most of its lands, and Danube Bulgaria has appeared to its north. In the Frankish Kingdom power has passed to the mayors of the palace."
   ],
   "800": [
    "Charlemagne crowned emperor",
@@ -158,11 +166,11 @@
   ],
   "1100": [
    "After the First Crusade",
-   "Last year the First Crusade took Jerusalem from the Fatimid Caliphate and founded several Latin states, which the map does not show. The Seljuk Empire crushed a Byzantine army at Manzikert in 1071 and Turks then poured into Anatolia, but the Byzantine Empire on the map still has its earlier borders. Most of Muslim Spain has passed to the Almoravid dynasty of Morocco. England is in Norman hands."
+   "Last year the First Crusade took Jerusalem from the Fatimid Caliphate and founded several Latin states, led by the Kingdom of Jerusalem. The Seljuk Empire crushed a Byzantine army at Manzikert in 1071; Turks then poured into Anatolia and founded the Sultanate of Rum, and the Byzantine Empire has won back only the coasts. Most of Muslim Spain has passed to the Almoravid dynasty of Morocco. England is in Norman hands."
   ],
   "1200": [
    "Before the Fourth Crusade",
-   "Pope Innocent III is preparing the Fourth Crusade; in four years it will instead storm Constantinople, the capital of the Byzantine Empire. King John's Angevin Empire holds half of France, and Philip II of France is working to win it back. Saladin retook Jerusalem in 1187; the Fatimid Caliphate on the map had in fact been replaced by his own Ayyubid family. Rus' is divided among many principalities, and the Cuman khanates hold the steppe."
+   "Pope Innocent III is preparing the Fourth Crusade; in four years it will instead storm Constantinople, the capital of the Byzantine Empire. King John's Angevin Empire holds half of France, and Philip II of France is working to win it back. Saladin retook Jerusalem in 1187; his Ayyubid family holds Egypt and Syria, and the crusaders only a few towns on the coast. Rus' is divided among many principalities, and the Cuman khanates hold the steppe."
   ],
   "1279": [
    "Europe and the Mongol khanates",
@@ -186,7 +194,7 @@
   ],
   "1530": [
    "The empire of Charles V",
-   "In February the pope crowns Charles V at Bologna. The Holy Roman Emperor is also king of Spain and lord of the Habsburg Netherlands, Naples and colonies in America. Inside the Empire the Reformation begun by Luther has split the princes into two camps. Suleiman I of the Ottoman Empire destroyed Hungary's army at Mohács in 1526 and last year besieged Vienna in vain."
+   "In February the pope crowns Charles V at Bologna. The Holy Roman Emperor is also king of Spain and lord of the Habsburg Netherlands, Naples and colonies in America. Inside the Empire the Reformation begun by Luther has split the princes into two camps. Suleiman I of the Ottoman Empire destroyed Hungary's army at Mohács in 1526, leaving two rival kings to divide the country, and last year besieged Vienna in vain."
   ],
   "1600": [
    "Spain and its rivals",
@@ -210,7 +218,7 @@
   ],
   "1800": [
    "Napoleon as First Consul",
-   "Revolutionary France has been at war abroad since 1792, setting up the Batavian Republic in the Netherlands and the Helvetic Republic in Switzerland. Last year Napoleon seized power as First Consul; this year he beats the Habsburg Monarchy at Marengo. Poland was finally partitioned among Russia, Prussia and Austria five years ago. In four years Napoleon will crown himself emperor, and in six the Holy Roman Empire will be dissolved."
+   "Revolutionary France has been at war abroad since 1792, annexing Belgium and the left bank of the Rhine and setting up republics in the Netherlands, Switzerland and northern Italy. Last year Napoleon seized power as First Consul; this year he beats the Habsburg Monarchy at Marengo. Poland was finally partitioned among Russia, Prussia and Austria five years ago. In four years Napoleon will crown himself emperor, and in six the Holy Roman Empire will be dissolved."
   ],
   "1815": [
    "The Congress of Vienna",
@@ -218,7 +226,7 @@
   ],
   "1878": [
    "The Congress of Berlin",
-   "Europe has gained two great powers: Italy was united in 1861, and Prussia, after beating Austria and France, founded the German Empire in 1871. This year the Russian Empire defeats the Ottoman Empire, and the powers meet at the Congress of Berlin to redraw the Balkans. Serbia, Montenegro and Romania become independent, and Bulgaria becomes self-governing, though far smaller than the map shows. Austria-Hungary occupies Bosnia-Herzegovina."
+   "Europe has gained two great powers: Italy was united in 1861, and Prussia, after beating Austria and France, founded the German Empire in 1871. This year the Russian Empire defeats the Ottoman Empire, and the powers meet at the Congress of Berlin to redraw the Balkans. Serbia, Montenegro and Romania become independent, and Bulgaria becomes self-governing, though much smaller than Russia had planned. Austria-Hungary occupies Bosnia-Herzegovina."
   ],
   "1880": [
    "Bismarck's Europe",
@@ -277,6 +285,7 @@
   "_none": "Unclaimed or unrecorded",
   "Abbasid Caliphate": "Abbasid Caliphate",
   "Abdelouadides": "Zayyanids",
+  "Abkhazia": "Kingdom of Abkhazia",
   "Achaemenid Empire": "Achaemenid Empire",
   "Afghanistan": "Afghanistan",
   "Aghlabid Emirate": "Aghlabid Emirate",
@@ -300,6 +309,7 @@
   "Aragón": "Aragón",
   "Arameans": "Arameans",
   "Armenia": "Armenia",
+  "Armenian Kingdom of Cilicia": "Armenian Kingdom of Cilicia",
   "Armorica": "Armorica",
   "Arran": "Arran",
   "Artsakh": "Artsakh",
@@ -315,6 +325,7 @@
   "Austrian Netherlands": "Austrian Netherlands",
   "Austro-Hungarian Empire": "Austria-Hungary",
   "Avars": "Avar Khaganate",
+  "Ayyubid Sultanate": "Ayyubid Sultanate",
   "Azerbaijan": "Azerbaijan",
   "Babylonia": "Babylonia",
   "Bactria": "Bactria",
@@ -366,9 +377,46 @@
   "Castille": "Castile",
   "Caucasian Alans": "Caucasian Alans",
   "Caucasian Albania": "Caucasian Albania",
+  "Caucasian khanates": "Khanates of the Caucasus",
   "Celtiberians": "Celtiberians",
   "Celtic kingdoms": "Celtic kingdoms",
   "Celts": "Celts",
+  "Cisalpine Republic": "Cisalpine Republic",
+  "County of Barcelona": "County of Barcelona",
+  "County of Edessa": "County of Edessa",
+  "County of Flanders": "County of Flanders",
+  "County of Sicily": "County of Sicily",
+  "County of Tripoli": "County of Tripoli",
+  "Danishmends": "Danishmends",
+  "Despotate of Epirus": "Despotate of Epirus",
+  "Duchy of Apulia": "Duchy of Apulia",
+  "Duchy of Athens": "Duchy of Athens",
+  "Eastern Hungary": "Eastern Hungary",
+  "Eastern Rumelia": "Eastern Rumelia",
+  "Eldiguzids": "Eldiguzids",
+  "Emirate of Crete": "Emirate of Crete",
+  "Grand Duchy of Finland": "Grand Duchy of Finland",
+  "Hammadids": "Hammadids",
+  "Iberian peoples": "Peoples of Iberia",
+  "Imereti": "Imereti",
+  "Ionian Islands": "Ionian Islands",
+  "Jordan|mandate": "Transjordan (British mandate)",
+  "Kingdom of Iberia": "Iberia (Caucasus)",
+  "Kingdom of Jerusalem": "Kingdom of Jerusalem",
+  "Kingdom of Pontus": "Kingdom of Pontus",
+  "Knights Hospitaller": "Knights Hospitaller",
+  "Livonian Order": "Livonian Order",
+  "Medes": "Medes",
+  "Principality of Achaea": "Principality of Achaea",
+  "Principality of Antioch": "Principality of Antioch",
+  "Royal Hungary": "Royal Hungary",
+  "Septinsular Republic": "Septinsular Republic",
+  "Shah-Armens": "Shah-Armens",
+  "Taifa of Zaragoza": "Taifa of Zaragoza",
+  "Transylvania": "Principality of Transylvania",
+  "Tulunids": "Tulunids",
+  "Zengids": "Zengids",
+  "Zirids": "Zirids",
   "central Asian khanates": "Central Asian khanates",
   "Chagatai Khanate": "Chagatai Khanate",
   "Chelmia": "Zachlumia",
@@ -2767,7 +2815,7 @@
     ],
     [
      "The empire at its widest",
-     "Trajan was the first emperor from a family settled in the provinces. He invaded Dacia twice and made it a province in 106; from 114 he attacked Parthia and marched all the way to the Persian Gulf. Around 116 the empire reached its greatest extent. The map uses border data for 100: Dacia, north of the Danube, is not yet Roman, but in the East the data already runs to the Gulf.",
+     "Trajan was the first emperor from a family settled in the provinces. He invaded Dacia twice and made it a province in 106; from 114 he attacked Parthia and marched all the way to the Persian Gulf. Around 116 the empire reached its greatest extent. The map shows the borders of 100, when Dacia, Armenia and Mesopotamia were not yet Roman.",
      {
       "p": [
        "Most emperors of the first century kept to the frontiers Augustus had left. The great exception was Britain: in 43 Claudius sent four legions across the sea, and over the next forty years the army pushed on into what is now Scotland. Trajan, emperor from 98, was a soldier born at Italica in Spain. He looked first across the Danube, where the Dacian king Decebalus had defeated Domitian's armies and drew a yearly subsidy from Rome.",
@@ -3185,7 +3233,7 @@
     ],
     [
      "The capture of Jerusalem",
-     "In the spring of 1097 the crusaders crossed from Constantinople, marched through Anatolia and took Antioch after a siege of eight months. In July 1099 they stormed Jerusalem and slaughtered great numbers of its Muslims and Jews. In time they founded four Latin states. This border data does not draw them, and still gives Anatolia to Byzantium; they lay roughly along the coast where the Seljuk and Fatimid lands meet.",
+     "In the spring of 1097 the crusaders crossed from Constantinople, marched through Anatolia and took Antioch after a siege of eight months. In July 1099 they stormed Jerusalem and slaughtered great numbers of its Muslims and Jews. In time they founded four Latin states. The map shows 1100, with three of them in place: the County of Edessa, the Principality of Antioch and the Kingdom of Jerusalem. The County of Tripoli followed a few years later.",
      {
       "p": [
        "The princes swore to Alexios I that they would return lands that had been Byzantine. In June 1097 Nicaea opened its gates and was handed to the emperor; on 1 July the crusaders beat off the Seljuk cavalry at Dorylaeum. They then crossed the Anatolian plateau at the height of summer, losing so many horses that many knights went on foot. Baldwin, Godfrey's brother, broke away to the east and in March 1098 gained Edessa, the first of the crusader states.",
@@ -3235,7 +3283,7 @@
     ],
     [
      "The turn to Constantinople",
-     "The Fourth Crusade meant to attack Egypt but could not pay Venice for its ships. It captured Zara on Venice's behalf, then was drawn into a quarrel over the Byzantine throne. In April 1204 the crusaders broke into Constantinople, sacked it for three days and shared out the empire. Byzantium recovered its capital in 1261, but never its strength. The map uses border data for 1200, which still gives Byzantium inner Anatolia and southern Italy, both long lost.",
+     "The Fourth Crusade meant to attack Egypt but could not pay Venice for its ships. It captured Zara on Venice's behalf, then was drawn into a quarrel over the Byzantine throne. In April 1204 the crusaders broke into Constantinople, sacked it for three days and shared out the empire. Byzantium recovered its capital in 1261, but never its strength. The map shows 1200: inner Anatolia has long belonged to the Sultanate of Rum, and Byzantium keeps only the southern Balkans and the coasts of Asia Minor.",
      {
       "p": [
        "In 1201 the crusaders made a contract with Venice: ships for 33,500 men, with provisions, for 85,000 marks of silver. The next year only about a third of that number gathered in Venice, and the payment fell more than 30,000 marks short. The doge Dandolo, old and blind, proposed that they first recover Zara on the eastern shore of the Adriatic, and the debt could wait. Zara fell in November 1202. It was a Catholic city, and Pope Innocent III excommunicated them for it.",
@@ -3447,7 +3495,7 @@
    "steps": [
     [
      "An old city falls, a new book is printed",
-     "On 29 May 1453 the Ottoman sultan Mehmed II stormed Constantinople, and the Byzantine Empire came to an end. Meanwhile Johannes Gutenberg of Mainz was setting the Bible in metal type. A capital of a thousand years changed hands, and a new craft began to change how knowledge travelled. The map shows 1400: Ottoman land already rings Constantinople, which is too small to appear.",
+     "On 29 May 1453 the Ottoman sultan Mehmed II stormed Constantinople, and the Byzantine Empire came to an end. Meanwhile Johannes Gutenberg of Mainz was setting the Bible in metal type. A capital of a thousand years changed hands, and a new craft began to change how knowledge travelled. The map shows 1400, when Ottoman land already ringed Constantinople.",
      {
       "p": [
        "By the middle of the fifteenth century Byzantium was little more than its capital and some land in the Peloponnese, and about 50,000 people lived in the city. Mehmed II, aged 21, first built a fortress on the Bosporus to cut off ships from the Black Sea, and had a Hungarian founder named Orban cast enormous guns. The siege began in early April, with some 7,000 defenders, about 2,000 of them foreigners, against 70,000 or 80,000 attackers. A chain closed the mouth of the Golden Horn, so the sultan had dozens of ships hauled overland into it.",
@@ -4617,7 +4665,7 @@
   {
    "h": "Maps",
    "p": [
-    "Borders come from 44 snapshots of aourednik/historical-basemaps (GPL-3.0); known labelling errors in that data are corrected here. Rivers, lakes and mountains are from Natural Earth (public domain) and are today's. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
+    "Borders come from 44 snapshots of aourednik/historical-basemaps (GPL-3.0); errors found in that data are corrected here. Wrong names are changed, borders that were outdated or missing are redrawn after standard historical atlases, and islands left out in some years are filled in from neighbouring ones. Redrawn lines show only the approximate position, and years with large changes carry a note. Rivers, lakes and mountains are from Natural Earth (public domain) and are today's. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
    ],
    "items": [
     [
@@ -4894,7 +4942,7 @@
   ],
   "Greek city-states": [
    "c. 8th century–338 BC · Athens, Sparta and others, each independent",
-   "The Greeks lived in hundreds of self-governing cities and from the 8th century BC founded colonies in Sicily, southern Italy and the Black Sea. Together they beat back Persia around 480 BC; Athens created democracy, and its philosophy and drama lived on. Macedon defeated them in 338 BC. For 323 and 300 BC the map marks only cities in and around Italy."
+   "The Greeks lived in hundreds of self-governing cities and from the 8th century BC founded colonies in Sicily, southern Italy and the Black Sea. Together they beat back Persia around 480 BC; Athens created democracy, and its philosophy and drama lived on. Macedon defeated them in 338 BC. For 323 BC the map marks only cities in and around Italy."
   ],
   "Saharan pastoral nomads": [
    "prehistory and antiquity · the Sahara",
@@ -4910,7 +4958,7 @@
   ],
   "Guanches": [
    "antiquity to the 15th century · Canary Islands",
-   "The original people of the Canary Islands, whose ancestors crossed from North Africa and who spoke a language related to Berber. They grew barley, herded goats and used stone tools, having no metal. Castile conquered the islands between 1402 and 1496, and the survivors merged with settlers. The map keeps their name afterwards, though the islands were Spanish."
+   "The original people of the Canary Islands, whose ancestors crossed from North Africa and who spoke a language related to Berber. They grew barley, herded goats and used stone tools, having no metal. Castile conquered the islands between 1402 and 1496, and the survivors merged with settlers."
   ],
   "Egypt": [
    "united c. 3100 BC · ancient capitals Memphis, Thebes and others; Cairo today",
@@ -5046,7 +5094,7 @@
   ],
   "Suren Kingdom": [
    "c. 1st–early 3rd century AD · centre in Sistan (Iran–Afghanistan border)",
-   "The domain of the Surens, a great Parthian noble house. Around AD 20 Gondophares, perhaps a Suren himself, made himself independent here and expanded into today's Pakistan; historians call his realm the Indo-Parthian kingdom. The Kushans took its eastern lands later that century and the Sasanians the rest in the 220s. For 300 and 400 the map keeps the old name."
+   "The domain of the Surens, a great Parthian noble house. Around AD 20 Gondophares, perhaps a Suren himself, made himself independent here and expanded into today's Pakistan; historians call his realm the Indo-Parthian kingdom. The Kushans took its eastern lands later that century and the Sasanians the rest in the 220s."
   ],
   "Alans": [
    "recorded from the 1st century AD · steppe north of the Black Sea and North Caucasus",
@@ -5154,11 +5202,11 @@
   ],
   "Visigothic Kingdom": [
    "418–711 · capital Toulouse, then Toledo from the 6th century",
-   "The kingdom of the Visigoths, centred on Spain after most of its lands in Gaul were lost in 507. It turned from Arian to Catholic Christianity in 589; nobles elected the kings and often fought over the throne. A Muslim army defeated Roderic in 711 and the kingdom collapsed. In 700 it still held the whole peninsula, not just the north shown here."
+   "The kingdom of the Visigoths, centred on Spain after most of its lands in Gaul were lost in 507. It turned from Arian to Catholic Christianity in 589; nobles elected the kings and often fought over the throne. A Muslim army defeated Roderic in 711 and the kingdom collapsed."
   ],
   "Avars": [
    "c. 568–early 9th century · centred on the Hungarian plain",
-   "Nomads from the eastern steppe who occupied the middle Danube plain around 568, ruled many Slavic tribes and extorted great sums of gold from the Eastern Roman Empire. A joint attack with the Persians on Constantinople failed in 626 and their power declined. Charlemagne's armies broke them in 791–796; the map still shows them in 900, when they were long gone."
+   "Nomads from the eastern steppe who occupied the middle Danube plain around 568, ruled many Slavic tribes and extorted great sums of gold from the Eastern Roman Empire. A joint attack with the Persians on Constantinople failed in 626 and their power declined. Charlemagne's armies broke them in 791–796."
   ],
   "Danes": [
    "recorded from the 6th century · Jutland, the Danish islands and southernmost Sweden",
@@ -5310,7 +5358,7 @@
   ],
   "Prussians": [
    "10th–13th century · between the Vistula and the Neman",
-   "A Baltic people related to the Lithuanians and Latvians, divided into many tribes and keeping their old gods. The Teutonic Knights conquered them between 1230 and 1283 and brought in German settlers. Their language died out in the early 18th century, but the later state of Prussia kept their name. For 1100 the map also takes in the Slavic coast to the west."
+   "A Baltic people related to the Lithuanians and Latvians, divided into many tribes and keeping their old gods. The Teutonic Knights conquered them between 1230 and 1283 and brought in German settlers. Their language died out in the early 18th century, but the later state of Prussia kept their name."
   ],
   "Shirvan": [
    "861–1538 · capital Shamakhi, later also Baku",
@@ -5322,15 +5370,15 @@
   ],
   "Castilla": [
    "c. 850–1230 · capitals Burgos and Toledo",
-   "First a frontier county in the east of the kingdom of León, named after its many castles, it was all but independent in the 10th century and became a kingdom in the 11th. It took Toledo in 1085 and led the Reconquista from then on. Finally united with León in 1230, it became the core of Spain. The map draws it too small."
+   "First a frontier county in the east of the kingdom of León, named after its many castles, it was all but independent in the 10th century and became a kingdom in the 11th. It took Toledo in 1085 and led the Reconquista from then on. Finally united with León in 1230, it became the core of Spain."
   ],
   "Duchy of Benevento": [
    "c. 571–1077 · capital Benevento",
-   "A duchy the Lombards founded in southern Italy in the late 6th century, which stayed independent when the Lombard kingdom fell in 774. Normans took most of its land in the 11th century, and in 1077 the city went to the pope. The area drawn for 1100 and 1200, which includes Sicily, was really Norman and from 1130 formed the Kingdom of Sicily."
+   "A duchy the Lombards founded in southern Italy in the late 6th century, which stayed independent when the Lombard kingdom fell in 774. Normans took most of its land in the 11th century, and in 1077 the city went to the pope."
   ],
   "Fatimid Caliphate": [
    "909–1171 · capital Mahdia, Cairo from 973",
-   "The caliphate of the Ismaili Shia, whose rulers claimed descent from the Prophet's daughter Fatima and rivalled the Abbasid caliphs in Baghdad. It arose in today's Tunisia in 909, conquered Egypt in 969, founded Cairo and controlled the Red Sea trade. Saladin abolished it in 1171; for 1200 the map keeps the old name, though his Ayyubid family ruled Egypt by then."
+   "The caliphate of the Ismaili Shia, whose rulers claimed descent from the Prophet's daughter Fatima and rivalled the Abbasid caliphs in Baghdad. It arose in today's Tunisia in 909, conquered Egypt in 969, founded Cairo and controlled the Red Sea trade. Saladin abolished it in 1171 and founded his own Ayyubid dynasty."
   ],
   "Ghaznavid Emirate": [
    "977–1186 · capital Ghazni (Afghanistan), later Lahore",
@@ -5350,7 +5398,7 @@
   ],
   "Bulgar Khanate": [
    "681–1018 and 1185–1396 · capitals Preslav, Ohrid and Tarnovo in turn",
-   "Samuel, ruler of the late First Empire, fought Byzantium for many years. His army was crushed at Kleidion in 1014 and Bulgaria was annexed in 1018, so in 1100 it was in fact Byzantine. The brothers Asen and Peter rebelled in 1185 and founded the Second Empire, which dominated the Balkans in the early 13th century, then weakened, divided and fell to the Ottomans in 1396."
+   "Samuel, ruler of the late First Empire, fought Byzantium for many years. His army was crushed at Kleidion in 1014 and Bulgaria was annexed in 1018. The brothers Asen and Peter rebelled in 1185 and founded the Second Empire, which dominated the Balkans in the early 13th century, then weakened, divided and fell to the Ottomans in 1396."
   ],
   "Corsica": [
    "under Pisa from the late 11th century, gradually Genoese after 1284",
@@ -5470,7 +5518,7 @@
   ],
   "Seljuk Caliphate": [
    "1077–1308 · capital Nicaea, later Konya",
-   "The sultanate of the Seljuk Turks in Anatolia; Rum means Rome, that is, former Byzantine land. It was richest in the early 13th century, when inns lined its trade routes. Defeated by the Mongols at Köse Dağ in 1243, it became a vassal of the Ilkhanate. The dynasty ended in 1308 and Turkish principalities divided the land; the 1400 map still uses the name."
+   "The sultanate of the Seljuk Turks in Anatolia; Rum means Rome, that is, former Byzantine land. It was richest in the early 13th century, when inns lined its trade routes. Defeated by the Mongols at Köse Dağ in 1243, it became a vassal of the Ilkhanate. The dynasty ended in 1308 and Turkish principalities divided the land."
   ],
   "Trebizond": [
    "1204–1461 · capital Trebizond (Trabzon)",
@@ -5490,7 +5538,7 @@
   ],
   "Sicily": [
    "1130–1816 · capital Palermo",
-   "The kingdom founded by the Norman Roger II in 1130, at first covering the island and southern Italy. After the Sicilian Vespers of 1282 the island went to the house of Aragón and the mainland became the Kingdom of Naples; the maps to 1400 still draw them as one. It later followed Aragón to Spain, and after 1713 passed to Savoy, Austria and the Bourbons."
+   "The kingdom founded by the Norman Roger II in 1130, at first covering the island and southern Italy. After the Sicilian Vespers of 1282 the island went to the house of Aragón and the mainland became the Kingdom of Naples. It later followed Aragón to Spain, and after 1713 passed to Savoy, Austria and the Bourbons."
   ],
   "Lithuania": [
    "founded 13th century, independence restored 1990 · capital Vilnius",
@@ -5566,7 +5614,7 @@
   ],
   "Crimean Khanate": [
    "1441–1783 · capital Bakhchysarai",
-   "The khanate that Hacı Giray carved out of the Golden Horde, a vassal of the Ottoman sultan from 1475. Its horsemen raided Poland-Lithuania and Russia for captives to sell to the Ottomans, and burned Moscow in 1571. It was detached from the Ottomans in 1774 and annexed by Russia in 1783. From 1650 the maps count it as part of the Ottoman Empire."
+   "The khanate that Hacı Giray carved out of the Golden Horde, a vassal of the Ottoman sultan from 1475. Its horsemen raided Poland-Lithuania and Russia for captives to sell to the Ottomans, and burned Moscow in 1571. It was detached from the Ottomans in 1774 and annexed by Russia in 1783."
   ],
   "Swiss Confederation": [
    "1291–1798 · no fixed capital, a diet of the cantons",
@@ -5582,7 +5630,7 @@
   ],
   "Watassid Morocco": [
    "Wattasids until 1554, then Saadians · capitals Fez and Marrakesh",
-   "In 1530 the Wattasids held Fez, while the Saadian family in Marrakesh led the war against the Portuguese. The Saadians united Morocco in 1554, though the 1600 map keeps the old name. In 1578 they destroyed a Portuguese army in the Battle of the Three Kings, where King Sebastian died, and in 1591 their troops broke the Songhai Empire in West Africa."
+   "In 1530 the Wattasids held Fez, while the Saadian family in Marrakesh led the war against the Portuguese. The Saadians united Morocco in 1554. In 1578 they destroyed a Portuguese army in the Battle of the Three Kings, where King Sebastian died, and in 1591 their troops broke the Songhai Empire in West Africa."
   ],
   "England and Ireland": [
    "1541–1707 · capital London",
@@ -5646,7 +5694,7 @@
   ],
   "Franche-Comté": [
    "982–1678 · capital Dole",
-   "The Free County of Burgundy, in the Holy Roman Empire beside the French duchy of that name. It passed to the Habsburgs in 1493 and later to their Spanish branch, and lost much of its population in the Thirty Years' War. Louis XIV occupied it in 1674, and France gained it by treaty in 1678; the 1700 map still shows it as Spanish."
+   "The Free County of Burgundy, in the Holy Roman Empire beside the French duchy of that name. It passed to the Habsburgs in 1493 and later to their Spanish branch, and lost much of its population in the Thirty Years' War. Louis XIV occupied it in 1674, and France gained it by treaty in 1678."
   ],
   "Polish–Lithuanian Commonwealth": [
    "1569–1795 · capital Kraków, court at Warsaw after 1596",
@@ -5662,7 +5710,7 @@
   ],
   "Lombardy": [
    "region of northern Italy · centre Milan",
-   "The plain of the middle Po, named after the Lombards. On the maps of 1650–1715 the name marks the Gonzaga duchy of Mantua, which Austria took in 1708; in 1783 it marks Bergamo and Brescia, then Venetian; in 1800 the area belonged to the French-backed Cisalpine Republic. Lombardy went to Austria in 1815 and to the Kingdom of Sardinia in 1859."
+   "The plain of the middle Po, named after the Lombards. On the maps of 1650–1715 the name marks the Gonzaga duchy of Mantua, which Austria took in 1708; in 1783 it marks Bergamo and Brescia, then Venetian. Lombardy went to Austria in 1815 and to the Kingdom of Sardinia in 1859."
   ],
   "Lucca": [
    "1160–1847 · capital Lucca",
@@ -5682,7 +5730,7 @@
   ],
   "Austrian Netherlands": [
    "1714–1795 · capital Brussels",
-   "The southern Netherlands, roughly today's Belgium and Luxembourg, which passed from Spain to the Austrian Habsburgs after the War of the Spanish Succession. Joseph II's centralising reforms provoked a revolution and a brief independence in 1790. France conquered it in 1794 and annexed it in 1795, though the 1800 map still shows it as Austrian. In 1815 it went to the United Kingdom of the Netherlands."
+   "The southern Netherlands, roughly today's Belgium and Luxembourg, which passed from Spain to the Austrian Habsburgs after the War of the Spanish Succession. Joseph II's centralising reforms provoked a revolution and a brief independence in 1790. France conquered it in 1794 and annexed it in 1795. In 1815 it went to the United Kingdom of the Netherlands."
   ],
   "Kingdom of Ireland": [
    "1541–1800 · capital Dublin",
@@ -5706,7 +5754,7 @@
   ],
   "Hanover": [
    "1692–1866 · capital Hanover",
-   "A state of the house of Welf, raised to an electorate in 1692. Its elector became King George I of Great Britain in 1714, and the two shared a ruler for more than a century. A kingdom from 1814, it parted from Britain in 1837 and was annexed by Prussia in 1866. The 1783 and 1800 maps label most of it Mecklenburg-Strelitz."
+   "A state of the house of Welf, raised to an electorate in 1692. Its elector became King George I of Great Britain in 1714, and the two shared a ruler for more than a century. A kingdom from 1814, it parted from Britain in 1837 and was annexed by Prussia in 1866."
   ],
   "Hohenzollern": [
    "1576–1850 · Hechingen and Sigmaringen",
@@ -5766,7 +5814,7 @@
   ],
   "Mecklenburg-Strelitz": [
    "1701–1918 · capital Neustrelitz",
-   "The smaller part of Mecklenburg after its division in 1701, a grand duchy from 1815 and a free state from 1918. Queen Charlotte, wife of George III of Britain, and Queen Louise of Prussia came from its ruling family. The large area given this name in 1783 and 1800 was really the Electorate of Hanover; only the 1815 map is roughly right."
+   "The smaller part of Mecklenburg after its division in 1701, a grand duchy from 1815 and a free state from 1918. Queen Charlotte, wife of George III of Britain, and Queen Louise of Prussia came from its ruling family."
   ],
   "Saxony": [
    "ruled by the Wettins 1423–1918 · capital Dresden",
@@ -5786,11 +5834,11 @@
   ],
   "central Asian khanates": [
    "18th–early 20th century · Khiva, Bukhara, Kokand",
-   "Three oasis states under Uzbek rulers, which lived from irrigated farming and caravan trade and often fought one another. Between 1868 and 1876 Russia made Bukhara and Khiva protectorates and annexed Kokand; the other two were overthrown with Soviet backing in 1920. The 1783 and 1800 maps also give this name to Georgia and the khanates of the South Caucasus."
+   "Three oasis states under Uzbek rulers, which lived from irrigated farming and caravan trade and often fought one another. Between 1868 and 1876 Russia made Bukhara and Khiva protectorates and annexed Kokand; the other two were overthrown with Soviet backing in 1920."
   ],
   "Persia": [
    "Zand dynasty, after 1794 Qajar · capital Shiraz, later Tehran",
-   "In 1783 the Zand dynasty ruled; Agha Muhammad Khan of the Qajar tribe then united the country and made Tehran the capital. Defeated by Russia in 1813 and 1828, Persia ceded its Caucasian lands, though the maps to 1900 still include them. A revolution in 1906 won a constitution, and in 1907 Britain and Russia marked out spheres of influence. The Pahlavis replaced the Qajars in 1925."
+   "In 1783 the Zand dynasty ruled; Agha Muhammad Khan of the Qajar tribe then united the country and made Tehran the capital. Defeated by Russia in 1813 and 1828, Persia ceded its Caucasian lands. A revolution in 1906 won a constitution, and in 1907 Britain and Russia marked out spheres of influence. The Pahlavis replaced the Qajars in 1925."
   ],
   "Russian Empire": [
    "1721–1917 · capital St Petersburg",
@@ -5814,7 +5862,7 @@
   ],
   "United Kingdom of Great Britain and Ireland": [
    "1801–1922 · capital London",
-   "The union of Great Britain and Ireland, made in 1801. After defeating Napoleon it ruled the seas for about a century, was the first country to industrialise and built the largest colonial empire in history. About a million people died in the Irish famine of 1845–1852. Southern Ireland became a free state in 1922, though the 1930 map still draws one country."
+   "The union of Great Britain and Ireland, made in 1801. After defeating Napoleon it ruled the seas for about a century, was the first country to industrialise and built the largest colonial empire in history. About a million people died in the Irish famine of 1845–1852. Southern Ireland became a free state in 1922."
   ],
   "Switzerland": [
    "confederation restored 1815, federal state since 1848 · federal seat Bern",
@@ -5862,11 +5910,11 @@
   ],
   "Bulgaria": [
    "autonomous 1878, independent 1908 · capital Sofia",
-   "A self-governing principality created when Russia defeated the Ottomans in 1878. The Congress of Berlin cut its planned size sharply, but the 1878 and 1880 maps still show the larger version. It absorbed Eastern Rumelia in 1885 and became an independent kingdom in 1908. It lost both world wars on Germany's side, was a communist republic from 1946 and turned to multi-party politics after 1989."
+   "A self-governing principality created when Russia defeated the Ottomans in 1878. The Congress of Berlin cut its planned size sharply. It absorbed Eastern Rumelia in 1885 and became an independent kingdom in 1908. It lost both world wars on Germany's side, was a communist republic from 1946 and turned to multi-party politics after 1989."
   ],
   "Greece": [
    "independent since 1830 · capital Athens (since 1834)",
-   "The rising against the Ottomans in 1821 led, with British, French and Russian help, to independence in 1830. Greece later gained Thessaly, southern Macedonia and Crete; the 1878 and 1880 maps wrongly include Macedonia, which was still Ottoman. After defeat in Asia Minor in 1922 it exchanged populations with Turkey. Axis occupation in the Second World War was followed by civil war until 1949. Soldiers ruled in 1967–1974, and it joined the European Community in 1981."
+   "The rising against the Ottomans in 1821 led, with British, French and Russian help, to independence in 1830. Greece later gained Thessaly, southern Macedonia and Crete. After defeat in Asia Minor in 1922 it exchanged populations with Turkey. Axis occupation in the Second World War was followed by civil war until 1949. Soldiers ruled in 1967–1974, and it joined the European Community in 1981."
   ],
   "Romania": [
    "united 1859, recognised as independent 1878 · capital Bucharest",
@@ -5886,7 +5934,7 @@
   ],
   "Azerbaijan": [
    "independent since 1991 · capital Baku",
-   "A country west of the Caspian, mostly inhabited by Turkic-speaking Shia Muslims. Persia ceded it to Russia in the early 19th century, and Baku became a major oil centre. A republic founded in 1918 fell to the Red Army in 1920. Independent in 1991, it fought Armenia over Nagorno-Karabakh until a ceasefire in 1994. In 1914 it was still Russian; the 1920 and 1930 maps include Armenia."
+   "A country west of the Caspian, mostly inhabited by Turkic-speaking Shia Muslims. Persia ceded it to Russia in the early 19th century, and Baku became a major oil centre. A republic founded in 1918 fell to the Red Army in 1920. Independent in 1991, it fought Armenia over Nagorno-Karabakh until a ceasefire in 1994."
   ],
   "Kuwait": [
    "ruled by the Al Sabah since the mid-18th century, independent since 1961 · capital Kuwait City",
@@ -5904,10 +5952,6 @@
    "independent since 1917 · capital Helsinki",
    "Swedish until 1809, Finland was then a self-governing grand duchy within the Russian Empire, drawn separately on the 1914 map. It declared independence after the October Revolution and had a civil war in 1918. It resisted a Soviet invasion in 1939–1940 but lost land, and fought beside Germany in 1941–1944. Neutral after the war, it joined the European Union in 1995."
   ],
-  "East Prussia": [
-   "cut off from the rest of Germany 1920–1939 · capital Königsberg",
-   "Germany's easternmost province, the land of the old Duchy of Prussia. The Treaty of Versailles gave Poland a corridor to the sea that cut it off; its southern districts voted to stay German in 1920. The Red Army conquered it in 1945, and its Germans fled or were expelled. The north, with Königsberg (Kaliningrad), went to the USSR, the south to Poland."
-  ],
   "Emirate of Bin Shal'an": [
    "c. 1909–1922 · centred on al-Jawf",
    "The sphere of Nuri ibn Sha'lan, chief of the Ruwallah tribe, centred on the oasis of al-Jawf in northern Arabia, which he took from the Rashidis of Ha'il about 1909. He joined the Arab Revolt in the First World War, and al-Jawf passed to Ibn Saud in 1922. The area so labelled lies south-east of al-Jawf and was in fact mostly held by Ibn Saud."
@@ -5918,7 +5962,7 @@
   ],
   "Hail": [
    "1836–1921 · capital Ha'il",
-   "The emirate of the Rashidi family of the Shammar tribe in north-central Arabia, on the pilgrim road from Mesopotamia to Mecca. It took Riyadh in 1891 and drove the Saud family into exile in Kuwait, but declined after they won Riyadh back in 1902. Ibn Saud conquered it in 1921; the 1930 map still uses the old name."
+   "The emirate of the Rashidi family of the Shammar tribe in north-central Arabia, on the pilgrim road from Mesopotamia to Mecca. It took Riyadh in 1891 and drove the Saud family into exile in Kuwait, but declined after they won Riyadh back in 1902. Ibn Saud conquered it in 1921."
   ],
   "Libya (IT)": [
    "1911–1943 · capital Tripoli",
@@ -5930,7 +5974,7 @@
   ],
   "Mesopotamia (GB)": [
    "British mandate 1920–1932 · capital Baghdad",
-   "The mandate Britain formed from the Ottoman provinces of Baghdad, Basra and Mosul. After a great rising in 1920 it made Faisal king of the country, named Iraq, in 1921. Iraq became independent in 1932, though the 1938 map keeps the old name. The area also includes Transjordan, ruled by Faisal's brother Abdullah, which became independent in 1946 and is today's Jordan."
+   "The mandate Britain formed from the Ottoman provinces of Baghdad, Basra and Mosul. After a great rising in 1920 it made Faisal king of the country, named Iraq, in 1921. Iraq became independent in 1932."
   ],
   "Syria (France)": [
    "1920–1946 · seats at Beirut and Damascus",
@@ -6111,10 +6155,6 @@
   "Buwayhid Emirates": [
    "934–1062 · Shiraz, Ray and Baghdad",
    "A Shia dynasty of Daylamites from the mountains south of the Caspian, whose branches shared western Iran and Iraq. They entered Baghdad in 945 and reduced the Abbasid caliph to a figurehead. At their height, under Adud al-Dawla, they built dams and a great hospital. The Seljuks took Baghdad in 1055, and the dynasty soon ended."
-  ],
-  "Blue Horde": [
-   "13th–15th century · centred on the lower Volga",
-   "A wing of the Golden Horde under descendants of Jochi; historians differ over which half was \"Blue\" and which \"White\". The area drawn in 1400 is roughly the Golden Horde after Timur's defeat of Tokhtamysh, when the emir Edigu held real power. In the following decades it split into the khanates of Crimea, Kazan and others."
   ],
   "Cimerians": [
    "8th–7th century BC · north of the Black Sea, then Anatolia",
@@ -6300,10 +6340,6 @@
    "3rd–6th century · the eastern Carpathian Basin",
    "A Germanic people akin to the Goths, living in the 4th century around what is now north-western Romania and later subject to the Huns. After Attila's death their king Ardaric led the revolt that broke the Huns at the Nedao in 454. Lombards and Avars together destroyed them in 567."
   ],
-  "Hallstatt culture": [
-   "c. 800–450 BC · central Europe",
-   "An early Iron Age culture named after a salt-mining town in Austria and generally linked with the early Celts. Its chiefs lay under great mounds with wagons, bronze wine vessels and Greek pottery, their wealth drawn from salt, iron and trade. La Tène culture replaced it in the mid-5th century BC; the map still uses the older name in 400 BC."
-  ],
   "La Tène culture": [
    "c. 450–1st century BC · central Europe",
    "An Iron Age culture named after a site on Lake Neuchâtel in Switzerland. It belonged to the Celts in their age of expansion and is known for flowing tendril ornament, long swords and gold torcs. From the 4th century BC it spread to Britain, northern Italy and the Balkans. The map's date of 700 BC is too early for it."
@@ -6352,10 +6388,6 @@
    "c. 915–1268 · south-western Germany",
    "One of the great tribal duchies of the German kingdom, named after the ancient Suebi and covering today's Baden-Württemberg, eastern Switzerland and Alsace. From 1079 it belonged to the Hohenstaufen, the family of the emperor Frederick Barbarossa. When they died out in 1268 it broke into many small territories."
   ],
-  "Swabia": [
-   "Many small states in the late 18th century · south-western Germany",
-   "After the duchy of Swabia broke up in 1268 the region was divided among counties, abbeys and free cities, which the map draws as one. Under Napoleon's direction most of them were absorbed by Württemberg, Baden and Bavaria between 1803 and 1806."
-  ],
   "Pomerania": [
    "c. 10th–12th century · Wolin, Kołobrzeg and others",
    "The western Slavs of the southern Baltic shore; the name means \"land by the sea\". Mieszko I of Poland took it late in the 10th century, and a bishopric was set up at Kołobrzeg in 1000, but within a few years it broke away and went back to its old gods. It was converted again in the 1120s, and the later duchy joined the Holy Roman Empire."
@@ -6387,10 +6419,6 @@
   "Principality of Wallachia": [
    "c. 1330–1859 · Argeș and Târgoviște, later Bucharest",
    "A Romanian principality south of the Carpathians that won its freedom by beating Hungary in 1330. In the map's 1400 it was ruled by Mircea the Elder, who fought the Ottomans repeatedly and later paid tribute. The 15th-century prince Vlad III, notorious for impaling his enemies, lent his name to Dracula. In 1859 it united with Moldavia as Romania."
-  ],
-  "Beylik of Aydin": [
-   "1308–1426 · Birgi and Selçuk",
-   "A Turkish principality on the west coast of Anatolia that arose as the Sultanate of Rum fell apart. Its ruler Umur Bey raided the Aegean with his fleet in the early 14th century and drew a papal crusade upon himself. The Ottomans annexed it in 1390. Timur's victory over them in 1402 restored it for a while, until they took it for good in 1426."
   ],
   "Brittonic kingdoms": [
    "5th–7th century · Elmet, Rheged, Dumnonia and others",
@@ -6548,10 +6576,6 @@
    "1815–1846 · Kraków",
    "A free city created by the Congress of Vienna under the joint protection of Russia, Prussia and Austria, with its own assembly and an ancient university: the one place then governed by Poles themselves. A rising in 1846 lasted nine days, after which Austria annexed the city."
   ],
-  "Lübeck": [
-   "A free city 1226–1937 · head of the Hanseatic League",
-   "A trading port on the western Baltic, a free imperial city from 1226 and for centuries the leader of the Hanse, whose assemblies mostly met here. The Dutch overtook it after the 16th century. It joined the German Empire in 1871 still as a free city and lost that status only in 1937. The map draws it far larger than it was."
-  ],
   "Danzig": [
    "1920–1939 · Danzig (Gdańsk)",
    "The Treaty of Versailles took this mostly German port from Germany and made it a free city under the League of Nations, with Poland given use of the harbour. The Nazis governed it from 1933. On 1 September 1939 a German warship opened fire on the Polish depot outside the city, and the Second World War began. In 1945 it went to Poland."
@@ -6587,14 +6611,6 @@
   "French West Africa": [
    "1895–1958 · capital Saint-Louis, from 1902 Dakar",
    "A federation of eight French colonies, of which only the northern corner shows here. A governor-general ruled it, and Africans were subject to forced labour and the \"native code\". Hundreds of thousands were called up in the two world wars. It was dissolved in 1958, and its members became independent around 1960."
-  ],
-  "South Russia": [
-   "1919–1920 · Sevastopol and others",
-   "The government of the anti-Bolshevik White armies in the Russian Civil War. Denikin struck north in 1919 and came within reach of Moscow; after his retreat Wrangel took over and held Crimea. In November 1920 the Red Army broke through at Perekop, and some 150,000 soldiers and civilians sailed for Constantinople."
-  ],
-  "White Russia": [
-   "Changed hands repeatedly 1918–1921 · Minsk",
-   "In March 1918 Belarusian nationalists declared independence under German occupation, but their republic lasted only months. A Soviet republic was set up in 1919 and swept into the Polish–Soviet War. The Treaty of Riga gave the west to Poland in 1921, and the east joined the Soviet Union in 1922."
   ],
   "Novgorod-Seversky": [
    "c. 1098–1523 · Novhorod-Siverskyi",
@@ -6648,10 +6664,6 @@
    "Tuscan 1650–1847 · Pontremoli",
    "A small town on the southern side of an Apennine pass, guarding the old road from the Po plain to Tuscany. Milan, Spain and Genoa held it in turn. The grand duke of Tuscany bought it in 1650, though it lay apart from his other lands. It went to Parma in 1847 and joined the future kingdom of Italy in 1860."
   ],
-  "Wetzlar": [
-   "A free city 1180–1803 · Wetzlar",
-   "A small town on the Lahn that housed the supreme court of the Holy Roman Empire from 1690 to 1806. The young Goethe trained there in 1772 and turned an unhappy love into The Sorrows of Young Werther. In 1815 it went to Prussia, an island among other states' lands."
-  ],
   "German Empire": [
    "1871–1918 · capital Berlin",
    "The federal empire created in 1871, after Prussia had beaten Austria and France, with the Prussian king William I as emperor. Its chancellor Bismarck isolated France through alliances and introduced the first state social insurance, and its industry caught up with Britain's. William II built a great fleet and sought colonies, which alienated Britain. Defeat and revolution ended it in 1918."
@@ -6663,10 +6675,6 @@
   "Kievan Rus": [
    "c. 882–1240 · capital Kyiv",
    "The first great state of the East Slavs, ruled by the Rurikids, a family of Varangians from Scandinavia, on the trade route from the Baltic to Constantinople. It adopted Orthodox Christianity in 988 and was at its height under Yaroslav in the 11th century. It then divided into many principalities, and the Mongols took Kyiv in 1240. Russia, Ukraine and Belarus all trace their history to it."
-  ],
-  "Republic of Turkey": [
-   "republic since 1923 · capital Ankara",
-   "Mustafa Kemal led the resistance after the First World War, drove out the Greek army and founded the republic in 1923. He abolished the caliphate, adopted the Latin alphabet and made the state secular. Neutral for most of the Second World War, Turkey joined NATO in 1952. The army intervened in politics in 1960, 1971 and 1980. Turkey sent troops into Cyprus in 1974."
   ],
   "Kingdom of Italy": [
    "founded 1861 · capital Turin, Florence, since 1871 Rome",
@@ -6784,10 +6792,6 @@
    "1395–1797 · capital Milan",
    "A duchy granted to the Visconti in 1395 and later held by the Sforza, one of the richest states of the Po plain. France and the Habsburgs fought over it from 1499. When the Sforza died out in 1535 it went to Spain, whose armies marched north from here. Austria gained it in the early 18th century and Napoleon took it in 1796."
   ],
-  "state societies and Aramaean kingdoms": [
-   "c. 12th–8th century BC · Damascus, Hamath and others",
-   "A Semitic-speaking people who founded many small states in Syria. The strongest, Damascus, often fought Israel and Assyria. Assyria swallowed them one by one late in the 8th century BC and deported many of their people, which only spread their tongue: Aramaic became the working language of the Persian Empire, and was the speech of Jesus."
-  ],
   "Oghuz": [
    "c. 8th–11th century · around the Aral Sea and the Syr Darya",
    "A league of Turkic-speaking nomads whose leader was styled yabghu. From the 10th century they took up Islam. The Seljuk family came from one of their tribes and in the 11th century led followers south to found the Seljuk Empire. Turkish, Azerbaijani and Turkmen all descend from Oghuz speech."
@@ -6807,6 +6811,166 @@
   "Kara Khitai Khaganate": [
    "1124–1218 · capital Balasagun (near Tokmok, Kyrgyzstan)",
    "A Central Asian dynasty founded by Yelü Dashi, a Liao prince who went west as the Liao fell; also called the Western Liao. After defeating the Seljuk sultan in 1141 it dominated Central Asia. The Naiman prince Kuchlug usurped the throne in 1211, and the Mongols destroyed it in 1218."
+  ],
+  "Medes": [
+   "c. 9th century–550 BC · capital Ecbatana (Hamadan)",
+   "A people of western Iran divided into many tribes, a good number of which still paid tribute to Assyria in 700 BC. Cyaxares united them late in the 7th century BC and in 612 BC took Nineveh together with the Babylonians. Cyrus II of Persia conquered them in 550 BC."
+  ],
+  "Iberian peoples": [
+   "6th–1st century BC · today's Spain and Portugal",
+   "The peoples of the peninsula before Rome: Iberians on the eastern and southern coasts, Celtiberians inland, Lusitanians and others in the west. After Roman troops landed in 218 BC they held out, on and off, for some two hundred years. Iberian inscriptions can be read aloud today but mostly not understood."
+  ],
+  "Kingdom of Pontus": [
+   "c. 281–63 BC · capital Amaseia, later Sinope",
+   "A kingdom on the south shore of the Black Sea, ruled in Greek by a family of Persian nobles. At its height Mithridates VI held most of the Black Sea coast. He fought Rome in three wars and in 88 BC ordered the Italians of Asia Minor killed. Defeated, he took his own life in 63 BC, and Pompey made the west a province."
+  ],
+  "Kingdom of Iberia": [
+   "c. 3rd century BC–AD 580 · capital Mtskheta, later Tbilisi",
+   "A kingdom south of the Caucasus, in today's eastern Georgia; it shares only its name with the Iberia of Spain. Caught between Rome and Persia, it often changed overlords. King Mirian III became a Christian in the early 4th century, and Persia abolished the monarchy around 580."
+  ],
+  "Abkhazia": [
+   "c. 780–1008 · capital Kutaisi",
+   "A kingdom on the eastern Black Sea that broke from Byzantium in the late 8th century and ruled what is now western Georgia. Bagrat III inherited its crown through his mother in 978 and his family's lands to the south-east in 1008, which made a united Kingdom of Georgia."
+  ],
+  "Tulunids": [
+   "868–905 · capital al-Qata'i, beside Fustat",
+   "Ibn Tulun, a Turkic officer sent to govern Egypt in 868, made himself independent in all but name and added Syria, still acknowledging the Abbasid caliph in Baghdad. The great mosque he built stands in Cairo today. An Abbasid army took Egypt back in 905."
+  ],
+  "Emirate of Crete": [
+   "c. 824–961 · capital Chandax (Heraklion)",
+   "Muslims expelled from al-Andalus went first to Alexandria, then around 824 crossed the sea and took this island. Their ships raided the Aegean for more than a century. Several Byzantine attempts to win it back failed before the general Nikephoros Phokas succeeded in 961."
+  ],
+  "Danishmends": [
+   "c. 1071–1178 · capital Sivas and others",
+   "A Turkish dynasty in north-eastern Anatolia, by turns ally and rival of the Sultanate of Rum. In 1100 it captured Bohemond, prince of Antioch, and held him for three years. The Sultanate of Rum absorbed it around 1178."
+  ],
+  "Kingdom of Jerusalem": [
+   "1099–1291 · capital Jerusalem, Acre from 1191",
+   "The kingdom founded by the First Crusade and the leading crusader state, which at its height held today's Israel, Palestine and southern Lebanon. A small Western elite ruled over Muslims, eastern Christians and Jews. Saladin took Jerusalem in 1187; the kingdom held on along the coast until Acre fell in 1291."
+  ],
+  "Principality of Antioch": [
+   "1098–1268 · capital Antioch",
+   "Bohemond, a Norman leader of the First Crusade, took Antioch and kept it for himself. The principality was badly beaten at the Field of Blood in 1119 and was often hemmed in by Byzantium and Aleppo. Saladin took most of its land, and the Mamluk sultan Baybars stormed the city in 1268."
+  ],
+  "County of Edessa": [
+   "1098–1150 · capital Edessa (Şanlıurfa)",
+   "The first crusader state to be founded and the first to fall. Baldwin of Boulogne gained it in 1098; most of its people were Armenian and Syriac Christians. Zengi's capture of the city in 1144 set off the Second Crusade, and the rest was lost by 1150."
+  ],
+  "County of Tripoli": [
+   "1102–1289 · capital Tripoli",
+   "The last of the crusader states, in today's northern Lebanon, begun by the family of Raymond of Toulouse, who took Tripoli in 1109. Great castles such as Krak des Chevaliers were left to the military orders. The Mamluks destroyed it in 1289."
+  ],
+  "Duchy of Apulia": [
+   "1059–1130 · capital Salerno and others",
+   "Norman mercenaries made their fortune in southern Italy, and in 1059 the pope named Robert Guiscard duke. He took Bari in 1071, which ended Byzantine rule in Italy. When the line died out in 1127 Roger II of Sicily inherited it, and three years later he founded the Kingdom of Sicily."
+  ],
+  "County of Sicily": [
+   "1071–1130 · capital Mileto, later Palermo",
+   "Roger I, Guiscard's younger brother, crossed the strait in 1061 and in thirty years won the whole island from its Muslim rulers. Arabs, Greeks and Latins lived side by side, and the court wrote in all three languages. His son Roger II was crowned king of Sicily in 1130."
+  ],
+  "Taifa of Zaragoza": [
+   "1018–1110 · capital Zaragoza",
+   "One of the stronger taifas, the small states left by the break-up of the caliphate of Córdoba. Its rulers loved poetry and mathematics and built the Aljafería palace, which still stands; El Cid served them after he was banished from Castile. The Almoravids annexed it in 1110."
+  ],
+  "County of Barcelona": [
+   "801–1162 · capital Barcelona",
+   "A county set up on the Carolingian frontier with Spain, hereditary in a local family from the late 9th century and all but free of the Frankish king by the end of the 10th. In 1137 its count was betrothed to the heiress of Aragón, and the two lands came to share one ruler, as the Crown of Aragón."
+  ],
+  "Zirids": [
+   "972–1148 · capital Kairouan, later Mahdia",
+   "A Berber dynasty that governed North Africa for the Fatimids after they moved to Egypt, then turned to the caliph in Baghdad in the mid-11th century. Arab tribes such as the Banu Hilal poured in and left it only a few towns on the coast. Roger II of Sicily took Mahdia in 1148."
+  ],
+  "Hammadids": [
+   "1015–1152 · capital Beni Hammad, later Béjaïa",
+   "A branch that broke away from the Zirids and held northern Algeria. The ruins of their first capital, the Qal'a of Beni Hammad, are a World Heritage Site; late in the 11th century they moved to the port of Béjaïa. The Almohads ended the dynasty in 1152."
+  ],
+  "Ayyubid Sultanate": [
+   "1171–1260 · capitals Cairo, Damascus and others",
+   "The dynasty of the Kurdish general Saladin, who replaced the Fatimids in 1171, united Syria with Egypt and retook Jerusalem in 1187. After his death the family divided the lands among themselves. Their own Mamluk soldiers seized Egypt in 1250, and the Mongols overran Syria in 1260."
+  ],
+  "Armenian Kingdom of Cilicia": [
+   "1198–1375 · capital Sis",
+   "Armenians who moved south after the Seljuk conquest founded this state in the north-eastern corner of the Mediterranean. It married into the crusader states and later sided with the Mongols. Its port of Ayas was a gateway to Asia, from which Marco Polo set out. The Mamluks conquered it in 1375."
+  ],
+  "Zengids": [
+   "1127–mid-13th century · capitals Mosul and Aleppo",
+   "The dynasty of the Turkish commander Zengi, whose capture of Edessa in 1144 began the Muslim recovery against the crusader states. His son Nur al-Din united Syria and sent an army to Egypt, where Saladin rose to power. By 1200 only the region of Mosul was left to them."
+  ],
+  "Eldiguzids": [
+   "c. 1136–1225 · capitals Nakhchivan, Tabriz and others",
+   "A Turkish dynasty that held Azerbaijan as the Seljuk Empire fell apart. Its rulers were atabegs, guardians of Seljuk princes, and for a time made and unmade sultans. Around 1200 they were repeatedly beaten by Georgia. Jalal al-Din of Khwarazm ended the dynasty in 1225."
+  ],
+  "Shah-Armens": [
+   "1100–1207 · capital Ahlat, on Lake Van",
+   "A Turkish dynasty founded round Lake Van by the Seljuk commander Sökmen. Its rulers called themselves kings of the Armenians, who made up most of their subjects. Ahlat still has a vast medieval cemetery of carved stones. The Ayyubids annexed the state in 1207."
+  ],
+  "Duchy of Athens": [
+   "1205–1456 · capitals Thebes and Athens",
+   "Founded in central Greece by knights from Burgundy when the Fourth Crusade shared out Byzantium. Catalan mercenaries defeated the duke and took the duchy in 1311; from 1388 it belonged to the Acciaioli, a Florentine family. The Ottomans occupied Athens in 1456."
+  ],
+  "Principality of Achaea": [
+   "1205–1432 · capital Andravida",
+   "A principality of French knights in the Peloponnese after the Fourth Crusade, at its height in the mid-13th century and known for its chivalrous court. From 1262 the Byzantines won the peninsula back step by step from Mistra, and by 1432 they held it all."
+  ],
+  "Despotate of Epirus": [
+   "1205–1479 · capital Arta",
+   "Founded in north-western Greece by members of the Byzantine imperial family after Constantinople fell in 1204. It vied with Nicaea to restore the empire until Bulgaria crushed its army in 1230. Serbian and Italian lords ruled it later, and the Ottomans took the last of it in 1479."
+  ],
+  "County of Flanders": [
+   "862–1795 · Bruges and Ghent",
+   "A county at the northern end of France that grew rich on woollen cloth, with more towns than almost anywhere in Europe. In 1302 its townsmen, fighting on foot, defeated the knights of France at Courtrai. It passed to the dukes of Burgundy in 1384 and later to the Habsburgs."
+  ],
+  "Livonian Order": [
+   "1237–1561 · seat at Wenden (Cēsis)",
+   "The branch of the Teutonic Order on the eastern Baltic, which shared today's Latvia and Estonia with the archbishop of Riga and others. It went on alone when the Order's Prussian state became a secular duchy in 1525. Ivan IV invaded in 1558; three years later the Order was dissolved and its neighbours divided the land."
+  ],
+  "Royal Hungary": [
+   "1526–1699 · capital Pressburg (Bratislava)",
+   "When the king died at Mohács in 1526 the nobles chose two successors, and Ferdinand I of Habsburg held the west and north. For years he paid the sultan tribute to keep the peace. After the relief of Vienna in 1683 the Habsburgs won back most of Hungary."
+  ],
+  "Eastern Hungary": [
+   "1526–1570 · capital Buda, Gyulafehérvár after 1541",
+   "John Zápolya, the Hungarian lord who disputed the crown with Ferdinand, became the sultan's vassal to win his support. After his death Suleiman I occupied Buda in 1541 and ruled the middle of the country directly. The east was left to Zápolya's infant son and became the Principality of Transylvania in 1570."
+  ],
+  "Transylvania": [
+   "1570–1711 · capital Gyulafehérvár (Alba Iulia)",
+   "An Ottoman vassal that largely ran its own affairs and, unusually for its time, tolerated four churches: Catholic, Lutheran, Calvinist and Unitarian. It was strongest in the early 17th century under Gabriel Bethlen, who joined in the Thirty Years' War. The Habsburgs took it over in the 1690s."
+  ],
+  "Imereti": [
+   "late 15th century–1810 · capital Kutaisi",
+   "The western kingdom left by the break-up of Georgia. From 1555 it lay in the Ottoman sphere and paid the sultan tribute, weakened by quarrels over the throne and by the slave trade. It accepted Russian protection in 1804 and was annexed in 1810."
+  ],
+  "Caucasian khanates": [
+   "mid-18th century–1828 · Baku, Ganja, Karabakh, Erivan and others",
+   "Small states that local lords set up in the South Caucasus after Nader Shah of Persia was assassinated in 1747, still Persian in name. Russia beat Persia twice and gained them all by the treaties of 1813 and 1828; most of today's Azerbaijan and Armenia comes from them."
+  ],
+  "Cisalpine Republic": [
+   "1797–1802 · capital Milan",
+   "A republic that Napoleon set up after conquering northern Italy; the green, white and red of the Italian flag date from these years. Russian and Austrian troops overthrew it in 1799, and it was restored after Marengo the next year. In 1802 it became the Italian Republic, with Napoleon as its president."
+  ],
+  "Eastern Rumelia": [
+   "1878–1885 · capital Plovdiv",
+   "A self-governing Ottoman province that the Congress of Berlin split off from Bulgaria. Most of its people were Bulgarian, and its governor was a Christian appointed by the sultan. A coup in 1885 united it with Bulgaria; Serbia attacked in protest and was driven back."
+  ],
+  "Grand Duchy of Finland": [
+   "1809–1917 · capital Turku, Helsinki from 1812",
+   "A self-governing grand duchy set up after Russia took Finland from Sweden, with the tsar as grand duke and its own parliament and laws. From the 1890s Russia tightened its grip and met resistance. In 1906 its women were the first in Europe to win the vote. Finland declared independence in December 1917."
+  ],
+  "Jordan|mandate": [
+   "1921–1946 · capital Amman",
+   "Britain separated the land east of the Jordan from its Palestine mandate and gave it to Abdullah, of the royal house of the Hejaz, while keeping control of its money and army. His brother Faisal became king of Iraq the same year. Transjordan became independent in 1946 and was later renamed Jordan."
+  ],
+  "Knights Hospitaller": [
+   "on Rhodes 1310–1522",
+   "An order that cared for pilgrims in Jerusalem from the 11th century and later took up arms. After the fall of Acre it moved to Cyprus, then conquered Rhodes around 1310 and raided Muslim shipping from there. Suleiman I forced it out after a six-month siege in 1522; eight years later it was given Malta."
+  ],
+  "Septinsular Republic": [
+   "1800–1807 · capital Corfu",
+   "The republic of the Ionian Islands. When Venice fell in 1797 they went to France, then to a joint Russian and Ottoman fleet, and in 1800 became a state under the sultan's overlordship and Russian protection: the first self-governing Greek state of modern times. France got them back in 1807."
+  ],
+  "Ionian Islands": [
+   "1815–1864 · capital Corfu",
+   "The United States of the Ionian Islands, put under British protection after the Congress of Vienna. It had a parliament, but the British high commissioner held the power. The first university of modern Greece opened there in 1824. Britain handed the islands to Greece in 1864."
   ]
  },
  "art": {

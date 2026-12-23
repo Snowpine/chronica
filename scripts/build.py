@@ -9,7 +9,9 @@ from collections import defaultdict
 from shapely.geometry import shape, mapping as _mapping, LineString, MultiPolygon, Polygon, Point
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union, polylabel, polygonize
+from functools import cache
 from shapely import set_precision
+from shapely.strtree import STRtree
 from shapely.validation import make_valid
 
 region_dir, clip_dir, out_dir = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -22,6 +24,8 @@ LINEAGE_OF = {n: k for k, ns in P.LINEAGE_NAMES.items() for n in ns}
 LINEAGE_OF.update(P.OVERLORD_LINEAGES)
 IDENTITY_OF = {n: k for k, ns in P.IDENTITY_GROUPS.items() for n in ns}
 MIN_CHANGE_KM2 = 6000
+MERGE_SCRAPS = getattr(P, "MERGE_SCRAPS", 0)
+MISSING_LAND = getattr(P, "MISSING_LAND", [])
 os.makedirs(out_dir, exist_ok=True)
 
 
@@ -92,6 +96,12 @@ def outline(name, y):
     return make_valid(unary_union([shape(f["geometry"]) for f in fs if f.get("geometry") and fix_props(f["properties"], y)[0] == name]))
 
 
+@cache
+def all_land(y):
+    fs = json.load(open(f"{clip_dir}/c_{y}.geojson"))["features"]
+    return make_valid(unary_union([make_valid(shape(f["geometry"])) for f in fs if f.get("geometry")]))
+
+
 def split(g, lines, seeds, where):
     """Cut g along the lines: {name: pieces}. A piece goes to the name whose seed point it holds; a piece without a
     seed (an island, a sliver between lines) goes to the name of the seeded piece nearest to it."""
@@ -114,6 +124,31 @@ def split(g, lines, seeds, where):
     if missing:
         print(f"{where}: no piece for {sorted(missing)}")
     return out
+
+
+def merge_scraps(groups, limit):
+    """Give the scraps (pieces under limit km2) of the polities in groups to the neighbour they share the longest border with.
+    A polity's largest piece is never a scrap, nor is an island. Returns the names whose land changed."""
+    whole = {k: sorted(polys(make_valid(unary_union(ps))), key=km2) for k, ps in groups.items() if ps}
+    pieces = [(k, p) for k, ps in whole.items() for p in ps]
+    tree, moved = STRtree([p for _, p in pieces]), set()
+    for k, ps in whole.items():
+        for scrap in ps if k == "_none" else ps[:-1]:
+            if km2(scrap) >= limit:
+                break
+            border = defaultdict(float)
+            for j in tree.query(scrap.buffer(1e-4)):
+                other, p = pieces[j]
+                if other != k and km2(p) >= limit:
+                    border[other] += scrap.buffer(1e-4).intersection(p.boundary).length
+            if border:
+                to = max(border, key=border.get)
+                whole[k] = [p for p in whole[k] if p is not scrap]
+                whole[to] = whole[to] + [scrap]
+                moved.update((k, to))
+    for k in moved:
+        groups[k] = whole[k]
+    return moved
 
 
 snap = {}  # year -> list of dicts
@@ -140,6 +175,16 @@ for y in YEARS:
         if key not in meta or sub:
             meta[key] = sub
     redrawn = set()
+    for area, from_y, spans in MISSING_LAND:
+        for a, b, name in spans:
+            if not a <= y <= b:
+                continue
+            here = unary_union([p for ps in groups.values() for p in ps])
+            lost = [p for p in polys(all_land(from_y).intersection(Polygon(area)).difference(here)) if km2(p) > 300]
+            if lost:
+                groups[name or "_none"].extend(lost)
+                meta.setdefault(name or "_none", None)
+                redrawn.add(name or "_none")
     for ys, name, area, to in CUT:
         key, to = name or "_none", to or "_none"
         if y in ys and key in groups and (not isinstance(area, str) or area in groups):
@@ -172,6 +217,8 @@ for y in YEARS:
                 groups[key] = polys(g.difference(inside))
                 redrawn.update((tkey, key))
         meta.setdefault(tkey, None)
+    if MERGE_SCRAPS and redrawn:
+        redrawn |= merge_scraps(groups, MERGE_SCRAPS)
     feats = []
     for key, ps in groups.items():
         # pieces cut apart and put together again can miss each other by rounding errors; a 0.1 m grid joins them
@@ -231,7 +278,7 @@ for py, y in zip(YEARS, YEARS[1:]):
             if j == k or not pg.intersects(gained):
                 continue
             piece = make_valid(gained.intersection(pg))
-            piece = make_valid(piece.buffer(-0.05).buffer(0.05).intersection(gained))
+            piece = make_valid(piece.buffer(-0.05, quad_segs=1).buffer(0.05, quad_segs=1).intersection(gained))  # few points: this is a hatched overlay
             ps = [p for p in polys(piece) if km2(p) > 800]
             if not ps:
                 continue
