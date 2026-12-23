@@ -2145,6 +2145,10 @@
    "Battle of El Alamein",
    "Britain defeats Rommel and the war in North Africa turns."
   ],
+  "auschwitz": [
+   "Auschwitz and the Holocaust",
+   "Nazi Germany murdered about six million Jews: by shooting, by hunger and disease, and with poison gas at Auschwitz and other killing centres. The mass killing ran from 1941 to 1945."
+  ],
   "kursk": [
    "Battle of Kursk",
    "One of the largest tank battles in history; Germany loses the initiative in the East."
@@ -2707,6 +2711,162 @@
     ]
    ]
   },
+  "pax-romana": {
+   "title": "The Roman Peace",
+   "lede": "Two centuries of peace, fifty years of chaos, and at last an emperor who followed Christ.",
+   "steps": [
+    [
+     "The Teutoburg Forest",
+     "Augustus wanted to push the frontier from the Rhine to the Elbe. In the autumn of AD 9 the governor Varus, leading three legions back to winter quarters, was ambushed by Germanic warriors around the Teutoburg Forest and his army was wiped out. Rome struck back across the Rhine, but gave up the land as far as the Elbe, and the lower Rhine became its northern frontier. The map shows 1 BC, with land beyond the river still Roman.",
+     {
+      "p": [
+       "From 12 BC Augustus' stepsons Drusus and Tiberius led armies across the Rhine, at the furthest as far as the Elbe. By the turn of the era the Romans had camps and roads east of the river, and even a small town with a forum, and the land looked well on its way to becoming a province. Around AD 7 Varus, a former governor of Syria, arrived in Germania and began to hold courts and collect taxes as in any other province.",
+       "Arminius, the son of a chief of the Cherusci, had commanded auxiliaries in the Roman army, held citizenship and equestrian rank, and had Varus' trust. According to the historian Cassius Dio, in the autumn of AD 9 a distant rising, arranged beforehand, drew Varus off the main road. The Seventeenth, Eighteenth and Nineteenth Legions, with their baggage and camp followers, were strung out between forest and bog in wind and rain and attacked for days on end. Some 15,000 to 20,000 people were killed or captured, and Varus killed himself. Archaeologists have found masses of Roman arms and coins at Kalkriese in modern Germany, which most take to be part of the battlefield.",
+       "Suetonius says that Augustus let his hair and beard grow for months and would beat his head against a door, crying: 'Quinctilius Varus, give me back my legions!' The three legions' numbers were never used again. Between 14 and 16 Germanicus crossed the Rhine several times, buried the bones of the dead and recovered two of the eagles, but the emperor Tiberius judged the gains not worth the cost and recalled him. For decades afterwards eight legions stood on the Rhine. Arminius was later killed by his own kin; nineteenth-century Germans made him a national hero."
+      ],
+      "facts": [
+       [
+        "Legions destroyed",
+        "Seventeenth, Eighteenth, Nineteenth"
+       ],
+       [
+        "Losses",
+        "about 15,000 to 20,000"
+       ],
+       [
+        "Campaigns of Germanicus",
+        "AD 14 to 16"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Temple and a new faith",
+     "Around AD 30 Jesus of Nazareth was executed in Jerusalem by the Roman governor Pontius Pilate. In 66 the Jews rose against Rome; in 70 Titus stormed Jerusalem and the Temple burned. Judaism lost the centre of its sacrifices, while the followers of Jesus carried a new faith from city to city along Rome's own roads and sea lanes.",
+     {
+      "p": [
+       "Judaea had been under Roman officials since AD 6. Around 30 Pilate had Jesus crucified. His disciples believed that he had risen and was the Messiah the Jews awaited. Paul of Tarsus, at first their persecutor, joined them, founded communities in the cities of Asia Minor and Greece, and argued that gentiles need not keep the Jewish law. Around 59, a prisoner awaiting trial, he was put on a ship from Caesarea to Rome, was wrecked on Malta and arrived the following year. In 64 a great fire swept Rome; according to Tacitus, Nero laid the blame on the Christians and had many put to death with great cruelty.",
+       "In 66 the governor Florus took money from the Temple treasury, and Jerusalem rose and drove out the garrison. Nero sent the veteran Vespasian, who recovered Galilee step by step. Nero killed himself in 68, and the next year Rome had four emperors in turn. The last was Vespasian, raised by his troops, who left the war to his son Titus. In the spring of 70 Titus besieged the city with four legions, while famine spread and rival factions of defenders fought one another. The Temple burned that summer, and by September the whole city had fallen. The historian Josephus gives 1.1 million dead, a figure now thought greatly inflated.",
+       "The Temple's seven-branched lampstand was carried in the triumph at Rome and can still be seen on the Arch of Titus; the spoils probably helped to pay for the Colosseum. The last rebels held out at Masada by the Dead Sea until 73 or 74. Without the Temple, Judaism came to centre on the synagogue and on the rabbis' study of the law. After the Bar Kokhba revolt of 132 to 135 failed, Hadrian barred Jews from Jerusalem and renamed the province Syria Palaestina."
+      ],
+      "facts": [
+       [
+        "Crucifixion of Jesus",
+        "around AD 30"
+       ],
+       [
+        "Fall of Jerusalem",
+        "September 70"
+       ],
+       [
+        "Fall of Masada",
+        "73 or 74"
+       ]
+      ]
+     }
+    ],
+    [
+     "The empire at its widest",
+     "Trajan was the first emperor from a family settled in the provinces. He invaded Dacia twice and made it a province in 106; from 114 he attacked Parthia and marched all the way to the Persian Gulf. Around 116 the empire reached its greatest extent. The map uses border data for 100: Dacia, north of the Danube, is not yet Roman, but in the East the data already runs to the Gulf.",
+     {
+      "p": [
+       "Most emperors of the first century kept to the frontiers Augustus had left. The great exception was Britain: in 43 Claudius sent four legions across the sea, and over the next forty years the army pushed on into what is now Scotland. Trajan, emperor from 98, was a soldier born at Italica in Spain. He looked first across the Danube, where the Dacian king Decebalus had defeated Domitian's armies and drew a yearly subsidy from Rome.",
+       "The first war, in 101 and 102, forced Dacia to sue for peace. The architect Apollodorus then threw a bridge more than a kilometre long, timber on stone piers, across the Danube. When war broke out again in 105 the army marched over it, and the next year took the capital, Sarmizegetusa; Decebalus killed himself. Dacia's gold mines passed to Rome and settlers came from all over the empire. Romanian is still a descendant of Latin. In Rome, Trajan's Column tells the story of both wars in a spiral of carving.",
+       "The quarrel in the East began over the throne of Armenia. Trajan annexed Armenia in 114, moved into Mesopotamia, and in 116 took the Parthian capital, Ctesiphon, and reached the Persian Gulf. Cassius Dio says that he watched a ship leaving for India, said he would have gone there too if he were still young, and called Alexander a fortunate man. The new conquests soon rebelled, and the Jews of several eastern provinces rose as well. Trajan died on the way home in August 117, and his successor, Hadrian, gave up everything beyond the Euphrates. The empire then covered about 5 million square kilometres and held perhaps 50 to 70 million people."
+      ],
+      "facts": [
+       [
+        "Dacian Wars",
+        "101–102 and 105–106"
+       ],
+       [
+        "Capture of Ctesiphon",
+        "116"
+       ],
+       [
+        "Area of the empire",
+        "about 5 million km²"
+       ]
+      ]
+     }
+    ],
+    [
+     "Walls, roads and plague",
+     "Hadrian stopped expanding, and in 122 began a long wall across northern Britain. Inside the frontiers, roads and sea lanes joined the provinces into one great market: Egyptian grain went to Rome and Baltic amber to Italy. From 165 a plague, said to have come home with an army from the East, spread through the provinces by the same routes.",
+     {
+      "p": [
+       "Hadrian reigned for 21 years and spent more than half of them touring the provinces. In 122 he came to Britain and ordered the wall. It ran from coast to coast for about 117 km, with forts, milecastles and turrets along it. His successor, Antoninus Pius, built a second wall of turf further north, given up about twenty years later. Between the upper Rhine and the Danube, too, the Romans joined palisades, ditches and watchtowers into a frontier some 550 km long.",
+       "The city of Rome had about a million people, and most of their grain came from Egypt and North Africa. Goods flowed in from beyond the frontiers as well. Amber travelled south from the Baltic through what are now Poland and Moravia to Carnuntum on the Danube, and on to Aquileia at the head of the Adriatic; pepper, spices and Chinese silk came by the Red Sea and Syria. A Chinese history, the Book of the Later Han, records that in 166 envoys arrived from Andun, king of Da Qin. Andun is Antoninus, either Marcus Aurelius or Antoninus Pius, who had died in 161; the envoys may only have been merchants.",
+       "In 161 Parthia invaded Armenia and Syria. Rome struck back, and at the end of 165 sacked Seleucia on the Tigris. Ancient writers blamed the returning army for the plague, though Smyrna in Asia Minor already had it in 165; it reached Rome in 166 and then the Danube front. The physician Galen described the symptoms, and many now think it was smallpox. It came and went for more than a decade; estimates of the dead range from a few million to ten million. Meanwhile the Marcomanni and others crossed the Danube and once broke into northern Italy. Marcus Aurelius spent most of his last years at the front, wrote his Meditations in camp, and died there in 180."
+      ],
+      "facts": [
+       [
+        "Hadrian's Wall",
+        "about 117 km, begun in 122"
+       ],
+       [
+        "Population of Rome",
+        "about a million"
+       ],
+       [
+        "Antonine Plague",
+        "165 to about 180"
+       ]
+      ]
+     }
+    ],
+    [
+     "The third-century crisis",
+     "In 212 Caracalla gave citizenship to almost every free person in the empire. After 235, however, the armies made and killed emperors at will, more than twenty in fifty years. In the East the Sasanians replaced the Parthians and in 260 captured the emperor Valerian; in the north Goths took to ships and plundered the Aegean. For a time the empire broke into three. The map shows the borders of 200, with Parthia still in the East.",
+     {
+      "p": [
+       "Cassius Dio says that the dying emperor Septimius Severus told his two sons: 'Agree with each other, enrich the soldiers, and scorn everyone else.' Before long Caracalla had killed his brother. His edict made provincials Romans in law; Dio says the point was to collect more tax. The soldiers' pay was raised again and again while the silver coinage was debased, until by the end of the 260s it held only a few per cent of silver. In 235 the last Severan emperor was murdered by mutinous troops near Mainz, and from then on each army put forward its own commander.",
+       "In 224 a Persian nobleman, Ardashir, defeated the last Parthian king and founded the Sasanian dynasty. His son Shapur I attacked Rome three times and took Antioch, the great city of Syria. In 260 Valerian marched to relieve Edessa, was beaten nearby and became the first Roman emperor taken alive by a foreign enemy; Shapur had the scene carved on a cliff near Persepolis. The emperor Decius had already died in 251 fighting the Goths south of the Danube. Goths and Heruli also came down by ship from the Black Sea and sacked Athens around 267.",
+       "After Valerian's capture Gaul, Britain and Spain became a separate Gallic Empire, while Zenobia, queen of the Syrian trading city of Palmyra, took Egypt and part of Asia Minor. Aurelian, emperor from 270, subdued both within a few years and had reunited the empire by 274. He gave Rome a wall about 19 km long, a sign that even the capital was no longer safe, and abandoned Dacia north of the Danube. In 275 he too was killed by his own officers. Constant war, and another plague that began around 250, left many cities smaller and trade in decline."
+      ],
+      "facts": [
+       [
+        "Edict of Caracalla",
+        "212"
+       ],
+       [
+        "Valerian captured",
+        "260"
+       ],
+       [
+        "Empire reunited by Aurelian",
+        "274"
+       ]
+      ]
+     }
+    ],
+    [
+     "Constantine's new capital",
+     "Diocletian, emperor from 284, steadied the empire by dividing it among four rulers. When he stepped down civil war returned, and Constantine came out on top. In 313, with Licinius, he proclaimed toleration for Christianity; in 325 he called the Council of Nicaea; and in 330 he dedicated a new capital at Byzantium on the Bosporus and named it Constantinople.",
+     {
+      "p": [
+       "Diocletian was a commoner from the Balkans who rose through the army. From 293 two senior emperors, the Augusti, and two juniors, the Caesars, ruled from cities near the frontiers such as Nicomedia, Milan, Trier and Sirmium, and Rome was a capital only in name. He split the provinces until there were nearly twice as many, separated civil from military command and rebuilt the tax system. An edict of 301 tried to cap prices, with little effect. From 303 he ordered churches pulled down, scriptures burned and Christians made to sacrifice, the largest persecution Rome ever undertook. In 305 he abdicated and retired to his palace at Split in modern Croatia.",
+       "Constantine's father died at York in 306 and the army acclaimed the son on the spot. In 312 he crossed the Alps into Italy, and on 28 October defeated Maxentius at the Milvian Bridge outside Rome; his rival drowned in the Tiber. Christian writers say that he had seen the sign of Christ before the battle. The next year he and Licinius agreed at Milan that every faith might be freely practised and that confiscated church property should be returned. In 324 he beat Licinius at Adrianople and at Chrysopolis and became sole emperor.",
+       "By common estimates Christians then made up about a tenth of the empire, more in the towns than in the country. Constantine paid for churches, and bishops were drawn into imperial politics. In 325 he summoned more than two hundred bishops to Nicaea to settle whether the Son was of one substance with the Father, and they agreed a creed. The new capital was dedicated on 11 May 330. It had water on three sides and commanded the passage between the Black Sea and the Mediterranean. Constantine was baptised only on his deathbed in 337. The empire's centre of gravity had moved east; the fate of the West is told in The Fall of the West."
+      ],
+      "facts": [
+       [
+        "Tetrarchy",
+        "from 293"
+       ],
+       [
+        "Battle of the Milvian Bridge",
+        "28 October 312"
+       ],
+       [
+        "Constantinople dedicated",
+        "11 May 330"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "fall-of-rome": {
    "title": "The Fall of the West",
    "lede": "In a century the western half of the empire became a set of Germanic kingdoms.",
@@ -2994,6 +3154,162 @@
     ]
    ]
   },
+  "crusades": {
+   "title": "The Crusades",
+   "lede": "For two centuries western Europeans set out for Jerusalem, and in the end they held not one city there.",
+   "steps": [
+    [
+     "The call at Clermont",
+     "After the battle of Manzikert in 1071 Turks poured into Anatolia, and the Byzantine emperor asked the West for help. In November 1095, at Clermont, Pope Urban II called on knights to go east and win back Jerusalem, promising them remission of the penalties of sin. The next year tens of thousands set out. The map shows the borders of 1000, when Anatolia was still Byzantine.",
+     {
+      "p": [
+       "Jerusalem had been under Muslim rule since 638, and Christian pilgrims mostly came and went unhindered. In the eleventh century the Seljuk Turks swept across western Asia, took Jerusalem from the Fatimids around 1073, and made the roads dangerous. In March 1095 envoys of the Byzantine emperor Alexios I asked a church council at Piacenza for troops. He wanted a body of hired knights; what he got was a mass movement. The eastern and western churches had been estranged since 1054, and Urban also hoped to heal the breach and raise the standing of the papacy.",
+       "On 27 November Urban spoke to clergy and nobles outside Clermont. No text of the speech survives, and the accounts were all written later. The crowd is said to have shouted 'God wills it', and many sewed a cloth cross to their clothes there and then, which is where the word crusade comes from. The journey was ruinously expensive, and many knights sold or mortgaged land. Piety, fear of punishment for sin, fame and land all played a part, in different measure for each; but most of those who survived went home.",
+       "The first to leave were crowds of common people stirred up by preachers such as Peter the Hermit. In the spring of 1096 bands in the Rhineland massacred Jews at Worms, Mainz and elsewhere. Peter's followers walked down the Danube to Constantinople, crossed the straits, and in October were all but wiped out by the Turks near Nicaea. The princes followed by separate roads: Godfrey, duke of Lower Lorraine, through Hungary; Raymond, count of Toulouse, through Dalmatia; and Bohemond, a Norman from southern Italy, across the Adriatic. One after another they reached Constantinople."
+      ],
+      "facts": [
+       [
+        "Speech at Clermont",
+        "27 November 1095"
+       ],
+       [
+        "People's Crusade destroyed",
+        "October 1096"
+       ],
+       [
+        "Princes reach Constantinople",
+        "late 1096 to spring 1097"
+       ]
+      ]
+     }
+    ],
+    [
+     "The capture of Jerusalem",
+     "In the spring of 1097 the crusaders crossed from Constantinople, marched through Anatolia and took Antioch after a siege of eight months. In July 1099 they stormed Jerusalem and slaughtered great numbers of its Muslims and Jews. In time they founded four Latin states. This border data does not draw them, and still gives Anatolia to Byzantium; they lay roughly along the coast where the Seljuk and Fatimid lands meet.",
+     {
+      "p": [
+       "The princes swore to Alexios I that they would return lands that had been Byzantine. In June 1097 Nicaea opened its gates and was handed to the emperor; on 1 July the crusaders beat off the Seljuk cavalry at Dorylaeum. They then crossed the Anatolian plateau at the height of summer, losing so many horses that many knights went on foot. Baldwin, Godfrey's brother, broke away to the east and in March 1098 gained Edessa, the first of the crusader states.",
+       "The siege of Antioch lasted from October 1097 to June 1098, when an officer inside let the crusaders in. A few days later a relief army from Mosul arrived and besieged them in turn. Someone claimed to have dug up the lance that had pierced Christ; spirits soared, and on 28 June they marched out and drove the enemy off. Bohemond refused to give the city back to Byzantium, and a long quarrel began. That same year the Fatimids recovered Jerusalem from the Seljuk side. On 7 June 1099 the remaining twelve thousand or so stood before the city, and on 15 July they broke in. The massacre that followed was long remembered by Muslims.",
+       "Godfrey was chosen as ruler but would not wear a crown where Jesus had worn a crown of thorns; when he died in 1100 Baldwin was crowned king of Jerusalem. From north to south the four states were Edessa, Antioch, Tripoli and Jerusalem, though the city of Tripoli fell only in 1109. Western settlers were always a minority, living mostly in the towns and tied to the West by Italian ships. For defence they relied on castles and on the military orders: the Hospitallers, recognised by the pope in 1113, and the Templars, founded around 1119."
+      ],
+      "facts": [
+       [
+        "Siege of Antioch",
+        "October 1097 to June 1098"
+       ],
+       [
+        "Jerusalem stormed",
+        "15 July 1099"
+       ],
+       [
+        "Crusader states",
+        "Edessa, Antioch, Tripoli, Jerusalem"
+       ]
+      ]
+     }
+    ],
+    [
+     "Saladin",
+     "Edessa fell in 1144, and the Second Crusade achieved nothing. Saladin united Egypt and Syria, destroyed the main army of the kingdom of Jerusalem at Hattin in 1187 and took Jerusalem three months later. Richard I of England, Philip II of France and the emperor Frederick I came east in answer. They won back Acre and other ports, but not the holy city. The map shows the borders of 1100, when Egypt was still Fatimid.",
+     {
+      "p": [
+       "The crusaders had been able to settle because their opponents were divided. Zengi, ruler of Mosul, took Edessa in 1144, and his son Nur al-Din united Syria. In 1147 Louis VII of France and Conrad III of Germany set out in person; the next year they besieged Damascus and gave up within days. Saladin, a Kurdish officer of Nur al-Din, took charge of Egypt, ended the Fatimid caliphate in 1171, and after Nur al-Din's death gained Damascus and Aleppo, leaving the kingdom of Jerusalem hemmed in on both sides.",
+       "In July 1187 King Guy led almost every man he had across waterless hills in burning heat to relieve Tiberias. Saladin cut them off from water, set fire to the dry grass, and on 4 July destroyed them below the twin peaks of Hattin; the king was captured. The coastal castles surrendered one after another, and on 2 October Jerusalem opened its gates. Unlike in 1099 there was no massacre, and people could leave on payment of a ransom. Of those who could not pay some were freed, but many were enslaved.",
+       "The Third Crusade was the grandest of all. Frederick I, in his late sixties, went by land and drowned in a river in Cilicia in June 1190, and most of his army melted away. Richard and Philip went by sea, and on the way Richard seized Cyprus. Acre surrendered in July 1191 after a siege of almost two years, and Philip soon went home. Richard won at Arsuf and twice came close to Jerusalem, but turned back because he could not have held it. In September 1192 a truce left the crusaders the coast from Tyre to Jaffa and let pilgrims visit Jerusalem freely. Saladin died the following March."
+      ],
+      "facts": [
+       [
+        "Battle of Hattin",
+        "4 July 1187"
+       ],
+       [
+        "Jerusalem surrenders",
+        "2 October 1187"
+       ],
+       [
+        "Truce",
+        "September 1192"
+       ]
+      ]
+     }
+    ],
+    [
+     "The turn to Constantinople",
+     "The Fourth Crusade meant to attack Egypt but could not pay Venice for its ships. It captured Zara on Venice's behalf, then was drawn into a quarrel over the Byzantine throne. In April 1204 the crusaders broke into Constantinople, sacked it for three days and shared out the empire. Byzantium recovered its capital in 1261, but never its strength. The map uses border data for 1200, which still gives Byzantium inner Anatolia and southern Italy, both long lost.",
+     {
+      "p": [
+       "In 1201 the crusaders made a contract with Venice: ships for 33,500 men, with provisions, for 85,000 marks of silver. The next year only about a third of that number gathered in Venice, and the payment fell more than 30,000 marks short. The doge Dandolo, old and blind, proposed that they first recover Zara on the eastern shore of the Adriatic, and the debt could wait. Zara fell in November 1202. It was a Catholic city, and Pope Innocent III excommunicated them for it.",
+       "A Byzantine prince, Alexios Angelos, now offered 200,000 marks, troops, and the submission of the eastern church to Rome if they would restore his father. In June 1203 the fleet reached Constantinople, and by August father and son were on the throne, but they could not raise the money, and the townspeople's hatred of the westerners grew. Early in 1204 the new emperor was overthrown and killed. On 12 April the crusaders scaled the walls on the Golden Horn; the next day they held the city, and they plundered it for three days. Hagia Sophia was stripped, and the four bronze horses of the Hippodrome went to Venice, where they are still kept in St Mark's.",
+       "Baldwin, count of Flanders, became emperor of a new Latin Empire, and Venice took Crete, other islands and many harbours. Byzantine nobles set up states of their own at Nicaea, in Epirus and at Trebizond. In 1261 a force from Nicaea slipped into Constantinople while the Latin garrison was away, but the restored empire had far less land and money than before. The bitterness of the Orthodox world towards the West was now harder to cure than any quarrel over doctrine. More than two hundred years later, with the Ottomans at the gates, a high Byzantine official is said to have preferred the sultan's turban in the city to the Latin mitre."
+      ],
+      "facts": [
+       [
+        "Contract with Venice",
+        "33,500 men, 85,000 marks of silver"
+       ],
+       [
+        "Fall of Constantinople",
+        "13 April 1204"
+       ],
+       [
+        "Latin Empire",
+        "1204–1261"
+       ]
+      ]
+     }
+    ],
+    [
+     "Other fronts",
+     "The popes granted crusaders' privileges for wars elsewhere too. In Spain the Christian kingdoms crushed the Almohads in 1212 and over the following decades took Córdoba and Seville; on the Baltic the Teutonic Knights conquered Prussia. The map shows 1279: Granada is the last Muslim state in Iberia, and the Knights have a land of their own.",
+     {
+      "p": [
+       "War in Spain was older than the crusades to the East. In 1031 the caliphate of Córdoba broke up into many small kingdoms, and in 1085 Castile took Toledo. Two dynasties from North Africa, the Almoravids and then the Almohads, crossed the strait and held the Christian kingdoms back. Castile was badly beaten at Alarcos in 1195, and Pope Innocent III later proclaimed a crusade in its support. On 16 July 1212 the kings of Castile, Aragon and Navarre together routed the Almohad army at Las Navas de Tolosa.",
+       "After that the advance was fast. James I of Aragon crossed the sea to take Majorca in 1229 and won Valencia in 1238; Ferdinand III of Castile entered Córdoba in 1236 and took Seville in 1248. The kingdom of Granada paid tribute to Castile and lasted for more than two centuries longer. The conquerors took over populous cities full of trades and crafts. Scholars at Toledo turned Arabic works of science and philosophy into Latin, and some of Aristotle came back to western Europe in this way, while more was translated directly from Greek.",
+       "From 1147 crusaders from Germany, Denmark and elsewhere marched against the pagan peoples of the Baltic coast. Bishop Albert founded Riga in 1201, and the Order of the Sword Brothers followed a year later. Around 1226 the Polish duke of Masovia called in the Teutonic Knights against the Prussians. Building castle after castle along the Vistula, they conquered Prussia in about fifty years, and German settlers came after them. Their Livonian branch was beaten by Alexander Nevsky at Lake Peipus in 1242, a battle whose importance is still debated. There was a crusade in southern France as well, from 1209 to 1229, against the Albigensians, whom the church had condemned as heretics."
+      ],
+      "facts": [
+       [
+        "Las Navas de Tolosa",
+        "16 July 1212"
+       ],
+       [
+        "Seville taken",
+        "1248"
+       ],
+       [
+        "Battle on the Ice",
+        "April 1242"
+       ]
+      ]
+     }
+    ],
+    [
+     "The fall of Acre",
+     "In the thirteenth century crusaders attacked Egypt more than once, and never with success. In 1250 Louis IX of France was captured in the Nile Delta; that same year the Mamluks seized power in Egypt, and ten years later they turned back the Mongols. They then took the crusader castles one by one, and in May 1291 stormed Acre. The crusader states on the mainland were at an end.",
+     {
+      "p": [
+       "The crusaders had come to believe that to hold Jerusalem they must first defeat Egypt. The Fifth Crusade took Damietta at the mouth of the Nile in 1219, but two years later was trapped by floodwater and had to give it back. In 1229 the emperor Frederick II gained Jerusalem from the sultan al-Kamil without a battle, by negotiation, at a time when the pope had excommunicated him. In 1244 Khwarazmian horsemen driven from the East captured the city, and for more than six hundred years it stayed under Muslim rule.",
+       "Louis IX landed at Damietta in 1249. The next year his march on Cairo was cut off, disease broke out, and the king was captured and released only for an enormous ransom. In the middle of this war the commanders of Egypt's slave soldiers, the Mamluks, killed the sultan and took power themselves. The Mongols sacked Baghdad in 1258 and entered Damascus in 1260, but that September the Mamluks beat them at Ain Jalut. Sultan Baybars then turned on the crusaders, taking Antioch in 1268 and Krak des Chevaliers in 1271. Louis IX set out again in 1270 and died of disease outside Tunis.",
+       "Tripoli fell in 1289. In April 1291 Sultan Khalil surrounded Acre with a great army and a mass of siege engines; on 18 May he broke in, and the Templars' fortress held out for ten days more. The other strongholds were soon abandoned, and the survivors went to Cyprus. In 1312, under pressure from Philip IV of France, the pope dissolved the Templars. There was still talk of new crusades, but nobody won back the Holy Land. Two centuries of traffic left other things behind: Venetian and Genoese ships controlled the trade of the eastern Mediterranean, and sugar, cotton cloth and spices had become familiar goods in the West."
+      ],
+      "facts": [
+       [
+        "Louis IX captured",
+        "April 1250"
+       ],
+       [
+        "Battle of Ain Jalut",
+        "3 September 1260"
+       ],
+       [
+        "Fall of Acre",
+        "18 May 1291"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "plague": {
    "title": "The Black Death",
    "lede": "A plague that followed the trade routes across Europe in five years.",
@@ -3119,6 +3435,162 @@
        [
         "Ragusa's isolation rule",
         "1377, 30 days"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "reformation": {
+   "title": "Voyages and Reformation",
+   "lede": "In a hundred years Europe's ships reached the far side of the world, and its church split in two.",
+   "steps": [
+    [
+     "An old city falls, a new book is printed",
+     "On 29 May 1453 the Ottoman sultan Mehmed II stormed Constantinople, and the Byzantine Empire came to an end. Meanwhile Johannes Gutenberg of Mainz was setting the Bible in metal type. A capital of a thousand years changed hands, and a new craft began to change how knowledge travelled. The map shows 1400: Ottoman land already rings Constantinople, which is too small to appear.",
+     {
+      "p": [
+       "By the middle of the fifteenth century Byzantium was little more than its capital and some land in the Peloponnese, and about 50,000 people lived in the city. Mehmed II, aged 21, first built a fortress on the Bosporus to cut off ships from the Black Sea, and had a Hungarian founder named Orban cast enormous guns. The siege began in early April, with some 7,000 defenders, about 2,000 of them foreigners, against 70,000 or 80,000 attackers. A chain closed the mouth of the Golden Horn, so the sultan had dozens of ships hauled overland into it.",
+       "The final assault came before dawn on 29 May. The walls were breached and the last emperor, Constantine XI, died in the fighting. The soldiers were allowed to plunder, and Hagia Sophia became a mosque. The sultan then made the city his capital, moved in settlers from all over his lands and let the Greeks keep a patriarch of their own; within decades it was again one of the largest cities in Europe. Greek scholars had been taking manuscripts to Italy to teach since long before the fall. More went now, and Venice became their chief refuge.",
+       "Gutenberg's Bible was finished around 1455, in some 180 copies. Among the earliest dated pieces of printing from movable type is an indulgence of 1454, sold to raise money against the Turks. Printers soon carried the craft abroad, and Venice had its first press in 1469. By 1500 presses had worked in more than 200 European towns and had turned out millions of books. Prices fell sharply, and people hundreds of miles apart could read the same edition at the same time. Some sixty years later that was how the words of a German friar would spread."
+      ],
+      "facts": [
+       [
+        "Fall of Constantinople",
+        "29 May 1453"
+       ],
+       [
+        "Defenders and attackers",
+        "about 7,000 against 70,000–80,000"
+       ],
+       [
+        "Gutenberg Bible",
+        "around 1455, some 180 copies"
+       ]
+      ]
+     }
+    ],
+    [
+     "Granada and a new world",
+     "Three great events fell in Spain that year. On 2 January Granada surrendered, and the last Muslim state in Iberia was gone. In March the king and queen ordered all Jews who would not convert to leave. On 3 August Columbus sailed west from Palos with three ships, and on 12 October he sighted land. He took it for Asia; it was America.",
+     {
+      "p": [
+       "Isabella of Castile married Ferdinand of Aragon in 1469, and the two kingdoms began to draw together. From 1482 they spent ten years taking the kingdom of Granada piece by piece. The terms of surrender promised Muslims their faith, property and laws, but from 1499 Muslims in Granada were forced into baptism, and in 1502 all those in Castile had to choose between baptism and exile.",
+       "The edict of 31 March 1492 gave the Jews four months. Estimates of those who left run from about 40,000 to well over 100,000. Many went first to Portugal, where they were forced to convert a few years later; others went to North Africa, Italy and the Ottoman Empire. Sultan Bayezid II took them in, and Salonica in time became a city with a Jewish majority. Those who stayed and converted lived under the suspicion of the Inquisition.",
+       "Columbus, a Genoese, believed that Asia could be reached by sailing west. Portugal's experts thought he had made the Earth too small, and they were right. Isabella agreed to back him after Granada had fallen. About 90 men in three ships stopped for supplies in the Canaries, left the islands on 6 September and came ashore in the Bahamas some five weeks later. He crossed the ocean four times and never openly gave up the belief that he had found Asia. Maize and potatoes then came to the Old World, while smallpox and measles went to America. Its peoples had no immunity, and suffered conquest and enslavement as well; in little more than a century their numbers fell by over 80 per cent."
+      ],
+      "facts": [
+       [
+        "Granada surrenders",
+        "2 January 1492"
+       ],
+       [
+        "Edict expelling the Jews",
+        "31 March 1492"
+       ],
+       [
+        "Columbus lands",
+        "12 October 1492"
+       ]
+      ]
+     }
+    ],
+    [
+     "Round Africa",
+     "The Portuguese had explored the African coast for decades, and in 1488 rounded the Cape of Good Hope. In 1497 Vasco da Gama left Lisbon, and the following May he reached India. Spices could now come to western Europe by sea, without passing through Egypt and Venice. In 1494 Spain and Portugal had already drawn a line at Tordesillas and shared out the world beyond Europe.",
+     {
+      "p": [
+       "Early in the fifteenth century Prince Henry began to pay for ships to go south along West Africa. The Portuguese bought gold there, and people: in 1444 more than 200 African captives were landed at Lagos in Portugal and shared out for sale, and in 1482 a fort was built at Elmina in modern Ghana. In 1488 Bartolomeu Dias rounded the south of the continent. The treaty of 1494 put the line 370 leagues west of the Cape Verde Islands, with everything to the east for Portugal. Brazil, which Cabral reached in 1500, turned out to lie on the eastern side.",
+       "Da Gama left Lisbon on 8 July 1497 with four ships and about 170 men, found a pilot in East Africa who knew the monsoon, and on 20 May 1498 anchored near Calicut. His goods did not impress the merchants there, and on the way home scurvy killed so many that only about a third of the crew came back. But the route was open. The Portuguese forced their way with ships' guns, taking Goa in 1510 and Malacca in 1511, and reached the coast of Guangdong in China in 1513. Antwerp became the spice market of northern Europe; Venice's trade was hurt, but did not die.",
+       "In 1519 Ferdinand Magellan, a Portuguese in Spanish service, took five ships west to look for the Spice Islands, passed through the strait that bears his name and crossed the Pacific. He was killed in the Philippines. In September 1522 a single ship, the Victoria, returned to Spain with 18 men, the first to have sailed round the world. The oceans were now Europe's highways, and others paid most of the price: over the next three and a half centuries about 12.5 million Africans were put on ships for America, and about 1.8 million of them died on the way."
+      ],
+      "facts": [
+       [
+        "Cape of Good Hope rounded",
+        "1488, by Dias"
+       ],
+       [
+        "Da Gama reaches India",
+        "20 May 1498"
+       ],
+       [
+        "First voyage round the world",
+        "1519–1522"
+       ]
+      ]
+     }
+    ],
+    [
+     "Luther",
+     "On 31 October 1517 Martin Luther, professor of theology at Wittenberg, put forward his Ninety-five Theses against the sale of indulgences. The printing press carried them across Germany within weeks. In April 1521, before the emperor Charles V at the Diet of Worms, he refused to take back what he had written. The common church of western Europe had begun to break apart.",
+     {
+      "p": [
+       "An indulgence was meant to remit the penalties of sin; by now it was a way to raise money. The sale the pope approved in 1515 was officially for rebuilding St Peter's in Rome, but half of the takings went to pay off the archbishop of Mainz's debt to the Fugger bank. Luther held that people were saved by faith and God's grace alone, and could not buy it. He sent the theses to the archbishop; whether he really nailed them to the church door is disputed. By the end of the year they had been printed in Leipzig, Nuremberg and Basel.",
+       "The quarrel soon grew from indulgences to the authority of the pope. In 1520 Luther brought out one pamphlet after another, calling in German on the nobles to reform the church; in December he publicly burned the pope's bull, and in January he was excommunicated. On 17 and 18 April he appeared at Worms and said that unless he was convinced by Scripture or plain reason he could not go against his conscience. The emperor declared him an outlaw. The elector of Saxony had him seized in a staged kidnapping and hidden in the Wartburg, where in about eleven weeks he translated the New Testament. Published in September 1522, it left a deep mark on written German.",
+       "Reform soon outran any one man. Zwingli in Zurich went his own way. In 1524 and 1525 peasants rose across southern and central Germany, demanding an end to serfdom and the right to choose their pastors; Luther wrote in favour of crushing them, and as many as 100,000 may have died. Many princes and cities took up the new faith, out of belief and also because it let them seize church property and run their own churches. In 1529 several princes and fourteen cities lodged a protest at the imperial diet, which gave Protestants their name. Sweden began to break with Rome in 1527 and Denmark followed in 1536; both became Lutheran."
+      ],
+      "facts": [
+       [
+        "Ninety-five Theses",
+        "31 October 1517"
+       ],
+       [
+        "Hearing at Worms",
+        "17–18 April 1521"
+       ],
+       [
+        "New Testament in German",
+        "September 1522"
+       ]
+      ]
+     }
+    ],
+    [
+     "Emperor and sultan",
+     "Charles V inherited Spain, the Netherlands, Austria and southern Italy, and was elected emperor as well. Nobody since Charlemagne had ruled so much of Europe. But he had to face France, the Protestant princes and the Ottomans all at once. In 1526 Suleiman I destroyed the Hungarian army at Mohács, and in 1529 he stood before Vienna. Charles never had his hands free, and Protestantism took firm root in Germany.",
+     {
+      "p": [
+       "In 1519 the 19-year-old Charles won the imperial election with huge loans from the Fuggers, beating Francis I of France. The two fought over Italy for the rest of their lives. In February 1525 Francis was captured at Pavia and taken to Madrid, where he signed away land, only to go back on it as soon as he was free. On 6 May 1527 Charles' unpaid troops mutinied and stormed Rome, killing, burning and looting, while Pope Clement VII shut himself up in the Castel Sant'Angelo. Many see that day as the end of Renaissance Rome.",
+       "Suleiman came to the throne in 1520 and took Belgrade the next year. On 29 August 1526 the Hungarian army was routed at Mohács in less than two hours, and its king, Louis II, aged 20, drowned as he fled. Charles' brother Ferdinand claimed the crowns of Bohemia and Hungary and fought John Zápolya, whom Suleiman backed, for the second; Hungary later broke into three. In May 1529 Suleiman set out from Constantinople. It rained almost without stopping, the heavy guns had to be left behind, and he reached Vienna only at the end of September. Some 20,000 defenders held off several assaults, and in mid-October the Ottomans withdrew.",
+       "In February 1530 Charles was crowned at Bologna, the last emperor to be crowned by a pope. In June he came to Augsburg to preside over the diet and tried to heal the religious split. The Lutherans presented the Augsburg Confession, but no agreement was reached, and the next year the Protestant princes formed the Schmalkaldic League. Needing their money and men against the Turks, the emperor had to promise in 1532 to leave them in peace for the time being. Catholic France, for its part, allied itself with the sultan, and in the winter of 1543 an Ottoman fleet lay at Toulon."
+      ],
+      "facts": [
+       [
+        "Battle of Mohács",
+        "29 August 1526"
+       ],
+       [
+        "Sack of Rome",
+        "6 May 1527"
+       ],
+       [
+        "Siege of Vienna",
+        "September to October 1529"
+       ]
+      ]
+     }
+    ],
+    [
+     "The split becomes permanent",
+     "In 1534 Henry VIII made himself head of the Church of England. From 1545 the Catholic church met at Trent to restate its doctrine and reform itself. In 1555 the Peace of Augsburg let each German prince choose between Catholicism and Lutheranism, and his subjects had to follow or move away. Charles V, worn out, gave up his crowns and retired beside a Spanish monastery.",
+     {
+      "p": [
+       "Henry VIII had no legitimate son and wanted to end his marriage to Catherine of Aragon. She was Charles V's aunt, and the pope dared not agree. The Act of Supremacy of 1534 cut the tie with Rome, and over the next few years some 800 religious houses were dissolved, most of their land passing to nobles and gentry. In Geneva a Frenchman, John Calvin, built a church of strict discipline, and from 1555 pastors trained there slipped back into France to preach. Protestants in France, the Netherlands and Scotland mostly took Calvin's road.",
+       "The Catholic church was changing too. The Council of Trent, which met on and off from 1545 to 1563, rejected Luther's main teachings, but also told bishops to live in their dioceses and set up seminaries to train priests. The Jesuits, approved in 1540, ran schools and sent out missionaries. One of the founders, Francis Xavier, sailed from Lisbon in 1541, worked in India and Malacca, reached Japan in 1549, and died in 1552 on Shangchuan, an island off Guangdong, without entering mainland China. Thirty years later Matteo Ricci landed at Macau and finished the journey.",
+       "In 1547 Charles beat the Protestant league at Mühlberg and seemed to have won. Five years later his ally Maurice of Saxony changed sides, and Charles escaped capture only by fleeing over the mountains at night. The peace of 25 September 1555 was made by Ferdinand, and left the Calvinists out. A month later in Brussels Charles handed the Netherlands to his son Philip, and the following year Spain as well. He sailed in September 1556, settled beside the monastery of Yuste and died in 1558. The empire went to Ferdinand, and the Habsburgs divided into two branches. The peace held for more than sixty years, until war returned in 1618; see The Thirty Years' War."
+      ],
+      "facts": [
+       [
+        "Act of Supremacy",
+        "November 1534"
+       ],
+       [
+        "Council of Trent",
+        "1545–1563"
+       ],
+       [
+        "Peace of Augsburg",
+        "25 September 1555"
        ]
       ]
      }
@@ -3593,6 +4065,212 @@
     ]
    ]
   },
+  "ww2": {
+   "title": "The Second World War",
+   "lede": "Six years of war killed some forty million Europeans, and Europe was no longer the centre of the world.",
+   "steps": [
+    [
+     "Munich",
+     "After taking power in 1933 Hitler tore up the Treaty of Versailles and rebuilt the army. In March 1938 he annexed Austria, and in September he pressed Britain and France into letting him have the Sudetenland, part of Czechoslovakia. The British prime minister, Neville Chamberlain, thought he had bought peace; less than six months later German troops were in Prague. The map shows the borders at the end of 1938, with Austria and the Sudetenland already in Germany.",
+     {
+      "p": [
+       "The Depression put about six million Germans out of work, and in 1932 the Nazis became the largest party in parliament. Hitler was made chancellor on 30 January 1933 and within months had used the burning of the Reichstag to ban his opponents and gain dictatorial powers. He blamed Germany's misery on the Jews and on Versailles. In 1935 he brought back conscription and stripped Jews of citizenship, and in 1936 he sent troops into the demilitarised Rhineland. Britain and France merely protested. In the Spanish Civil War Germany and Italy sent forces to help Franco.",
+       "On 12 March 1938 German troops marched into Austria. Great crowds cheered them, and arrests and the public humiliation of Jews began at once. The next target was the Sudetenland, home to about three million Germans and to Czechoslovakia's main fortifications. On 29 September Hitler, Mussolini, Chamberlain and Daladier met in Munich, and they signed in the small hours of the next day, while the Czechoslovak envoys were kept at their hotel, waiting to be told. Back in London Chamberlain spoke of 'peace for our time'.",
+       "On the night of 9 November Nazis burned synagogues and smashed shops all over Germany, and about 30,000 Jewish men were sent to concentration camps: this was Kristallnacht. On 15 March 1939 German troops occupied Prague, and Slovakia became a German client state. This time the land taken was not German, and there was no longer any defending appeasement. On 31 March Britain guaranteed Poland's independence, and France stood with it."
+      ],
+      "facts": [
+       [
+        "Hitler becomes chancellor",
+        "30 January 1933"
+       ],
+       [
+        "Munich Agreement",
+        "signed early on 30 September 1938"
+       ],
+       [
+        "Prague occupied",
+        "15 March 1939"
+       ]
+      ]
+     }
+    ],
+    [
+     "Poland divided",
+     "On 23 August 1939 Germany and the Soviet Union signed a pact with a secret protocol that shared out eastern Europe. On 1 September Germany attacked Poland, and two days later Britain and France declared war. On 17 September the Red Army marched in from the east. Within weeks Poland was divided, but its government went into exile and never surrendered. From here to 1944 the map keeps the borders of late 1938.",
+     {
+      "p": [
+       "Hitler demanded Danzig and a route across to East Prussia, and Poland refused. Britain and France had also been talking to Moscow about an alliance, but slowly. Stalin suspected the West of wanting to turn the war eastwards, and closed a deal with Hitler instead. The secret protocol gave the Soviet Union eastern Poland, Finland, Estonia, Latvia and Bessarabia, and soon Lithuania as well. Moscow admitted that it existed only in 1989.",
+       "At dawn on 1 September about 1.5 million German troops attacked from three sides. Tanks and aircraft broke through together, and bombers did not spare columns of refugees. Poland counted on its agreement with France and on an attack in the west, but the French advanced a little way over the border and stopped. Warsaw, besieged for nearly three weeks, surrendered on 28 September, and the last organised force fought on into October. Tens of thousands of Polish soldiers made their way out to go on fighting in the west. Polish mathematicians had long since broken Germany's Enigma machine, and had handed their results to Britain and France weeks before the war.",
+       "The occupation was a reign of terror from the start. The Germans shot teachers, priests and officials and drove Jews into ghettos. The Soviets deported hundreds of thousands of people to Siberia and Central Asia, and in the spring of 1940 secretly shot about 22,000 Polish officers and professional men at Katyn and other places. On 30 November 1939 the Soviet Union attacked Finland and, after heavy losses, forced it to give up land three and a half months later; in the summer of 1940 it annexed the three Baltic states. Between 5.5 and 6 million Polish citizens died in the war, around half of them Jews."
+      ],
+      "facts": [
+       [
+        "German-Soviet pact",
+        "23 August 1939"
+       ],
+       [
+        "Britain and France declare war",
+        "3 September 1939"
+       ],
+       [
+        "Killed at Katyn and elsewhere",
+        "about 22,000"
+       ]
+      ]
+     }
+    ],
+    [
+     "The fall of France",
+     "In April 1940 Germany invaded Denmark and Norway, and on 10 May it attacked in the west. Armoured divisions came through the Ardennes to the English Channel, cutting off the main Allied armies; 338,000 men were brought to England from Dunkirk. France signed an armistice on 22 June, and Britain, with its empire and Commonwealth, fought on. The Royal Air Force held the sky, and Germany shelved its plan to invade.",
+     {
+      "p": [
+       "For eight months almost nothing had happened in the west. France put its trust in the Maginot Line and sent its best forces towards Belgium. The Germans did attack the Netherlands and Belgium, but their main blow fell in between, through the Ardennes, wooded hills which French commanders thought unfit for masses of tanks. On 13 May they forced the Meuse at Sedan, and on the 20th they reached the sea. Winston Churchill had become prime minister on 10 May; within days the French premier told him that the battle was lost.",
+       "From 26 May to 4 June warships and hundreds of civilian boats, under bombing, carried 338,000 men from Dunkirk to England, about a third of them French and other allies. Nearly all the heavy equipment was left behind. On 14 June the Germans entered Paris. On 22 June France signed the armistice at Compiègne, in the very railway carriage where Germany had signed in 1918, as Hitler had insisted. German troops held the north and the Atlantic coast, while Marshal Pétain's government at Vichy worked with them. From London Charles de Gaulle broadcast a call to fight on; few heard it at the time.",
+       "Churchill refused to make peace. From July the Luftwaffe fought for control of the air over the Channel. With radar and a single system of command, Britain met it with some 3,000 aircrew, among them many Poles, Czechs and men from the Commonwealth. On 7 September the Germans turned to bombing London and other cities, and by the following May they had killed more than 40,000 civilians. In mid-September Hitler put off the invasion indefinitely. The United States was not yet at war, but in March 1941 it passed the Lend-Lease Act and began to supply arms."
+      ],
+      "facts": [
+       [
+        "Germany attacks in the west",
+        "10 May 1940"
+       ],
+       [
+        "Evacuated from Dunkirk",
+        "338,000"
+       ],
+       [
+        "French armistice",
+        "22 June 1940"
+       ]
+      ]
+     }
+    ],
+    [
+     "The invasion of the Soviet Union",
+     "On 22 June 1941 more than three million German soldiers, with several hundred thousand from allied states, crossed the long Soviet frontier and drove towards Leningrad, Moscow and Kyiv. The Red Army lost millions of men but did not collapse, and on 5 December it struck back outside Moscow. Two days later Japan attacked Pearl Harbor, and the wars in Europe and Asia became one.",
+     {
+      "p": [
+       "Hitler wanted 'living space'. Under the plans Soviet grain would feed Germany, and tens of millions of Slavs were to be starved, driven out or enslaved; the army was ordered to shoot political commissars on the spot. In April the Germans had first overrun Yugoslavia and Greece. Stalin had been warned many times but took the warnings for a British trick, and the front was unprepared. On the first day the Soviet Union lost more than a thousand aircraft, most of them on the ground.",
+       "Within three weeks the Germans had advanced hundreds of kilometres. In September between 450,000 and 650,000 Soviet soldiers were surrounded around Kyiv, in one of the largest encirclements in history. On 8 September Leningrad was cut off by land; the siege lasted 872 days, and up to a million of its people died, most of them of hunger. Soviet prisoners fared as badly: of about 5.7 million taken during the war some 3.3 million died in German hands, many of them from cold and hunger in the first winter.",
+       "In October the Germans closed in on Moscow, but autumn rain and mud, then bitter cold, held them up, and supplies could not keep pace. The Soviet Union had moved more than a thousand factories to the east, and brought up troops from Siberia. The counter-attack that began on 5 December threw the Germans back by 100 km and more, the German army's first defeat in a major campaign. On 11 December Germany declared war on the United States. By then the war in Asia was more than four years old: China had been fighting Japan in full-scale war since July 1937. At the start of 1942 twenty-six countries, among them the United States, Britain, the Soviet Union and China, signed the Declaration by United Nations and became allies."
+      ],
+      "facts": [
+       [
+        "Invasion begins",
+        "22 June 1941"
+       ],
+       [
+        "Siege of Leningrad",
+        "872 days"
+       ],
+       [
+        "Counter-attack at Moscow",
+        "5 December 1941"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Holocaust",
+     "During the war Nazi Germany and its helpers systematically murdered about six million Jews, two-thirds of those in Europe. The killing began with mass shootings in the east; from late 1941 poison gas was used too. In January 1942 the Wannsee Conference coordinated the work of the ministries. Trains brought people from all over Europe to killing centres in occupied Poland, the largest of them Auschwitz. Arrows mark some of the deportations.",
+     {
+      "p": [
+       "Persecution grew step by step. The Nuremberg Laws of 1935 took away Jews' citizenship. In occupied Poland Jews were shut into ghettos; in Warsaw more than 400,000 people were crammed into about 3.4 square kilometres, and many died of hunger and typhus. After the invasion of the Soviet Union, SS squads called Einsatzgruppen followed the army and shot the Jews of whole villages and towns, often with local help. By the Germans' own count, 33,771 Jews were shot on 29 and 30 September 1941 at Babyn Yar, on the edge of Kyiv.",
+       "On 20 January 1942 fifteen senior officials met in the Berlin suburb of Wannsee to discuss how to deal with what they reckoned were eleven million European Jews. Gas vans were already in use at Chełmno. Bełżec, Sobibór and Treblinka were built only for killing: about 1.5 million people were murdered there, and about 1.7 million in the whole of what was called Operation Reinhard. Auschwitz had both a labour camp and gas chambers; about 1.1 million people died there, around a million of them Jews. In less than two months between May and July 1944 some 440,000 Jews were deported from Hungary, most of them to Auschwitz.",
+       "The victims also included hundreds of thousands of Roma, about 250,000 disabled people, and Poles, Soviet prisoners of war and others. There was resistance against all odds: the Warsaw ghetto rose in April 1943 and held out for nearly a month. Some people helped: that October Danes took about 7,200 Jews to Sweden in small boats. On 27 January 1945 Soviet troops liberated Auschwitz, where only about 7,000 prisoners remained; the date is now International Holocaust Remembrance Day. After the war the Nuremberg trials for the first time convicted the leaders of a state of crimes against humanity."
+      ],
+      "facts": [
+       [
+        "Jews murdered",
+        "about six million"
+       ],
+       [
+        "Wannsee Conference",
+        "20 January 1942"
+       ],
+       [
+        "Auschwitz liberated",
+        "27 January 1945"
+       ]
+      ]
+     }
+    ],
+    [
+     "The turn of the tide",
+     "Between the autumn of 1942 and the summer of 1943 the war turned. In November British forces won at El Alamein in Egypt; in February 1943 the German army trapped at Stalingrad surrendered; and in July Germany's last great offensive in the east failed at Kursk, the Allies landed in Sicily and Mussolini fell. From then on Germany was on the defensive everywhere.",
+     {
+      "p": [
+       "In the summer of 1942 the Germans drove south for the oil of the Caucasus and at the same time towards Stalingrad on the Volga. From mid-September the two sides fought for more than two months over streets and single houses. On 19 November the Red Army broke through the weaker Romanian forces on both flanks, and four days later it had surrounded about 300,000 Axis troops. Hitler forbade them to break out, and supply by air fell far short. The last Germans surrendered on 2 February 1943. About 91,000 were taken prisoner, of whom only some 6,000 ever came home.",
+       "The struggle in North Africa was for the Suez Canal and the oil of the Middle East. On 23 October 1942 Montgomery attacked at El Alamein, and twelve days later Rommel was in retreat. On 8 November American and British troops landed in Morocco and Algeria. Caught between the two, more than 200,000 Axis soldiers surrendered in Tunisia in May 1943. The same month convoys, long-range aircraft and broken codes forced Germany's U-boats out of the North Atlantic, and American men and supplies could pour into Britain.",
+       "On 5 July 1943 the Germans attacked from north and south at Kursk, and the two sides threw in thousands of tanks. The Red Army was ready behind line upon line of defences. It stopped them, went over to the attack, and retook Kyiv in November. On 10 July the Allies landed in Sicily, and on the 25th the king dismissed Mussolini. Italy announced an armistice on 8 September. The Germans at once occupied the north and centre of the country, and the Allies fought their way up through the mountains, entering Rome only on 4 June 1944."
+      ],
+      "facts": [
+       [
+        "Battle of El Alamein",
+        "23 October to 4 November 1942"
+       ],
+       [
+        "Surrender at Stalingrad",
+        "2 February 1943"
+       ],
+       [
+        "Italian armistice",
+        "8 September 1943"
+       ]
+      ]
+     }
+    ],
+    [
+     "Between two fronts",
+     "On 6 June 1944 about 156,000 Allied troops landed in Normandy and opened the front in the west. Just over two weeks later the Red Army launched an even larger offensive in Belarus and all but destroyed Germany's Army Group Centre. In August Paris was freed and the Soviets came up to Warsaw, where the people rose against the Germans and were defeated after 63 days.",
+     {
+      "p": [
+       "The landing had been prepared for more than a year. Dummy camps and false intelligence led the Germans to expect the main attack near Calais. In the early hours of 6 June airborne troops dropped first; then nearly 7,000 vessels brought American, British, Canadian and other forces to five beaches, with the heaviest losses at Omaha. It took almost two months of hard fighting among the hedgerows to break out. On 15 August American and French troops landed in Provence as well, and on 25 August the Germans in Paris surrendered.",
+       "The fighting in the east was on a larger scale. Operation Bagration, launched in late June, advanced hundreds of kilometres in five weeks and cost Germany about 400,000 men, a worse defeat than Stalingrad. The Red Army retook Minsk and entered Poland. In late August Romania changed sides, followed by Bulgaria, and Germany lost its main source of natural oil. As it freed these countries the Soviet Union also brought in its own power, and the dividing line of the post-war years began to take shape.",
+       "On 1 August the Polish Home Army rose in Warsaw, hoping to free the capital before the Soviets arrived. The Red Army halted east of the Vistula, and Stalin at first would not let Allied supply planes land on Soviet airfields. The insurgents surrendered on 2 October; 150,000 to 200,000 civilians had died, and the Germans then blew up the city district by district. In the west, on 16 December, Hitler threw his last reserves into the Ardennes. They drove in about 80 km and were beaten back in January. By now British and American bombers, attacking by night and day, had reduced many German cities to ruins."
+      ],
+      "facts": [
+       [
+        "Normandy landings",
+        "6 June 1944"
+       ],
+       [
+        "Paris liberated",
+        "25 August 1944"
+       ],
+       [
+        "Warsaw Rising",
+        "1 August to 2 October"
+       ]
+      ]
+     }
+    ],
+    [
+     "Berlin",
+     "In January 1945 the Red Army drove from the Vistula to the Oder in one bound and stood 60 or 70 km from Berlin. In March the western Allies crossed the Rhine. On 25 April American and Soviet soldiers met at Torgau on the Elbe. Hitler killed himself on the 30th, and on 8 May Germany surrendered unconditionally. On the map Germany is already divided into four occupation zones.",
+     {
+      "p": [
+       "In February Roosevelt, Churchill and Stalin agreed at Yalta to divide Germany into zones, and Stalin promised to enter the war against Japan two or three months after it ended in Europe. From 13 to 15 February British and American aircraft bombed Dresden, crowded with refugees, and about 25,000 people died. On 7 March American troops seized a railway bridge over the Rhine at Remagen that had not been blown up. As they advanced the Allies opened Buchenwald, Bergen-Belsen and other camps, and photographs and film showed the world what was there.",
+       "On 16 April the armies of Zhukov and Konev attacked Berlin; with their flanks they numbered about 2.5 million. The city was defended by the remains of regular units and by a militia of old men and boys. Hitler killed himself in his bunker on 30 April, and the garrison surrendered on 2 May. German envoys signed the surrender at Reims on 7 May and again in Berlin late on the 8th. In Moscow it was already the 9th, which is why Russia marks victory on 9 May.",
+       "About forty million people died in Europe in this war. Some 27 million of them were Soviet citizens, and more were civilians than soldiers. Cities lay in rubble, and more than ten million Germans fled or were driven out of eastern Europe. In August the United States dropped atomic bombs on Hiroshima and Nagasaki, the Soviet Union invaded Manchuria, and on 2 September Japan signed its surrender. Britain and France were among the victors but no longer had the strength to dominate the world. American and Soviet armies had met in the middle of Germany, and a new dividing line began there; see The Iron Curtain."
+      ],
+      "facts": [
+       [
+        "Meeting on the Elbe",
+        "25 April 1945"
+       ],
+       [
+        "Germany surrenders",
+        "8 May 1945"
+       ],
+       [
+        "Deaths in Europe",
+        "about 40 million"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "iron-curtain": {
    "title": "The Iron Curtain",
    "lede": "Four decades of division, then half a continent redrawn in a few years.",
@@ -3854,24 +4532,17 @@
     "Outbreak of WWI"
    ],
    "invasion-of-poland": [
-    "WWII",
-    "WW2",
-    "World War II",
-    "Second World War"
+    "Outbreak of WWII",
+    "Outbreak of World War II"
    ],
    "bastille": [
     "French Revolution"
    ],
    "ninety-five-theses": [
-    "Reformation",
     "Martin Luther"
    ],
    "sistine": [
     "Renaissance"
-   ],
-   "clermont": [
-    "Crusades",
-    "First Crusade"
    ],
    "jerusalem-1099": [
     "First Crusade"
@@ -3883,7 +4554,6 @@
     "Norman Conquest"
    ],
    "columbus": [
-    "Age of Discovery",
     "Discovery of America"
    ],
    "watt": [
@@ -3921,6 +4591,25 @@
    ],
    "plague": [
     "Bubonic plague"
+   ],
+   "pax-romana": [
+    "Pax Romana",
+    "Roman Empire"
+   ],
+   "crusades": [
+    "Crusade",
+    "Reconquista"
+   ],
+   "reformation": [
+    "Reformation",
+    "Age of Discovery",
+    "Age of Exploration"
+   ],
+   "ww2": [
+    "WWII",
+    "WW2",
+    "World War II",
+    "Holocaust"
    ]
   }
  },
@@ -4028,6 +4717,20 @@
   "octavian-to-actium": "Octavian crosses, 31 BC",
   "cleopatra-flees": "Cleopatra's flight",
   "octavian-to-egypt": "Octavian enters Egypt",
+  "varus-to-weser": "Varus marches to the Weser",
+  "varus-ambushed": "Ambushed on the way back",
+  "germanicus-across-rhine": "Germanicus strikes back",
+  "titus-to-jerusalem": "Titus marches on Jerusalem",
+  "paul-to-rome": "Paul is shipped to Rome",
+  "trajan-into-dacia": "Trajan invades Dacia",
+  "trajan-to-the-gulf": "Trajan reaches the Gulf",
+  "amber-road": "The Amber Road",
+  "plague-with-the-army": "Plague comes home with the army",
+  "plague-to-the-danube": "On to the Danube front",
+  "shapur-into-syria": "Shapur I invades",
+  "goths-by-sea": "Goths raid by sea",
+  "constantine-to-rome": "Constantine takes Rome, 312",
+  "constantine-to-byzantium": "East against Licinius, 324",
   "huns-drive-west": "The Huns push west",
   "goths-cross-danube": "Goths cross the Danube",
   "valens-returns": "Valens returns",
@@ -4049,6 +4752,24 @@
   "charlemagne-to-pavia": "Lombard kingdom conquered, 774",
   "charlemagne-west-column": "Western column, 778",
   "charlemagne-east-column": "Eastern column, 778",
+  "peters-crusade": "Peter the Hermit's following",
+  "raymond-from-toulouse": "Raymond of Toulouse",
+  "bohemond-from-apulia": "Bohemond's Normans",
+  "first-crusade": "Across Anatolia to Antioch",
+  "crusaders-to-jerusalem": "South to Jerusalem, 1099",
+  "baldwin-to-edessa": "Baldwin takes Edessa",
+  "saladin-to-jerusalem": "Saladin retakes Jerusalem",
+  "barbarossa-overland": "Barbarossa goes by land",
+  "richard-by-sea": "Richard goes by sea",
+  "fleet-to-constantinople": "The Venetian fleet heads east",
+  "march-to-las-navas": "To Las Navas, 1212",
+  "ferdinand-to-seville": "Ferdinand III drives south",
+  "aragon-to-majorca": "Aragon takes Majorca",
+  "teutonic-knights-to-prussia": "Teutonic Knights in Prussia",
+  "teutonic-knights-to-peipus": "East to Lake Peipus",
+  "louis-to-egypt": "Louis IX to Egypt, 1248–1249",
+  "louis-to-tunis": "Louis IX to Tunis, 1270",
+  "mamluks-to-acre": "The Mamluks march on Acre",
   "plague-steppe-to-caffa": "Along the steppe road",
   "plague-caffa-to-messina": "Genoese ships sail home",
   "plague-to-marseille": "By sea to Marseille",
@@ -4061,6 +4782,23 @@
   "plague-to-bergen": "English ship reaches Bergen",
   "plague-to-trondheim": "Up the Norwegian coast",
   "plague-to-novgorod": "Through the Baltic to Rus",
+  "mehmed-to-constantinople": "Mehmed II's march",
+  "greeks-to-venice": "Greek scholars go west",
+  "printers-to-venice": "Printers go south",
+  "columbus-west": "Columbus sails west",
+  "sephardim-to-ottomans": "Expelled Jews go east",
+  "da-gama-south": "Da Gama, for the Cape and India",
+  "magellan-south": "Magellan sets out, 1519",
+  "spices-to-venice": "The old spice route, by Egypt to Venice",
+  "spices-to-antwerp": "The new one, Lisbon to Antwerp",
+  "luther-to-worms": "Luther goes to Worms",
+  "reform-to-the-north": "Reform spreads north",
+  "suleiman-to-vienna": "Suleiman marches on Vienna",
+  "landsknechts-to-rome": "Mutinous troops head for Rome",
+  "charles-to-augsburg": "Charles to his coronation and the Diet",
+  "geneva-pastors": "Pastors from Geneva",
+  "xavier-to-lisbon": "Xavier leaves for Asia",
+  "charles-to-yuste": "Charles V retires",
   "league-into-bohemia": "Catholic League, 1620",
   "danes-south": "Danes march south, 1626",
   "wallenstein-north": "Wallenstein drives north",
@@ -4083,7 +4821,6 @@
   "napoleon-to-tilsit": "On to Tilsit, 1807",
   "grande-armee-to-moscow": "The advance on Moscow",
   "retreat-from-moscow": "The retreat",
-  "allies-to-paris": "Allies take Paris, 1814",
   "hundred-days": "The Hundred Days",
   "german-right-wing": "The German right wing",
   "bef-to-mons": "The BEF to Mons",
@@ -4092,6 +4829,39 @@
   "germans-to-minsk": "Germans take Minsk",
   "germans-to-pskov": "Germans to Pskov, 1918",
   "germans-to-kyiv": "Germans take Kyiv",
+  "into-austria": "Into Austria, March 1938",
+  "into-prague": "Into Prague, March 1939",
+  "germans-from-pomerania": "German north wing",
+  "germans-from-silesia": "Drive on Warsaw",
+  "germans-to-lwow": "German south wing",
+  "soviets-into-poland": "Soviet advance",
+  "soviets-to-lwow": "Soviets to Lwów",
+  "germans-to-norway": "By sea to Norway",
+  "ardennes-to-channel": "Ardennes to the sea",
+  "germans-to-paris": "South to Paris",
+  "dunkirk-boats": "Dunkirk evacuation",
+  "army-group-north": "Army Group North",
+  "army-group-centre": "Army Group Centre",
+  "army-group-south": "Army Group South",
+  "deported-from-westerbork": "From the Netherlands",
+  "deported-from-paris": "From Paris",
+  "deported-from-salonika": "From Salonica",
+  "deported-from-hungary": "From Hungary",
+  "warsaw-to-treblinka": "Warsaw to Treblinka",
+  "germans-to-stalingrad": "Germans drive on Stalingrad",
+  "germans-to-caucasus": "Into the Caucasus",
+  "eighth-army": "The Eighth Army goes west",
+  "allies-to-sicily": "Allies land in Sicily",
+  "soviets-west-1943": "Soviets push back to Kyiv",
+  "landing-in-normandy": "The Normandy landings",
+  "allies-to-paris": "Through Paris to the German border",
+  "landing-in-provence": "The landing in Provence",
+  "bagration": "Operation Bagration",
+  "soviets-to-bucharest": "Into Romania",
+  "zhukov-to-berlin": "Zhukov drives on Berlin",
+  "konev-to-berlin": "Konev drives on Berlin",
+  "over-the-rhine-at-remagen": "Americans over the Rhine to the Elbe",
+  "over-the-rhine-at-wesel": "Over the Rhine in the north",
   "airlift-north": "Northern corridor, from Hamburg",
   "airlift-south": "Southern corridor, from Frankfurt",
   "airlift-centre": "Central corridor, flying back",
@@ -6052,6 +6822,10 @@
    "Snow Storm: Hannibal and his Army Crossing the Alps",
    "J. M. W. Turner · 1812 · Tate, London"
   ],
+  "pax-romana": [
+   "The Pont du Gard (detail)",
+   "Hubert Robert · 1786 · Louvre, Paris"
+  ],
   "fall-of-rome": [
    "The Favourites of the Emperor Honorius",
    "John William Waterhouse · 1883 · Art Gallery of South Australia"
@@ -6060,9 +6834,17 @@
    "The Imperial Coronation of Charlemagne",
    "Friedrich Kaulbach · 1861 · Maximilianeum, Munich"
   ],
+  "crusades": [
+   "Entry of the Crusaders into Constantinople",
+   "Eugène Delacroix · 1840 · Louvre, Paris"
+  ],
   "plague": [
    "The Triumph of Death",
    "Pieter Bruegel the Elder · c. 1562 · Museo del Prado, Madrid"
+  ],
+  "reformation": [
+   "Portuguese Carracks off a Rocky Coast",
+   "Unknown artist · c. 1540 · National Maritime Museum, Greenwich"
   ],
   "thirty-years": [
    "The Death of Gustavus Adolphus at Lützen",
@@ -6075,6 +6857,10 @@
   "ww1": [
    "Gassed (detail)",
    "John Singer Sargent · 1919 · Imperial War Museum, London"
+  ],
+  "ww2": [
+   "US troops landing on Omaha Beach, Normandy, 6 June 1944",
+   "Robert F. Sargent / US Coast Guard"
   ],
   "iron-curtain": [
    "Berlin children watch an airlift plane land at Tempelhof, 1948",

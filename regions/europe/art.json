@@ -2,11 +2,15 @@
  "athens": {"file": "athens.webp", "w": 1280, "h": 723, "source": "https://commons.wikimedia.org/wiki/File:Kaulbach,_Wilhelm_von_-_Die_Seeschlacht_bei_Salamis_-_1868.JPG"},
  "alexander": {"file": "alexander.webp", "w": 1160, "h": 630, "source": "https://commons.wikimedia.org/wiki/File:Battle_of_Issus.jpg"},
  "rise-of-rome": {"file": "rise-of-rome.webp", "w": 1280, "h": 785, "source": "https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_081.jpg"},
+ "pax-romana": {"file": "pax-romana.webp", "w": 1280, "h": 819, "pos": "50% 38%", "source": "https://commons.wikimedia.org/wiki/File:Le_pont_du_Gard_-_Hubert_Robert_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7650.jpg"},
  "fall-of-rome": {"file": "fall-of-rome.webp", "w": 1280, "h": 738, "source": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Favorites_of_the_Emperor_Honorius_-_1883.jpg"},
  "charlemagne": {"file": "charlemagne.webp", "w": 1280, "h": 854, "pos": "50% 38%", "source": "https://commons.wikimedia.org/wiki/File:Friedrich_Kaulbach_-_Kr%C3%B6nung_Karls_des_Gro%C3%9Fen.jpg"},
+ "crusades": {"file": "crusades.webp", "w": 1280, "h": 1048, "pos": "50% 40%", "source": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Prise_de_Constantinople_par_les_crois%C3%A9s_(12_avril_1204).jpg"},
  "plague": {"file": "plague.webp", "w": 1280, "h": 913, "pos": "50% 62%", "source": "https://commons.wikimedia.org/wiki/File:The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg"},
+ "reformation": {"file": "reformation.webp", "w": 1280, "h": 664, "pos": "50% 60%", "source": "https://commons.wikimedia.org/wiki/File:Portuguese_Carracks_off_a_Rocky_Coast.jpg"},
  "thirty-years": {"file": "thirty-years.webp", "w": 1280, "h": 849, "pos": "50% 70%", "source": "https://commons.wikimedia.org/wiki/File:Battle_of_Lutzen.jpg"},
  "napoleon": {"file": "napoleon.webp", "w": 1000, "h": 762, "pos": "50% 60%", "source": "https://commons.wikimedia.org/wiki/File:Napoleons_retreat_from_Moscow_by_Adolph_Northen.jpg"},
  "ww1": {"file": "ww1.webp", "w": 1280, "h": 666, "source": "https://commons.wikimedia.org/wiki/File:Sargent,_John_Singer_(RA)_-_Gassed_-_Google_Art_Project.jpg"},
+ "ww2": {"file": "ww2.webp", "w": 1280, "h": 1030, "pos": "50% 53%", "source": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg"},
  "iron-curtain": {"file": "iron-curtain.webp", "w": 766, "h": 438, "source": "https://commons.wikimedia.org/wiki/File:C-54_landing_at_Tempelhof.jpg"}
 }

@@ -2438,7 +2438,7 @@
       }
     }
     for (const e of EVENTS) out.push({ kind: "event", e, name: e.title, alt: alts(e.title, ALT && (ALT.events[e.key] || [])[0], ...aliasesOf("events", e.key)), sub: `${fy(e.year)} · ${typeName(e.type)}` });
-    STORIES.forEach((c, i) => out.push({ kind: "story", i, name: c.title, alt: alts(c.title, ALT && (ALT.stories[c.id] || {}).title, c.id, ...aliasesOf("stories", c.id)), sub: fyr(...c.span) }));
+    STORIES.forEach((c, i) => out.push({ kind: "story", i, sid: c.id, name: c.title, alt: alts(c.title, ALT && (ALT.stories[c.id] || {}).title, c.id, ...aliasesOf("stories", c.id)), sub: fyr(...c.span) }));
     return out;
   }
   SEARCH = buildSearch();
@@ -2458,8 +2458,9 @@
     }
     // among equals, a match on the name itself goes before one on another name (a city's later name, an alias)
     res.sort((a, b) => b.sc - a.sc || KIND_ORDER[a.r.kind] - KIND_ORDER[b.r.kind] || !!a.via - !!b.via || a.r.name.length - b.r.name.length);
-    // a result found under another name (an alias, the English name) says which, unless its subtitle already does
-    return res.slice(0, 8).map(x => x.via && !x.r.sub.includes(x.via) ? { ...x.r, via: x.via } : x.r);
+    // a result found under another name (an alias, the English name) says which, unless its subtitle already does,
+    // or its name says as much (a story's id, an alias that is part of the title)
+    return res.slice(0, 8).map(x => x.via && x.via !== x.r.sid && !x.r.sub.includes(x.via) && !norm(x.r.name).includes(norm(x.via)) ? { ...x.r, via: x.via } : x.r);
   }
 
   const qIn = $("#q"), qList = $("#qlist");
