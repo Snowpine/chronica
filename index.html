@@ -80,12 +80,14 @@
     <div class="clock">
       <div class="yearbox"><div class="year" id="yearline"><span id="year">&nbsp;</span><small data-i18n="yearUnit">年</small></div><div class="era" id="era">&nbsp;</div></div>
       <div class="transport">
-        <button class="btn" id="prev" aria-label="上一次边界更新" title="上一次边界更新（←）" data-i18n-attr="aria-label:prev,title:prevHint"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="btn" id="prev" aria-label="上一次边界更新" title="上一次边界更新（←）"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="btn play" id="play" aria-label="播放" title="播放（空格）" data-i18n-attr="title:playHint"><svg viewBox="0 0 24 24" id="playicon"><path d="M7 4.5v15l12-7.5z"/></svg></button>
-        <button class="btn" id="next" aria-label="下一次边界更新" title="下一次边界更新（→）" data-i18n-attr="aria-label:next,title:nextHint"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="btn" id="next" aria-label="下一次边界更新" title="下一次边界更新（→）"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="btn" id="tl-tog" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17h19M5 17v-4M9.7 17v-8M14.3 17v-4M19 17v-8"/></svg></button>
       </div>
     </div>
     <div class="timewrap" id="timewrap">
+      <div class="picker" id="picker" hidden><div class="pk-top" id="pk-top" role="group"></div><div class="pk-row" id="pk-row" role="group"></div></div>
       <button class="lanes-tog" id="lanes-tog" aria-expanded="false" aria-controls="tl"></button>
       <svg id="tl" role="slider" tabindex="0" aria-label="时间轴" data-i18n-attr="aria-label:timeline"></svg>
     </div>
@@ -110,7 +112,7 @@
   const RID = OPEN.includes(params.get("region")) ? params.get("region") : OPEN[0], RDIR = `regions/${RID}`;
   // languages: each one is a locales/<code>.json file (the interface) plus regions/<id>/locales/<code>.json (the content)
   const LOCALES = { zh: ["中文", "zh-CN"], en: ["English", "en"] }; // code: [native name, BCP 47 tag]
-  const LANG_KEY = "chronica.lang", LANES_KEY = "chronica.lanes";
+  const LANG_KEY = "chronica.lang", LANES_KEY = "chronica.lanes", RULER_KEY = "chronica.ruler";
   // ?lang=<code> in the address, else the language last picked with the language button, else the first of the
   // browser's preferred languages that the atlas has (zh-TW counts as zh), else English
   const known = code => Object.hasOwn(LOCALES, code);
@@ -278,11 +280,12 @@
   const hash = s => { let h = 0; for (const ch of s) h = (h * 31 + ch.codePointAt(0)) | 0; return Math.abs(h); };
   const textW = (s, fs) => { let w = 0; for (const ch of s) w += /[\u2e80-\uffff]/.test(ch) ? 1 : .58; return w * fs; };
 
-  const storedLanes = () => { try { return localStorage.getItem(LANES_KEY) === "1"; } catch (e) { return false; } };
+  const stored = key => { try { return localStorage.getItem(key) === "1"; } catch (e) { return false; } };
+  const store = (key, on) => { try { localStorage.setItem(key, on ? "1" : "0"); } catch (e) { /* storage unavailable */ } };
   // lanes: the timeline's per-power lanes are open; chgAll: the side panel lists all of this snapshot's changes, not just the largest;
   // wide: the side panel is put away; tilt: which modes show the terrain in relief, tilted;
   // reading: a story is open in the reading layout (its full text beside the map); open: the side panel's folded sections
-  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, yearA: null, snapA: -1, lanes: storedLanes(), chgAll: false, wide: false, reading: false, open: { chg: false, note: false, stat: false }, tilt: { explore: false, story: true, compare: false } };
+  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, yearA: null, snapA: -1, lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, open: { chg: false, note: false, stat: false }, tilt: { explore: false, story: true, compare: false } };
   const STORIES = storyRows.map(ch => ({
     id: ch.id, span: ch.span, chart: ch.chart, title: ch.id, lede: "",
     steps: ch.steps.map(st => ({ ...st, t: "", b: "", evIds: (st.ev || []).map(k => EVENTS.findIndex(e => e.key === k)).filter(i => i >= 0) })),
@@ -1069,10 +1072,11 @@
     tip.innerHTML = html;
     tip.hidden = false;
     const r = mapEl.getBoundingClientRect();
+    const right = Math.min(r.right, side.getBoundingClientRect().left) - r.left, bottom = Math.min(r.bottom, deck.getBoundingClientRect().top) - r.top;
     let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
     const tw = tip.offsetWidth, th = tip.offsetHeight;
-    if (x + tw > r.width - 8) x = ev.clientX - r.left - tw - 14;
-    if (y + th > r.height - 8) y = ev.clientY - r.top - th - 14;
+    if (x + tw > right - 8) x = ev.clientX - r.left - tw - 14;
+    if (y + th > bottom - 8) y = ev.clientY - r.top - th - 14;
     tip.style.transform = `translate(${Math.max(4, x)}px,${Math.max(4, y)}px)`;
   }
   const hideTip = () => { tip.hidden = true; };
@@ -1187,30 +1191,178 @@
     fit();
   };
 
+  // ---------- picker ----------
+  // A map is chosen by name: the eras in one row and the maps of the current era in the next, and no others, so that
+  // every card belongs to the marked era. In a story chapter the rows hold the chapters and the chapter's steps.
+  // The timeline under them is a thin strip. It opens in full on request, while the map plays and to compare two years.
+  const picking = () => !state.ruler && !state.playing && !comparing();
+  const pkTop = $("#pk-top"), pkRow = $("#pk-row");
+  const mapTitle = y => LOC.overviews[y]?.[0] ?? "";
+  let pkKeys = ["", "", ""]; // what the two rows hold, and what is marked in them
+  function drawPicker(w) {
+    const ch = state.story && STORIES[state.story.ch], code = LOC.meta.code;
+    const top = [!!ch, code, w].join("|"), row = [ch ? ch.id : "", code].join("|");
+    if (top !== pkKeys[0]) {
+      const items = ch ? STORIES.map(c => ({ n: c.title, y: d3.extent(c.steps, st => st.y) }))
+        : ERAS.map((y, i) => ({ n: LOC.eras[i], s: LOC.erasShort[i], y }));
+      const fill = short => {
+        pkTop.innerHTML = items.map((o, i) => `<button data-i="${i}" title="${esc(`${o.n} · ${fyr(...o.y)}`)}">${esc(short && o.s || o.n)}</button>`).join("");
+      };
+      fill(false);
+      if (pkTop.scrollWidth > pkTop.clientWidth) fill(true);
+      pkTop.setAttribute("aria-label", tr(ch ? "pick.chapters" : "pick.eras"));
+    }
+    if (row !== pkKeys[1]) {
+      const card = (i, y, title, era) => `<button data-i="${i}" title="${esc(`${fy(y)} · ${title}`)}"><b>${fy(y)}${era ? `<i>${esc(tr("pick.held", { e: era }))}</i>` : ""}</b><span>${esc(title)}</span></button>`;
+      pkRow.innerHTML = ch ? ch.steps.map((st, i) => card(i, st.y, st.t)).join("")
+        : YEARS.map((y, i) => card(i, y, mapTitle(y), LOC.erasShort[eraIndex(y)] || LOC.eras[eraIndex(y)])).join("");
+      pkRow.setAttribute("aria-label", tr(ch ? "pick.steps" : "pick.maps"));
+    }
+    if (top !== pkKeys[0] || row !== pkKeys[1]) pkKeys = [top, row, ""];
+    markPicker();
+  }
+  function markPicker() {
+    const st = state.story, group = st ? st.ch : eraIndex(state.year), at = st ? st.step : state.snap, key = `${group}|${at}`;
+    if (key === pkKeys[2]) return;
+    const fresh = !pkKeys[2];
+    pkKeys[2] = key;
+    const mark = (box, i) => [...box.children].forEach((b, j) => {
+      b.classList.toggle("on", j === i);
+      if (j === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+    mark(pkTop, group);
+    mark(pkRow, at);
+    // before an era's first map the last one of the era before is still in use: its card says so
+    if (!st) [...pkRow.children].forEach((n, j) => {
+      const own = eraIndex(YEARS[j]) === group;
+      n.hidden = !own && j !== at;
+      n.classList.toggle("held", !own && j === at);
+    });
+    // bring the marked ones to the middle of a row that is wider than its box; never scroll the page
+    let under = 0; // the middle of the marked era, once its row has come to rest
+    pkRow.style.setProperty("--in", "0px");
+    for (const [box, i] of [[pkTop, group], [pkRow, at]]) {
+      const n = box.children[i], w = box.clientWidth, mid = n ? n.offsetLeft + n.offsetWidth / 2 : 0, over = box.scrollWidth - w;
+      const left = Math.max(0, Math.min(over, mid - w / 2));
+      if (n && over > 0) {
+        const far = Math.abs(left - box.scrollLeft) > w;
+        box.scrollTo({ left, behavior: fresh || far || !motion(1) ? "auto" : "smooth" }); // glide to a near one, go straight to a far one
+      }
+      if (box === pkTop) under = mid - left;
+      else if (over <= 0) { // a few cards leave room: they stand under their era
+        const shown = [...box.children].filter(c => !c.hidden), a = shown[0], z = shown[shown.length - 1];
+        if (a) {
+          const end = z.offsetLeft + z.offsetWidth, room = w - end - a.offsetLeft;
+          box.style.setProperty("--in", Math.max(0, Math.min(room, under - (a.offsetLeft + end) / 2)) + "px");
+        }
+      }
+      fadeEnds(box);
+    }
+  }
+  // after a mouse click the button lets go of the focus, or its ring would stay behind when the arrow keys move on
+  const letGo = (b, ev) => { if (ev.detail) b.blur(); };
+  pkTop.onclick = ev => {
+    const b = ev.target.closest("button"), i = b && +b.dataset.i;
+    if (!b) return;
+    letGo(b, ev);
+    if (state.story) return openStory(i);
+    stopPlay();
+    setYear(eraMap(...ERAS[i]));
+  };
+  pkRow.onclick = ev => {
+    const b = ev.target.closest("button"), i = b && +b.dataset.i;
+    if (!b) return;
+    letGo(b, ev);
+    if (state.story) return goStep(i);
+    stopPlay();
+    setYear(YEARS[i]);
+  };
+  // a row wider than its box: a mouse wheel moves it, and it fades at the ends that run on
+  function fadeEnds(box) {
+    box.classList.toggle("more-l", box.scrollLeft > 4);
+    box.classList.toggle("more-r", box.scrollLeft + box.clientWidth < box.scrollWidth - 4);
+  }
+  for (const box of [pkTop, pkRow]) {
+    box.addEventListener("scroll", () => fadeEnds(box), { passive: true });
+    box.addEventListener("wheel", ev => {
+      if (box.scrollWidth <= box.clientWidth || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
+      ev.preventDefault();
+      box.scrollLeft += ev.deltaY;
+    }, { passive: false });
+  }
+
+  // the previous and next buttons and the arrow keys: a map, or in a story a step
+  function go(dir) {
+    if (!state.story) stepSnap(dir);
+    else if (dir > 0) nextStep();
+    else if (state.story.step) goStep(state.story.step - 1);
+    else closeStory();
+  }
+  // where they lead: { text, i: its place in the picker's row, top: that of its era or chapter }
+  function stepGoal(dir) {
+    if (state.story) {
+      const { ch, step } = state.story, st = STORIES[ch].steps[step + dir];
+      if (st) return { text: `${fy(st.y)} ${st.t}`, i: step + dir };
+      return dir > 0 && STORIES[ch + 1] ? { text: STORIES[ch + 1].title, top: ch + 1 } : { text: tr("story.all").replace(/^‹\s*/, "") };
+    }
+    const y = snapStep(state.year, dir), i = YEARS.indexOf(y);
+    return y === state.year ? {} : { text: `${fy(y)} ${i < 0 ? "" : mapTitle(y)}`.trim(), i, top: eraIndex(y) };
+  }
+  function nameSteps() {
+    for (const [id, dir, key] of [["#prev", -1, "prev"], ["#next", 1, "next"]]) {
+      const { text } = stepGoal(dir), t = text ? tr(key + "To", { m: text }) : tr(key);
+      $(id).title = t;
+      $(id).setAttribute("aria-label", t);
+    }
+    if (aimDir) showAim();
+  }
+  // pointing at one marks the card it leads to, or the era or chapter if the card is not among those shown
+  let aimDir = 0;
+  function showAim() {
+    const { i, top } = aimDir ? stepGoal(aimDir) : {}, card = pkRow.children[i], goal = card && !card.hidden ? card : pkTop.children[top];
+    for (const box of [pkTop, pkRow]) for (const n of box.children) n.classList.toggle("aim", n === goal);
+  }
+  for (const [id, dir] of [["#prev", -1], ["#next", 1]]) {
+    $(id).addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse") { aimDir = dir; showAim(); } });
+    $(id).addEventListener("pointerleave", () => { aimDir = 0; showAim(); });
+  }
+
   // ---------- timeline ----------
   const tl = d3.select("#tl");
   let TL = null;
+  $("#tl-tog").onclick = () => {
+    state.ruler = !state.ruler;
+    store(RULER_KEY, state.ruler);
+    drawTimeline();
+  };
 
   function drawTimeline() {
     const w = $("#timewrap").clientWidth;
     if (!w) return;
-    const narrow = w < 640;
+    const narrow = w < 640, slim = picking(), tb = $("#tl-tog");
+    deck.classList.toggle("picking", slim);
+    $("#picker").hidden = !slim;
+    if (slim) drawPicker(w); else pkKeys[2] = ""; // marked and centred afresh when it comes back
+    tb.disabled = state.playing || comparing(); // they need the full timeline
+    tb.setAttribute("aria-pressed", !slim);
+    tb.title = tr(slim ? "tl.open" : "tl.close");
+    tb.setAttribute("aria-label", tb.title);
     // the lanes are folded away by default, leaving eras, event density and the axis
-    const lanes = state.lanes ? LANES : [];
-    const G = narrow ? 0 : 92, X0 = narrow && state.lanes ? 82 : G + 2, X1 = w - 6, laneH = narrow ? 11 : 12;
-    const eraY = 2, eraH = 25, lanesY = eraY + eraH + 6, lanesH = lanes.length * laneH;
-    const denY = lanesY + lanesH + (lanes.length ? 6 : 0), denH = 24, axisY = denY + denH + 2, TH = axisY + 18;
+    const lanes = state.lanes && !slim ? LANES : [];
+    const G = narrow || slim ? 0 : 92, X0 = slim ? 6 : narrow && state.lanes ? 82 : G + 2, X1 = w - 6, laneH = narrow ? 11 : 12;
+    const eraY = slim ? 5 : 2, eraH = slim ? 7 : 25, lanesY = eraY + eraH + 6, lanesH = lanes.length * laneH;
+    const denY = lanesY + lanesH + (lanes.length ? 6 : 0), denH = 24, axisY = slim ? eraY + eraH / 2 : denY + denH + 2, TH = slim ? 17 : axisY + 18;
     const X = y => X0 + tf(y) * (X1 - X0);
     TL = { w, G, X0, X1, laneH, lanesY, denY, denH, axisY, TH, X };
     tl.attr("viewBox", `0 0 ${w} ${TH}`).attr("height", TH).attr("aria-valuemin", Y0).attr("aria-valuemax", YN);
     tl.selectAll("*").remove();
     const selLin = state.sel && state.sel.kind === "lineage" ? state.sel.id : null;
-    tl.append("rect").attr("class", "snap-span").attr("y", eraY).attr("height", axisY - eraY).attr("rx", 3);
+    tl.append("rect").attr("class", "snap-span").attr("y", eraY).attr("height", slim ? eraH : axisY - eraY).attr("rx", 3);
     const chapter = state.story && STORIES[state.story.ch];
     if (chapter) {
       const ys = chapter.steps.map(st => st.y), a = Math.min(...ys), b = Math.max(...ys);
       tl.append("rect").attr("class", "story-band").attr("x", X(a) - 4).attr("width", Math.max(8, X(b) - X(a) + 8))
-        .attr("y", eraY).attr("height", axisY - eraY).attr("rx", 4);
+        .attr("y", eraY).attr("height", slim ? eraH : axisY - eraY).attr("rx", 4);
     }
 
     // Each era is labelled with its name, or its short name, if one fits; an era too short for either is left blank
@@ -1227,7 +1379,8 @@
     const bars = [];
     for (const e of eras) {
       const p = periods.find(p => e.a >= p.a && e.b <= p.b);
-      if (!p || !merged(p)) bars.push(e);
+      if (slim) bars.push({ ...e, name: "" });
+      else if (!p || !merged(p)) bars.push(e);
       else if (!bars.includes(p)) bars.push(Object.assign(p, { name: fits(p.name, p.a, p.b) ? p.name : "" }));
     }
     probe.remove();
@@ -1239,7 +1392,7 @@
       if (name) gE.append("text").datum(bar).attr("class", "era-t").attr("x", (X(a) + X(b)) / 2).attr("y", eraY + eraH / 2).text(name);
     });
     const barAt = px => bars.find(o => px < X(o.b)) || bars[bars.length - 1];
-    const onEras = py => py >= eraY && py <= eraY + eraH;
+    const onEras = py => !slim && py >= eraY && py <= eraY + eraH;
     TL.bars = bars;
     TL.era = null;
     const tog = $("#lanes-tog");
@@ -1247,7 +1400,7 @@
     tog.title = tr("tl.lanes");
     tog.setAttribute("aria-expanded", state.lanes);
     tog.style.right = narrow ? "" : `${w - G + 6}px`;
-    tog.style.display = narrow ? "none" : "";
+    tog.style.display = narrow || slim ? "none" : "";
 
     const LANE_CAP = 3e6; // km²; the largest empires saturate so mid-sized powers stay readable
     const gL = tl.append("g");
@@ -1264,7 +1417,7 @@
         .text(label).on("click", () => select(selLin === id ? null : { kind: "lineage", id }));
     });
 
-    const gD = tl.append("g");
+    const gD = tl.append("g").style("display", slim ? "none" : null);
     // decades from denseFrom on; half-centuries before, where the scale is compressed
     const bins = [];
     for (let b = Y0; b < YN; b += b < DENSE ? 50 : 10) bins.push({ b, e: b + (b < DENSE ? 50 : 10) });
@@ -1288,7 +1441,7 @@
     const den = tr("tl.density"); // "Events · changes": keep only the first part where the label column is narrow
     if (!narrow) gD.append("text").attr("class", "row-l").attr("x", G - 8).attr("y", denY + denH / 2).text(textW(den, 10.5) > G - 10 ? den.split(" · ")[0] : den);
 
-    const gA = tl.append("g");
+    const gA = tl.append("g").style("display", slim ? "none" : null);
     gA.append("line").attr("class", "axis-l").attr("x1", X0).attr("x2", X1).attr("y1", axisY).attr("y2", axisY);
     const centuries = d3.range(Math.ceil(Y0 / 100) * 100, YN + 1, 100);
     centuries.forEach(y =>
@@ -1307,21 +1460,22 @@
     }
 
     const ghost = tl.append("g").attr("class", "ghostg").style("display", "none");
-    ghost.append("line").attr("class", "ghost").attr("y1", eraY).attr("y2", axisY);
-    ghost.append("text").attr("class", "ghost-t").attr("y", denY - 2);
+    ghost.append("line").attr("class", "ghost").attr("y1", eraY).attr("y2", slim ? eraY + eraH : axisY);
+    ghost.append("text").attr("class", "ghost-t").attr("y", slim ? eraY + 8 : denY - 2);
     const ph = tl.append("g").attr("class", "ph");
-    ph.append("line").attr("class", "ph-line").attr("y1", eraY + eraH).attr("y2", axisY);
+    ph.append("line").attr("class", "ph-line").attr("y1", slim ? axisY : eraY + eraH).attr("y2", axisY);
     ph.append("circle").attr("class", "ph-knob").attr("cy", axisY).attr("r", 5);
     const phA = tl.append("g").attr("class", "ph-a").style("display", comparing() ? null : "none");
     phA.append("line").attr("class", "ph-a-line").attr("y1", eraY).attr("y2", axisY);
     phA.append("circle").attr("class", "ph-a-knob").attr("cy", axisY).attr("r", 5);
 
+    if (slim) ghost.raise(); // its label stands over the strip
     const hit = tl.append("rect").attr("x", X0 - 6).attr("y", 0).attr("width", X1 - X0 + 12).attr("height", TH).style("fill", "transparent").style("cursor", "ew-resize");
     let drag = null;
     const yearAt = px => Math.round(ty(Math.max(0, Math.min(1, (px - X0) / (X1 - X0)))));
     // the snapshot whose pin is under the pointer (within 3 px), so a click beside a pin lands on its year
     const pinAt = px => YEARS.reduce((best, y) => Math.abs(X(y) - px) <= Math.min(3, best == null ? 3 : Math.abs(X(best) - px)) ? y : best, null);
-    const mapLabel = y => YEARS.includes(y) ? tr("tl.snapAt", { y: fy(y) }) : tr("tl.snapOf", { y: fy(y), s: fy(YEARS[snapIndexFor(y)]) });
+    const mapLabel = y => slim ? [fy(y), mapTitle(YEARS[snapIndexFor(y)])].filter(Boolean).join(" · ") : YEARS.includes(y) ? tr("tl.snapAt", { y: fy(y) }) : tr("tl.snapOf", { y: fy(y), s: fy(YEARS[snapIndexFor(y)]) });
     hit.on("pointerdown", ev => {
       ev.preventDefault();
       hit.node().setPointerCapture(ev.pointerId);
@@ -1365,7 +1519,7 @@
       chapter.steps.forEach((st, i) => {
         const dup = chapter.steps.slice(0, i).filter(o => o.y === st.y).length;
         gS.append("circle").attr("class", "sdot" + (i === state.story.step ? " on" : ""))
-          .attr("cx", X(st.y) + dup * 11).attr("cy", eraY + eraH + 1).attr("r", i === state.story.step ? 5.5 : 4) // on the strip's lower edge, clear of the eras' names
+          .attr("cx", X(st.y) + dup * 11).attr("cy", slim ? axisY : eraY + eraH + 1).attr("r", i === state.story.step ? 5.5 : 4) // on the strip's lower edge, clear of the eras' names
           .on("click", () => goStep(i))
           .append("title").text(`${fy(st.y)} · ${st.t}`);
       });
@@ -1375,7 +1529,7 @@
 
   $("#lanes-tog").onclick = () => {
     state.lanes = !state.lanes;
-    try { localStorage.setItem(LANES_KEY, state.lanes ? "1" : "0"); } catch (e) { /* storage unavailable */ }
+    store(LANES_KEY, state.lanes);
     drawTimeline();
   };
 
@@ -1392,6 +1546,8 @@
       TL.era = era;
       tl.selectAll(".era-r, .era-t").classed("on", d => d === era);
     }
+    if (picking()) markPicker();
+    if (!state.playing) nameSteps();
     tl.attr("aria-valuenow", state.year).attr("aria-valuetext", tr("yearAria", { y: fy(state.year) }));
   }
 
@@ -1915,6 +2071,7 @@
     lastTs = null;
     $("#playicon").innerHTML = '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>';
     $("#play").setAttribute("aria-label", tr("pause"));
+    drawTimeline(); // in full while it plays
     requestAnimationFrame(loop);
   }
   function stopPlay() {
@@ -1922,13 +2079,14 @@
     state.playing = false;
     $("#playicon").innerHTML = '<path d="M7 4.5v15l12-7.5z"/>';
     $("#play").setAttribute("aria-label", tr("play"));
+    drawTimeline();
     renderSide(); // the overview in full again
   }
   const togglePlay = () => state.playing ? stopPlay() : startPlay();
 
   $("#play").onclick = togglePlay;
-  $("#prev").onclick = () => stepSnap(-1);
-  $("#next").onclick = () => stepSnap(1);
+  $("#prev").onclick = () => go(-1);
+  $("#next").onclick = () => go(1);
   function bindToggle(id, key, after) {
     const b = $(id);
     b.onclick = () => {
@@ -1959,10 +2117,11 @@
     if (target.closest("input, textarea, select") || e.altKey || e.metaKey || e.ctrlKey) return;
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
-      const dir = e.key === "ArrowRight" ? 1 : -1;
+      const dir = e.key === "ArrowRight" ? 1 : -1, row = target.closest(".pk-top, .pk-row");
       if (e.shiftKey) { stopPlay(); setYear(state.year + 10 * dir); }
-      else if (state.story) dir > 0 ? nextStep() : state.story.step ? goStep(state.story.step - 1) : closeStory();
-      else stepSnap(dir);
+      else go(dir);
+      const on = row && row.querySelector(".on"); // in the picker the focus goes with the mark
+      if (on) on.focus({ preventScroll: true });
     } else if (e.key === " " && !target.closest("button") && !state.reading) {
       e.preventDefault();
       if (!e.repeat) togglePlay();
@@ -2473,7 +2632,7 @@
   readTheme();
   applyStatic();
   drawTimeline(); // first: its height sets the free part of the map, so the map is fitted once at its final size
-  document.fonts.ready.then(() => { drawTimeline(); placeOverlay(); }); // names are measured in the web font once it has loaded
+  document.fonts.ready.then(() => { pkKeys[0] = ""; drawTimeline(); placeOverlay(); }); // names are measured in the web font once it has loaded
   fit();
   setYear(START);
   applyHash(location.hash);

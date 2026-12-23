@@ -217,9 +217,47 @@ html.opening .app { visibility: hidden; }
 .transport { display: flex; align-items: center; gap: 6px; }
 .transport .btn { border-radius: 50%; width: 36px; padding: 0; background: none; }
 .transport .play { width: 50px; height: 50px; background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.transport .btn:disabled { opacity: .35; cursor: default; }
+#tl-tog { color: var(--muted); }
+#tl-tog svg { width: 20px; height: 20px; stroke-width: 1.8; }
+#tl-tog:not(:disabled):hover, #tl-tog[aria-pressed="true"] { color: var(--ink); }
+#tl-tog[aria-pressed="true"]:not(:disabled) { background: var(--wash); }
 .transport .play:hover { filter: brightness(1.08); }
 .transport .play svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
 .timewrap { position: relative; }
+/* the picker (eras, and the maps of the current one) and the full timeline take turns in the same height, so the map
+   behind them keeps its size when they change over */
+@media (min-width: 861px) { .timewrap { min-height: 104px; display: grid; align-content: center; } .yearbox { width: 11.8rem; } }
+.picker { display: grid; gap: 4px; min-width: 0; }
+.picker[hidden] { display: none; }
+.pk-top, .pk-row { position: relative; display: flex; gap: 4px; margin: -3px; padding: 3px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.pk-top.more-l, .pk-row.more-l { --fl: 26px; }
+.pk-top.more-r, .pk-row.more-r { --fr: 26px; }
+.pk-top, .pk-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent); }
+.pk-top::-webkit-scrollbar, .pk-row::-webkit-scrollbar { display: none; }
+.pk-top button { flex: 1 0 auto; height: 28px; padding: 0 8px; border: 0; border-radius: 7px; background: var(--wash); cursor: pointer; font: 600 13.5px/1 var(--f-display); letter-spacing: .05em; white-space: nowrap; }
+.pk-top button:hover { background: color-mix(in srgb, var(--ink) 13%, var(--wash)); }
+.pk-top .aim { box-shadow: inset 0 0 0 1px var(--ink); }
+.pk-top .on, .pk-top .on:hover { background: var(--accent); color: var(--on-accent); font-weight: 900; }
+.pk-row button { flex: 1 1 auto; min-width: 0; max-width: 240px; height: 53px; padding: 0 10px; display: grid; align-content: center; gap: 2px; text-align: left; border: 1px solid var(--rule); border-radius: 9px; background: none; cursor: pointer; }
+.pk-row b { display: flex; gap: 6px; font: 600 12px/1.25 var(--f-num); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 0; overflow: hidden; }
+.pk-row::before { content: ""; flex: none; width: var(--in, 0px); margin-right: -4px; } /* few cards: moves them under their era */
+.pk-row button[hidden] { display: none; }
+.pk-row .held { border-style: dashed; }
+.pk-row .held i { display: inline; }
+.pk-row i { display: none; font: 500 12px/1.25 var(--f-body); overflow: hidden; text-overflow: ellipsis; }
+.pk-row span { font: 700 13.5px/1.2 var(--f-display); overflow: hidden; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.pk-row button:hover, .pk-row .aim { border-color: var(--ink); }
+.pk-row .on, .pk-row .on:hover { border-color: var(--accent); background: var(--accent-soft); }
+.pk-row .on b { color: var(--accent); }
+@media (min-width: 861px) {
+  .pk-row button { min-width: 88px; }
+}
+.picking #tl { overflow: visible; }
+.picking .era-r { fill: color-mix(in srgb, var(--ink) 17%, var(--panel)); stroke-width: 1.5; }
+.picking .era-r.on { fill: var(--accent); }
+.picking .snap-span { fill: none; }
+.picking .ghost-t { stroke-width: 11px; }
 /* shows or hides the per-power lanes; it sits in the label column, level with the era bar */
 .lanes-tog {
   position: absolute; top: 3px; height: 22px; padding: 0 4px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
@@ -467,6 +505,10 @@ h2 + .row, h3 + .row { border-top: 0; }
 :root:not([lang|="zh"]) .phys-l.rv { letter-spacing: .04em; font-style: italic; }
 :root:not([lang|="zh"]) .phys-l.sea { letter-spacing: .16em; font-style: italic; }
 :root:not([lang|="zh"]) .era-t { letter-spacing: .01em; }
+:root:not([lang|="zh"]) .pk-top { gap: 3px; }
+:root:not([lang|="zh"]) .pk-top button { padding-inline: 6px; font-size: 12.5px; letter-spacing: 0; }
+:root:not([lang|="zh"]) .pk-row span { font-weight: 600; font-size: 12.5px; }
+:root:not([lang|="zh"]) .pk-row button { padding-inline: 8px; }
 :root:not([lang|="zh"]) :is(.year, .read-year, .story .cy) { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
 :root:not([lang|="zh"]) .rd-step p { font-family: "Spectral", Georgia, serif; font-size: 18px; line-height: 1.75; }
 :root:not([lang|="zh"]) .rd-step .rd-lead { font-weight: 600; }
@@ -476,6 +518,12 @@ h2 + .row, h3 + .row { border-top: 0; }
   .app > header { gap: 10px 16px; }
   .search { flex-basis: 200px; }
   .modes button { padding: 0 12px; }
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  .deck { gap: 0 16px; padding-inline: 18px 16px; }
+  .clock { gap: 0 12px; }
+  .yearbox { width: 8.4rem; min-width: 0; }
+  .picking .era > span + span { display: none; } /* the marked card says which map is shown */
 }
 @media (min-width: 861px) and (max-height: 640px) {
   .deck { padding-block: 8px 4px; }
@@ -489,7 +537,10 @@ h2 + .row, h3 + .row { border-top: 0; }
   .mapwrap { position: relative; inset: auto; order: 1; height: 62vh; height: 62svh; min-height: 360px; }
   .mapwrap::after { height: 150px; }
   .app > header { height: auto; flex-wrap: wrap; gap: 9px 12px; padding: 12px 16px 0; padding-top: max(12px, env(safe-area-inset-top, 0px)); }
-  .brand { gap: 9px; flex: 1 1 auto; }
+  .brand { gap: 9px; flex: 1 1 auto; min-width: 0; max-width: 100%; }
+  .regions { min-width: 0; }
+  .regions li { min-width: 0; }
+  .regions a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .brand h1 { font-size: 22px; letter-spacing: .06em; }
   :root:not([lang|="zh"]) .brand h1 { font-size: 18px; }
   .regions a { font-size: 14px; padding-left: 10px; }
@@ -505,6 +556,13 @@ h2 + .row, h3 + .row { border-top: 0; }
   .year.long { font-size: 27px; line-height: 36px; }
   .era { margin-top: 4px; }
   .transport .play { width: 44px; height: 44px; }
+  /* the era's maps are cards to swipe through; the thin strip is left out */
+  .timewrap { min-height: 89px; display: grid; align-content: center; }
+  .picking #tl { display: none; }
+  .pk-top, .pk-row { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+  .pk-top button, :root:not([lang|="zh"]) .pk-top button { height: 32px; padding: 0 11px; font-size: 14px; }
+  .pk-row button { flex: 0 0 auto; max-width: none; height: 48px; padding: 0 13px; }
+  .pk-row span { white-space: nowrap; }
   aside { position: static; order: 3; width: auto; overflow: visible; padding: 22px 18px 32px; border-radius: 0; background: var(--panel); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; transition: none; }
   .side-tog { display: none; }
   .zoomctl { right: 12px; bottom: 12px; }
