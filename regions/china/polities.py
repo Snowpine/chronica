@@ -14,12 +14,12 @@ from shapely.ops import substring
 
 # the snapshots used; negative years are BC (-500 = 500 BC, file world_bc500.geojson).
 # Redrawn: -1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580, 589, 669, 742, 910, 926, 938,
-# 950, 958, 970, 1142, 1279, 1330, 1400, 1500, 1600, 1650, 1676 (and 1949).
+# 950, 958, 970, 1142, 1234, 1279, 1330, 1400, 1500, 1600, 1650, 1676, 1895 (and 1949).
 # Left out: 1200 (Liao still stands, no Jin;
 # 1142 replaces it), 1300 (= 1279), 1530 (= 1600), 1700 (keeps the Southern Ming, which ended in 1662), 1880 (= 1900).
 YEARS = [-1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, -200, -100, -1, 100, 200, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580,
          589, 669, 700, 742, 800, 900, 910,
-         926, 938, 950, 958, 970, 1000, 1100, 1142, 1279, 1330, 1400, 1500, 1600, 1650, 1676, 1715, 1800, 1900, 1914, 1920, 1930, 1938, 1945, 1949, 1960,
+         926, 938, 950, 958, 970, 1000, 1100, 1142, 1234, 1279, 1330, 1400, 1500, 1600, 1650, 1676, 1715, 1800, 1895, 1900, 1914, 1920, 1930, 1938, 1945, 1949, 1960,
          2000]
 # For now the timeline ends with the Qing (region.json "end"); the later snapshots stay listed above for when it is
 # extended, and 2000 gives the "today's borders" layer.
@@ -29,7 +29,7 @@ MODERN = 2000
 BASE = {-1750: -1000, -1500: -1000, -1250: -1000, -800: -1000, -650: -500, -600: -500, -453: -400, -350: -400, -260: -300, -221: -200, 229: 200, 262: 200, 280: 300, 320: 300, 360: 300, 383: 400, 420: 400, 439: 500, 540: 600, 560: 600, 580: 600,
         589: 600,
         669: 700, 742: 700, 910: 1000, 926: 1000, 938: 1000, 950: 1000, 958: 1000, 970: 1000,
-        1142: 1200, 1330: 1279, 1676: 1650, 1949: 1960}
+        1142: 1200, 1234: 1279, 1330: 1279, 1676: 1650, 1895: 1900, 1949: 1960}
 
 
 # Lineage = a colour family that persists across renamings (and drives the timeline lanes). Dependencies whose overlord
@@ -65,7 +65,7 @@ OVERLORD_LINEAGES = {"Russia": "russia"}
 IDENTITY_GROUPS = {
     "zhou": ["Zhou (pre-dynastic)", "Western Zhou", "Eastern Zhou"],  # the Zhou before the conquest, and its two halves
     "qin": ["Qin", "Qin Empire"],  # the state of Qin and the Qin dynasty
-    "yuan": ["Great Khanate"],
+    "yuan": ["Mongol Empire", "Great Khanate"],  # the Great Mongol State took the name Yuan in 1271
     "northern_yuan": ["Northern Yuan", "Khalkha"],  # the Yuan court in Mongolia after 1368
     "qing": ["Qing Empire"],
     "roc": ["Republic of China"],
@@ -129,10 +129,12 @@ RENAMES = {
                  (always, "Dali")],  # Nanzhao fell in 902; the kingdom of Dali from 937
     # the island belonged to the empire on the mainland
     "Hainan": [(lambda y: 669 <= y <= 900, "Tang Empire"), (lambda y: 905 < y < 971, "Southern Han"),
-               (lambda y: 1000 <= y <= 1200, "Song Empire"), (lambda y: 1279 <= y < 1368, "Great Khanate"),
+               (lambda y: 1000 <= y < 1279, "Song Empire"), (lambda y: 1279 <= y < 1368, "Great Khanate"),
                (lambda y: 1368 <= y <= 1400, "Ming Chinese Empire")],
-    "Great Khanate": [(lambda y: y > 1368, "Northern Yuan")],  # the 1400 layer still has the Yuan; see REASSIGN
-    "Chagatai Khanate": [(lambda y: y > 1347, "Moghulistan")],  # the eastern Chagatai khanate
+    # in 1234 the empire was still one, under Ögedei
+    **{n: [(lambda y: y == 1234, "Mongol Empire")] for n in ("Khanate of the Golden Horde", "Ilkhanate")},
+    "Great Khanate": [(lambda y: y == 1234, "Mongol Empire"), (lambda y: y > 1368, "Northern Yuan")],  # the 1400 layer still has the Yuan; see REASSIGN
+    "Chagatai Khanate": [(lambda y: y == 1234, "Mongol Empire"), (lambda y: y > 1347, "Moghulistan")],  # the eastern Chagatai khanate
     "Shogun Japan (Kamakura)": [(lambda y: y > 1336, "Japan (Muromachi)")],
     "Pagan": [(lambda y: y == 1330, "Burmese kingdoms"), (lambda y: y > 1300, "Ava")],  # Pinya and Sagaing until Ava, 1365
     "central Asian khanates": [(lambda y: y == 1600, "Oirat Confederation"),
@@ -172,7 +174,7 @@ fief = [(lambda y: y < -771, "Western Zhou")]
 OVERLORD_FIXES = {
     **{n: fief for n in ("Qi", "Lu", "Wey", "Song", "Yan", "Jin (Spring and Autumn)", "Qin")},
     "Great Khanate": [(lambda y: True, "")],
-    "Tibet": [(lambda y: y == 1400, "")],
+    "Tibet": [(lambda y: y in (1234, 1400), "")],  # the first Mongol army entered Tibet in 1240
     "Northern Yuan": [(lambda y: True, "")],
     "White Horde": [(lambda y: True, "")],
     "Moghulistan": [(lambda y: True, "")],
@@ -204,10 +206,12 @@ VARIANTS = {
 
 # geometry fixes, applied by scripts/build.py:
 # unnamed source polygons that are really a known state: (years, a point inside it, NAME)
-UNNAMED = [((1900,), (121.0, 23.8), "Imperial Japan")]  # Taiwan, ceded to Japan in 1895
+UNNAMED = [((1895, 1900), (121.0, 23.8), "Imperial Japan")]  # Taiwan, ceded to Japan in 1895
 # polygons that swallow a neighbour: (year, NAME, neighbour NAME, a year whose outline of the neighbour is used);
 # the part inside that outline goes back to the neighbour
-REASSIGN = [(1400, "Northern Yuan", "Ming Chinese Empire", 1500)]  # the Ming of 1500 stands in for that of 1400
+REASSIGN = [(1400, "Northern Yuan", "Ming Chinese Empire", 1500),  # the Ming of 1500 stands in for that of 1400
+            # the 1279 layer, base of 1234, has the Song and Dali inside the empire that conquered them
+            (1234, "Mongol Empire", "Dali", 1142), (1234, "Mongol Empire", "Song Empire", 1142)]
 
 # Areas and border lines for CUT and SPLIT, as (longitude, latitude). Lines run a little past the polity they cut.
 WORLD = [(62, 8), (148, 8), (148, 57), (62, 57)]
@@ -543,6 +547,12 @@ SHAOXING = [(121.0, 34.6), (119.9, 34.15), (119.0, 33.6), *along(HUAI, (118.5, 3
             (110.3, 33.2), (109.5, 33.5), (108.5, 33.8), (107.5, 34.05), (106.95, 34.3), (106.3, 34.35), (105.6, 34.4),
             (104.9, 34.5), (104.2, 34.55), (103.5, 34.5), (102.0, 34.3), (99.0, 34.0)]
 
+# the Song and the Mongols in 1234, after the fall of the Jin: the Song took over Tang, Deng, Shouzhou, Sizhou, Pizhou and Haizhou,
+# and the south-east of Chen and Cai was to be theirs; Xuzhou fell to the Mongols early that year; roughly drawn. West of the Funiu mountains the line is that of 1142.
+LINE_1234 = [(121.0, 34.8), (119.0, 34.65), (118.0, 34.45), (117.6, 34.1), (116.6, 33.8), (116.0, 33.4), (115.2, 33.15), (114.5, 33.2), (113.6, 33.1), (112.8, 33.2),
+             (112.0, 33.2), (111.3, 33.3), (110.3, 33.2), (109.5, 33.5), (108.5, 33.8), (107.5, 34.05), (106.95, 34.3), (106.3, 34.35), (105.6, 34.4), (104.9, 34.5), (104.2, 34.55), (103.5, 34.5),
+             (102.0, 34.3), (99.0, 34.0)]
+
 LUOYANG, CHENGDU, JIANKANG, KAIFENG, HANGZHOU = (112.45, 34.62), (104.07, 30.67), (118.8, 32.05), (114.3, 34.8), (120.16, 30.25)
 
 # CUT: (years, NAME or None for unrecorded land, area, new NAME or None): the part of NAME inside the area goes to new NAME;
@@ -575,6 +585,7 @@ CUT = [
     ((360,), "Dai", HZ_S, "Former Qin"),
     ((360,), "Dai", HZ_E, "Former Yan"),
     ((1142,), "Mongols", MANCHURIA, "Jurchen Jin"),
+    ((1234,), "Mongol Empire", KOREA, "Goryeo"),
     ((1279, 1330), "Great Khanate", KOREA, "Goryeo"),  # a Yuan vassal; the 1279 layer draws it inside the Yuan
     ((1400,), "Northern Yuan", KOREA, "Korea"),
     ((1400,), "Northern Yuan", MANCHURIA, "Jurchens"),
@@ -701,6 +712,7 @@ SPLIT = [
      {"Song Empire": [KAIFENG, CHENGDU, CHANGSHA, JIANGLING, GUIZHOU], "Northern Han": [TAIYUAN], "Southern Tang": [JIANKANG],
       "Wuyue": [HANGZHOU], "Qingyuan": [QUANZHOU], "Southern Han": [GUANGZHOU]}),
     ((1142,), "Song Empire", [SHAOXING], {"Jurchen Jin": [KAIFENG], "Song Empire": [HANGZHOU]}),
+    ((1234,), "Song Empire", [LINE_1234], {"Mongol Empire": [KAIFENG], "Song Empire": [HANGZHOU]}),
 ]
 
 # ASSIGN: (years, area, NAME or None, keep): all land inside the area (a ring of points) goes to NAME, or becomes unrecorded
@@ -740,6 +752,7 @@ RENAMES.update({
     "Pyu state": [(lambda y: y >= 1000, "Pagan")],  # the Pyu city-states were gone by then
     "Bagan": [(always, "Pagan")],
     "Kingdom of Pagan": [(always, "Pagan")],
+    **{n: [(lambda y: y == 1234, "Khmer Empire")] for n in ("Sukhothai", "Luva")},  # Sukhothai broke away in 1238
     "Kingdom of Sukhotai": [(lambda y: y < 1238, "Mon-Khmer")],  # founded 1238
     "Bundelkhand": [(lambda y: y == 1800, "East India Company")],  # the 1800 layer's polygon is mostly Bengal and Bihar
 })
@@ -751,7 +764,7 @@ OVERLORD_FIXES.update({
                                                          "Andong Protectorate", "Ungjin Commandery", "Songmo and Raole Commanderies", "Six Zhaos")},
     "Cuan clan": [(lambda y: y in (669, 700, 742), "Tang Empire")],  # held Tang prefectures by inheritance until 748
     "Goryeo": [(lambda y: y in (1279, 1330), "Great Khanate")],  # a Yuan vassal from 1270
-    "Kingdom of Qocho": [(lambda y: y == 1142, "Kara Khitai Khaganate")],
+    "Kingdom of Qocho": [(lambda y: y == 1142, "Kara Khitai Khaganate"), (lambda y: y == 1234, "Mongol Empire")],  # it submitted in 1209
     "Chagatai Khanate": [(lambda y: y == 1279, "")],  # Kaidu's ally, at war with Kublai
     "Khoshut Khanate": [(lambda y: y == 1715, "Qing Empire")],
 })
@@ -847,7 +860,11 @@ NW_YUNNAN = [(98.5, 25.5), (98.6, 27.6), (100.4, 27.8), (101.2, 26.9), (100.8, 2
 DIQING = [(98.6, 27.6), (98.8, 29.0), (100.5, 28.9), (100.4, 27.8)]
 HARIPUNJAYA = [(98.2, 17.6), (98.0, 19.6), (99.0, 20.4), (100.6, 20.0), (100.4, 17.8), (99.2, 17.2)]
 UPPER_BURMA = [(94.0, 21.5), (94.2, 24.5), (96.0, 26.5), (97.4, 25.8), (97.6, 23.6), (96.6, 21.5)]
-KOREA_NW_1279 = [(124.0, 38.6), (124.0, 40.8), (126.0, 41.0), (127.2, 40.0), (126.8, 38.8)]
+KOREA_NW_1279 = [(124.0, 38.6), (124.0, 40.8), (125.5, 41.5), (126.6, 41.9), (127.4, 41.9), (127.4, 40.0), (126.8, 38.8)]
+# Siamese until 1904 and 1907
+SAYABOURY = [(100.2, 20.35), (100.6, 20.1), (101.1, 19.9), (101.7, 19.8), (102.05, 19.85), (101.95, 19.4), (101.7, 19.0), (101.5, 18.5),
+             (101.45, 18.1), (101.65, 17.85), (101.3, 17.2), (100.6, 17.2), (100.0, 18.5), (100.0, 19.8)]
+BATTAMBANG = [(102.0, 14.8), (102.0, 11.3), (103.2, 11.3), (103.3, 12.2), (103.5, 12.8), (104.2, 12.95), (104.6, 13.3), (105.7, 13.6), (105.7, 14.6)]
 KOREA_NE_1279 = [(127.2, 39.2), (127.2, 41.6), (129.0, 42.6), (130.5, 42.5), (129.8, 41.0), (128.4, 39.6)]
 # Ming and Qing
 MING_WALL_N = [(97.5, 40.3), (98.2, 39.8), (99.6, 39.4), (100.9, 38.9), (102.6, 38.2), (104.2, 37.6), (105.2, 37.5), (106.3, 38.5),
@@ -956,6 +973,12 @@ CUT += [
     ((1330,), "Burmese kingdoms", rect(94.3, 23.6, 97, 28), "Shan states"),
     ((1330,), "Burmese kingdoms", rect(94.3, 14, 100, 18.5), "Pegu"),
     *[((1330,), n, WORLD, "Sultanate of Delhi") for n in ("minor Hindu kingdoms", "Chola Empire", "Pandya state")],
+    # 1234: what the outlines of the Song and Dali leave of the later empire south of them and on the edge of Tibet
+    ((1234,), "Mongol Empire", [(98.5, 26.0), (98.5, 33.9), (103.2, 33.9), (103.2, 27.0)], "Tibet"),
+    ((1234,), "Mongol Empire", rect(97, 19, 103.9, 25), "Dali"),
+    ((1234,), "Mongol Empire", rect(103.9, 19, 108.5, 24), "Đại Việt"),
+    # Sukhothai broke away from the Khmer in 1238
+    ((1234,), "Khmer Empire", rect(95, 5, 101.2, 12.8), "minor Hindu and Buddhist states"),
     # 1400–1900
     ((1400,), "Ava", rect(97.0, 20.5, 102, 27.5), "Shan states"),
     ((1400,), "Ava", rect(94, 23.6, 97, 28), "Shan states"),
@@ -986,8 +1009,15 @@ CUT += [
     ((1600,), "Laos", rect(98.8, 20.5, 100.3, 22), "Burmese kingdoms"),  # Kengtung
     ((1600,), "Laos", rect(99, 21.2, 101.6, 23), "Ming Chinese Empire"),  # Sipsongpanna
     ((1800,), "Rattanakosin Kingdom", rect(97, 21, 101.5, 24.5), "Burma"),
-    ((1900,), "Rattanakosin Kingdom", rect(97, 21, 101.5, 24.5), "British Raj"),
-    ((1900,), "British Raj", ARUNACHAL, "Qing Empire"),  # the McMahon Line dates from 1914
+    ((1895, 1900), "Rattanakosin Kingdom", rect(97, 21, 101.5, 24.5), "British Raj"),
+    ((1895, 1900), "British Raj", ARUNACHAL, "Qing Empire"),  # the McMahon Line dates from 1914
+    # Kokand (1876), Merv (1884), Panjdeh (1885) and the eastern Pamirs (March 1895) were Russian by then
+    ((1895, 1900), "central Asian khanates", WORLD, "Russian Empire"),
+    ((1895, 1900), "India", WORLD, "Persia"),  # Saravan, on the Persian side of the line of 1871
+    # Siam ceded the Mekong's right bank at Luang Prabang in 1904, Battambang and Siem Reap in 1907
+    ((1895, 1900), "French Indochina", SAYABOURY, "Rattanakosin Kingdom"),
+    ((1895, 1900), "French Indochina", BATTAMBANG, "Rattanakosin Kingdom"),
+    ((1895,), "Hong Kong", WORLD, "Qing Empire"),  # only the island and Kowloon until 1898, too small to draw
 ]
 
 ASSIGN += [
@@ -1097,7 +1127,7 @@ ASSIGN += [
     ((1100,), JURCHENS_1100, "Jurchens", ()),
     ((1100,), MANCHURIA_N, "Tungus", ()),
     ((1100,), rect(83, 41.5, 107, 52), "Mongols", {"Xixia", "Liao", "Tibet"}),  # Naiman and Kereit lands, not Kipchak
-    *[((y,), QOCHO, "Kingdom of Qocho", ()) for y in (910, 926, 938, 950, 958, 970, 1000, 1100, 1142)],
+    *[((y,), QOCHO, "Kingdom of Qocho", ()) for y in (910, 926, 938, 950, 958, 970, 1000, 1100, 1142, 1234)],
     *[((y,), KASHGAR, "Karkhanids", ()) for y in (910, 926, 938, 950, 958, 970, 1000)],
     *[((y,), KHOTAN, "Khotan", ()) for y in (910, 926, 938, 950, 958, 970, 1000)],
     ((1100,), rect(81.5, 41.0, 84.5, 42.5), "Karkhanids", ()),  # Kucha, Kara-Khanid by 1096
@@ -1106,12 +1136,12 @@ ASSIGN += [
     ((1000,), HEHUANG, "Tsongkha", ()),
     ((1142,), XINING_1142, "Xixia", ()),  # taken from the Jin in 1136
     ((910, 926), JIANCHANG, "Dachanghe", ()),  # the Song–Dali border was the Dadu River
-    ((938, 950, 958, 970, 1000, 1100, 1142), JIANCHANG, "Dali", ()),
-    ((1100, 1142), NW_YUNNAN, "Dali", ()),
-    ((1100, 1142), DIQING, "Tibet", ()),
-    ((1142,), TENGCHONG, "Dali", ()),
+    ((938, 950, 958, 970, 1000, 1100, 1142, 1234), JIANCHANG, "Dali", ()),
+    ((1100, 1142, 1234), NW_YUNNAN, "Dali", ()),
+    ((1100, 1142, 1234), DIQING, "Tibet", ()),
+    ((1142, 1234), TENGCHONG, "Dali", ()),
     ((1279, 1330), TENGCHONG, "Great Khanate", ()),
-    ((1100,), HARIPUNJAYA, "Haripunjaya", ()),
+    ((1100, 1234), HARIPUNJAYA, "Haripunjaya", ()),
     ((1100,), UPPER_BURMA, "Pagan", ()),
     ((1279,), KOREA_NW_1279, "Great Khanate", ()),  # Dongnyeong prefecture, returned to Goryeo in 1290
     ((1279, 1330), KOREA_NE_1279, "Great Khanate", ()),  # Ssangseong prefecture, until 1356
@@ -1142,7 +1172,8 @@ ASSIGN += [
     # the Zheng kingdom of Tungning (1662–1683) held the western plain of Taiwan; the rest of the island was indigenous land
     ((1676,), TAIWAN, None, ()),
     ((1676,), TUNGNING_TAIWAN, "Kingdom of Tungning", ()),
-    ((1900,), RYUKYU, "Imperial Japan", ()),
+    ((1895, 1900), RYUKYU, "Imperial Japan", ()),
+    ((1895, 1900), rect(128.4, 30.1, 131.3, 33.4), "Imperial Japan", ()),  # Goto, Yakushima and Tanegashima
     ((1900,), rect(120.9, 38.6, 122.3, 39.5), "Kwantung Leased Territory", ()),
     ((1900,), rect(119.9, 35.85, 120.6, 36.4), "Kiautschou Bay", ()),
     ((1900,), rect(121.9, 37.25, 122.4, 37.6), "Weihaiwei", ()),
@@ -1208,6 +1239,7 @@ CUT += [
     *[((y,), None, rect(88, 42.5, 120, 52), "Tatar tribes") for y in FIVE],  # the Zubu of Liao sources
     *[((y,), "Goryeo", GORYEO_N_970, "Jurchens") for y in (926, 938, 950, 958, 970)],
     *[((y,), "Goryeo", CHEOLLI_N, "Jurchens") for y in (1000, 1100, 1142)],
+    ((1234,), "Goryeo", CHEOLLI_N, "Mongol Empire"),  # Eastern Xia, in the old Jurchen lands, fell in 1233
     # 1400–1800
     ((1400,), "Northern Yuan", rect(80, 34, 92.8, 41.6), "Moghulistan"),  # Lop Nor and the Kunlun foothills
     ((1400,), "Northern Yuan", rect(92.8, 35, 97.7, 41.2), "Mongols"),  # Shazhou and the Qaidam, soon Ming garrisons

@@ -114,6 +114,7 @@
   "1000": "Qocho, Khotan, the Kara-Khanids and Tsongkha are added for this atlas; the Dingnan circuit held only Xia, Sui, Yin and You, Lingzhou was Song, and the Liao's north is extended into Mongolia. Goryeo's north-east ends near Jeongpyeong, with the Jurchens beyond Hamhung; south of the Hoành Sơn pass is Champa, and the western steppe is the Tatar tribes'.",
   "1100": "Goryeo, the Liao's north, the Jurchens, Qocho and Xia's Kara-Khoto are redrawn or added; the source's 'Sukhothai' in north-west Yunnan, founded only in 1238, is removed. Goryeo's north-east ends at the Thousand-li Wall, with the Jurchens beyond Hamhung.",
   "1142": "The source has no snapshot for this year; this one starts from the 1200 layer, with the Song–Jin border of the Shaoxing peace (the Huai River and the Dasan Pass) drawn for this atlas. The source's Kamarupa in north-west Yunnan is removed, and Xining is Xia's. Goryeo's north-east ends at the Thousand-li Wall, with the Jurchens beyond Hamhung.",
+  "1234": "The source has no snapshot for this year; this one starts from the 1279 layer and shows the situation after the Jin fell early in the year and before the Song marched north that summer. The chronicles say that the two sides divided the land at Chen and Cai, with the north-west going to the Mongols, but no line was laid down. The one here roughly follows the prefectures the Song then held (Tang, Deng, Shou, Si, Pi and Hai), and in the west the old border with the Jin. Gongchang and Huizhou in eastern Gansu were still held by former Jin commanders, until 1235–1236; the map does not show this. Goryeo was at war with the Mongols; the Uyghurs had submitted to them in 1209. Sukhothai broke away from the Khmer only in 1238 and is still drawn as Khmer.",
   "1279": "Goryeo is a Yuan vassal, with Dongnyeong around Pyongyang and Ssangseong in the north-east under direct Yuan rule; the Uyghur lands are Yuan's too. Tibet is drawn as Yuan too: it submitted to the Mongols in the mid-13th century, and Kublai set up a bureau at court to govern it (renamed the Bureau of Buddhist and Tibetan Affairs, Xuanzheng Yuan, in 1288), with censuses, post stations and Sakya lamas in charge on the spot.",
   "1330": "The source has no snapshot for this year; this one is redrawn from the 1279 layer. The Turfan basin, Beshbalik and the eastern Tarim go to the Chagatai khanate, following the Yuan's own Jingshi dadian of 1331, which lists Qocho (Turfan) and Beshbalik under it. Dongnyeong, around Pyongyang, went back to Goryeo in 1290; Ssangseong was still Yuan. Pagan had broken up into Burmese kingdoms, Pegu and the Shan states, with Lan Na in northern Thailand, and the Delhi sultanate then held the Deccan and most of south India.",
   "1400": "The source still draws the Yuan in 1400; here the Ming of the 1500 layer stands in for the Ming of 1400, and the rest of the Yuan lands go to the Northern Yuan. Lan Xang, Lan Na and Hồ-dynasty Vietnam (Đại Ngu) are redrawn. The source's Northern Yuan strip over the eastern Tarim and the Qaidam goes to Moghulistan and Mongol tribes, and western Mongolia to the Oirats; the Ahom kingdom in Assam, Manipur and Nepal are added. Taiwan itself lay outside the Ming and was indigenous land; the Yuan had kept a police post (xunjiansi) on Penghu, which the early Ming closed, moving the islanders away (Penghu is too small to draw).",
@@ -123,7 +124,8 @@
   "1676": "The source has no snapshot for this year. This one starts from the 1650 layer and redraws the south as it stood in the summer of 1676, when the Revolt of the Three Feudatories was at its widest: Wu Sangui holds Yunnan, Guizhou, Guangxi, Sichuan, Hanzhong and Hunan; Geng Jingzhong northern Fujian and Wenzhou; Shang Zhixin Guangdong; Zheng Jing the coast of southern Fujian and eastern Guangdong and the western plain of Taiwan. The lines between them are approximate, and the rest of Taiwan is indigenous land. The Dzungars, the Khalkha and the Khoshuts are drawn as in 1650.",
   "1715": "The source runs the Dzungars to Hami, Hexi and western Khalkha, which were Qing; Kokonor is the Khoshut Khanate (a Qing vassal). Taiwan, a prefecture of Fujian from 1684, is drawn whole as Qing, although the mountains and the east coast were still indigenous land with no Qing officials. Hami is the Kumul Khanate, a Qing vassal; Nepal, Ladakh, Assam and Manipur are redrawn.",
   "1800": "Kashgar is Qing from 1759, and all of Taiwan is drawn as the Qing's Taiwan Prefecture (the east coast got Qing officials only in 1875). Ladakh and Assam are still independent (Burma invaded Assam only in 1817), and Kashmir is still Afghan (the Sikhs took it in 1819).",
-  "1900": "The foreign leases are added: Port Arthur and Dalny (Russia), Kiautschou (Germany), Weihaiwei (Britain) and Kwangchowan (France). Tawang was still Tibetan."
+  "1895": "The source has no snapshot for this year; this one starts from the 1900 layer and shows the situation after the Treaty of Shimonoseki and the return of Liaodong. The foreign leases date from 1898 and later and are not drawn; nor is Hong Kong, then only the island and Kowloon and too small to show. Tawang was still Tibetan.",
+  "1900": "The foreign leases are added: Port Arthur and Dalny (Russia), Kiautschou (Germany), Weihaiwei (Britain) and Kwangchowan (France). Tawang was still Tibetan. In Central Asia, Fergana, Merv and the eastern Pamirs are given to Russia; Battambang, Siem Reap and the Mekong bank opposite Luang Prabang to Siam, which ceded them to France only in 1904 and 1907."
  },
  "overviews": {
   "-1750": [
@@ -314,6 +316,10 @@
    "The Shaoxing peace",
    "In 1127 Jin armies took Kaifeng and carried off Emperors Huizong and Qinzong, ending the Northern Song; Gaozong rebuilt the dynasty in the south with his capital at Lin'an. Yue Fei's counter-offensive came close to Kaifeng, but Gaozong and Qin Hui were set on peace and had him put to death as the treaty was concluded. Under the Shaoxing peace, in force this year, the Song pays tribute as Jin's vassal and the border runs along the Huai River and the Dasan Pass. Far to the west the Liao prince Yelü Dashi has founded the Western Liao."
   ],
+  "1234": [
+   "The Mongols destroy the Jin",
+   "Early this year a Mongol and Song army storms Caizhou, Emperor Aizong hangs himself, and the Jin dynasty ends after some 120 years. Since Genghis Khan founded their state in 1206 the Mongols have destroyed Qara Khitai (1218), Khwarazm and Western Xia (1227); Ögedei now rules them. The Song send troops to win back Kaifeng and Luoyang and are badly beaten that summer, and next year the Mongols invade the south in force. Goryeo's court fled to Ganghwa Island two years ago; Dali and Tibet have yet to be attacked."
+  ],
   "1279": [
    "The Yuan conquers the Song",
    "Genghis Khan united the Mongols in 1206; he and his heirs destroyed Western Xia (1227), Jin (1234) and Dali (1253). Kublai named his dynasty Yuan in 1271 and took Lin'an in 1276. This year the last Song fleet is destroyed at Yamen, Lu Xiufu leaps into the sea with the boy emperor on his back, and the Southern Song is no more. The Yuan rules all China, but the Mongol empire itself has split into the Yuan and several khanates."
@@ -349,6 +355,10 @@
   "1800": [
    "The Qing past its peak",
    "In the 1750s the Qianlong emperor destroyed the Dzungars and subdued the Muslim south of Xinjiang, taking the Qing to its greatest extent: west to Lake Balkhash and the Pamirs, north to the Stanovoy range. He died last year, and the Jiaqing emperor at once put the favourite Heshen to death. The population has passed three hundred million, and the White Lotus rebellion is spreading through Sichuan and Hubei. In 1793 the British envoy Macartney asked for wider trade and was refused."
+  ],
+  "1895": [
+   "The Treaty of Shimonoseki",
+   "Beaten by Japan on land and at sea, the Qing sign the Treaty of Shimonoseki in April: they give up Taiwan, Penghu and the Liaodong Peninsula and pay 200 million taels of silver. Russia, Germany and France step in, and China buys Liaodong back for another 30 million. Russia had already taken the land north of the Amur and east of the Ussuri in 1858 and 1860, and France had won Vietnam in the war of 1884–1885. In Beijing Kang Youwei gathers examination candidates to petition for reform."
   ],
   "1900": [
    "The Boxer year",
@@ -1015,6 +1025,10 @@
   "Hoysala Kingdom": [
    "10th century–1346 · capital at Halebidu",
    "A kingdom of southern India known for its densely carved temples. Armies from Delhi attacked it from 1311 and for a time took tribute; in the 1340s it was absorbed by the rising Vijayanagara."
+  ],
+  "Mongol Empire": [
+   "so named 1206–1271 · capital Karakorum from 1235",
+   "Founded by Genghis Khan in 1206, when he had united the tribes of the steppe. Within a few decades he and his heirs destroyed Qara Khitai, Khwarazm, Western Xia and the Jin and ruled from the Yellow Sea to beyond the Caspian. When Kublai and Ariq Böke fought for the throne in 1260 the empire broke apart and the western khanates went their own ways. In 1271 Kublai took Yuan as the name of his dynasty."
   ]
  },
  "presets": {
@@ -4835,7 +4849,7 @@
     ],
     [
      "The End of Xia and Jin",
-     "The Mongols took the Jin capital, Zhongdu, in 1215, and the Jin fell back south of the Yellow River. In 1227 Genghis Khan died campaigning against the Western Xia, which surrendered and was destroyed. In 1234 a Mongol and Song army stormed Caizhou and the last Jin emperor hanged himself. The map still shows the 1142 snapshot; by now neither state existed.",
+     "The Mongols took the Jin capital, Zhongdu, in 1215, and the Jin fell back south of the Yellow River. In 1227 Genghis Khan died campaigning against the Western Xia, which surrendered and was destroyed. In 1234 a Mongol and Song army stormed Caizhou and Emperor Aizong of Jin hanged himself. The map shows the situation after the fall of the Jin: the Mongols hold most of the Yellow River country and face the Song directly.",
      {
       "p": [
        "After Yehuling the Mongols raided Hebei, Shandong and Shanxi year after year. In 1214 Emperor Xuanzong of Jin bought a truce with a princess and great quantities of gold and silk, then moved his capital from Zhongdu to Kaifeng. Genghis Khan called this a breach of faith and took Zhongdu in 1215. In 1217 he left the war in north China to his general Muqali; after Khwarazm's governor at Otrar massacred a Mongol caravan in 1218, he led the main army west in 1219. The Mongols reached the Indus and the Kipchak steppe and came home only in 1225.",
@@ -4860,7 +4874,7 @@
     ],
     [
      "Xiangyang",
-     "In 1268 the Mongol general Aju and Liu Zheng, a Song commander who had defected, closed in on Xiangyang and Fancheng, twin cities on the Han River. Lü Wenhuan held out for years while relief failed. In 1273 trebuchets broke Fancheng and Lü surrendered Xiangyang, opening the way to the Yangtze. The Jin still on the map had long been Mongol land; in 1271 Kublai named his dynasty Yuan.",
+     "In 1268 the Mongol general Aju and Liu Zheng, a Song commander who had defected, closed in on Xiangyang and Fancheng, twin cities on the Han River. Lü Wenhuan held out for years while relief failed. In 1273 trebuchets broke Fancheng and Lü surrendered Xiangyang, opening the way to the Yangtze. In 1271 Kublai had named his dynasty Yuan. The map still shows 1234; by now the Song had lost most of its land north of the Huai, and Dali (in 1253) and Tibet had come under the Mongols.",
      {
       "p": [
        "After the Jin fell, a Song attempt to retake Kaifeng and Luoyang ended in rout, and from 1235 the two sides were at war. The Song held out in mountain forts in Sichuan and behind the rivers of the Huai and Yangtze. In 1259 the khan Möngke died before the Diaoyu fortress, of disease or perhaps a wound. His brother Kublai, besieging Ezhou, made terms with the Song minister Jia Sidao and went north to fight their brother Ariq Böke for the throne. The winner moved his centre into China, building Dadu from 1267 and naming his dynasty Yuan in 1271, after a phrase in the Book of Changes.",
@@ -5172,7 +5186,7 @@
     ],
     [
      "Outer Manchuria lost",
-     "During the Second Opium War Russia exploited the Qing's troubles. The Treaty of Aigun of 1858 gave it about 600,000 km² north of the Amur; in 1860, after British and French troops took Beijing and burned the Old Summer Palace, the Treaty of Peking added about 400,000 km² east of the Ussuri. The map still draws these lands inside the Qing; on the 1900 snapshot they are Russian.",
+     "During the Second Opium War Russia exploited the Qing's troubles. The Treaty of Aigun of 1858 gave it about 600,000 km² north of the Amur; in 1860, after British and French troops took Beijing and burned the Old Summer Palace, the Treaty of Peking added about 400,000 km² east of the Ussuri. The map still draws these lands inside the Qing; on the 1895 snapshot of the next step they are Russian.",
      {
       "p": [
        "In October 1856 Chinese officers boarded the Arrow, a ship once registered in Hong Kong, and arrested its Chinese crew. Britain used the incident as a pretext to attack Guangzhou; France joined in over the execution of a missionary, Auguste Chapdelaine. The allies took Guangzhou at the end of 1857, captured the governor-general Ye Mingchen, and seized the Dagu forts. In June 1858 the Treaties of Tianjin with Russia, the United States, Britain and France opened ten more ports, including Hankou and Nanjing, admitted foreign envoys to Beijing and let foreigners travel and preach inland; opium was soon legalised as 'foreign medicine'.",
@@ -5197,7 +5211,7 @@
     ],
     [
      "The war with Japan",
-     "In 1894, the Jiawu year, the Qing and Japan went to war over Korea. The Beiyang Fleet was mauled off the Yalu and destroyed at Weihaiwei the next year. By the Treaty of Shimonoseki of April 1895 China recognised Korea's 'independence', ceded Taiwan, Penghu and Liaodong and paid 200 million taels. The map still shows Taiwan as Qing; on the 1900 snapshot it is Japanese.",
+     "In 1894, the Jiawu year, the Qing and Japan went to war over Korea. The Beiyang Fleet was mauled off the Yalu and destroyed at Weihaiwei the next year. By the Treaty of Shimonoseki of April 1895 China recognised Korea's 'independence', ceded Taiwan, Penghu and Liaodong and paid 200 million taels. Liaodong was later bought back. The map shows what the treaty left: Taiwan is Japanese, and Outer Manchuria already Russian.",
      {
       "p": [
        "Around the time the Taiping fell, officials such as Zeng Guofan, Li Hongzhang and Zuo Zongtang launched the Self-Strengthening Movement: arsenals and a navy yard, students sent to America, mines, a steamship company and the first railways; from 1861 a new office, the Zongli Yamen, handled foreign affairs. Japan, after the Meiji Restoration of 1868, modernised faster still. It sent troops to Taiwan in 1874, annexed the Ryukyu Islands in 1879 and turned to Korea, the most important of the Qing's tributaries. In 1885 the two agreed at Tianjin that each would notify the other before sending troops there.",
@@ -5222,7 +5236,7 @@
     ],
     [
      "The Boxer War",
-     "After the war with Japan the powers scrambled for leases and spheres of influence. The Boxers, crying 'Support the Qing, destroy the foreign', spread through Shandong and Zhili and in June 1900 besieged Beijing's legations, and the court declared war. In August an eight-nation force took Beijing and Cixi fled to Xi'an. The map now shows the 1900 snapshot: Outer Manchuria is Russian, Taiwan Japanese, Korea the Korean Empire.",
+     "After the war with Japan the powers scrambled for leases and spheres of influence. The Boxers, crying 'Support the Qing, destroy the foreign', spread through Shandong and Zhili and in June 1900 besieged Beijing's legations, and the court declared war. In August an eight-nation force took Beijing and Cixi fled to Xi'an. The map now shows the 1900 snapshot: foreign leases dot the coast at Port Arthur, Kiautschou, Weihaiwei and Kwangchowan, and Korea is the Korean Empire.",
      {
       "p": [
        "In November 1897 two German missionaries were killed at Juye in Shandong. Germany seized Jiaozhou Bay and the next year forced a 99-year lease. Russia followed with Port Arthur and Dalian, Britain with Weihaiwei and Hong Kong's New Territories, France with Guangzhouwan, and the powers marked out zones for railways and mines; Chinese feared the country would be carved up like a melon. Meanwhile missionaries and converts were spreading through northern villages, disputes with their neighbours multiplied, and flood and drought left many peasants destitute.",
@@ -5673,7 +5687,7 @@
   {
    "h": "Maps",
    "p": [
-    "Borders start from the historical base maps of aourednik/historical-basemaps (GPL-3.0). That data is coarse for China, and all 57 snapshots are revised for this atlas: the extent of the Xia, Shang and Western Zhou, and the borders between the states of the Spring and Autumn and Warring States, the Northern and Southern dynasties, the Five Dynasties and other periods of division, are rough outlines after the standard historical atlases (chiefly the picture given by Tan Qixiang's Historical Atlas of China), not traced from them. Read them as sketches. In November 2026 an AI assistant also checked every snapshot against the histories, polity by polity, and corrected those the source puts in the wrong place, under the wrong name or far beyond their real extent (Nanzhao drawn in Burma, for one); the corrections too are rough outlines.",
+    "Borders start from the historical base maps of aourednik/historical-basemaps (GPL-3.0). That data is coarse for China, and all 59 snapshots are revised for this atlas: the extent of the Xia, Shang and Western Zhou, and the borders between the states of the Spring and Autumn and Warring States, the Northern and Southern dynasties, the Five Dynasties and other periods of division, are rough outlines after the standard historical atlases (chiefly the picture given by Tan Qixiang's Historical Atlas of China), not traced from them. Read them as sketches. In November 2026 an AI assistant also checked every snapshot against the histories, polity by polity, and corrected those the source puts in the wrong place, under the wrong name or far beyond their real extent (Nanzhao drawn in Burma, for one); the corrections too are rough outlines.",
     "Where the histories put a border on the Huai, the Yangtze or the Yellow River between Shanxi and Shaanxi, it follows the river as drawn by Natural Earth (public domain). Rivers and coastlines are today's; their changes over time are not shown. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
    ],
    "items": [

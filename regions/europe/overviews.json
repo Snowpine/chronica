@@ -98,6 +98,15 @@
   "Anglo-Saxons",
   "persia"
  ],
+ "555": [
+  "byzantine",
+  "franks",
+  "visigoths",
+  "lombards",
+  "Gepids",
+  "Suebi",
+  "persia"
+ ],
  "600": [
   "byzantine",
   "persia",
@@ -264,6 +273,17 @@
   "russia",
   "prussia"
  ],
+ "1812": [
+  "france",
+  "Kingdom of Italy (Napoleon)",
+  "Duchy of Warsaw",
+  "Kingdom of Westphalia",
+  "britain",
+  "russia",
+  "austria",
+  "prussia",
+  "spain"
+ ],
  "1815": [
   "france",
   "britain",
@@ -272,6 +292,16 @@
   "austria",
   "sweden",
   "denmark"
+ ],
+ "1871": [
+  "germany",
+  "italy",
+  "france",
+  "austria",
+  "russia",
+  "ottoman",
+  "Romania",
+  "Serbia"
  ],
  "1878": [
   "germany",
@@ -335,6 +365,17 @@
   "spain",
   "italy",
   "poland"
+ ],
+ "1942": [
+  "germany",
+  "italy",
+  "russia",
+  "britain",
+  "France (occupied zone)",
+  "france",
+  "Romania",
+  "hungary",
+  "finland"
  ],
  "1945": [
   "russia",

@@ -75,20 +75,29 @@
   "-323": "The source leaves most of central Europe unrecorded in this snapshot, so peoples such as the Celts and Scythians come and go between neighbouring snapshots.",
   "-300": "The source still gives Asia Minor and Syria to Antigonus. They are redrawn here as divided after the battle of Ipsus (301 BC); the lines are approximate.",
   "300": "The source splits the empire of the Tetrarchy into four parts, shown here as one Roman Empire; the Parthians had been replaced by the Sasanians in 224, so they are shown as Sasanian.",
-  "400": "The empire was divided in 395, so in this snapshot's changes the Eastern Roman Empire 'gains' the eastern half. That was a division, not a conquest.",
-  "500": "The source labels the Britons around Wales 'Western Roman Empire'; they are shown here as the Brittonic kingdoms.",
-  "700": "The source still shows Iran as the Sasanian Empire, which fell in 651; here it is part of the Umayyad Caliphate. The source also gives most of Spain to the Arabs eleven years too early; it is shown as Visigothic.",
+  "400": "The empire was divided in 395, so in this snapshot's changes the Eastern Roman Empire 'gains' the eastern half. That was a division, not a conquest. The line between Rome and Persia in Armenia is redrawn after the partition of 387, with Erzurum on the Roman side.",
+  "500": "The source labels the Britons around Wales 'Western Roman Empire'; they are shown here as the Brittonic kingdoms. The line between Rome and Persia in Armenia is redrawn after the partition of 387.",
+  "555": "The source has no snapshot for this year; this one starts from the 500 layer and is redrawn as things stood after Justinian's reconquest. Northern Italy was not yet fully subdued: the Franks still held part of Venetia, and Verona and Brescia became Roman only in the early 560s, though the map already counts them as imperial. The Lombards, Gepids and Lazica, and the line in southern Spain, are only roughly placed.",
+  "600": "The source gives Septimania to the Franks, and Friuli and Spoleto to the Eastern Romans; here they go to the Visigoths and the Lombard duchies.",
+  "700": "The source still shows Iran as the Sasanian Empire, which fell in 651; here it is part of the Umayyad Caliphate. The source also gives most of Spain to the Arabs eleven years too early; it is shown as Visigothic. The source gives Septimania to the Franks, and Friuli and Spoleto to the Eastern Romans; here they go to the Visigoths and the Lombard duchies.",
   "900": "The middle part that the source still labels the Carolingian Empire is shown as Middle Francia, following the Treaty of Verdun (843). The Tulunids of Egypt and Syria and the Emirate of Crete are added here.",
   "1100": "The source leaves out the crusader states and still gives inner Anatolia to Byzantium. Both are redrawn here after historical atlases, with approximate borders.",
   "1200": "The source labels Egypt and Syria with the vanished Fatimids and gives inner Anatolia and southern Italy to Byzantium; these are corrected here. The crusader states and those south of the Caucasus are added, with approximate borders.",
   "1279": "The last crusader towns on the coast, Cilician Armenia and the Latin states of Greece are missing from the source and added here, with approximate borders.",
   "1530": "The source still draws Hungary as one kingdom. It is divided here between the two rival kings after the battle of Mohács (1526); the line is approximate.",
   "1600": "Hungary was divided between the Habsburgs, the Ottomans and Transylvania. The source does not separate them; approximate lines are added here.",
+  "1700": "The lands around Hungary are redrawn after the Peace of Karlowitz of 1699: the Banat and Belgrade are still Ottoman, and Podolia is Polish again.",
   "1783": "From this snapshot on, the source data draws the Holy Roman Empire as its member states, so some of these changes come from that rather than from land changing hands.",
   "1800": "The source still has the borders from before the Revolution. The Belgian and Rhineland areas that France annexed, and the Cisalpine Republic in northern Italy, are redrawn here from the treaties of the time.",
-  "1878": "The source draws Bulgaria and Greece far too large; the Balkans are redrawn here as settled at the Congress of Berlin that year.",
+  "1812": "The source has no snapshot for this year; this one starts from the 1815 layer and shows Europe on the eve of Napoleon's invasion of Russia in June 1812. States dependent on France are in a paler French blue; only the larger members of the Confederation of the Rhine are drawn. Napoleon's brother Joseph was king in Madrid, but Spain was still at war and is not marked as a dependency; Catalonia, annexed to France on paper early in the year, is left in Spain. Switzerland, governed under Napoleon's Act of Mediation and bound to send him troops, is not marked as a dependency either, and the Serbian rising against the Ottomans is not drawn.",
+  "1815": "The source gives western Galicia, and also Batum and Akhaltsikhe, to Russia; here they go to Austria and the Ottoman Empire.",
+  "1871": "The source has no snapshot for this year; this one starts from the 1878 layer and shows Europe after the Treaty of Frankfurt of May 1871. The Balkans and the Caucasus have the borders from before the Russo-Turkish War of 1877–1878: Bulgaria and Bosnia are Ottoman, Romania has southern Bessarabia but not the Dobruja, and Kars and Batum are still Ottoman.",
+  "1878": "The source draws Bulgaria and Greece far too large; the Balkans are redrawn here as settled at the Congress of Berlin that year. Bessarabia is given back to Russia, and Montenegro is reduced to its size under the treaty. Savoy is given back to France, which had held it since 1860, the land east of the Caspian is shown as Turkmen, and Tunis is drawn apart.",
   "1880": "The source data shows no significant territorial change since the 1878 snapshot.",
+  "1900": "The source gives Bessarabia to Romania and Novi Pazar to Serbia and Montenegro; here they go back to Russia and the Ottoman Empire. Savoy is given back to France, and the country around Merv to Russia.",
+  "1914": "The source gives Bessarabia to Romania; here it is Russian, as it was until 1918. Southern Dobruja is Romanian from 1913. Kars is given back to Russia and Syrmia to Austria-Hungary.",
   "1930": "The source data labels the Soviet Union “White Russia” in this year; it is treated as the Soviet Union here. Saudi Arabia took that name only in 1932; it is used here two years early.",
+  "1942": "The source has no snapshot for this year; this one starts from the 1938 layer and shows the beginning of November 1942. The front, the lines between the German zones of occupation and the partition of Yugoslavia are only roughly placed. Countries under Axis occupation are in a paler shade of the power that held them; Denmark, occupied but still with a government of its own, keeps its own colour. Syria and Lebanon, under British and Free French control, and Iraq and Iran, where Allied troops were stationed, are not marked. Greece was in fact divided between Italy, Germany and Bulgaria; apart from the Bulgarian north-east it is drawn here as Italian-occupied. Most of these annexations and occupations were never recognised abroad, and they were undone after the war.",
   "2000": "The source data shows no significant territorial change since the 1994 snapshot."
  },
  "overviews": {
@@ -143,6 +152,10 @@
   "500": [
    "The Germanic kingdoms",
    "The Western Roman Empire ended in 476, and Germanic kingdoms now cover its lands. Theodoric's Ostrogoths took Italy seven years ago; the Visigoths hold southern Gaul and Spain and the Vandals North Africa, while Anglo-Saxons have moved into Britain. Clovis, king of the Franks, is baptised at about this time and in seven years will drive the Visigoths from most of Gaul. The Eastern Roman Empire is intact, with the Sasanian Empire to its east."
+  ],
+  "555": [
+   "Justinian's empire",
+   "Justinian has ruled the Eastern Roman Empire for 28 years. Since 533 his armies have destroyed the Vandal kingdom in North Africa and the Ostrogothic kingdom in Italy, and during a Visigothic civil war they have taken the south-eastern coast of Spain, so that the Empire almost rings the Mediterranean again. The Franks hold most of Gaul and reach east to Thuringia; Lombards and Gepids face each other on the middle Danube. In ten years Justinian will be dead, and three years later the Lombards will enter Italy."
   ],
   "600": [
    "After Justinian",
@@ -220,9 +233,17 @@
    "Napoleon as First Consul",
    "Revolutionary France has been at war abroad since 1792, annexing Belgium and the left bank of the Rhine and setting up republics in the Netherlands, Switzerland and northern Italy. Last year Napoleon seized power as First Consul; this year he beats the Habsburg Monarchy at Marengo. Poland was finally partitioned among Russia, Prussia and Austria five years ago. In four years Napoleon will crown himself emperor, and in six the Holy Roman Empire will be dissolved."
   ],
+  "1812": [
+   "Napoleon's empire",
+   "Napoleon is at the height of his power. The French Empire runs from Hamburg to Rome; Italy, Naples, the Duchy of Warsaw and the states of the Confederation of the Rhine do his bidding, and Austria and Prussia, both beaten, have been made his allies. Of the great powers only Britain still holds out, and the war in Spain drags on. In June he invades the Russian Empire with about 600,000 men. By the end of the year the army is all but destroyed, and in less than two years he will have abdicated."
+  ],
   "1815": [
    "The Congress of Vienna",
    "In June Napoleon is beaten at Waterloo by Britain and Prussia and exiled to St Helena. The powers redraw Europe at the Congress of Vienna. France returns to its old borders. The Russian Empire takes most of Poland, Prussia the Rhineland, and the Austrian Empire Lombardy and Venetia; Norway passes from Denmark to Sweden. The Holy Roman Empire is not restored, and a German Confederation of nearly forty states takes its place."
+  ],
+  "1871": [
+   "Germany and Italy united",
+   "In January the German Empire is proclaimed at Versailles with King William I of Prussia as emperor, and by the peace of May France gives up Alsace and part of Lorraine. Italy, which marched into Rome last year, now makes it the capital. The Paris Commune is set up in March and put down with great bloodshed in May. Most of the Balkans is still Ottoman, and Romania and Serbia still have the sultan as overlord; a war between Russia and the Ottomans will change that in six years."
   ],
   "1878": [
    "The Congress of Berlin",
@@ -252,6 +273,10 @@
    "The Munich Agreement",
    "Hitler has been in power for five years. In March this year Nazi Germany annexes Austria, which is gone from the map, and in September Britain and France agree at Munich that Czechoslovakia must hand over the Sudetenland. The Spanish Civil War is in its third year, and Franco, backed by Germany and Italy, is winning. Next March German troops will enter Prague, and in September they will invade Poland, beginning the Second World War."
   ],
+  "1942": [
+   "The Axis at its widest",
+   "At the beginning of November Nazi Germany and its allies control most of Europe from the Atlantic to the Volga. The eastern front runs from the edge of Leningrad to Stalingrad and the Caucasus, and in North Africa the Axis armies stand at El Alamein in Egypt. In the occupied lands millions of Jews are being sent to killing centres. Within the month the British win at El Alamein, the Allies land in French North Africa and the Red Army surrounds the Germans at Stalingrad, and the war turns."
+  ],
   "1945": [
    "The war in Europe ends",
    "At the end of April Soviet troops fight their way into Berlin and Hitler kills himself; on 8 May Germany surrenders unconditionally and the war in Europe is over. Nearly six years of fighting have cost tens of millions of lives, and about six million Jews have been murdered. Germany is divided into American, British, Soviet and French zones of occupation, Poland is moved bodily westward, and the Soviet Union keeps the lands it has taken since 1939. Soviet armies stand in much of eastern Europe. In four years Germany will become two states."
@@ -277,7 +302,10 @@
   "1400-1500": "Ottoman rise; Moscow gathers the Rus' lands",
   "1600-1650": "Before and after the Thirty Years' War",
   "1783-1815": "Revolution and the Napoleonic Wars",
+  "1800-1812": "Napoleon's expansion",
+  "1815-1871": "Germany and Italy united",
   "1914-1920": "Before and after the First World War",
+  "1938-1942": "The Axis expansion",
   "1938-1945": "Before and after the Second World War",
   "1960-1994": "The end of the Cold War"
  },
@@ -830,7 +858,29 @@
   "Malta": "Malta",
   "Pontremoli": "Pontremoli",
   "Waldeck": "Waldeck",
-  "Wetzlar": "Wetzlar"
+  "Wetzlar": "Wetzlar",
+  "Lombards": "Lombards",
+  "Lazica": "Lazica",
+  "Kingdom of Italy (Napoleon)": "Kingdom of Italy (Napoleonic)",
+  "Illyrian Provinces": "Illyrian Provinces",
+  "Kingdom of Westphalia": "Kingdom of Westphalia",
+  "Grand Duchy of Berg": "Grand Duchy of Berg",
+  "Grand Duchy of Frankfurt": "Grand Duchy of Frankfurt",
+  "Grand Duchy of Würzburg": "Grand Duchy of Würzburg",
+  "Duchy of Warsaw": "Duchy of Warsaw",
+  "Danzig|napoleonic": "Danzig",
+  "Turkmens": "Turkmens",
+  "Reichskommissariat Ostland": "Reichskommissariat Ostland",
+  "Reichskommissariat Ukraine": "Reichskommissariat Ukraine",
+  "German-occupied Soviet territory": "German-occupied Soviet territory",
+  "General Government": "General Government (Poland)",
+  "Protectorate of Bohemia and Moravia": "Protectorate of Bohemia and Moravia",
+  "France (occupied zone)": "German-occupied France",
+  "Vichy France": "Vichy France",
+  "Axis-held Egypt": "Axis-held Egypt",
+  "Transnistria": "Transnistria",
+  "East Karelia": "East Karelia",
+  "Croatia|axis": "Independent State of Croatia"
  },
  "short": {
   "Abbasid Caliphate": "Abbasids",
@@ -1396,6 +1446,10 @@
   "justinian-plague": [
    "Plague of Justinian",
    "Bubonic plague spreads from Egypt to Constantinople, killing thousands a day at its peak and returning for two centuries."
+  ],
+  "taginae": [
+   "Battle of Taginae",
+   "The Roman general Narses defeats and kills Totila, king of the Goths; the Ostrogothic kingdom never recovers."
   ],
   "lombards": [
    "Lombards invade Italy",
@@ -3106,12 +3160,12 @@
     ],
     [
      "The West regained",
-     "In 533 Belisarius crossed the sea with about 15,000 men and within months destroyed the Vandal kingdom in North Africa. In 535 he turned to Italy, and in 540 he entered Ravenna, the capital of the Ostrogoths. Rome seemed to be back. But the Goths rose again, the war dragged on for more than ten years, and Italy was left in ruins. The map shows the borders of 500, with these kingdoms still in place.",
+     "In 533 Belisarius crossed the sea with about 15,000 men and within months destroyed the Vandal kingdom in North Africa. In 535 he turned to Italy, and in 540 he entered Ravenna, the capital of the Ostrogoths. Rome seemed to be back. But the Goths rose again, the war dragged on for more than ten years, and Italy was left in ruins. The map shows the borders of 500, with these kingdoms still in place; the step 'The Empire at its widest' shows them gone.",
      {
       "p": [
        "The Vandals had taken Carthage in 439 and once plundered Rome itself. In 530 their old king, a friend of Constantinople, was overthrown by his cousin Gelimer, and Justinian had his pretext. His ministers remembered the expedition of 468, which had ended in disaster, but only one of them, John the Cappadocian, dared to object. Belisarius landed on the east coast of what is now Tunisia while the Vandal fleet was away putting down a revolt in Sardinia. In September he entered Carthage. Gelimer surrendered the next spring and was led in triumph through the Hippodrome.",
        "In Italy the pretext was the murder of Queen Amalasuntha, daughter of Theodoric. Belisarius took Sicily and Naples, entered Rome in December 536 and was then besieged there for more than a year. The Goths cut the aqueducts, and Rome's great baths ran dry for good. In 540 the Goths offered to make him emperor of the West. He pretended to accept, entered Ravenna and claimed it for Justinian. That same year Persia broke the peace and sacked Antioch, one of the greatest cities of the East.",
-       "The Goths chose Totila as king, and in a few years he won back most of Italy; Rome changed hands several times. In 552 the elderly general Narses brought a large army from the Balkans round the head of the Adriatic, and Totila was defeated and killed at Taginae. Scattered resistance in the north ended only in the early 560s. In the same years imperial troops occupied the south-eastern coast of Spain. The Empire almost ringed the Mediterranean again, but its treasury was empty and Italy had lost much of its population. Rome, once a city of hundreds of thousands, now held a few tens of thousands."
+       "The Goths chose Totila as king, and in a few years he won back most of Italy; Rome changed hands several times. In 552 the elderly general Narses brought a large army from the Balkans round the head of the Adriatic, and Totila was defeated and killed at Taginae. Nearly twenty years of war had emptied the treasury, and Italy had lost much of its population. Rome, once a city of hundreds of thousands, now held a few tens of thousands."
       ],
       "facts": [
        [
@@ -3150,6 +3204,31 @@
        [
         "Recurring outbreaks",
         "about two hundred years"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Empire at its widest",
+     "Totila fell in battle in 552 and the Ostrogothic kingdom soon followed him; in the same years imperial troops used a Visigothic civil war to take the south-eastern coast of Spain. By 555 the Empire almost ringed the Mediterranean again, from Gibraltar to the Caucasus. But the lands it had won were in ruins, and on the Danube and in the east it was short of men and money. Three years after Justinian's death the Lombards came, and within a few years much of Italy was lost.",
+     {
+      "p": [
+       "After Totila the Goths chose one last king, Teia, who was soon killed in battle near Vesuvius. In 553 a great army of Franks and Alamanni came south and plundered its way to the tip of Italy; the next autumn Narses all but wiped out half of it at Casilinum, near Capua. In August 554 Justinian issued the Pragmatic Sanction, which took Italy back into the Empire and returned the estates that Totila had given away. North of the Po, Verona and Brescia were still in Gothic hands and fell only in the early 560s.",
+       "Spain came almost by the way. Around 551 a Visigothic noble, Athanagild, rose to claim the throne and asked Constantinople for help, and a small force landed on the south coast. When the civil war was over Athanagild was king, but his guests would not leave. They kept the coast around Málaga and Cartagena, and it was some seventy years before they were driven out. In North Africa, Berber risings and mutinies had followed one another after Belisarius left, and the country was quiet only from 548.",
+       "Most of the Empire's strength went elsewhere. From 541 it fought Persia on and off for twenty years over Lazica, a small kingdom on the eastern shore of the Black Sea. By the peace of 562 Persia withdrew, and the Romans paid 30,000 gold pieces a year. The Danube was thinly held. In 559 the Kutrigurs crossed it on the ice and came close to the capital; Belisarius was called out of retirement and scared them off with 300 veterans and a crowd of hastily armed peasants. Justinian died in November 565, over eighty years old."
+      ],
+      "facts": [
+       [
+        "Pragmatic Sanction",
+        "August 554"
+       ],
+       [
+        "Romans in Spain",
+        "c. 552–624"
+       ],
+       [
+        "Death of Justinian",
+        "November 565"
        ]
       ]
      }
@@ -4273,7 +4352,7 @@
     ],
     [
      "End of an empire",
-     "In 1806 Napoleon gathered the states of southwestern Germany into the Confederation of the Rhine under his protection, and Francis II gave up the title of Holy Roman Emperor, ending an empire of more than 800 years. That autumn Prussia was beaten at both Jena and Auerstedt. This data has no snapshot between 1800 and 1815, so these changes do not yet appear on the map.",
+     "In 1806 Napoleon gathered the states of southwestern Germany into the Confederation of the Rhine under his protection, and Francis II gave up the title of Holy Roman Emperor, ending an empire of more than 800 years. That autumn Prussia was beaten at both Jena and Auerstedt. The map still has the borders of 1800; the next step shows these changes.",
      {
       "p": [
        "After Austerlitz the old order in Germany could not hold. In July 1806 sixteen states, among them Bavaria, Württemberg and Baden, left the Holy Roman Empire to form the Confederation of the Rhine, with Napoleon as its 'protector' and the states supplying his troops. On 6 August Francis II laid down the title of Holy Roman Emperor, keeping only the title of Emperor of Austria he had taken two years before. Counted from Otto I's coronation in 962, the empire had lasted 844 years.",
@@ -4298,7 +4377,7 @@
     ],
     [
      "The invasion of Russia",
-     "In June 1812 Napoleon crossed the Neman with about 600,000 men. The Russians fell back, fought a bloody battle at Borodino in September and then abandoned Moscow. After the French entered, Moscow burned and the tsar refused to negotiate. The winter retreat all but destroyed the army; only a few tens of thousands of fighting men were left.",
+     "In June 1812 Napoleon crossed the Neman with about 600,000 men. The Russians fell back, fought a bloody battle at Borodino in September and then abandoned Moscow. After the French entered, Moscow burned and the tsar refused to negotiate. The winter retreat all but destroyed the army; only a few tens of thousands of fighting men were left. The map shows Europe on the eve of the campaign: France itself from Hamburg to Rome, and in a paler shade the states that depended on it.",
      {
       "p": [
        "The Continental System hurt Britain, but it hurt Europe too. Russia depended on British markets for its grain and timber, and at the end of 1810 Alexander I opened his ports to neutral ships and raised duties on French goods, in effect leaving the blockade. Meanwhile Napoleon was bogged down in an endless guerrilla war in Spain that tied up 200,000 to 300,000 of his troops. He decided to force the tsar back into the alliance with one decisive battle.",
@@ -4323,7 +4402,7 @@
     ],
     [
      "The order of Vienna",
-     "In 1814 the allies entered Paris and Napoleon was exiled to Elba; he returned the next year and was finally defeated at Waterloo after a hundred days. Look at the hatching on the 1815 snapshot: Russia had taken Finland from Sweden in 1809 and won most of Poland at the Congress of Vienna, Norway passed from Denmark to Sweden, and Prussia gained the northern half of Saxony. Europe would not see another war engulfing the whole continent for nearly a century.",
+     "In 1814 the allies entered Paris and Napoleon was exiled to Elba; he returned the next year and was finally defeated at Waterloo after a hundred days. The hatching marks the land that has changed hands since 1812. France is back within its old borders. Russia has most of the Duchy of Warsaw, Prussia the Rhineland and the northern half of Saxony, and Austria its Adriatic coast again, with Lombardy and Venetia; Norway has passed from Denmark to Sweden. Europe would not see another war engulfing the whole continent for nearly a century.",
      {
       "p": [
        "In October 1813 the Russians, Prussians, Austrians and Swedes met Napoleon at Leipzig. More than 500,000 men fought in this 'Battle of the Nations', the largest battle in Europe before the First World War. Beaten, the French fell back across the Rhine. On 31 March 1814 the allies marched into Paris; Napoleon abdicated and was sent to Elba in the Mediterranean, and the Bourbon Louis XVIII took the throne.",
@@ -4454,7 +4533,7 @@
     ],
     [
      "Iron and blood",
-     "The Congress of Vienna had left Germany in 39 states. In 1862 Bismarck became prime minister of Prussia and declared that the great questions of the day would be settled by iron and blood. In three wars he defeated Denmark, Austria and France, and in January 1871 the German Empire was proclaimed at Versailles. The map shows the jigsaw of 1815; the next step shows it put together.",
+     "The Congress of Vienna had left Germany in 39 states. In 1862 Bismarck became prime minister of Prussia and declared that the great questions of the day would be settled by iron and blood. In three wars he defeated Denmark, Austria and France, and in January 1871 the German Empire was proclaimed at Versailles. The map is now that of 1871: the German jigsaw has become one empire, and to the south Italy has taken Rome the year before.",
      {
       "p": [
        "The economy had led the way. From 1834 most German states belonged to a customs union led by Prussia, and railways tied them together. In 1864 Prussia and Austria took Schleswig and Holstein from Denmark, then fell out over the spoils. On 3 July 1866 more than 400,000 men met at Königgrätz. The Prussians moved their troops by rail, fired breech-loading rifles and won in a day. Prussia annexed Hanover and other states and founded the North German Confederation. Austria, pushed out of Germany, came to terms with the Hungarians the next year and became Austria-Hungary.",
@@ -4741,7 +4820,7 @@
     ],
     [
      "Poland divided",
-     "On 23 August 1939 Germany and the Soviet Union signed a pact with a secret protocol that shared out eastern Europe. On 1 September Germany attacked Poland, and two days later Britain and France declared war. On 17 September the Red Army marched in from the east. Within weeks Poland was divided, but its government went into exile and never surrendered. From here to 1944 the map keeps the borders of late 1938.",
+     "On 23 August 1939 Germany and the Soviet Union signed a pact with a secret protocol that shared out eastern Europe. On 1 September Germany attacked Poland, and two days later Britain and France declared war. On 17 September the Red Army marched in from the east. Within weeks Poland was divided, but its government went into exile and never surrendered. From here to 1941 the map keeps the borders of late 1938.",
      {
       "p": [
        "Hitler demanded Danzig and a route across to East Prussia, and Poland refused. Britain and France had also been talking to Moscow about an alliance, but slowly. Stalin suspected the West of wanting to turn the war eastwards, and closed a deal with Hitler instead. The secret protocol gave the Soviet Union eastern Poland, Finland, Estonia, Latvia and Bessarabia, and soon Lithuania as well. Moscow admitted that it existed only in 1989.",
@@ -4816,7 +4895,7 @@
     ],
     [
      "The Holocaust",
-     "During the war Nazi Germany and its helpers systematically murdered about six million Jews, two-thirds of those in Europe. The killing began with mass shootings in the east; from late 1941 poison gas was used too. In January 1942 the Wannsee Conference coordinated the work of the ministries. Trains brought people from all over Europe to killing centres in occupied Poland, the largest of them Auschwitz. Arrows mark some of the deportations.",
+     "During the war Nazi Germany and its helpers systematically murdered about six million Jews, two-thirds of those in Europe. The killing began with mass shootings in the east; from late 1941 poison gas was used too. In January 1942 the Wannsee Conference coordinated the work of the ministries. Trains brought people from all over Europe to killing centres in occupied Poland, the largest of them Auschwitz. The map shows Europe at the beginning of November 1942, with the lands occupied by Germany and its allies in paler shades. Arrows mark some of the deportations.",
      {
       "p": [
        "Persecution grew step by step. The Nuremberg Laws of 1935 took away Jews' citizenship. In occupied Poland Jews were shut into ghettos; in Warsaw more than 400,000 people were crammed into about 3.4 square kilometres, and many died of hunger and typhus. After the invasion of the Soviet Union, SS squads called Einsatzgruppen followed the army and shot the Jews of whole villages and towns, often with local help. By the Germans' own count, 33,771 Jews were shot on 29 and 30 September 1941 at Babyn Yar, on the edge of Kyiv.",
@@ -4841,7 +4920,7 @@
     ],
     [
      "The turn of the tide",
-     "Between the autumn of 1942 and the summer of 1943 the war turned. In November British forces won at El Alamein in Egypt; in February 1943 the German army trapped at Stalingrad surrendered; and in July Germany's last great offensive in the east failed at Kursk, the Allies landed in Sicily and Mussolini fell. From then on Germany was on the defensive everywhere.",
+     "Between the autumn of 1942 and the summer of 1943 the war turned. In November British forces won at El Alamein in Egypt; in February 1943 the German army trapped at Stalingrad surrendered; and in July Germany's last great offensive in the east failed at Kursk, the Allies landed in Sicily and Mussolini fell. From then on Germany was on the defensive everywhere. The map still has the front of early November 1942.",
      {
       "p": [
        "In the summer of 1942 the Germans drove south for the oil of the Caucasus and at the same time towards Stalingrad on the Volga. From mid-September the two sides fought for more than two months over streets and single houses. On 19 November the Red Army broke through the weaker Romanian forces on both flanks, and four days later it had surrounded about 300,000 Axis troops. Hitler forbade them to break out, and supply by air fell far short. The last Germans surrendered on 2 February 1943. About 91,000 were taken prisoner, of whom only some 6,000 ever came home.",
@@ -4866,7 +4945,7 @@
     ],
     [
      "Between two fronts",
-     "On 6 June 1944 about 156,000 Allied troops landed in Normandy and opened the front in the west. Just over two weeks later the Red Army launched an even larger offensive in Belarus and all but destroyed Germany's Army Group Centre. In August Paris was freed and the Soviets came up to Warsaw, where the people rose against the Germans and were defeated after 63 days.",
+     "On 6 June 1944 about 156,000 Allied troops landed in Normandy and opened the front in the west. Just over two weeks later the Red Army launched an even larger offensive in Belarus and all but destroyed Germany's Army Group Centre. In August Paris was freed and the Soviets came up to Warsaw, where the people rose against the Germans and were defeated after 63 days. The map still has the front of 1942; by now it had moved more than 1,000 km to the west.",
      {
       "p": [
        "The landing had been prepared for more than a year. Dummy camps and false intelligence led the Germans to expect the main attack near Calais. In the early hours of 6 June airborne troops dropped first; then nearly 7,000 vessels brought American, British, Canadian and other forces to five beaches, with the heaviest losses at Omaha. It took almost two months of hard fighting among the hedgerows to break out. On 15 August American and French troops landed in Provence as well, and on 25 August the Germans in Paris surrendered.",
@@ -5285,7 +5364,7 @@
   {
    "h": "Maps",
    "p": [
-    "Borders come from 44 snapshots of aourednik/historical-basemaps (GPL-3.0); errors found in that data are corrected here. Wrong names are changed, borders that were outdated or missing are redrawn after standard historical atlases, and islands left out in some years are filled in from neighbouring ones. Redrawn lines show only the approximate position, and years with large changes carry a note. Rivers, lakes and mountains are from Natural Earth (public domain) and are today's. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
+    "Borders come from 48 snapshots of aourednik/historical-basemaps (GPL-3.0); errors found in that data are corrected here. Wrong names are changed, borders that were outdated or missing are redrawn after standard historical atlases, and islands left out in some years are filled in from neighbouring ones. Redrawn lines show only the approximate position, and years with large changes carry a note. Rivers, lakes and mountains are from Natural Earth (public domain) and are today's. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
    ],
    "items": [
     [
@@ -5838,7 +5917,7 @@
   ],
   "Ostrogoths": [
    "4th century–553 · capital Ravenna from 493",
-   "The eastern branch of the Goths, first settled north of the Black Sea; they submitted to the Huns around 375 and regained their freedom after Attila's death. In 493 Theodoric took Italy, keeping Roman officials and laws. Justinian attacked in 535, and after nearly twenty years of war the kingdom was gone. The patch marked in 600 was no longer theirs."
+   "The eastern branch of the Goths, first settled north of the Black Sea; they submitted to the Huns around 375 and regained their freedom after Attila's death. In 493 Theodoric took Italy, keeping Roman officials and laws. Justinian attacked in 535, and after nearly twenty years of war the kingdom was gone."
   ],
   "Eastern Roman Empire": [
    "395–1453 · capital Constantinople",
@@ -6046,7 +6125,7 @@
   ],
   "Serbia": [
    "from c. the 9th century · capital Belgrade today",
-   "The Serbs had a state in the inner Balkans by the 9th century. It became a kingdom in 1217, and in the mid-14th century Stefan Dušan took the title of emperor. An Ottoman vassal after Kosovo in 1389, it was extinguished in 1459. Serbia became independent again in 1878 and joined Yugoslavia in 1918; in 1994 and 2000 it formed a federation with Montenegro."
+   "The Serbs had a state in the inner Balkans by the 9th century. It became a kingdom in 1217, and in the mid-14th century Stefan Dušan took the title of emperor. An Ottoman vassal after Kosovo in 1389, it was extinguished in 1459. Serbia became independent again in 1878, joined Yugoslavia in 1918 and was under German occupation in 1941–1944; in 1994 and 2000 it formed a federation with Montenegro."
   ],
   "Arran": [
    "Shaddadid rule 951–1075 · capital Ganja (Azerbaijan)",
@@ -6242,7 +6321,7 @@
   ],
   "Sicily": [
    "1130–1816 · capital Palermo",
-   "The kingdom founded by the Norman Roger II in 1130, at first covering the island and southern Italy. After the Sicilian Vespers of 1282 the island went to the house of Aragón and the mainland became the Kingdom of Naples. It later followed Aragón to Spain, and after 1713 passed to Savoy, Austria and the Bourbons."
+   "The kingdom founded by the Norman Roger II in 1130, at first covering the island and southern Italy. After the Sicilian Vespers of 1282 the island went to the house of Aragón and the mainland became the Kingdom of Naples. It later followed Aragón to Spain, and after 1713 passed to Savoy, Austria and the Bourbons, who from 1806 to 1815 held only the island, under British protection."
   ],
   "Lithuania": [
    "founded 13th century, independence restored 1990 · capital Vilnius",
@@ -6358,7 +6437,7 @@
   ],
   "Naples": [
    "1282–1816 · capital Naples",
-   "After the Sicilian Vespers of 1282 the Angevins kept only the south of the Italian peninsula, the Kingdom of Naples. It passed to the house of Aragón in 1442 and was governed by Spanish viceroys from 1504. Its capital was one of Europe's largest cities and rose under Masaniello in 1647. Austria occupied it in 1707, and the Bourbons won it in 1734."
+   "After the Sicilian Vespers of 1282 the Angevins kept only the south of the Italian peninsula, the Kingdom of Naples. It passed to the house of Aragón in 1442 and was governed by Spanish viceroys from 1504. Its capital was one of Europe's largest cities and rose under Masaniello in 1647. Austria occupied it in 1707, and the Bourbons won it in 1734. In 1806 Napoleon took it and made first his brother Joseph, then his brother-in-law Murat, king."
   ],
   "Nogai Horde": [
    "15th–early 17th century · winter camp at Saraychik, lower Ural River",
@@ -6576,10 +6655,6 @@
    "under French rule 1830–1962 · capital Algiers",
    "France took Algiers in 1830, and Abd al-Qadir led the resistance until 1847. In 1848 the north was organised as three French departments. European settlers arrived in large numbers and took much of the good land, while the Muslim population lacked full citizenship. A great rising in Kabylia was crushed in 1871. From 1900 the maps call the country simply Algeria."
   ],
-  "Bokhara Khanate": [
-   "1500–1920 · capital Bukhara",
-   "An Uzbek state of Central Asia whose rulers called themselves emirs from 1785; Bukhara was a great centre of Islamic learning. Beaten by Russia in 1868, it lost Samarkand, became a protectorate in 1873 and was overthrown in 1920. Most of it lay beyond the eastern edge of the map. The area so labelled, around Merv, was then held by Turkmen tribes."
-  ],
   "Austria Hungary": [
    "1867–1918 · capitals Vienna and Budapest",
    "The dual monarchy made from the Austrian Empire in 1867. Austria and Hungary each had their own parliament and government but shared the monarch, the army and foreign policy. More than ten peoples lived in it, and their demands for self-rule grew. It annexed Bosnia in 1908, declared war on Serbia after Sarajevo in 1914, and broke up in defeat in 1918."
@@ -6602,7 +6677,7 @@
   ],
   "Iceland": [
    "sovereign kingdom 1918, republic since 1944 · capital Reykjavík",
-   "Settled by Norse people from the late 9th century, with an assembly, the Althing, from 930. It accepted the Norwegian king in 1262 and later came under Denmark, gaining home rule in 1904 and sovereignty under a shared king in 1918. It declared a republic in 1944 while Germany occupied Denmark, joined NATO in 1949 and fought the Cod Wars with Britain over fishing limits."
+   "Settled by Norse people from the late 9th century, with an assembly, the Althing, from 930. It accepted the Norwegian king in 1262 and later came under Denmark, gaining home rule in 1904 and sovereignty under a shared king in 1918. British and then American troops were stationed there from 1940. It declared a republic in 1944 while Germany occupied Denmark, joined NATO in 1949 and fought the Cod Wars with Britain over fishing limits."
   ],
   "Italy": [
    "founded 1861 · capital Turin, Florence, since 1871 Rome",
@@ -7322,7 +7397,7 @@
   ],
   "Turan": [
    "A region, not a state · east of the Caspian, south of the Aral",
-   "A name from the Persian epics for Central Asia beyond Iran. In 1815 the map uses it for lands shared by the khanates of Khiva and Bukhara and the Turkmen tribes; no state bore the name. Russia conquered the area in the later 19th century."
+   "A name from the Persian epics for Central Asia beyond Iran. In 1812 and 1815 the map uses it for lands shared by the khanates of Khiva and Bukhara and the Turkmen tribes; no state bore the name. Russia conquered the area in the later 19th century."
   ],
   "Thule": [
    "c. 1000–1700 · Greenland and Arctic Canada",
@@ -7675,6 +7750,94 @@
   "Ionian Islands": [
    "1815–1864 · capital Corfu",
    "The United States of the Ionian Islands, put under British protection after the Congress of Vienna. It had a parliament, but the British high commissioner held the power. The first university of modern Greece opened there in 1824. Britain handed the islands to Greece in 1864."
+  ],
+  "Lombards": [
+   "on the middle Danube c. 500–568",
+   "A Germanic people who by their own legend came from Scandinavia and reached the middle Danube at the end of the 5th century. Around 547 Justinian gave them land in Pannonia and towns in Noricum as a check on the Gepids, and in 552 several thousand fought for Narses in Italy. In 567 they destroyed the Gepids together with the Avars, and the next year they moved to Italy."
+  ],
+  "Lazica": [
+   "c. 4th–7th century · capital Archaeopolis",
+   "A kingdom on the eastern shore of the Black Sea, in ancient Colchis, now western Georgia, with Christian kings who had the Eastern Roman emperor as overlord. In 541 its king, tired of the Roman garrison's extortion, turned to Persia, and a few years later turned back. The two empires fought over it on and off for twenty years until the peace of 562 left it Roman."
+  ],
+  "Kingdom of Italy (Napoleon)": [
+   "1805–1814 · capital Milan",
+   "In 1805 Napoleon put on the Iron Crown of Lombardy in Milan cathedral and made himself king, with his stepson Eugène de Beauharnais as viceroy. Venetia was added in 1806, the Marche in 1808 and southern Tyrol in 1810. About 27,000 of its men marched to Russia and few returned. It fell apart in 1814, and the north went to Austria."
+  ],
+  "Illyrian Provinces": [
+   "1809–1814 · capital Laibach (Ljubljana)",
+   "After its defeat in 1809 Austria gave up its lands at the head of the Adriatic. Napoleon joined them to Dalmatia and Ragusa as provinces of the French Empire under a governor-general, which left Austria without a coast. The French brought their law code, built roads and opened schools that taught in the local Slavic language. Austrian troops took the provinces back in 1813."
+  ],
+  "Kingdom of Westphalia": [
+   "1807–1813 · capital Kassel",
+   "A kingdom that Napoleon made after the Peace of Tilsit out of Hesse-Kassel, Brunswick and the Prussian lands west of the Elbe, for his youngest brother Jérôme. It had the first constitution on German soil, abolished serfdom and gave Jews equal rights. Meant as a model for the other states, it was crushed by conscription and war costs, and it collapsed after the battle of Leipzig in 1813."
+  ],
+  "Grand Duchy of Berg": [
+   "1806–1813 · capital Düsseldorf",
+   "A state Napoleon created in 1806 on the east bank of the lower Rhine, first for his brother-in-law Murat. When Murat became king of Naples in 1808 French officials ran it, in the name of the emperor's young nephew. Its ironworks and textile mills were shut out of their markets by the French tariff. Most of it went to Prussia in 1815."
+  ],
+  "Grand Duchy of Frankfurt": [
+   "1810–1813 · capital Frankfurt",
+   "A state made for Karl Theodor von Dalberg, once archbishop of Mainz and the first prince of the Confederation of the Rhine. It was pieced together from Frankfurt, Hanau, Fulda, Aschaffenburg and other scattered lands with about 300,000 people. It was dissolved at the end of 1813; Frankfurt became a free city again and the rest went to its neighbours."
+  ],
+  "Grand Duchy of Würzburg": [
+   "1806–1814 · capital Würzburg",
+   "Once the land of a prince-bishop, it was given at the end of 1805 to Ferdinand III, the Habsburg who had lost Tuscany, and became a grand duchy in the Confederation of the Rhine the next year. Though its ruler was the Austrian emperor's brother, it had to send troops to Napoleon. In 1814 Ferdinand went back to Florence and Würzburg became Bavarian."
+  ],
+  "Duchy of Warsaw": [
+   "1807–1815 · capital Warsaw",
+   "Napoleon made it out of the lands Prussia had taken in the partitions of Poland, with the king of Saxony as its duke; Kraków and the Lublin area were added at Austria's expense in 1809. Poles saw it as a first step to a restored Poland and sent nearly 100,000 men against Russia in 1812. Russia occupied it in 1813. In 1815 most of it became Russian, Poznań went to Prussia and Kraków became a free city."
+  ],
+  "Danzig|napoleonic": [
+   "1807–1814 · Danzig (Gdańsk)",
+   "The French took this Prussian port in 1807 after a siege of two months, and the Peace of Tilsit made it a free city, in practice held by a garrison under the French general Rapp. The Continental System killed its grain trade and the city sank into poverty. Russian and Prussian troops besieged it through almost all of 1813 before it fell, and it was returned to Prussia."
+  ],
+  "Turkmens": [
+   "nomad tribes east of the Caspian",
+   "Turkic-speaking tribes, chiefly the Yomut, Teke and Saryk, who grazed their herds between the Caspian and the Amu Darya and farmed the oases. They had no common state and often raided for captives to sell in Khiva and Bukhara. In 1881 the Russians stormed Geok Tepe and killed many civilians, and in 1884 Merv submitted. Most of the land is now in Turkmenistan."
+  ],
+  "Reichskommissariat Ostland": [
+   "1941–1945 · capital Riga",
+   "The civil administration Nazi Germany set up over the Baltic states and western Belarus, to be settled by Germans and in the end annexed. The occupiers and local helpers murdered the great majority of its Jews, with mass shootings at Riga, Vilnius, Kaunas and Minsk. The Red Army retook most of it in 1944."
+  ],
+  "Reichskommissariat Ukraine": [
+   "1941–1944 · capital Rivne",
+   "Nazi Germany's civil administration in Ukraine, under Erich Koch, notorious for his brutality. Its grain was shipped to Germany, more than a million people were taken away to forced labour, and almost all its Jews were killed. At Babyn Yar, on the edge of newly occupied Kyiv, more than 33,000 were shot in two days in September 1941. The Red Army retook the territory in 1943–1944."
+  ],
+  "German-occupied Soviet territory": [
+   "1941–1944 · under German military rule",
+   "The land behind the front that the German army governed itself. On the map it covers eastern Belarus, western Russia, Kharkiv, the Donbas, Crimea and the Kuban. The army lived off the country and let townspeople and prisoners of war starve, while SS killing units shot the Jews. Partisans attacked the railways from the forests, and the Germans burned villages in reprisal. The Red Army retook it all in 1943–1944."
+  ],
+  "General Government": [
+   "1939–1945 · capital Kraków",
+   "The part of central and southern Poland that Germany occupied without annexing, ruled by Hans Frank; Galicia was added in 1941. Universities and secondary schools were closed to Poles. Jews were shut into ghettos and then sent to be killed: Treblinka, Sobibór, Bełżec and Majdanek were all here. By early 1945 the Red Army held all of it."
+  ],
+  "Protectorate of Bohemia and Moravia": [
+   "1939–1945 · capital Prague",
+   "In March 1939 German troops entered Prague and Hitler declared a 'protectorate'. A Czech government stayed in office, but Germans held the power and the arms factories worked for Germany. In May 1942 parachutists sent by the government in exile attacked Reinhard Heydrich, the acting governor, who died days later; in reprisal the Germans destroyed the village of Lidice. The country was freed in May 1945."
+  ],
+  "France (occupied zone)": [
+   "1940–1944 · Paris",
+   "After the armistice of June 1940 the Germans occupied the north of France and the Atlantic coast, about three-fifths of the country, at French expense. The Vichy government administered it in name, but the German military command had the last word. When the Allies landed in North Africa in November 1942, German and Italian troops occupied the south as well. France was freed in the summer and autumn of 1944."
+  ],
+  "Vichy France": [
+   "1940–1944 · capital Vichy",
+   "The regime Marshal Pétain formed at the spa town of Vichy after the armistice of 1940. It dropped parliament and the name of the Republic and governed the unoccupied south and most of the colonies. It worked with Germany and helped to arrest and deport about 76,000 Jews. De Gaulle set up Free France in London against it. After German troops occupied the south in November 1942 it was an empty shell."
+  ],
+  "Axis-held Egypt": [
+   "June–November 1942",
+   "In June 1942 Rommel's German and Italian army took Tobruk and crossed the border, but at the start of July the British stopped it at El Alamein, about 100 km from Alexandria. Mussolini flew to Libya ready to ride into Cairo. Montgomery attacked on 23 October; in early November the Axis army broke and soon it was out of Egypt altogether."
+  ],
+  "Transnistria": [
+   "1941–1944 · capital Tiraspol, later Odesa",
+   "The land between the Dniester and the Southern Bug, which Germany handed to Romania to govern in 1941. That October Romanian troops massacred tens of thousands of Jews in Odesa, and Jews driven here from Bessarabia and Bukovina died in great numbers from shootings, hunger and typhus. The Red Army retook it in the spring of 1944. It was far larger than the area that has the name today."
+  ],
+  "East Karelia": [
+   "occupied by Finland 1941–1944",
+   "When Finland joined the German attack on the Soviet Union in 1941 it went beyond its old border and took the land west of Lake Onega, with Petrozavodsk, meaning to make it part of a Greater Finland. More than 20,000 people, mostly Russians, were held in camps, where about 4,000 died. The Finns withdrew before a Soviet offensive in June 1944, and an armistice followed in September."
+  ],
+  "Croatia|axis": [
+   "1941–1945 · capital Zagreb",
+   "A state that Germany and Italy set up when they carved up Yugoslavia in April 1941. It included today's Bosnia and Herzegovina and was ruled by Ante Pavelić, leader of the fascist Ustaše. It murdered Serbs, Jews and Roma in great numbers, 80,000 to 100,000 of them in the camp of Jasenovac alone. Tito's partisans grew stronger in the mountains, and in May 1945 it went down with Germany."
   ]
  },
  "art": {

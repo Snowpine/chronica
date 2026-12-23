@@ -180,7 +180,7 @@ for y in YEARS:
             if not a <= y <= b:
                 continue
             here = unary_union([p for ps in groups.values() for p in ps])
-            lost = [p for p in polys(all_land(from_y).intersection(Polygon(area)).difference(here)) if km2(p) > 300]
+            lost = [p for p in polys(all_land(from_y).intersection(Polygon(area)).difference(here)) if km2(p) > 200]
             if lost:
                 groups[name or "_none"].extend(lost)
                 meta.setdefault(name or "_none", None)

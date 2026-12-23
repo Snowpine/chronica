@@ -407,6 +407,14 @@
   "korea",
   "Tibet"
  ],
+ "1234": [
+  "yuan",
+  "Song Empire",
+  "nanzhao",
+  "Tibet",
+  "korea",
+  "Kingdom of Qocho"
+ ],
  "1279": [
   "yuan",
   "chagatai",
@@ -488,6 +496,14 @@
   "vietnam",
   "Burma",
   "Nepal"
+ ],
+ "1895": [
+  "qing",
+  "japan",
+  "russia",
+  "korea",
+  "British Raj",
+  "French Indochina"
  ],
  "1900": [
   "qing",
