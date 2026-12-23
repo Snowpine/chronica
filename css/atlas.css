@@ -164,7 +164,7 @@ html.opening .app { visibility: hidden; }
 .regions { display: flex; align-items: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .regions a { display: block; padding: 6px 0 6px 16px; border-left: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); color: var(--ink); opacity: .66; text-decoration: none; font: 700 16px/1.2 var(--f-display); letter-spacing: .08em; white-space: nowrap; }
 .regions a:hover { opacity: 1; color: var(--accent); }
-.modes { display: inline-flex; gap: 4px; padding: 3px; border-radius: 11px; background: color-mix(in srgb, var(--panel) 88%, transparent); box-shadow: 0 1px 2px rgba(16, 32, 40, .1); }
+.modes { flex: none; display: inline-flex; gap: 4px; padding: 3px; border-radius: 11px; background: color-mix(in srgb, var(--panel) 88%, transparent); box-shadow: 0 1px 2px rgba(16, 32, 40, .1); }
 .modes button { height: 32px; padding: 0 17px; border: 0; border-radius: 8px; background: none; cursor: pointer; font-size: 14px; color: var(--muted); }
 .modes button:hover { color: var(--ink); }
 .modes button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
@@ -174,7 +174,9 @@ html.opening .app { visibility: hidden; }
   width: 100%; height: 38px; padding: 0 32px 0 36px; border: 0; border-radius: 11px;
   background: color-mix(in srgb, var(--panel) 88%, transparent); box-shadow: 0 1px 2px rgba(16, 32, 40, .1); color: var(--ink); font: 13.5px var(--f-body);
 }
-.search input::placeholder { color: var(--muted); text-overflow: ellipsis; }
+.search input:placeholder-shown { text-overflow: ellipsis; }
+.search input::placeholder { color: var(--muted); }
+.search input:placeholder-shown::-webkit-search-cancel-button { display: none; } /* it takes room even while hidden */
 .search input:focus { outline: 2px solid var(--ink); background: var(--panel); }
 .q-key { position: absolute; right: 10px; top: 10px; font: 500 11px var(--f-num); color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; pointer-events: none; }
 .search input:focus ~ .q-key, .search input:not(:placeholder-shown) ~ .q-key { display: none; }
@@ -190,7 +192,7 @@ html.opening .app { visibility: hidden; }
 #qlist .q-sub { grid-column: 1 / -1; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #qlist .q-empty { display: block; color: var(--muted); cursor: default; font-size: 13px; }
 @media (hover: none) { .q-key { display: none; } }
-.lang { height: 38px; padding: 0 10px; border: 0; background: none; cursor: pointer; font-weight: 500; font-size: 14px; border-radius: 9px; }
+.lang { flex: none; white-space: nowrap; height: 38px; padding: 0 10px; border: 0; background: none; cursor: pointer; font-weight: 500; font-size: 14px; border-radius: 9px; }
 .lang:hover { color: var(--accent); }
 .btn {
   height: 36px; min-width: 36px; padding: 0 9px; display: inline-grid; place-items: center;
@@ -542,7 +544,7 @@ h2 + .row, h3 + .row { border-top: 0; }
 @media (max-width: 1180px) {
   :root { --side: 344px; }
   .app > header { gap: 10px 16px; }
-  .search { flex-basis: 200px; }
+  .search { flex-basis: 212px; }
   .modes button { padding: 0 12px; }
 }
 @media (min-width: 861px) and (max-width: 1180px) {
@@ -550,6 +552,19 @@ h2 + .row, h3 + .row { border-top: 0; }
   .clock { gap: 0 12px; }
   .yearbox { width: 8.4rem; min-width: 0; }
   .picking .era > span + span { display: none; } /* the marked card says which map is shown */
+}
+/* long titles: the other regions go under the title, or the search box and the language button run out of room */
+@media (max-width: 1279px) {
+  :root:not([lang|="zh"]) .brand { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; }
+  :root:not([lang|="zh"]) .home { grid-row: 1 / 3; }
+  :root:not([lang|="zh"]) .brand h1 { font-size: 20px; }
+  :root:not([lang|="zh"]) .regions { grid-column: 2; }
+  :root:not([lang|="zh"]) .regions a { padding: 4px 0; font-size: 13.5px; }
+  :root:not([lang|="zh"]) .regions li:first-child a { border-left: 0; }
+  :root:not([lang|="zh"]) .regions li + li a { padding-left: 14px; }
+}
+@media (min-width: 861px) and (max-width: 1279px) {
+  :root:not([lang|="zh"]) .search { flex-basis: 240px; }
 }
 @media (min-width: 861px) and (max-height: 640px) {
   .deck { padding-block: 8px 4px; }
@@ -574,7 +589,10 @@ h2 + .row, h3 + .row { border-top: 0; }
   .lang { order: 1; padding: 0 4px; height: 32px; margin-left: auto; }
   .modes { order: 2; }
   .modes button { padding: 0 14px; }
-  .search { order: 3; flex: 1 1 100px; margin: 0; }
+  :root:not([lang|="zh"]) .modes button { padding: 0 12px; }
+  .search { order: 3; flex: 1 1 88px; margin: 0; }
+  .search input { padding-right: 12px; }
+  .q-key { display: none; }
   #qlist { width: calc(100vw - 32px); }
   .deck { position: sticky; bottom: 0; z-index: 12; order: 2; left: auto; right: auto; display: block; padding: 10px 16px 6px; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--rule); }
   .clock { grid-template-columns: minmax(0, 1fr) auto; margin-bottom: 8px; }
