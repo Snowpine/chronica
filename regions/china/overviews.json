@@ -273,6 +273,35 @@
   "Koguryo",
   "korea"
  ],
+ "610": [
+  "Sui Empire",
+  "Göktürks",
+  "Western Gokturk Khaganate",
+  "Gaochang",
+  "Koguryo",
+  "korea"
+ ],
+ "619": [
+  "Tang Empire",
+  "Wang Shichong",
+  "Dou Jiande",
+  "Xiao Xian",
+  "Liu Wuzhou",
+  "Du Fuwei",
+  "Lin Shihong",
+  "Liang Shidu",
+  "Göktürks"
+ ],
+ "630": [
+  "Tang Empire",
+  "Xueyantuo Khaganate",
+  "Western Gokturk Khaganate",
+  "Tuyuhun",
+  "Gaochang",
+  "Tibetan Empire",
+  "Koguryo",
+  "korea"
+ ],
  "669": [
   "Tang Empire",
   "Anbei Protectorate",
@@ -439,6 +468,26 @@
   "korea",
   "vietnam"
  ],
+ "1420": [
+  "Ming Chinese Empire",
+  "Nurgan Commission",
+  "Western Guards",
+  "northern_yuan",
+  "oirats",
+  "chagatai",
+  "Tibet",
+  "korea"
+ ],
+ "1449": [
+  "Ming Chinese Empire",
+  "oirats",
+  "northern_yuan",
+  "Western Guards",
+  "chagatai",
+  "Jurchens",
+  "korea",
+  "vietnam"
+ ],
  "1500": [
   "Ming Chinese Empire",
   "northern_yuan",
@@ -487,6 +536,15 @@
   "Khoshut Khanate",
   "korea",
   "japan"
+ ],
+ "1759": [
+  "qing",
+  "russia",
+  "korea",
+  "japan",
+  "vietnam",
+  "Burma",
+  "central Asian khanates"
  ],
  "1800": [
   "qing",

@@ -1747,7 +1747,7 @@
   // a click on the backdrop lands on the dialog itself
   aboutEl.addEventListener("click", e => { if (e.target === aboutEl || e.target.closest("[data-act=about-x]")) aboutEl.close(); });
 
-  // a chapter's picture (art.json: { chapter: { file, w, h, pos, source } }; locale "art": [title, artist · date · collection]);
+  // a chapter's picture (art.json: { chapter: { file, w, h, pos, source, via } }; via names the source when it is not Wikimedia Commons; locale "art": [title, artist · date · collection]);
   // the cards in the list take the small copy beside it, <name>-s.webp
   const artImg = (c, cls) => {
     const a = ART[c.id];
@@ -1755,7 +1755,7 @@
   };
   function artFigure(c) {
     const a = ART[c.id], [title, credit] = LOC.art[c.id] || [];
-    return a ? `<figure class="rd-art">${artImg(c, "")}<figcaption>${title ? `<b>${esc(title)}</b> ${esc(credit)} · ` : ""}<a href="${esc(a.source)}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>` : "";
+    return a ? `<figure class="rd-art">${artImg(c, "")}<figcaption>${title ? `<b>${esc(title)}</b> ${esc(credit)} · ` : ""}<a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(a.via || "Wikimedia Commons")}</a></figcaption></figure>` : "";
   }
 
   function storySec() {

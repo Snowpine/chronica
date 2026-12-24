@@ -9,7 +9,7 @@
 
 界面和全部内容都有中文和英文。
 
-页面代码本身与地区无关：地区特有的东西都放在 `regions/` 下该地区的文件夹里。所以以后增加东亚、中东等地区时，只要在欧洲旁边新建一个文件夹，不必改页面代码。第二个地区“中华古今”（China Through the Ages）覆盖从传统纪年的夏朝开始（约公元前 2070 年）到 1912 年清朝结束时的中国及其周边：59 份边界快照（原始数据对中国较粗，每一份都经本图修改或重画）、322 条事件、88 座带历代名称的城市、14 个故事章节，每章都有全文。点左上角的标题可以切换地区。
+页面代码本身与地区无关：地区特有的东西都放在 `regions/` 下该地区的文件夹里。所以以后增加东亚、中东等地区时，只要在欧洲旁边新建一个文件夹，不必改页面代码。第二个地区“中华古今”（China Through the Ages）覆盖从传统纪年的夏朝开始（约公元前 2070 年）到 1912 年清朝结束时的中国及其周边：65 份边界快照（原始数据对中国较粗，每一份都经本图修改或重画）、344 条事件、88 座带历代名称的城市、17 个故事章节，每章都有全文。点左上角的标题可以切换地区。
 
 网站以一个三维地球开场，把两个地区放在同一年份、同一条时间轴上。地图画在带明暗的地形上，可以倾斜成立体视图。
 
@@ -225,7 +225,7 @@ chronica/
    多国并立时期的章节可以加一个 `chart`（并立图）：每个政权一条色带，写成 `[名称键, 起, 止, 行]`。前后相继的政权放在同一行，每一行就是一条承续线（见 `regions/china/stories.json` 的 `five-dynasties` 一章）。并立图显示在故事步骤的按钮下方和阅读视图的开头，颜色与地图一致，并标出当前步骤的年份。
    还有两个可选文件，用来充实章节：
    - `routes.json`：`{章节 id: {步骤（从 1 起）: [{"id", "kind", "tone"?, "path": [[经度, 纬度], …]}]}}`。`kind` 可以是 `army`（行军）、`voyage`（航海）、`trade`（商路）、`migration`（迁徙）或 `plague`（瘟疫）；`"tone": "b"` 表示另一方。路径会自动平滑，按点的先后画出。
-   - `art.json`：`{章节 id: {"file", "w", "h", "pos"?, "source"}}`，图片放在 `art/` 里，旁边另有一份供卡片用的 640 像素宽小图 `<名称>-s.webp`。`pos` 是裁切时的 CSS `object-position`，`source` 是图片来源的网页。
+   - `art.json`：`{章节 id: {"file", "w", "h", "pos"?, "source", "via"?}}`，图片放在 `art/` 里，旁边另有一份供卡片用的 640 像素宽小图 `<名称>-s.webp`。`pos` 是裁切时的 CSS `object-position`，`source` 是图片来源的网页，来源不是维基共享资源时用 `via` 写出网站名。
 5. **登记地区。** 把 id 加进 `index.html` 的 `REGIONS`，再在每个界面语言文件（`locales/<语言>.json`）的 `regions` 里写上它的名称和副标题，标题下的地区菜单会显示它们。打开 `http://localhost:8000/?region=<id>` 查看。列表里的第一个地区是默认地区。
    地区在上线前，还要把 id 加进 `UNPUBLISHED`，并在 `.assetsignore` 里加一行 `/regions/<id>/`。这样本地预览照常显示它，部署时不上传它的文件夹，线上版本也不列出、不打开它。两处不一致时 `check.py` 会报错。
 6. **生成地形，更新地球**（见[地形](#地形relief-和-globe)）。没有 `relief/` 时，该地区的地图是平面的。
@@ -360,7 +360,7 @@ npx wrangler deploy
 - 边界：[aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps)，GPL-3.0。`borders.json` 是它的衍生数据。
 - 河流、湖泊、山脉、海岸线：[Natural Earth](https://www.naturalearthdata.com/)，公有领域。
 - 高程和海深：Mapzen 的 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)，由 SRTM、GMTED2010、ETOPO1 等数据制成（[署名说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)）。
-- 图画：公有领域作品，取自维基共享资源。每幅图的来源链接在各地区的 `art.json` 里。
+- 图画：公有领域作品，取自维基共享资源和大都会艺术博物馆。每幅图的来源链接在各地区的 `art.json` 里。
 - 事件、故事、译名为本项目整理。中国部分由 AI 助手（Claude）编写，2026 年 11 月对照网上资料核对过；各地区的依据见页面上的“资料与说明”（语言文件里的 `about`）。
 - 程序库：[d3](https://d3js.org/) 和 [TopoJSON client](https://github.com/topojson/topojson-client)（均为 ISC 许可），从 cdnjs 加载。
 - 字体：Spectral、Noto Sans SC、Noto Serif SC、IBM Plex Sans Condensed，来自 Google Fonts（SIL 开源字体许可）。
