@@ -48,7 +48,7 @@ def check_deploy(regions, unpublished):
     """an unpublished region must be left out of the deployment, and a region left out of it must be unpublished"""
     lines = [l.strip() for l in open(f"{ROOT}/.assetsignore", encoding="utf-8")]
     skipped = {m.group(1) for l in lines if (m := re.fullmatch(r"/regions/([\w-]+)/", l))}
-    for d in ("css", "js", "globe"):
+    for d in ("css", "fonts", "js", "globe"):
         if f"!/{d}/" not in lines:
             errors.append(f".assetsignore: add !/{d}/ (the page needs it)")
     for rid in sorted(set(unpublished) - set(regions)):
@@ -57,6 +57,27 @@ def check_deploy(regions, unpublished):
         errors.append(f".assetsignore: add /regions/{rid}/ (the region is unpublished in index.html, so it must not be deployed)")
     for rid in sorted(skipped - set(unpublished)):
         errors.append(f".assetsignore: /regions/{rid}/ is not deployed, but the live site would offer it (add it to UNPUBLISHED in index.html)")
+
+
+def check_fonts():
+    """every Chinese character of the texts must be in a slice of the display font (scripts/build_fonts.py)"""
+    path = f"{ROOT}/fonts/fonts.css"
+    if not os.path.exists(path):
+        errors.append("fonts/fonts.css: missing (built with scripts/build_fonts.py)")
+        return
+    have = set()
+    for file, ranges in re.findall(r"src:url\(([^)]+)\).*?unicode-range:([^}]+)\}", open(path, encoding="utf-8").read()):
+        if not os.path.exists(f"{ROOT}/fonts/{file}"):
+            errors.append(f"fonts/{file}: missing (fonts.css names it)")
+        if file.startswith("serif-"):
+            for r in ranges.split(","):
+                a, _, b = r.strip()[2:].partition("-")
+                have.update(range(int(a, 16), int(b or a, 16) + 1))
+    texts = [f"{ROOT}/locales/zh.json"] + [f"{ROOT}/regions/{d}/locales/zh.json" for d in sorted(os.listdir(f"{ROOT}/regions"))]
+    used = set("".join(open(p, encoding="utf-8").read() for p in texts if os.path.exists(p)))
+    lacking = "".join(sorted(c for c in used if ord(c) >= 0x2e80 and ord(c) not in have))
+    if lacking:
+        warnings.append(f"fonts: no slice has {lacking!r} (shown in a system font; scripts/build_fonts.py adds them)")
 
 
 def check_globe(regions):
@@ -107,6 +128,11 @@ def check_region(rid, langs, types):
         errors.append(f"{where}: missing {absent} (borders.json is built with scripts/make_data.py)")
         return
     borders = load(f"{rdir}/borders.json")
+    if not borders["topo"].get("packed"):
+        errors.append(f"{where}/borders.json: the topology is not packed (scripts/topopack.py), as the page expects it to be")
+    for f in ("relief.json", "shade.webp", "height.webp", "coast.webp", "shade-lite.webp", "coast-lite.webp"):
+        if os.path.isdir(f"{rdir}/relief") and not os.path.exists(f"{rdir}/relief/{f}"):  # without the folder the map is flat
+            errors.append(f"{where}/relief/{f}: missing (built with scripts/build_relief.py)")
     years = borders["years"]
     y0, yn = years[0], rc["end"]
     if rc["eras"][0] > y0 or rc["eras"][-1] != yn:
@@ -306,6 +332,7 @@ def main():
     regions = sys.argv[1:] or sorted(d for d in os.listdir(f"{ROOT}/regions") if os.path.isfile(f"{ROOT}/regions/{d}/region.json"))
     check_shared(langs, page_regions)
     check_deploy(page_regions, unpublished)
+    check_fonts()
     check_globe(page_regions)
     for rid in regions:
         if rid not in page_regions:

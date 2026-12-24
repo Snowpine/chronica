@@ -14,6 +14,8 @@ globe/atlas.json, by region:
 globe/text.<lang>.json, by region: the names and texts the globe and the "meanwhile" panel show."""
 import heapq, json, os
 
+from topopack import unpack
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGIONS = ["china", "europe"]
 GRID = 50                 # steps per degree
@@ -67,7 +69,7 @@ def hash5(s):  # the page's hash() % 5
 def region(rid):
     d = f"{ROOT}/regions/{rid}"
     rc = json.load(open(f"{d}/region.json")); data = json.load(open(f"{d}/borders.json"))
-    topo, years = data["topo"], data["years"]
+    topo, years = unpack(data["topo"]), data["years"]
     (sx, sy), (tx, ty) = topo["transform"]["scale"], topo["transform"]["translate"]
     src = []
     for a in topo["arcs"]:

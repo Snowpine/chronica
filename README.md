@@ -54,6 +54,8 @@ chronica/
   css/atlas.css              all styles
   js/ground.js               the map's ground: terrain, painted states, dissolves, tilt (WebGL 2)
   js/opening.js              the opening globe
+  js/vendor/                 d3 and TopoJSON client, unchanged
+  fonts/                     the fonts, cut to the characters in use (see Fonts)            — built
   globe/                     what the opening globe draws, from all regions                 — built
   icon.svg                   the icon artwork; favicon.svg, apple-touch-icon.png and icon-512.png are made from it
   site.webmanifest           the name and icon used when the site is added to a phone's home screen
@@ -82,11 +84,14 @@ chronica/
     build.py                 step of make_data.py: merges polities, computes changes and series
     build_physical.py        step of make_data.py: picks rivers, lakes and ranges
     build_relief.py          bakes the terrain images of a region or of the globe
+    topopack.py              the compact form in which borders.json stores its lines
+    build_fonts.py           cuts the fonts to the characters the atlas uses
     build_globe.py           gathers the regions' borders and texts for the opening globe
     check.py                 checks regions and locales for gaps
     serve.py                 local preview server
   wrangler.jsonc             Cloudflare deployment (see Deploying)
   .assetsignore              what the deployment leaves out
+  _headers                   how long browsers may keep files (Cloudflare)
   LICENSE                    GPL-3.0
 ```
 
@@ -180,7 +185,7 @@ Ancient snapshots include many peoples and archaeological cultures (Celts, Halls
 1. Copy `locales/en.json` to `locales/<code>.json` (e.g. `fr.json`) and translate `meta`, `ui` and `types`.
 2. For each region, copy `regions/<id>/locales/en.json` to `<code>.json` and translate it. Until you do, that region shows English content.
 3. Add the language to `LOCALES` in `index.html`: `fr: ["Français", "fr"]` (its own name and its BCP 47 tag).
-4. Typography: the page CSS defaults to Chinese typography, and every other language gets a Latin display face and tighter letter spacing (the `:root:not([lang|="zh"])` rules). A language in another script, such as Japanese or Arabic, needs its own `:root[lang|="xx"]` rules there.
+4. Typography: the page CSS defaults to Chinese typography, and every other language gets a Latin display face and tighter letter spacing (the `:root:not([lang|="zh"])` rules). A language in another script, such as Japanese or Arabic, needs its own `:root[lang|="xx"]` rules there, and a face with its characters (see [Fonts](#fonts-fonts)).
 5. Run `python3 scripts/check.py` and fix what it reports.
 
 ## Adding a region
@@ -253,7 +258,7 @@ The source is the `geojson/world_<year>.geojson` files of https://github.com/aou
    - corrects known source errors (`RENAMES`, `OVERLORD_RENAMES`, `UNNAMED`, `REASSIGN`) and redraws borders (`MISSING_LAND`, `CUT`, `SPLIT`, `ASSIGN`, in this order);
    - computes the territory each state gained from each neighbour between consecutive snapshots, ignoring pieces under 6,000 km²;
    - builds per-state and per-lineage area series.
-3. **Packs** all snapshots and changes into one TopoJSON file, together with that metadata.
+3. **Packs** all snapshots and changes into one TopoJSON file, together with that metadata. Its lines are stored in a more compact form than plain TopoJSON, about a quarter smaller to download; `pack` and `unpack` in `scripts/topopack.py` convert between the two without loss, and other TopoJSON tools need the unpacked form.
 
 New name keys need entries in each locale's `names`; without them the map shows the source's English names. `scripts/check.py` lists them.
 
@@ -304,16 +309,25 @@ python3 scripts/build_relief.py europe <tiles folder> <ne_10m_land.geojson>
 - [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) in the "terrarium" encoding, `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`, saved as `<z>_<x>_<y>.png`: zoom 6 over the regions and zoom 3 for the whole world;
 - `ne_10m_land` from Natural Earth.
 
+The shading and the coastline also come in lighter versions (`shade-lite.webp`, `coast-lite.webp`). The page starts with the light coastline, on phones with the light shading too, and fetches the full images when the reader zooms in. `python3 scripts/build_relief.py lite <id>` makes them anew from the full ones, without the sources.
+
 The borders of states are drawn past the source's coarse coast and cut at this coastline.
 
 `python3 scripts/build_globe.py` gathers the regions' borders, colours, eras, names and overviews into `globe/`. Run it after changing any of them; `check.py` reports when it is out of date.
+
+### Fonts: `fonts/`
+
+Titles, years and names on the map have fonts of their own, served with the site; body text uses the reader's system font. The Chinese face is cut into slices, and a browser fetches only those with characters that are on the page.
+
+`python3 scripts/build_fonts.py <folder>` (needs fontTools and brotli) cuts them from the source fonts, which its docstring lists. Run it when `check.py` reports a character that no slice has, or after adding a region, which gets a slice of its own. Until then such characters show in a system font.
 
 ## Deploying
 
 The site is plain static files, so any static host will do. The live site runs on Cloudflare as a Worker that only serves static files:
 - `wrangler.jsonc` names the Worker and its custom domain;
-- `.assetsignore` leaves everything out of the upload except the page, its styles and scripts, its icon and preview image, the globe's data, and the locale and region data. Scripts, Python tables, the regions' own source snapshots and READMEs are not uploaded;
-- regions listed in `UNPUBLISHED` in `index.html` stay out as well, each with a `/regions/<id>/` line.
+- `.assetsignore` leaves everything out of the upload except the page, its styles, fonts and scripts, its icon and preview image, the globe's data, and the locale and region data. Scripts, Python tables, the regions' own source snapshots and READMEs are not uploaded;
+- regions listed in `UNPUBLISHED` in `index.html` stay out as well, each with a `/regions/<id>/` line;
+- `_headers` lets browsers keep fonts and libraries for a year, since their names change with their content, and pictures and terrain for a day. Everything else is checked for changes on each visit. When updating a library, give its file a new version number.
 
 To deploy your own copy, change `routes` in `wrangler.jsonc` to your domain (or remove it to use a workers.dev address), then run:
 
@@ -339,5 +353,5 @@ The project, code and data alike, is released under [GPL-3.0](LICENSE).
 - Elevation and sea depth: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) by Mapzen, made from SRTM, GMTED2010, ETOPO1 and other data ([attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)).
 - Pictures: works in the public domain, from Wikimedia Commons and The Met. Each region's `art.json` links to the source of every picture.
 - Events, stories and translations were written for this project. China's were written by an AI assistant (Claude) and checked against online sources in November 2026; each region's Sources and notes dialog (`about` in its locales) says what they rest on.
-- Libraries: [d3](https://d3js.org/) and [TopoJSON client](https://github.com/topojson/topojson-client) (both ISC), loaded from cdnjs.
-- Fonts: Spectral, Noto Serif SC, Noto Sans SC and IBM Plex Sans Condensed from Google Fonts (SIL Open Font License).
+- Libraries: [d3](https://d3js.org/) and [TopoJSON client](https://github.com/topojson/topojson-client) (both ISC), served from `js/vendor/`.
+- Fonts: Spectral, Noto Serif SC and IBM Plex Sans Condensed, cut down from the versions in [Google Fonts](https://github.com/google/fonts) (SIL Open Font License, texts in `fonts/`). The cut IBM Plex is called "Chronica Figures", because its licence reserves the name "Plex" for the original.

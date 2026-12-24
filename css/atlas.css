@@ -11,8 +11,8 @@
   --route-b: #1d4e78; --river: #6f9fb1; --label: #14212a; --halo: rgba(250, 247, 238, .72); --sea-label: #3f6b7a; --river-label: #2f6377; --mtn-label: #6a5a43;
   --shadow: 0 1px 2px rgba(16, 32, 40, .08), 0 12px 40px rgba(16, 32, 40, .16);
   --f-display: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
-  --f-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-  --f-num: "IBM Plex Sans Condensed", "Arial Narrow", "Noto Sans SC", system-ui, sans-serif;
+  --f-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif; /* the reader's own: nothing to fetch */
+  --f-num: "Chronica Figures", "Arial Narrow", var(--f-body);
   --gap: 16px; --side: 384px; --head: 68px;
 }
 @media (prefers-color-scheme: dark) {
@@ -526,7 +526,7 @@ h2 + .row, h3 + .row { border-top: 0; }
 
 /* per-language typography: the defaults above are for Chinese; every other language gets a Latin display face and
    tighter tracking (a language in another script, such as Japanese, would need rules of its own here) */
-:root:not([lang|="zh"]) { --f-display: "Spectral", Georgia, serif; }
+:root:not([lang|="zh"]) { --f-display: "Spectral", Georgia, serif; --f-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 :root:not([lang|="zh"]) :is(.brand h1, .regions a, .chapter b, .card h4, .story h4, .rd-head h2, .rd-step h3) { letter-spacing: 0; font-weight: 700; }
 :root:not([lang|="zh"]) .brand h1 { font-size: 24px; }
 :root:not([lang|="zh"]) .label.big { letter-spacing: .08em; font-weight: 700; }

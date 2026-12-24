@@ -1,6 +1,7 @@
 """Bake the terrain images behind a region's map, in the region's own projection.
 
 usage: python scripts/build_relief.py <region|globe> <tiles folder> <ne_10m_land.geojson>
+       python scripts/build_relief.py lite <region>     (only the -lite images, from the full ones; needs no sources)
 
 Sources (see README, "Terrain"):
 - elevation and sea depth: Terrain Tiles on AWS in "terrarium" encoding, saved as <z>_<x>_<y>.png (zoom 6 over the
@@ -11,6 +12,7 @@ Writes to regions/<id>/relief/:
   shade.webp   hillshade, grey; 128 is flat ground
   height.webp  height and depth, grey: sea floor 0-95 (square root of depth), land 96-255 (square root of height)
   coast.webp   signed distance to the coastline, grey: above 128 is land; see SDF_SOFT
+  shade-lite.webp, coast-lite.webp  lighter versions, which the page shows until the reader comes closer
   relief.json  the place of the images on the map: [[lon, lat, u, v], [lon, lat, u, v]], two points with their
                positions in the images, from which the page works out scale and offset
 and, for the opening globe, to globe/, each with the shading in the upper half and the coast distance in the lower:
@@ -24,6 +26,7 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R_KM = 6371.0
 WIDTH = {"shade": 4096, "height": 1024, "coast": 3072}
+LITE_SHADE = 2048  # width of shade-lite.webp
 MARGIN = {"europe": (.16, .16, .16, .16), "china": (.16, .16, .16, .16)}  # beyond the window, as a share of its size
 OLD_WORLD = (-35, -5, 157, 79)  # globe/old-world.webp: west, south, east, north
 DEPTH_MAX, HEIGHT_MAX = 6000.0, 6500.0
@@ -194,6 +197,14 @@ def save(a, path, quality=None):
     print(f"  {os.path.relpath(path, ROOT)}  {img.size[0]}x{img.size[1]}  {os.path.getsize(path) // 1024} KB")
 
 
+def lite(rid):
+    out = f"{ROOT}/regions/{rid}/relief"
+    full = {k: Image.open(f"{out}/{k}.webp").convert("L") for k in ("shade", "coast")}
+    w, h = full["shade"].size
+    save(np.asarray(full["shade"].resize((LITE_SHADE, round(LITE_SHADE * h / w)), Image.LANCZOS), dtype=float), f"{out}/shade-lite.webp", 80)
+    save(np.asarray(full["coast"], dtype=float), f"{out}/coast-lite.webp", 95)
+
+
 def resize(a, w, h):
     return np.asarray(Image.fromarray(a.astype(np.float32), "F").resize((w, h), Image.BOX if w < a.shape[1] else Image.BICUBIC))
 
@@ -244,6 +255,8 @@ def region(rid, dem, land_path):
     HW, HH = size("height")
     save(encode_height(resize(h, HW, HH), resize(d, HW, HH) > 0), f"{out}/height.webp", 88)
 
+    lite(rid)
+
     anchors = []
     for lo, la in ((w, s), (e, n)):
         px, py = fwd(np.array([lo]), np.array([la]))
@@ -285,6 +298,8 @@ def globe(dem, land_path):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "lite":
+        sys.exit(lite(sys.argv[2]))
     if len(sys.argv) != 4:
         sys.exit(__doc__)
     dem = Dem(sys.argv[2])

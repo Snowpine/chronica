@@ -96,9 +96,8 @@ const mixed = (a, b, t) => { const p = rgb(a), q = rgb(b); return `rgb(${p.map((
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-const json = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return r.json(); };
 
-export async function opening({ lang, langKey, locales, regions, params }) {
+export async function opening({ lang, langKey, locales, regions, params, json }) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const narrow = matchMedia("(max-width: 860px)");
   let UI, TEXT;
@@ -601,7 +600,7 @@ export async function opening({ lang, langKey, locales, regions, params }) {
     const warm = () => {
       if (fetched) return;
       fetched = true;
-      for (const f of ["region.json", "borders.json", "relief/shade.webp", "relief/coast.webp"]) document.head.append(Object.assign(document.createElement("link"), { rel: "prefetch", href: `regions/${id}/${f}`, as: f.endsWith("json") ? "fetch" : "image", crossOrigin: f.endsWith("json") ? "anonymous" : null }));
+      for (const f of ["region.json", "borders.json", "relief/shade.webp", "relief/coast-lite.webp"]) document.head.append(Object.assign(document.createElement("link"), { rel: "prefetch", href: `regions/${id}/${f}`, as: f.endsWith("json") ? "fetch" : "image", crossOrigin: f.endsWith("json") ? "anonymous" : null }));
     };
     a.addEventListener("pointerenter", warm);
     a.addEventListener("focus", warm);

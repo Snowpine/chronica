@@ -14,6 +14,8 @@ Intermediate files go to ./work/<region>, or to $WORK.
 """
 import glob, json, os, shutil, subprocess, sys
 
+from topopack import pack
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 # share of the source's border vertices kept: 60% leaves a vertex about every 20 km (12% left one about every 100 km,
@@ -33,8 +35,9 @@ def mapshaper(*args):
     subprocess.run([exe, *args, "-quiet"], check=True)
 
 
-def write(meta, topo_path, out):
-    meta["topo"] = json.load(open(topo_path))
+def write(meta, topo_path, out, packed=False):
+    topo = json.load(open(topo_path))
+    meta["topo"] = pack(topo) if packed else topo
     with open(out, "w") as f:
         f.write(json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
     print(f"wrote {out} ({os.path.getsize(out) // 1024} KB)")
@@ -62,7 +65,7 @@ def borders(region, src, out, work):
                   "precision=0.001")
         layers.append(f"{build}/modern.geojson")
     mapshaper("-i", *layers, "combine-files", "-o", f"{work}/topo.json", "format=topojson", "quantization=60000")
-    write(json.load(open(f"{build}/meta.json")), f"{work}/topo.json", out)
+    write(json.load(open(f"{build}/meta.json")), f"{work}/topo.json", out, packed=True)
 
 
 def physical(region, src, out, work):

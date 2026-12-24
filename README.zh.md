@@ -61,6 +61,8 @@ chronica/
   css/atlas.css              全部样式
   js/ground.js               地图的底面：地形、各国着色、渐变、倾斜（WebGL 2）
   js/opening.js              开场的地球
+  js/vendor/                 d3 和 TopoJSON client，未作改动
+  fonts/                     只保留所用字符的字体（见“字体”）                     —— 由脚本生成
   globe/                     开场地球所用的数据，汇总自各地区                       —— 由脚本生成
   icon.svg                   图标原稿；favicon.svg、apple-touch-icon.png、icon-512.png 都由它生成
   site.webmanifest           添加到手机主屏幕时使用的名称和图标
@@ -89,11 +91,14 @@ chronica/
     build.py                 make_data.py 的一步：合并政权、计算变化和面积序列
     build_physical.py        make_data.py 的一步：挑选河流、湖泊、山脉
     build_relief.py          生成某个地区或地球的地形图像
+    topopack.py              borders.json 存放线条的紧凑格式
+    build_fonts.py           把字体裁到只剩本站用到的字符
     build_globe.py           汇总各地区的边界和文字，供开场地球使用
     check.py                 检查各地区和各语言有没有缺漏
     serve.py                 本地预览服务器
   wrangler.jsonc             Cloudflare 部署配置（见“部署”）
   .assetsignore              部署时不上传的文件
+  _headers                   浏览器可以把文件缓存多久（Cloudflare）
   LICENSE                    GPL-3.0
 ```
 
@@ -196,7 +201,7 @@ chronica/
 1. 复制 `locales/en.json` 为 `locales/<代码>.json`（例如 `fr.json`），翻译 `meta`、`ui`、`types`。
 2. 对每个地区，复制 `regions/<id>/locales/en.json` 为 `<代码>.json` 并翻译。没翻译之前，该地区显示英文内容。
 3. 在 `index.html` 的 `LOCALES` 里加上它：`fr: ["Français", "fr"]`，也就是语言自称和 BCP 47 标签。
-4. 字体：页面 CSS 默认按中文排版，其他语言一律用拉丁字体和较紧的字距（即 `:root:not([lang|="zh"])` 这组规则）。日文、阿拉伯文这类其他文字的语言，需要在那里另加 `:root[lang|="xx"]` 规则。
+4. 字体：页面 CSS 默认按中文排版，其他语言一律用拉丁字体和较紧的字距（即 `:root:not([lang|="zh"])` 这组规则）。日文、阿拉伯文这类其他文字的语言，需要在那里另加 `:root[lang|="xx"]` 规则，并配上含有这些字符的字体（见[字体](#字体fonts)）。
 5. 运行 `python3 scripts/check.py`，按提示补全。
 
 ## 增加一个地区
@@ -278,7 +283,7 @@ python3 scripts/make_data.py europe physical <natural-earth-vector>/geojson
    - 修正原始数据的已知错误（`RENAMES`、`OVERLORD_RENAMES`、`UNNAMED`、`REASSIGN`），重画边界（依次为 `MISSING_LAND`、`CUT`、`SPLIT`、`ASSIGN`）；
    - 计算每两份相邻快照之间各政权从各邻国得到的领土（小于 6000 km² 的不计）；
    - 生成各政权和各谱系的面积序列。
-3. **打包。** 把各年和这些元数据合并成一个 TopoJSON 文件。
+3. **打包。** 把各年和这些元数据合并成一个 TopoJSON 文件。其中的线条用比标准 TopoJSON 更紧凑的格式存放，下载量约少四分之一；`scripts/topopack.py` 的 `pack` 和 `unpack` 可以无损互转，其他 TopoJSON 工具要用解包后的格式。
 
 新出现的名称键需要在各语言文件的 `names` 里补上翻译，不补就显示原始英文名。`scripts/check.py` 会列出这些名称。
 
@@ -328,16 +333,25 @@ python3 scripts/build_relief.py europe <高程瓦片文件夹> <ne_10m_land.geoj
 - [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 的 “terrarium” 编码瓦片，`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`，存为 `<z>_<x>_<y>.png`：各地区用第 6 级，全球用第 3 级；
 - Natural Earth 的 `ne_10m_land`。
 
+明暗和海岸线另有轻量版（`shade-lite.webp`、`coast-lite.webp`）。页面先用轻量的海岸线，手机上明暗也用轻量版，读者放大地图时再取完整图像。`python3 scripts/build_relief.py lite <id>` 可以直接从完整图像重新生成轻量版，不需要原始数据。
+
 各国的颜色会画过原始数据较粗的海岸，再沿这条海岸线裁齐。
 
 `python3 scripts/build_globe.py` 把各地区的边界、颜色、时代、名称和概述汇总到 `globe/`。这些内容改动后要重新运行；过期时 `check.py` 会报错。
+
+### 字体：`fonts/`
+
+标题、年份和地图上的名称用本站自带的字体，正文用读者系统里的字体。中文字体切成若干份，浏览器只下载页面上用得到的那几份。
+
+`python3 scripts/build_fonts.py <文件夹>`（需要 fontTools 和 brotli）从原始字体裁出这些文件，所需字体列在脚本开头的说明里。`check.py` 提示有字符不在任何一份里时要重新运行；新增地区后也要运行，每个地区有自己的一份。在此之前，这些字符用系统字体显示。
 
 ## 部署
 
 网站全是静态文件，任何静态托管都可以。线上版本部署在 Cloudflare 上，是一个只提供静态文件的 Worker：
 - `wrangler.jsonc` 写了 Worker 的名字和自定义域名；
-- `.assetsignore` 规定只上传页面、样式和脚本、图标和预览图、地球数据，以及语言和地区数据。脚本、Python 表格、各地区自绘的源快照和 README 都不上传；
-- `index.html` 里 `UNPUBLISHED` 列出的地区也不上传，每个地区在 `.assetsignore` 里有一行 `/regions/<id>/`。
+- `.assetsignore` 规定只上传页面、样式、字体和脚本、图标和预览图、地球数据，以及语言和地区数据。脚本、Python 表格、各地区自绘的源快照和 README 都不上传；
+- `index.html` 里 `UNPUBLISHED` 列出的地区也不上传，每个地区在 `.assetsignore` 里有一行 `/regions/<id>/`；
+- `_headers` 让浏览器把字体和程序库缓存一年（内容一变文件名就变），图画和地形缓存一天，其余文件每次访问都检查有没有更新。更新程序库时，文件名里的版本号也要改。
 
 部署自己的副本时，把 `wrangler.jsonc` 里的 `routes` 改成自己的域名（或者删掉，改用 workers.dev 地址），然后运行：
 
@@ -363,5 +377,5 @@ npx wrangler deploy
 - 高程和海深：Mapzen 的 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)，由 SRTM、GMTED2010、ETOPO1 等数据制成（[署名说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)）。
 - 图画：公有领域作品，取自维基共享资源和大都会艺术博物馆。每幅图的来源链接在各地区的 `art.json` 里。
 - 事件、故事、译名为本项目整理。中国部分由 AI 助手（Claude）编写，2026 年 11 月对照网上资料核对过；各地区的依据见页面上的“资料与说明”（语言文件里的 `about`）。
-- 程序库：[d3](https://d3js.org/) 和 [TopoJSON client](https://github.com/topojson/topojson-client)（均为 ISC 许可），从 cdnjs 加载。
-- 字体：Spectral、Noto Sans SC、Noto Serif SC、IBM Plex Sans Condensed，来自 Google Fonts（SIL 开源字体许可）。
+- 程序库：[d3](https://d3js.org/) 和 [TopoJSON client](https://github.com/topojson/topojson-client)（均为 ISC 许可），放在 `js/vendor/`。
+- 字体：Spectral、Noto Serif SC、IBM Plex Sans Condensed，由 [Google Fonts](https://github.com/google/fonts) 的版本裁剪而来（SIL 开源字体许可，许可文本在 `fonts/`）。裁剪后的 IBM Plex 改名为 “Chronica Figures”，因为它的许可规定只有原版可以用 “Plex” 这个名字。

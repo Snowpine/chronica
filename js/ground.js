@@ -149,18 +149,21 @@ export class Ground {
     ["uShade", "uHeight", "uCoast", "uWin", "uA", "uB"].forEach((n, i) => gl.uniform1i(this.u[n], i));
   }
 
-  // fetches the baked images; the map draws without them until they are in
-  async load(dir) {
+  // fetches the baked images; the map draws without them until they are in. lite: which of them ("shade", "coast") to
+  // take in their light versions, which do for the whole region in view; sharpen() then brings the full ones
+  async load(dir, lite = []) {
     const get = async f => {
       const r = await fetch(`${dir}/${f}`);
       if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`);
       return r;
     };
-    const image = async f => {
-      const blob = await (await get(f)).blob();
+    const image = this.image = async f => {
+      const blob = await (await get(`${f}.webp`)).blob();
       try { return await createImageBitmap(blob, { colorSpaceConversion: "none", premultiplyAlpha: "none" }); } catch (e) { return createImageBitmap(blob); }
     };
-    const [meta, shade, height, coast] = await Promise.all([get("relief.json").then(r => r.json()), image("shade.webp"), image("height.webp"), image("coast.webp")]);
+    const first = f => image(lite.includes(f) ? `${f}-lite` : f);
+    const [meta, shade, height, coast] = await Promise.all([get("relief.json").then(r => r.json()), first("shade"), image("height"), first("coast")]);
+    this.blurred = lite.slice();
     this.meta = meta;
     this.images = [shade, height, coast];
     const c = document.createElement("canvas");
@@ -171,6 +174,17 @@ export class Ground {
     for (let i = 0; i < z.length; i++) { const t = Math.max(0, (px[i * 4] - 96) / 159); z[i] = t * t; wet[i] = px[i * 4] < 95 ? 1 : 0; }
     this.z = { a: z, wet, w: c.width, h: c.height };
     this.upload();
+  }
+  // the full images in place of the light ones, once the reader is close enough to see the difference
+  async sharpen() {
+    if (!this.blurred || !this.blurred.length) return;
+    const list = this.blurred;
+    this.blurred = null;
+    await Promise.all(list.map(async f => {
+      try { this.images[f === "shade" ? 0 : 2] = await this.image(f); } catch (e) { console.warn("terrain detail not loaded:", e); }
+    }));
+    this.upload();
+    if (this.onsharp) this.onsharp();
   }
   upload() {
     const gl = this.gl;

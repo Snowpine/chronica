@@ -17,9 +17,58 @@
 <link rel="manifest" href="site.webmanifest">
 <!-- lets the map run under the notch when the page is shown as a claude.ai artifact -->
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700;900&family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,500&display=swap">
+<script>
+// Runs before anything else is in: works out what to show and starts fetching it, so that the data comes in alongside
+// the styles instead of after them. The page's own script, at the end, picks it all up from window.BOOT.
+window.BOOT = (() => {
+  const params = new URLSearchParams(location.search);
+  // regions: each one is a folder under regions/ with its region.json, data and locales; ?region=<id> picks one
+  const REGIONS = ["europe", "china"];
+  // regions not yet published: the deployment leaves their folders out (.assetsignore, which check.py keeps in step)
+  // and the live site neither lists nor opens them, while a local copy shows them like the others. Take a region out
+  // of both lists to publish it.
+  const UNPUBLISHED = [];
+  const LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const OPEN = REGIONS.filter(id => LOCAL || !UNPUBLISHED.includes(id)); // the regions this copy shows
+  const RID = OPEN.includes(params.get("region")) ? params.get("region") : OPEN[0], RDIR = `regions/${RID}`;
+  // languages: each one is a locales/<code>.json file (the interface) plus regions/<id>/locales/<code>.json (the content)
+  const LOCALES = { zh: ["中文", "zh-CN"], en: ["English", "en"] }; // code: [native name, BCP 47 tag]
+  const LANG_KEY = "chronica.lang";
+  // ?lang=<code> in the address, else the language last picked with the language button, else the first of the
+  // browser's preferred languages that the atlas has (zh-TW counts as zh), else English
+  const known = code => Object.hasOwn(LOCALES, code);
+  function pickLang() {
+    if (known(params.get("lang"))) return params.get("lang");
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (known(saved)) return saved;
+    } catch (e) { /* storage unavailable */ }
+    for (const l of navigator.languages || [navigator.language || ""]) {
+      const code = String(l).toLowerCase().split("-")[0];
+      if (known(code)) return code;
+    }
+    return "en";
+  }
+  const opening = !params.has("region") && !location.hash.slice(1); // the bare address: see the page's script
+  const fetchJSON = url => fetch(url).then(r => {
+    if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+    return r.json();
+  });
+  const early = new Map();
+  const getJSON = url => { const p = early.get(url); early.delete(url); return p || fetchJSON(url); };
+  const start = p => { p.catch(() => {}); return p; }; // a failure surfaces where the result is awaited
+  const script = src => new Promise((ok, no) => document.head.append(Object.assign(document.createElement("script"), { src, onload: ok, onerror: () => no(new Error(src)) })));
+  const lang = pickLang();
+  document.documentElement.lang = LOCALES[lang][1]; // the styles choose their fonts by it
+  const files = opening ? ["globe/atlas.json", `globe/text.${lang}.json`]
+    : [...["region", "borders", "physical", "events", "stories", "cities", "overviews", "routes", "art"].map(f => `${RDIR}/${f}.json`), `${RDIR}/locales/${lang}.json`];
+  for (const url of [`locales/${lang}.json`, ...files]) early.set(url, start(fetchJSON(url)));
+  const modules = start(import(opening ? "./js/opening.js" : "./js/ground.js"));
+  const libraries = opening ? null : start(Promise.all([script("js/vendor/d3-7.9.0.min.js"), script("js/vendor/topojson-3.0.2.min.js")])); // the opening does without them
+  return { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening, modules, libraries };
+})();
+</script>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/atlas.css">
 </head>
 <body>
@@ -95,51 +144,18 @@
 </div>
 <dialog class="about" id="about" aria-labelledby="about-h"></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha512-vc58qvvBdrDR4etbxMdlTt4GBQk1qjvyORR2nrsPsFPyrs+/u5c3+1Ct6upOgdZoIl7eq6k3a1UPDSNAQi/32A==" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js" integrity="sha512-4UKI/XKm3xrvJ6pZS5oTRvIQGIzZFoXR71rRBb1y2N+PbwAsKa5tPl2J6WvbEvwN3TxQCm8hMzsl/pO+82iRlg==" crossorigin="anonymous"></script>
 <script>
 (async function () {
   const $ = s => document.querySelector(s);
-  const params = new URLSearchParams(location.search);
-  // regions: each one is a folder under regions/ with its region.json, data and locales; ?region=<id> picks one
-  const REGIONS = ["europe", "china"];
-  // regions not yet published: the deployment leaves their folders out (.assetsignore, which check.py keeps in step)
-  // and the live site neither lists nor opens them, while a local copy shows them like the others. Take a region out
-  // of both lists to publish it.
-  const UNPUBLISHED = [];
-  const LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-  const OPEN = REGIONS.filter(id => LOCAL || !UNPUBLISHED.includes(id)); // the regions this copy shows
-  const RID = OPEN.includes(params.get("region")) ? params.get("region") : OPEN[0], RDIR = `regions/${RID}`;
-  // languages: each one is a locales/<code>.json file (the interface) plus regions/<id>/locales/<code>.json (the content)
-  const LOCALES = { zh: ["中文", "zh-CN"], en: ["English", "en"] }; // code: [native name, BCP 47 tag]
-  const LANG_KEY = "chronica.lang", LANES_KEY = "chronica.lanes", RULER_KEY = "chronica.ruler";
-  // ?lang=<code> in the address, else the language last picked with the language button, else the first of the
-  // browser's preferred languages that the atlas has (zh-TW counts as zh), else English
-  const known = code => Object.hasOwn(LOCALES, code);
-  function pickLang() {
-    if (known(params.get("lang"))) return params.get("lang");
-    try {
-      const saved = localStorage.getItem(LANG_KEY);
-      if (known(saved)) return saved;
-    } catch (e) { /* storage unavailable */ }
-    for (const l of navigator.languages || [navigator.language || ""]) {
-      const code = String(l).toLowerCase().split("-")[0];
-      if (known(code)) return code;
-    }
-    return "en";
-  }
+  const { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening: isOpening, modules, libraries } = window.BOOT;
+  const LANES_KEY = "chronica.lanes", RULER_KEY = "chronica.ruler";
   // The bare address opens on the globe, with both histories on one time axis (js/opening.js); an address that names a
   // region or a view goes straight to the map.
-  if (!params.has("region") && !location.hash.slice(1)) {
+  if (isOpening) {
     document.documentElement.classList.add("opening");
-    const { opening } = await import("./js/opening.js");
-    return opening({ lang: pickLang(), langKey: LANG_KEY, locales: LOCALES, regions: OPEN, params });
+    const { opening } = await modules;
+    return opening({ lang: pickLang(), langKey: LANG_KEY, locales: LOCALES, regions: OPEN, params, json: getJSON });
   }
-  const pGround = import("./js/ground.js");
-  const getJSON = url => fetch(url).then(r => {
-    if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-    return r.json();
-  });
   const pData = Promise.all([
     getJSON(`${RDIR}/region.json`),
     getJSON(`${RDIR}/borders.json`),
@@ -177,7 +193,7 @@
   const pname = key => LOC.names[key] ?? LOC.names[srcName(key)] ?? srcName(key);
   const typeName = type => LOC.types[type] ?? type;
   const cityLabel = key => LOC.cities[key] ?? key;
-  // static text goes in before the 1.3 MB borders file has arrived, so the page starts in the right language
+  // static text goes in before the borders file, the largest, has arrived, so the page starts in the right language
   function linkRegions(year) {
     document.querySelectorAll("#regions a").forEach(a => {
       const q = new URLSearchParams(params);
@@ -217,9 +233,13 @@
     document.documentElement.classList.add("i18n");
   }
   applyText();
+  // the names' font starts now too: its slices are otherwise fetched only once the map is drawn
+  const loadNameFont = () => document.fonts.load(`700 20px ${getComputedStyle(document.documentElement).getPropertyValue("--f-display")}`, tr("title") + Object.values(LOC.names).join("")).catch(() => {});
+  loadNameFont();
   // OVERVIEWS: the main powers of a snapshot, { year: [identity ids] }, which its overview (locale "overviews") lists
   const [RC, data, phys, eventRows, storyRows, cityRows, OVERVIEWS, ROUTES, ART] = await pData; // RC: the region's region.json; ROUTES: journeys drawn at story steps; ART: chapters' pictures
-  const { Ground, paintScene, blend, roughen } = await pGround;
+  const { Ground, paintScene, blend, roughen } = await modules;
+  await libraries; // d3, topojson
 
   const YEARS = data.years, LIN = data.lineages, IDENTS = data.idents, CHANGES = data.changes, topo = data.topo;
   // in year order whatever the file's order: "upcoming" and compare's "between" take the first ones
@@ -307,13 +327,22 @@
   const hasLong = c => c.steps.some(st => st.long);
 
   // ---------- geometry ----------
-  // the arcs as plain [lon, lat] points; the long straight stretches of borders from before surveys get a slight
+  // the file's topology is packed (scripts/topopack.py): arcs are flat lists, each from the end of the one before, and
+  // rings are runs of neighbouring arcs. Here the arcs become plain [lon, lat] points; the long straight stretches of borders from before surveys get a slight
   // irregularity (roughen), as they are guesses in the source
   {
     const { scale: [sx, sy], translate: [tx, ty] } = topo.transform, surveyed = new Set();
+    const unrun = a => {
+      if (typeof a[0] !== "number") return a.map(unrun);
+      const out = [];
+      for (let i = 0, k = 0; i < a.length; i += 2) { k += a[i]; for (let n = a[i + 1]; n--;) out.push(k++); }
+      return out;
+    };
+    for (const o of Object.values(topo.objects)) for (const g of o.geometries) if (g.arcs) g.arcs = unrun(g.arcs);
     const walk = v => Array.isArray(v) ? v.forEach(walk) : surveyed.add(v < 0 ? ~v : v);
     for (const [k, o] of Object.entries(topo.objects)) if (k === "modern" || +k.slice(1) >= 1850) o.geometries.forEach(g => g.arcs && walk(g.arcs));
-    const arcs = topo.arcs.map(a => { let x = 0, y = 0; return a.map(([dx, dy]) => [(x += dx) * sx + tx, (y += dy) * sy + ty]); });
+    let x = 0, y = 0;
+    const arcs = topo.arcs.map(a => { const pts = []; for (let i = 0; i < a.length; i += 2) pts.push([(x += a[i]) * sx + tx, (y += a[i + 1]) * sy + ty]); return pts; });
     topo.arcs = roughen(arcs, i => !surveyed.has(i));
     delete topo.transform;
   }
@@ -484,6 +513,7 @@
     const camMoved = dirty;
     dirty = false;
     if (camMoved) { syncCam(); refreshSheets(now); }
+    if (ground.cam.k > 2) ground.sharpen();
     ground.render();
     if (camMoved) placeOverlay();
     const run = drawRoutes(now, camMoved);
@@ -667,7 +697,9 @@
   }
   // the terrain: until it is in, the painted land stands on a plain sea
   function loadTerrain() {
-    return ground.load(`${RDIR}/relief`).then(() => {
+    // light images first, and the full ones when the view comes closer (see frame()); a story step starts close. The
+    // light shading is for phones: a larger screen shows the difference
+    return ground.load(`${RDIR}/relief`, curStep() ? [] : oneColumn.matches ? ["shade", "coast"] : ["coast"]).then(() => {
       ground.place(proj);
       ground.setWindow(new Path2D(path(EXTENT)));
       $("#tilt").hidden = !ground.can3d;
@@ -677,6 +709,7 @@
       moved();
     }).catch(err => console.warn("terrain not loaded:", err)); // the map works without it
   }
+  ground.onsharp = invalidate;
   ground.onrestore = () => { ground.place(proj); repaint("now"); };
 
   let clockLine = "";
@@ -791,7 +824,8 @@
     }
     cands.sort((a, b) => (f ? f.hit(b.p) - f.hit(a.p) : 0) || (a.p.p || 0) - (b.p.p || 0) || b.a - a.a); // states before peoples
     const out = [];
-    for (const c of cands) {
+    // false when there is no room; loose: a small name may stand half on a neighbour
+    const place = (c, loose) => {
       const s = Math.sqrt(c.a);
       // the full name, unless it would be tiny or not fit and a short form (locale "short", or the name without a
       // trailing parenthesis) reads larger
@@ -803,7 +837,7 @@
         if (w > s * 1.6) fs = fs * s * 1.6 / w;
         return { txt, fs };
       }).filter(o => o.fs >= LABEL_MIN);
-      if (!fits.length) continue;
+      if (!fits.length) return true;
       const pick = fits[0].txt === pname(c.p.n) && fits[0].fs >= LABEL_MIN + 1 ? fits[0] : fits.reduce((a, b) => b.fs > a.fs ? b : a);
       const txt = pick.txt;
       let fs, w, big;
@@ -819,8 +853,8 @@
         const dy = Math.max(0, V[1] + fs * .65 - cy) || Math.min(0, V[3] - cy - fs * .65);
         if (Math.abs(dx) > s * .3 || Math.abs(dy) > s * .3) return null;
         const x = cx + dx, y = cy + dy;
-        // it would stand on a neighbour (a small name may reach over the border, as everywhere on the map)
-        if (own && (fs > 14 ? abroad(x - w * .3, y) || abroad(x + w * .3, y) : abroad(x, y))) return null;
+        // it would stand on a neighbour (a small name may reach over the border a little, as everywhere on the map)
+        if (own && (loose && fs <= 14 ? abroad(x, y) : [-.4, -.2, 0, .2, .4].filter(t => abroad(x + w * t, y)).length > (fs > 14 ? 0 : 1))) return null;
         const b = [x - w / 2 - 2, y - fs * .65, x + w / 2 + 2, y + fs * .65];
         return labelBoxes.some(q => q[0] < b[2] && b[0] < q[2] && q[1] < b[3] && b[1] < q[3]) ? null : { x, y, b };
       };
@@ -841,10 +875,13 @@
           if (spot) break;
         }
       }
-      if (!spot) continue;
+      if (!spot) return false;
       labelBoxes.push(spot.b);
       out.push({ p: c.p, x: spot.x, y: spot.y, fs, big, txt });
-    }
+      return true;
+    };
+    // a name that would reach far over a neighbour waits until the others, the neighbour's own among them, have their place
+    cands.filter(c => !place(c, false)).forEach(c => place(c, true));
     group.selectAll("text").data(out).join("text")
       .attr("class", d => "label" + (d.big ? " big" : "") + (d.p.p ? " people" : ""))
       .attr("x", d => d.x).attr("y", d => d.y)
@@ -1704,6 +1741,7 @@
     // name the state as it was on the side that was clicked (the right one unless the click was on the left)
     const p = (s.side === "a" ? per[0] : per[per.length - 1]).p || (per.find(o => o.p) || {}).p;
     const key = p ? p.n : info.names[info.names.length - 1][0];
+    if (!altWanted) loadAlt();
     const name = pname(key), en = enName(key), color = info.l ? `var(--lin-${info.l})` : "var(--faint)";
     const metas = per.map(o => `<p class="meta">${esc(o.p ? tr("stateMeta", { y: fy(o.y), area: fmtArea(o.p.a) }) : tr("absent", { y: fy(o.y) }))}</p>`).join("");
     // a state with a profile (locale "profiles": [dates and capital, text]) leads with it and folds the figures away
@@ -2424,14 +2462,18 @@
   function enName(key) {
     return (ALT && (ALT.names[key] ?? ALT.names[srcName(key)])) ?? srcName(key);
   }
-  // in another language the English names are searchable too (only the region's content is needed for that)
+  // in another language the English names are searchable too, and stand under a state's name on its card. The English
+  // locale is large, so it is fetched when the reader first goes to the search field or opens a card
+  let altWanted = false;
   async function loadAlt() {
-    ALT = null;
-    if (LOC.meta.code === "en") return;
-    try { enLocale = enLocale || complete(await getJSON(`${RDIR}/locales/en.json`)); } catch (e) { return; }
-    if (LOC.meta.code === "en") return;
-    ALT = enLocale;
+    altWanted = true;
+    if (LOC.meta.code === "en" || ALT) return;
+    try { enLocale = enLocale || getJSON(`${RDIR}/locales/en.json`).then(complete); await enLocale; } catch (e) { enLocale = null; return; }
+    if (LOC.meta.code === "en" || ALT) return;
+    ALT = await enLocale;
     SEARCH = buildSearch();
+    if (document.activeElement === qIn && qIn.value.trim()) renderResults();
+    if (state.sel && state.sel.kind === "ident") renderSide(true);
   }
   const alts = (name, ...ns) => [...new Set(ns.filter(n => n && n !== name))];
   // locale "aliases": nicknames and other common names (神罗, 沙俄, WWII) that search also finds, from this locale and
@@ -2578,7 +2620,7 @@
   }
 
   qIn.addEventListener("input", () => { qSel = 0; renderResults(); });
-  qIn.addEventListener("focus", () => { qIn.select(); if (qIn.value.trim()) renderResults(); });
+  qIn.addEventListener("focus", () => { loadAlt(); qIn.select(); if (qIn.value.trim()) renderResults(); });
   qIn.addEventListener("blur", closeResults);
   qIn.addEventListener("keydown", e => {
     if (e.key === "ArrowDown") { e.preventDefault(); moveSel(1); }
@@ -2612,8 +2654,10 @@
       history.replaceState(null, "", `?${params}${location.hash}`);
     }
     localizeContent();
+    ALT = null;
     SEARCH = buildSearch();
-    loadAlt();
+    if (altWanted) loadAlt();
+    loadNameFont();
     loadElsewhere();
     applyStatic();
     closeResults();
@@ -2694,7 +2738,10 @@
   readTheme();
   applyStatic();
   drawTimeline(); // first: its height sets the free part of the map, so the map is fitted once at its final size
-  document.fonts.ready.then(() => { pkKeys[0] = ""; drawTimeline(); placeOverlay(); }); // names are measured in the web font once it has loaded
+  // names are measured again in the web font once it, or a further slice of it, has loaded
+  const refont = () => { pkKeys[0] = ""; drawTimeline(); placeOverlay(); };
+  document.fonts.ready.then(refont);
+  document.fonts.addEventListener("loadingdone", refont);
   fit();
   setYear(START);
   applyHash(location.hash);
@@ -2706,7 +2753,6 @@
     svg.call(zoom.transform, centred(...zt.invert(mid()), .9));
     aim(d3.zoomIdentity, 1600, null);
   }
-  loadAlt();
   loadElsewhere();
 })().catch(err => {
   const el = document.getElementById("loading");

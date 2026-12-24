@@ -1,0 +1,16 @@
+# Cache rules for Cloudflare (see README, "Deploying"). Everything else keeps Cloudflare's default: the browser asks
+# each time whether the file has changed.
+
+# the name changes with the content: a hash in the fonts' names, the version in the libraries'
+/fonts/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/js/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# pictures and terrain, which seldom change
+/regions/*/art/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/regions/*/relief/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/globe/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
