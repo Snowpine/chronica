@@ -12,7 +12,8 @@
  "colours": {
   "athens": ["#d79a1c", "#a37b27"],
   "sparta": ["#b5404c", "#8e3f49"],
-  "nepos": ["#c2486f", "#94465e"]
+  "nepos": ["#c2486f", "#94465e"],
+  "lothar": ["#c2486f", "#94465e"]
  },
  "lineages": {
   "britain": ["#b93d4c", "#93404b"],

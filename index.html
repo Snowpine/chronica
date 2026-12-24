@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://c.ilewen.com/">
 <meta property="og:image" content="https://c.ilewen.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://c.ilewen.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -105,8 +106,10 @@ window.BOOT = (() => {
       <button class="chip" id="t-modern" aria-pressed="false"><i class="sw-modern"></i><span data-i18n="layer.modern">今日国界</span></button>
     </div>
     <div class="read-year" id="read-year"></div>
+    <button class="off" id="off" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span></span></button>
     <div class="tip" id="tip" hidden></div>
     <div class="maphint" id="maphint" hidden data-i18n="twoFinger">用两指移动和缩放地图</div>
+    <noscript><div class="loading">The atlas needs JavaScript; its stories can be read without: <a href="read/en/">English</a> · <a href="read/zh/" lang="zh">故事文字版（中文）</a></div></noscript>
     <div class="loading" id="loading" data-i18n="loading">载入中 · Loading…</div>
   </div>
 
@@ -802,11 +805,43 @@ window.BOOT = (() => {
   function placeLabels() {
     const fo = focus(), x0 = cutX();
     labelBoxes = covered.slice();
+    placeOff();
     reserveEvents();
     placeRouteNames();
     placeLabelSet(feats, gLabels, fo, comparing() ? x => x > x0 : null);
     placeLabelSet(comparing() ? featsA : [], gLabelsA, fo, x => x < x0);
   }
+  // Picking a state in the panel leaves the map where it is, so the state may lie outside the view: a mark at the edge of
+  // the map then names it and points the way. Pressed, it takes the map there (closing the card brings the view back).
+  const offBtn = $("#off");
+  let offFeats = [];
+  function placeOff() {
+    const s = state.sel, f = s && s.kind !== "event" && !comparing() ? focus() : null;
+    offFeats = f ? feats.filter(ft => ft.properties.n && f.hit(ft.properties)) : [];
+    offBtn.hidden = !offFeats.length || offFeats.some(ft => {
+      const [x, y] = at(ft.properties.x, ft.properties.y);
+      return x >= V[0] && x <= V[2] && y >= V[1] && y <= V[3] || inView(ft);
+    });
+    if (offBtn.hidden) return;
+    const { n, x, y } = offFeats.reduce((a, b) => b.properties.a > a.properties.a ? b : a).properties, name = pname(n);
+    offBtn.querySelector("span").textContent = name;
+    offBtn.title = tr("offmap", { name });
+    offBtn.setAttribute("aria-label", offBtn.title);
+    // the way there on the screen, from a short step on the map: a far point has no place on a tilted screen
+    const [cx, cy] = mid(), [mx, my] = ground.unproject(cx, cy), [px, py] = proj([x, y]), d = Math.hypot(px - mx, py - my) || 1;
+    const [ax, ay] = ground.project(mx + (px - mx) / d, my + (py - my) / d), a = Math.atan2(ay - cy, ax - cx);
+    offBtn.firstElementChild.style.transform = `rotate(${a}rad)`;
+    const w = offBtn.offsetWidth / 2 + 12, h = offBtn.offsetHeight / 2 + 12;
+    let r = Math.min(((V[2] - V[0]) / 2 - w) / Math.abs(Math.cos(a) || 1e-9), ((V[3] - V[1]) / 2 - h) / Math.abs(Math.sin(a) || 1e-9)), box;
+    do { // in from the edge until it is clear of the title and the buttons
+      const ox = cx + Math.cos(a) * r, oy = cy + Math.sin(a) * r;
+      box = [ox - w, oy - h, ox + w, oy + h];
+      r -= 8;
+    } while (r > 0 && covered.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]));
+    offBtn.style.translate = `${Math.round(box[0] + 12)}px ${Math.round(box[1] + 12)}px`;
+    labelBoxes.push(box);
+  }
+  offBtn.onclick = () => { if (offFeats.length) zoomToFeature({ type: "FeatureCollection", features: offFeats }, true); };
   function labelNames(key) {
     const full = pname(key), short = (LOC.short || {})[key] ?? (LOC.short || {})[srcName(key)];
     const bare = full.replace(/\s*[（(][^（）()]*[）)]$/, "");
@@ -1829,7 +1864,7 @@ window.BOOT = (() => {
     const leg = Object.keys(TYPES).map(type => `<span>${typeMark(type)}${esc(typeName(type))}</span>`).join("") +
       ["chg", "dep"].map(k => `<span><i class="lg-${k}"></i>${esc(tr(`legend.${k}`))}</span>`).join("");
     const about = LOC.about ? `<button class="link" data-act="about">${esc(tr("about"))}</button>` : "";
-    return `<section class="foot"><div class="legend">${leg}</div>${about || credits()}</section>`;
+    return `<section class="foot"><div class="legend">${leg}</div>${about || credits()}<a class="foot-text" href="read/${LOC.meta.code}/">${esc(tr("page.text"))}</a></section>`;
   }
   function credits() {
     const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
@@ -1877,15 +1912,26 @@ window.BOOT = (() => {
     const away = state.year !== st.y ? `<button class="link" data-act="sback">${esc(tr("story.back", { y: fy(st.when) }))}</button>` : "";
     const nextLabel = last ? (nextCh ? tr("story.nextChapter", { t: nextCh.title }) : tr("story.done")) : tr("story.next");
     return `<div class="story">
-      <div class="story-top"><button class="back" data-act="chapters">${esc(tr("story.all"))}</button><span class="tag">${i + 1} / ${c.steps.length}</span></div>
+      <div class="story-top"><button class="back" data-act="chapters">${esc(tr("story.all"))}</button>${hasLong(c) ? `<button class="link" data-act="read">${esc(tr("story.read"))}</button>` : ""}${shareBtn()}<span class="tag">${i + 1} / ${c.steps.length}</span></div>
       <div class="story-ch">${esc(c.title)} · ${fyr(...c.span)}</div>
       <div class="cy">${fy(st.when)}${mapOf(st)}</div><h4>${esc(st.t)}</h4><p>${esc(st.b)}</p>${routeKeys()}${away}
-      ${hasLong(c) ? `<button class="link" data-act="read">${esc(tr("story.read"))} →</button>` : ""}
       <div class="story-dots">${c.steps.map((o, j) =>
         `<button class="sd${j === i ? " on" : ""}" data-act="sstep" data-i="${j}" aria-label="${esc(tr("story.stepLabel", { n: j + 1, t: o.t }))}"></button>`).join("")}</div>
       <div class="story-nav"><button class="btn" data-act="sprev">${esc(tr(i ? "story.prev" : "story.toc"))}</button>
         <button class="btn primary" data-act="snext">${esc(nextLabel)}</button></div>
       ${c.chart ? `<div class="story-chart"><div class="cap">${esc(tr("chart", { t: c.title }))}</div>${chartSlot(state.story.ch, st.y)}</div>` : ""}</div>`;
+  }
+
+  // A step is shared as its chapter's page under read/ (scripts/build_pages.py), whose head gives the link the chapter's
+  // own title and picture and which sends the reader on to the step on the map.
+  const shareBtn = () => `<button class="x shr" data-act="share" aria-label="${esc(tr("share"))}" title="${esc(tr("share"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5v9.5h14V11h-2"/></svg></button>`;
+  async function share(btn) {
+    const c = STORIES[state.story.ch], n = state.story.step + 1;
+    const url = new URL(`read/${LOC.meta.code}/${RID}/${c.id}/?map${n > 1 ? `=${n}` : ""}`, location.origin + location.pathname).href;
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) return navigator.share({ title: c.title, url }).catch(() => {}); // closed without sharing
+    try { await navigator.clipboard.writeText(url); } catch (e) { return void prompt(tr("share"), url); } // no access to the clipboard
+    btn.dataset.done = tr("share.done");
+    setTimeout(() => { delete btn.dataset.done; }, 1800);
   }
 
   // beside a step's year, the year of its map where that is another
@@ -1960,7 +2006,7 @@ window.BOOT = (() => {
       `<dd><span>${esc(k)}</span><b>${esc(v)}</b></dd>`).join("")}</dl>` : "";
     const yw = Math.max(...c.steps.map(st => textW(fy(st.when), 1))); // one width for the TOC's years, so the titles line up
     return `<article class="reader">
-      <div class="rd-bar"><span>${esc(c.title)} · <b class="rd-n"></b> / ${c.steps.length}</span>
+      <div class="rd-bar"><span>${esc(c.title)} · <b class="rd-n"></b> / ${c.steps.length}</span>${shareBtn()}
         <button class="x" data-act="unread" aria-label="${esc(tr("read.close"))}" title="${esc(tr("read.close"))}">×</button></div>
       ${artFigure(c)}<header class="rd-head"><div class="rd-span">${fyr(...c.span)}</div><h2>${esc(c.title)}</h2><p>${esc(c.lede)}</p>
         ${chartSlot(state.story.ch, c.steps[state.story.step].y)}
@@ -2067,6 +2113,7 @@ window.BOOT = (() => {
     const act = b.dataset.act;
     if (act === "close") select(null);
     else if (act === "read") setReading(true);
+    else if (act === "share") share(b);
     else if (act === "unread") setReading(false);
     else if (act === "rd-go") goStep(+b.dataset.i);
     else if (act === "rd-next") openStory(state.story.ch + 1);
@@ -2413,10 +2460,16 @@ window.BOOT = (() => {
     const x = cutX(), top = V[1] + 10;
     [["a", state.yearA, YEARS[state.snapA], -1], ["b", state.year, YEARS[state.snap], 1]].forEach(([c, y, sy, dir]) => {
       const g = gCmp.select(".cmp-badge." + c);
-      const t = g.select("text").text(y === sy ? fy(y) : tr("cmp.badgeLag", { y: fy(y), s: fy(sy) }))
-        .attr("x", x + dir * 20).attr("y", top + 17).attr("text-anchor", dir < 0 ? "end" : "start");
+      const tx = x + dir * 20, t = g.select("text").text(y === sy ? fy(y) : tr("cmp.badgeLag", { y: fy(y), s: fy(sy) }))
+        .attr("x", tx).attr("y", top + 17).attr("text-anchor", dir < 0 ? "end" : "start");
+      // on a narrow map the year of the borders takes a second line rather than run off the edge
+      const two = y !== sy && t.node().getBBox().width + 39 > (dir < 0 ? x - V[0] : V[2] - x);
+      if (two) {
+        t.text(fy(y));
+        t.append("tspan").attr("class", "cmp-lag").attr("x", tx).attr("dy", 21).text(tr("borders", { y: fy(sy) }));
+      }
       const bb = t.node().getBBox();
-      g.select("rect").attr("x", bb.x - 11).attr("y", top).attr("width", bb.width + 22).attr("height", 34).attr("rx", 8);
+      g.select("rect").attr("x", bb.x - 11).attr("y", top).attr("width", bb.width + 22).attr("height", two ? 54 : 34).attr("rx", 8);
     });
   }
   function setYearA(y) {
@@ -2721,6 +2774,7 @@ window.BOOT = (() => {
   function syncHash() {
     clearTimeout(hashTimer);
     hashTimer = setTimeout(() => {
+      document.title = (state.story ? `${STORIES[state.story.ch].title} · ` : "") + tr("title");
       if (state.playing) return;
       const h = stateHash(), want = "#" + h;
       if (want !== location.hash) history.replaceState(null, "", want || location.pathname + location.search);

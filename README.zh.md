@@ -3,7 +3,7 @@
 [English](README.md)
 
 寰宇古今（Chronica）是一套按地区组织的历史地图。第一个地区是“欧陆古今”（Europe Through the Ages），覆盖公元前 700 年到公元 2000 年的欧洲，内容包括：
-- 59 份边界快照，以及每两份相邻快照之间易手的领土；
+- 66 份边界快照，以及每两份相邻快照之间易手的领土；
 - 329 条事件；
 - 23 个故事章节。每一步都有简短导语，也有适合细读的全文。
 
@@ -60,12 +60,15 @@ python3 path/to/chronica/scripts/serve.py
 chronica/
   index.html                 页面和大部分前端代码，不含任何地区或语言的内容
   css/atlas.css              全部样式
+  css/read.css               故事文字版网页的样式
   js/ground.js               地图的底面：地形、各国着色、渐变、倾斜（WebGL 2）
   js/opening.js              开场的地球
   js/regions.js              标题下的地区切换菜单
   js/vendor/                 d3 和 TopoJSON client，未作改动
   fonts/                     只保留所用字符的字体（见“字体”）                     —— 由脚本生成
   globe/                     开场地球所用的数据，汇总自各地区                       —— 由脚本生成
+  read/                      故事的文字版网页，按语言和地区分（见“故事的文字版”）      —— 由脚本生成
+  sitemap.xml  robots.txt    给搜索引擎看的站点地图和说明                           —— 由脚本生成
   icon.svg                   图标原稿；favicon.svg、apple-touch-icon.png、icon-512.png 都由它生成
   site.webmanifest           添加到手机主屏幕时使用的名称和图标
   og.png                     分享链接时显示的预览图
@@ -82,7 +85,7 @@ chronica/
       cities.json            城市：[纬度, 经度, 级别, [[起始年份, 名称键], …]]
       overviews.json         每份快照的主要政权，供概述卡片使用：{年份: [政权 id, …]}
       routes.json            可选：故事步骤里画出的行军、航海、迁徙和商路
-      art.json  art/         可选：每个故事章节一幅图画
+      art.json  art/         可选：每个故事章节一幅图画；-card.jpg 由脚本生成
       locales/
         en.json  zh.json     该地区的内容：各类名称、时代、事件、故事、搜索别名
       polities.py            怎样读边界数据源：用哪些快照、谱系、数据修正
@@ -96,6 +99,7 @@ chronica/
     topopack.py              borders.json 存放线条的紧凑格式
     build_fonts.py           把字体裁到只剩本站用到的字符
     build_globe.py           汇总各地区的边界和文字，供开场地球使用
+    build_pages.py           生成故事的文字版网页、站点地图和分享图片
     check.py                 检查各地区和各语言有没有缺漏
     serve.py                 本地预览服务器
   wrangler.jsonc             Cloudflare 部署配置（见“部署”）
@@ -347,11 +351,17 @@ python3 scripts/build_relief.py europe <高程瓦片文件夹> <ne_10m_land.geoj
 
 `python3 scripts/build_fonts.py <文件夹>`（需要 fontTools 和 brotli）从原始字体裁出这些文件，所需字体列在脚本开头的说明里。`check.py` 提示有字符不在任何一份里时要重新运行；新增地区后也要运行，每个地区有自己的一份。在此之前，这些字符用系统字体显示。
 
+### 故事的文字版：`read/`
+
+地图集只有一个页面，内容都在浏览器里画出来，搜索引擎和链接预览看不到多少。所以 `python3 scripts/build_pages.py` 把每一章故事另外写成一个普通网页 `read/<语言>/<地区>/<章>/`，里面有全文、标题、简介和配图，每一步都有链接回到地图上的对应位置。它同时生成每种语言的章节目录、`sitemap.xml` 和 `robots.txt`。这些网页用 `css/read.css`，不开脚本也能读。故事卡片上的分享按钮给出这一章网页的地址，后面带上当前的一步（`?map=3`）：链接预览取自这个网页，浏览器打开后则直接转到地图集里的那一步。
+
+改动某个地区的故事或文字后要重新运行；过期时 `check.py` 会报错。`python3 scripts/build_pages.py cards`（需要 Pillow）用每章的封面生成分享时显示的 1200×630 图片 `regions/<id>/art/<章>-card.jpg`，新增或更换封面后要运行一次。
+
 ## 部署
 
 网站全是静态文件，任何静态托管都可以。线上版本部署在 Cloudflare 上，是一个只提供静态文件的 Worker：
 - `wrangler.jsonc` 写了 Worker 的名字和自定义域名；
-- `.assetsignore` 规定只上传页面、样式、字体和脚本、图标和预览图、地球数据，以及语言和地区数据。脚本、Python 表格、各地区自绘的源快照和 README 都不上传；
+- `.assetsignore` 规定只上传页面、样式、字体和脚本、图标和预览图、地球数据、故事的文字版网页、站点地图，以及语言和地区数据。脚本、Python 表格、各地区自绘的源快照和 README 都不上传；
 - `index.html` 里 `UNPUBLISHED` 列出的地区也不上传，每个地区在 `.assetsignore` 里有一行 `/regions/<id>/`；
 - `_headers` 让浏览器把字体和程序库缓存一年（内容一变文件名就变），图画和地形缓存一天，其余文件每次访问都检查有没有更新。更新程序库时，文件名里的版本号也要改。
 

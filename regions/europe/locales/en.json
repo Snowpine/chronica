@@ -71,6 +71,7 @@
  },
  "notes": {
   "-700": "In this snapshot the source maps most of Europe as archaeological cultures rather than states. It gives central and western Europe to the Urnfield culture, which was then at its end; here it is the Hallstatt culture that followed. Britain and Ireland are shown apart as Atlantic Bronze Age cultures, and in Italy the Etruscans, the Italic peoples and the first Greek colonies are drawn. The kingdom of Israel had fallen to Assyria in 722 BC, so the source's 'Kingdom of David and Solomon' is shown as the Kingdom of Judah; its extent is too large. The land north of Greece, which the source gives to the Greek city-states, is left unrecorded.",
+  "-600": "The source has no snapshot for this year; this one starts from the layer of 700 BC. How far Media reached is much disputed: only north-western Iran and the mountains to the north are shown, and its border with Babylonia in upper Mesopotamia is a guess. Lydia is drawn as far as the Halys (the Kızılırmak), the line on which it faced the Medes a little later. Greek colonies held only small patches of coast; some of them are marked, larger than life. The Phoenician towns of western Sicily and Cyprus are not shown. Carthage held only the land round the city. Urartu is still shown; when it fell is disputed.",
   "-500": "The source does not map the peoples and cultures of central and eastern Europe in this snapshot, so those areas show as unrecorded. Macedon, then a vassal of Persia, is added for this atlas. The Boii whom the source puts in northern Italy had not yet arrived, and their land is given to the Etruscans.",
   "-431": "The source has no snapshot for this year; this one starts from the layer of 400 BC and is redrawn after the lists of allies in Thucydides. Most of Athens' allies were small coastal cities, drawn here as narrow strips along the shore. Places that stayed out or were divided are lumped together as 'Greek city-states': Argos, Achaea, Crete, Epirus, and Thessaly, which did send Athens some cavalry; so are Potidaea and the Olynthus area, which had revolted from Athens the year before. In southern Italy the Greeks held only the coast, and the interior is given to the Italic peoples.",
   "-400": "The source gives Macedon, the coast of Thrace and southern Illyria to the Greek city-states; they are separated here, and Rome's southern limit is drawn back to about Anxur (Terracina) and its northern one to the Tiber: Veii, across the river, fell only in 396 BC. The interior of southern Italy is given to the Italic peoples, for the Greeks held only the coast.",
@@ -79,12 +80,16 @@
   "-300": "The source still gives Asia Minor and Syria to Antigonus. They are redrawn here as divided after the battle of Ipsus (301 BC); the lines are approximate. The lands of the Gauls, Germans, Illyrians, Thracians and Iberians are added from the layer of 400 BC, and the coast around Marseille belonged to Greek colonies. Colchis is drawn apart, and southern Poland belongs to the La Tène culture.",
   "-218": "The source has no snapshot for this year; this one starts from the layer of 200 BC and shows the spring, before Hannibal set out. Carthaginian Spain is drawn up to the Ebro, with a rough inland border. The Po valley is given to the Celts: Rome was only just founding two colonies there, and the Gauls rose at once. Syracuse was Rome's ally; Tyre and Ptolemais (Acre) had been handed to the Seleucids by their commander the year before; Achaeus had taken the title of king in Asia Minor in 220 BC. The Ptolemaic strongholds on the coasts of Thrace and Asia Minor and the Greek leagues are added, as are the Gauls, Germans, Illyrians, Thracians and Iberians, whose outlines come from the layer of 400 BC. All are approximate. The Celtic kingdom of Tylis in eastern Thrace is not shown.",
   "-200": "The Po valley is given back to the Celts: after the Second Punic War Rome held only a few colonies there and reconquered it by about 191 BC. The Tripoli region is still Carthaginian; the Aetolian League, Sparta and the Ptolemaic posts in Asia Minor are drawn apart. The lands of the Gauls, Germans, Illyrians, Thracians and Iberians are added from the layer of 400 BC and are approximate. Bithynia, the Galatians, Pontus and Cappadocia in Asia Minor and Colchis are drawn apart too; the land east of the Don belongs to the Sarmatians, and Masinissa's Numidia has taken the place of the Massylii.",
+  "-146": "The source has no snapshot for this year; this one starts from the layer of 100 BC and shows the end of the year. There is no province on the south coast of Gaul yet, only the Greeks of Massalia. The inland limits of Roman Spain and the border between Parthia and the Seleucids are approximate. Greece still had some cities free in name; all of it is drawn as Roman. Judaea shook off the Seleucids only in 142 BC and is still theirs here. The Balearic Islands, Roman only from 123 BC, are left unrecorded. Rhodes, Lycia and Caria in the south-west of Asia Minor are drawn as Greek city-states. The extents of the peoples come from the layer of 400 BC and are approximate too.",
   "-100": "The lands of the Gauls, Germans, Illyrians, Dacians and the peoples of northern Iberia are added from the layer of 400 BC and are approximate. Bithynia, the Galatians and Cappadocia in Asia Minor are drawn apart.",
+  "70": "The source has no snapshot for this year; this one starts from the layer of 100. The land between the upper Rhine and the upper Danube was occupied only from 73 on, and Wales was conquered by 78; both are left unrecorded. Northern Britain is given to the Brigantes. Commagene was a client kingdom of Rome, annexed in 72. All the lines are approximate.",
   "117": "The source has no snapshot for this year; this one starts from the layer of 100 and shows the position before Trajan's death. Dacia (with Wallachia), Arabia, Armenia and Mesopotamia are drawn as Roman provinces, and southern Mesopotamia as a kingdom dependent on Rome. By then Mesopotamia was in revolt and Rome's hold was far from firm. Whether the province of Assyria that some sources name was ever set up, and where, is still disputed; Hatra, inside the Roman line here, withstood Trajan's siege. The land between the upper Rhine and Danube, Colchis and the Marcomanni in Bohemia are redrawn for this atlas.",
   "200": "The source's outline of Dacia is well off and it leaves out the south of the province of Arabia; both are redrawn after standard historical atlases. The land between the upper Rhine and Danube and Colchis are given to Rome, and Bohemia to the Marcomanni.",
+  "271": "The source has no snapshot for this year; this one starts from the layer of 300. Spain and the land east of the Rhône had gone back to the emperor in Rome by about 269; the southern border of the Gallic Empire is unclear and approximate. Palmyra's power in Asia Minor reached to about Ankara. Dacia was given up some time between 271 and 275 and is already shown as lost; the land between the upper Rhine and the upper Danube went about 260. Armenia, Iberia and Albania in the Caucasus were vassals of the Sasanians.",
   "300": "The source splits the empire of the Tetrarchy into four parts, shown here as one Roman Empire; the Parthians had been replaced by the Sasanians in 224, so they are shown as Sasanian. The land between the upper Rhine and the upper Danube had been given up about 260; Rome kept only the northern tip of Morocco.",
   "378": "The source has no snapshot for this year; this one starts from the layer of 300 and shows the time of the battle of Adrianople. Valens, Gratian and the child Valentinian II ruled separate parts, drawn here as one Roman Empire. The rebel Visigoths, on the move in Thrace, are not shown. The outlines of the Huns, Ostrogoths and Alans are guesses, as records are few; the Franks, Burgundians and Alamanni on the Rhine come from the layer of 400. Nisibis had been given up to Persia in 363 and is drawn so. The land between the upper Rhine and the upper Danube, given up about 260, belongs to the Alamanni; Rome kept only the northern tip of Morocco; Lazica, on the east coast of the Black Sea, was a Roman client.",
   "400": "The empire was divided in 395, so in this snapshot's changes the Eastern Roman Empire 'gains' the eastern half. That was a division, not a conquest. The line between Rome and Persia in Armenia is redrawn after the partition of 387, with Erzurum on the Roman side. Nisibis had been given up to Persia in 363. The land between the upper Rhine and the upper Danube had been given up about 260; Rome kept only the northern tip of Morocco. Lazica, on the east coast of the Black Sea, was a client of the East.",
+  "451": "The source has no snapshot for this year; this one starts from the layer of 476. The Hunnic Empire had no fixed borders, and its reach to the north and east is only a sketch; the Gepids, its most important subjects, then living on the upper Tisza, are in a paler shade. The Vandals have only what the treaty of 442 gave them: Mauretania and western Numidia are still the Western Empire's; who held Tripolitania is disputed, and it is left with the West. The line between the Suebi and the Romans in Spain, and how much Rome still held north of the Alps, are unclear. Britain had left the empire about 410, and the Anglo-Saxons were just gaining a foothold in the south-east. Armenia and Georgia belonged to Persia; an Armenian revolt was beaten at Avarayr this year.",
   "476": "The source has no snapshot for this year; this one starts from the layer of 500 and shows the position after Romulus was deposed. The borders between Soissons, the Franks, the Burgundians, the Alamans and the Gepids are hardly recorded and are guesses. Provence passed to the Visigoths at about this time, and Sicily, all but its western tip (not shown), from the Vandals to Odoacer. The Rugii, north of the Danube in today's Lower Austria, are not shown either. Pannonia was split among several small peoples and is left unrecorded; the Goths on the lower Danube, allies of the East in name, are not drawn apart. Nisibis had been Persian since 363.",
   "500": "The source labels the Britons around Wales 'Western Roman Empire'; they are shown here as the Brittonic kingdoms. The line between Rome and Persia in Armenia is redrawn after the partition of 387. The Visigoths' northern border is moved up to the Loire, and the Gepids are added in the eastern Carpathian Basin. Nisibis had been Persian since 363.",
   "555": "The source has no snapshot for this year; this one starts from the 500 layer and is redrawn as things stood after Justinian's reconquest. Northern Italy was not yet fully subdued: the Franks still held part of Venetia, and Verona and Brescia became Roman only in the early 560s, though the map already counts them as imperial. The Lombards, Gepids and Lazica, and the line in southern Spain, are only roughly placed. Nisibis had been Persian since 363.",
@@ -92,12 +97,14 @@
   "700": "The source still shows Iran as the Sasanian Empire, which fell in 651; here it is part of the Umayyad Caliphate. The source also gives most of Spain to the Arabs eleven years too early; it is shown as Visigothic. The source gives Septimania to the Franks, and Friuli and Spoleto to the Eastern Romans; here they go to the Visigoths and the Lombard duchies. The source also runs the Slavs almost to the Rhine; the land west of the Elbe goes to the Saxons and the Franks. East Anglia and Sussex are added, and Norway goes to the Norsemen.",
   "751": "The source has no snapshot for this year; this one starts from the layer of 700 and shows the end of the year. The duchies of Aquitaine and Bavaria largely ran their own affairs and are drawn in a paler shade of the Frankish Kingdom; Septimania, around Narbonne, was still in Muslim hands. The Duchy of Rome was Byzantine in name, but the pope held the real power. The governor of Ifriqiya, around modern Tunisia, went his own way while acknowledging the Abbasids. The western Maghreb had broken away with the Berber revolt of 740. Cyprus was shared between Byzantium and the caliphate. All borders are approximate. The land north of the Duero, hardly governed since the Berber garrisons left, is left unrecorded; Carantania in the eastern Alps had the Franks as overlords and is in a paler shade.",
   "800": "The source runs Mercia down to Cornwall; here the south-west belongs to Wessex and the Cornish Britons. Kent, Essex and East Anglia were under Mercian control and are drawn as its dependencies; Mercia had already absorbed Sussex. Lithuania goes to the Baltic tribes.",
+  "843": "The source has no snapshot for this year; this one starts from the layer of 800, redrawn after the treaty. Its text is lost, and the borders are worked out from later records: roughly the Scheldt, Meuse, Saône and Rhône on one side and the Rhine on the other, with Mainz, Worms and Speyer on the left bank going to the east. The dukes of Croatia acknowledged the Carolingian kings of Italy, and Rome and the Papal States were under the oversight of the emperor; both are in a paler shade. Who held the Hungarian plain after the fall of the Avars is unclear, so it is left unrecorded; the Magyars were still on the steppe north of the Black Sea. Scotland is drawn as united after the joining of Picts and Scots.",
   "900": "The source still draws the middle as one Carolingian Empire. It is redrawn here as it stood after the break-up of 888: Italy, Upper Burgundy and Provence are kingdoms of their own, Lotharingia and Alsace belong to East Francia, and the Papal States and Venice are drawn apart. Berengar I and Louis of Provence fought over the crown of Italy this year. North-eastern England is the Danelaw, and the borders of Brittany, Navarre and Asturias are corrected. The Tulunids of Egypt and Syria and the Emirate of Crete are added. All the lines are approximate.",
   "1000": "The source puts the Papal States inside the Holy Roman Empire and gives Galicia and the Brest region to Poland; here the first are drawn apart and the second belong to Kievan Rus'. Verdun is the Empire's, Lithuania the Baltic tribes', and Tbilisi is still a Muslim emirate. Ragusa (Dubrovnik) is drawn apart, with Byzantium as overlord.",
   "1095": "The source has no snapshot for this year; this one starts from the layer of 1100 and shows the time before the crusaders set out. Antioch, Aleppo, Damascus and Jerusalem are all given to the Seljuk Empire, though rival Seljuk princes and Turkish commanders held them; the coast from Ascalon to Tyre was Fatimid. The Armenian chiefs of Edessa, Marash, Melitene and the Taurus are lumped together as Armenian lords, with a rough outline. The Turkish chief of Smyrna and the small dynasty of Tripoli are not shown separately. Valencia and the Balearic Islands are added. Duklja and Raška are drawn together as Serbia; Naples, Capua and the Kingdom of the Isles around Man are drawn apart.",
   "1100": "The source leaves out the crusader states and still gives inner Anatolia to Byzantium. Both are redrawn here after historical atlases, with approximate borders. Brest and Grodno go to Kievan Rus' and Verdun to the Holy Roman Empire; Tbilisi is still a Muslim emirate, which Georgia took only in 1122. León and Castile, both under Alfonso VI, are drawn as one kingdom; Valencia after the death of the Cid, the Muslim state of Mallorca and the Armenian lords of the upper Euphrates are added. Duklja and Raška are drawn together as Serbia; Ragusa, Naples and Capua are drawn apart; Biscay and La Rioja belong to León and Castile.",
   "1187": "The source has no snapshot for this year; this one starts from the layer of 1200 and shows the position before the battle of Hattin (4 July). The Kingdom of Jerusalem includes its lands beyond the Jordan. The Zengids of Mosul, who had submitted to Saladin, are drawn apart. The Bulgarians had risen in 1185 and are given only the land between the Haemus and the Danube; of the Seljuk Empire only western Iran was left. Merv and Tus in the far east are drawn as Khwarazmian but were held by Sultan Shah, the shah's brother and rival; southern Tunisia and Tripoli were in revolt against the Almohads. All the borders are approximate. Ragusa (Dubrovnik) is drawn apart, with Sicily as overlord.",
   "1200": "The source labels Egypt and Syria with the vanished Fatimids and gives inner Anatolia and southern Italy to Byzantium; these are corrected here. The crusader states and those south of the Caucasus are added, with approximate borders. The Balearic Islands are given to the last of the Almoravids, and Khwarazm itself to the Khwarazmian Empire. Cumbria, the coast of south Wales and the Limousin are given to the Angevin Empire, Abruzzo to Sicily, and La Rioja and Soria to Castile. Verdun is given to the Holy Roman Empire and Jämtland to Norway. Ragusa (Dubrovnik) is drawn apart, with Byzantium as overlord.",
+  "1212": "The source has no snapshot for this year; this one starts from the layer of 1200 and shows the end of the year. The borders between the Latin Empire, Nicaea, Epirus and Bulgaria moved almost every year and are approximate; the Latins still held the north-western corner of Asia Minor. Trebizond lost the western part of its coast in 1214. John's hold on Poitou and the Limousin came and went, and they are given to France here; the rest of Aquitaine is in the Angevin Empire. On that summer's campaign Castile won back Calatrava and La Mancha and took the castles at the passes of the Sierra Morena; Epirus overran most of Thessaly. The lands of the bishop of Riga and the Sword Brothers in Livonia are added. In Central Asia Kuchlug had seized the throne of the Kara Khitai in 1211, and Transoxiana went to Khwarazm.",
   "1279": "The last crusader towns on the coast, Cilician Armenia and the Latin states of Greece are missing from the source and added here, with approximate borders. Romagna, which the Empire gave up to the pope the year before, is in the Papal States; Bosnia is a vassal of Hungary, which also holds Belgrade; the Limousin is French and Murcia Castilian. Western Algeria is the Zayyanids'. Eastern Georgia is a vassal of the Ilkhans, while Imereti in the west has gone its own way. The Duchy of the Archipelago in the Aegean is drawn apart. Ragusa (Dubrovnik) is drawn apart, with Venice as overlord.",
   "1300": "Several of the source's borders do not fit this year and are corrected: Romagna is in the Papal States, the Wrocław region belongs to the Polish duchies, Bosnia is drawn apart and western Anatolia is shown as Turkish beyliks. The Zayyanids were left with little but their besieged capital, Tlemcen; the Marinids of Morocco had taken the rest of western Algeria. Imereti in western Georgia is drawn apart. The lines are approximate. The Duchy of the Archipelago is drawn apart, and the Grand Duchy of Moscow, a vassal of the Golden Horde, is in a paler shade. Ragusa (Dubrovnik) is drawn apart, with Venice as overlord.",
   "1347": "The source has no snapshot for this year; this one starts from the layer of 1400, with Scandinavia and the Rus lands from 1300, and is redrawn for the autumn. All borders are approximate. Serbia was just then taking Epirus and Thessaly, still drawn as Byzantine. Of the Turkish states of Anatolia the Ottomans, Karaman, Candar, Eretna and Dulkadir are shown and the rest merged. The Chobanids, Jalayirids, Injuids and Muzaffarids had divided the lands of the Ilkhanate. The prince of Galicia-Volhynia was a Lithuanian; Poland took Lviv two years later. Marinid Morocco occupied Tunis in September and lost it the next year. Caffa in the Crimea belonged to Genoa; the Duchy of Athens recognised the Aragonese house of Sicily, and Ragusa Venice.",
@@ -128,6 +135,10 @@
   "-700": [
    "Assyria dominates the Near East",
    "The great powers of the day lie in the Near East. Sennacherib rules Assyria and last year marched on the Kingdom of Judah and besieged Jerusalem. Egypt is under the Nubian kings of the Twenty-fifth Dynasty, Phrygia lies in Anatolia and Urartu round Lake Van. The Greek city-states are founding colonies overseas. The rest of Europe has left no written records; the Hallstatt culture on the map and its neighbours are archaeological cultures, not states."
+  ],
+  "-600": [
+   "Babylon in place of Assyria",
+   "Assyria lost its capital Nineveh in 612 BC and was gone a few years later. The victors have divided its lands: Nebuchadnezzar II's Neo-Babylonian Empire holds Mesopotamia and Syria, and the Median Kingdom the mountains to the north and east. The Kingdom of Judah has just stopped paying tribute to Babylon; in three years Jerusalem will be taken. Egypt is under its Twenty-sixth Dynasty, and Lydia rules western Asia Minor. New Greek cities now stand all the way from the south coast of Gaul to the north shore of the Black Sea; Massalia, today's Marseille, is founded at about this time."
   ],
   "-500": [
    "The Persian Empire of Darius",
@@ -161,6 +172,10 @@
    "Rome defeats Carthage",
    "Two years ago Scipio defeated Hannibal at Zama; last year Carthage made peace, giving up Spain and its fleet, and the Roman Republic became master of the western Mediterranean. This year Rome declares war on Philip V of Macedon and begins to intervene in Greece. In the east Antiochus III of the Seleucid Kingdom is taking southern Syria from the Ptolemaic Kingdom. Pergamon is Rome's ally, and Parthia is still a small state south-east of the Caspian."
   ],
+  "-146": [
+   "Carthage and Corinth destroyed",
+   "This spring the army of the Roman Republic storms Carthage and burns it to the ground, and in the same year Corinth in Greece is destroyed. The land of Carthage becomes the province of Africa; Macedonia has been under direct Roman rule for two years. Pergamon is Rome's friend in Asia Minor and Numidia its friend in Africa. The Seleucid Kingdom is torn by rival kings; Parthia has just taken Media from it and in five years will take Babylon too. The Iberian peoples of inland Spain are still fighting, and Viriathus the Lusitanian beats one Roman army after another."
+  ],
   "-100": [
    "Rome in the age of Marius",
    "The Roman Republic razed Carthage and Corinth in 146 BC. Marius, who has beaten King Jugurtha of Numidia and the invading Cimbri, is consul for the sixth time, and Julius Caesar is born this year. In the east Parthia has taken Iran and Mesopotamia; the Seleucid Kingdom is reduced to Syria. Among the Anatolian kingdoms, Pontus is expanding round the Black Sea."
@@ -168,6 +183,10 @@
   "-1": [
    "The empire of Augustus",
    "Octavian defeated Antony at Actium in 31 BC, annexed Egypt the next year and was named Augustus in 27 BC; he has now ruled Rome alone for thirty years. The Roman Empire rings the Mediterranean and reaches north to the Rhine and the Danube. Nine years from now three legions will be destroyed in the Teutoburg Forest. Rome's rival in the east is the Parthian Empire, with which it contests Armenia. Judaea and the Bosporan Kingdom are Roman client states."
+  ],
+  "70": [
+   "After the year of the four emperors",
+   "Last year the Roman Empire had four emperors one after another, and Vespasian came out on top. This summer his son Titus storms Jerusalem and the Temple burns; the revolt of the Batavians at the mouth of the Rhine is put down as well. In Britain the Roman frontier rests near the Humber, and the attack on the Brigantes to the north will begin next year. Dacia lies across the Danube. In the east Rome has made peace with the Parthian Empire: the king of Armenia comes from the Parthian royal house and receives his crown from the Roman emperor."
   ],
   "100": [
    "Trajan's first years",
@@ -181,6 +200,10 @@
    "The Severan empire",
    "Septimius Severus reigns. In 193 five men claimed the throne, and this general from North Africa beat all his rivals. He then invaded the Parthian Empire, sacked its capital Ctesiphon and created the province of Mesopotamia. Before him Marcus Aurelius had fought the Marcomanni on the Danube for more than a decade. The Roman Empire is still close to its greatest extent. In twenty-four years the Parthians will be replaced by the Sasanian dynasty."
   ],
+  "271": [
+   "An empire in three pieces",
+   "The Roman Empire now has three governments. In the west is the Gallic Empire, set up by Postumus in 260, where Tetricus rules Gaul and Britain. In the east Queen Zenobia of the Palmyrene Empire holds Syria, Egypt and central Asia Minor in her son's name. The emperor Aurelian has the middle: this year he drives the Germans out of Italy, begins a new wall round Rome and starts to withdraw from Dacia. Next year he will take Palmyra, and in 274 he will recover Gaul. Farther east is the Sasanian Empire, which captured the emperor Valerian eleven years ago."
+  ],
   "300": [
    "The Tetrarchy",
    "The third century brought the Roman Empire civil war and invasion: more than twenty emperors in fifty years, and in 260 Valerian was taken prisoner by the Sasanian Empire. Diocletian, emperor since 284, has restored order, and since 293 two senior and two junior emperors have shared the government, an arrangement known as the Tetrarchy. The junior emperor Galerius routed the Sasanians two years ago, and Armenia is now a Roman protectorate. In three years Diocletian will begin to persecute the Christians."
@@ -192,6 +215,10 @@
   "400": [
    "An empire in two halves",
    "When Theodosius I died in 395 his two sons divided the empire. Arcadius rules the Eastern Roman Empire; in the Western Roman Empire the young Honorius reigns, but power lies with Stilicho. About thirty years ago the Huns reached the steppe north of the Black Sea and subdued the Ostrogoths and Alans. The Visigoths fled across the Danube; led by Alaric, they now hold part of the western Balkans, and in ten years they will sack Rome."
+  ],
+  "451": [
+   "Attila in Gaul",
+   "From its centre on the Hungarian plain the Hunnic Empire has for years extorted gold from both halves of the Roman world. This spring Attila crosses the Rhine and gets as far as Orléans; in summer Aetius, the general of the Western Roman Empire, stops him on the Catalaunian Plains together with the Visigoths. The West has little left but Italy, central Gaul and some scattered pieces: the Burgundians are settled near Lake Geneva, the Suebi hold most of Spain and the Vandals have Carthage. The Eastern Roman Empire has stopped its payments to the Huns and holds a church council at Chalcedon in autumn."
   ],
   "476": [
    "No more emperors in the West",
@@ -221,6 +248,10 @@
    "Charlemagne crowned emperor",
    "On Christmas Day Pope Leo III crowns Charlemagne, king of the Franks, as emperor; the West has an emperor again after more than three hundred years. His Carolingian Empire has already annexed the Lombard kingdom and broken the Avar Khaganate. The Byzantine Empire is ruled by the empress Irene. The Abbasid Caliphate is at its height under Harun al-Rashid, though the Emirate of Córdoba has gone its own way. Seven years ago Norse raiders sacked the monastery of Lindisfarne."
   ],
+  "843": [
+   "The Treaty of Verdun",
+   "In August three grandsons of Charlemagne meet at Verdun and divide his empire. Charles the Bald gets West Francia and Louis the German East Francia; Lothar, the eldest, keeps the title of emperor and Middle Francia, which runs from the North Sea to Italy. Norsemen use the quarrel to raid along the rivers and in June sack Nantes. In the south the Aghlabid Emirate is taking Sicily from the Byzantine Empire town by town, while Constantinople restores the veneration of icons this year. Danube Bulgaria is growing westwards, and Moravia is taking shape as a state."
+  ],
   "900": [
    "The Carolingian world breaks up",
    "Charlemagne's empire was split in three by the Treaty of Verdun in 843 and fell apart after 888. East Francia and West Francia have kings of their own; the middle has broken into the small kingdoms of Italy, Upper Burgundy and Provence, and Lotharingia has gone to the east. Norsemen raid far and wide, and the Magyars, who began crossing the Carpathians five years ago, will destroy Great Moravia within a few years. In the east, the chronicle says, Oleg made Kyiv his capital in 882, and Kievan Rus' is rising."
@@ -244,6 +275,10 @@
   "1200": [
    "Before the Fourth Crusade",
    "Pope Innocent III is preparing the Fourth Crusade; in four years it will instead storm Constantinople, the capital of the Byzantine Empire. King John's Angevin Empire holds half of France, and Philip II of France is working to win it back. Saladin retook Jerusalem in 1187; his Ayyubid family holds Egypt and Syria, and the crusaders only a few towns on the coast. Rus' is divided among many principalities, and the Cuman khanates hold the steppe."
+  ],
+  "1212": [
+   "The Latin Empire, and Las Navas",
+   "In July the kings of Castile, Aragon and Navarre crush the Almohads at Las Navas de Tolosa, and the south of the peninsula lies open. In the east the Fourth Crusade has carved up Byzantium. The Latin Empire holds Constantinople, with Thessalonica, Athens and Achaea under it, and Venice has Crete. The Greeks have fallen back on the Empire of Nicaea, Epirus and Trebizond; it is Nicaea that will retake the capital in 1261. King John has lost Normandy and Anjou, and all the Angevin Empire still has in France is the south-west."
   ],
   "1279": [
    "Europe and the Mongol khanates",
@@ -1015,7 +1050,20 @@
   "Duchy of Naples": "Duchy of Naples",
   "Principality of Capua": "Principality of Capua",
   "Carantania": "Carantania",
-  "Principality of Theodoro": "Principality of Theodoro"
+  "Principality of Theodoro": "Principality of Theodoro",
+  "Neo-Babylonian Empire": "Neo-Babylonian Empire",
+  "Median Kingdom": "Media",
+  "Lydia": "Lydia",
+  "Cilicia": "Cilicia",
+  "Brigantes": "Brigantes",
+  "Commagene": "Commagene",
+  "Gallic Empire": "Gallic Empire",
+  "Palmyrene Empire": "Palmyrene Empire",
+  "Middle Francia": "Middle Francia",
+  "Latin Empire": "Latin Empire",
+  "Empire of Nicaea": "Empire of Nicaea",
+  "Kingdom of Thessalonica": "Kingdom of Thessalonica",
+  "Crusader Livonia": "Livonia (crusaders)"
  },
  "short": {
   "Abbasid Caliphate": "Abbasids",
@@ -1126,7 +1174,12 @@
   "Parthamaspates": "Client Parthia",
   "Kingdom of Odoacer": "Odoacer",
   "Domain of Soissons": "Soissons",
-  "Western Roman Empire|nepos": "West Rome"
+  "Western Roman Empire|nepos": "West Rome",
+  "Neo-Babylonian Empire": "Babylonia",
+  "Palmyrene Empire": "Palmyra",
+  "Empire of Nicaea": "Nicaea",
+  "Kingdom of Thessalonica": "Thessalonica",
+  "Crusader Livonia": "Livonia"
  },
  "cities": {
   "constantinople": "Constantinople",
@@ -1452,7 +1505,7 @@
   ],
   "library-alexandria": [
    "Library of Alexandria",
-   "The Ptolemies build the Museum and Library at Alexandria and collect the books of the Mediterranean world."
+   "Under the first Ptolemies a Museum rises in Alexandria where scholars live and work at the king's expense, with a library that gathers books from all over the Mediterranean; ships in port are said to have had their scrolls taken away and copied. Euclid and Eratosthenes worked in the city. The library was not lost in one great fire but declined over centuries."
   ],
   "first-punic-war": [
    "First Punic War",
@@ -1468,7 +1521,7 @@
   ],
   "syracuse-falls": [
    "Fall of Syracuse",
-   "Rome takes Syracuse; Archimedes, who had helped defend it, is killed in the sack."
+   "In the Second Punic War Syracuse goes over to Carthage. The Roman general Marcellus besieges it for more than a year, while catapults and ship-lifting claws designed by Archimedes torment his men. The Romans climb in during a festival, when the guard is slack, and take the outer city; months later a traitor lets them into the rest. Plutarch says that Archimedes was bent over a diagram when a soldier killed him. Shiploads of Greek art went to Rome."
   ],
   "zama": [
    "Battle of Zama",
@@ -1484,11 +1537,11 @@
   ],
   "gracchi": [
    "Tiberius Gracchus",
-   "The tribune Tiberius Gracchus pushes through land reform and is killed by senators; the Republic's age of civil strife begins."
+   "Ancient writers say that rich Romans had taken over the public land and farmers without fields crowded into the city. The tribune Tiberius Gracchus passes a law that limits how much public land one man may hold and gives the rest to the poor. When he stands for a second term a mob of senators and their followers clubs him to death with some three hundred others. His brother Gaius took up reform ten years later and died violently too. Killing had entered Roman politics."
   ],
   "spartacus": [
    "Revolt of Spartacus",
-   "The gladiator Spartacus escapes from Capua and gathers tens of thousands of slaves, defying Roman armies for two years."
+   "The Thracian Spartacus and some seventy other gladiators break out of a training school at Capua and gather runaway slaves on Mount Vesuvius; ancient writers put their army at 70,000 to 120,000 at its height. They beat several Roman armies and marched the length of Italy. In 71 BC Crassus defeated them. Spartacus fell in the battle, and six thousand prisoners were crucified along the road from Capua to Rome."
   ],
   "alesia": [
    "Siege of Alesia",
@@ -1528,7 +1581,7 @@
   ],
   "vesuvius": [
    "Eruption of Vesuvius",
-   "Ash buries Pompeii and Herculaneum; Pliny the Elder dies trying to help."
+   "Ash and pumice fall for most of a day, then waves of scorching gas and ash sweep down and bury Pompeii and Herculaneum. Pliny the Elder, commander of the fleet, sails in to rescue people and dies on the shore; his nephew described it all in his letters. The traditional date is 24 August; some finds have been taken to point to October, and the question is still open. Excavation began in the 18th century and brought back the everyday life of a Roman town."
   ],
   "dacia-conquered": [
    "Trajan conquers Dacia",
@@ -1596,7 +1649,7 @@
   ],
   "chalcedon": [
    "Council of Chalcedon",
-   "The council defines Christ as one person in two natures, and many churches of Egypt and Syria break away."
+   "The emperor Marcian calls several hundred bishops to Chalcedon, across the water from Constantinople. They lay down that Christ has two natures, divine and human, neither mixed nor divided. Many churches in Egypt, Syria and Armenia later rejected this and went their own way; the Coptic Church is one of them. The council also confirmed the bishop of Constantinople as second only to Rome, which the pope refused to accept."
   ],
   "fall-of-west": [
    "End of the Western Empire",
@@ -1672,7 +1725,7 @@
   ],
   "abbasids": [
    "Abbasid Revolution",
-   "The Abbasids defeat the Umayyads on the Great Zab; twelve years later they build a new capital at Baghdad."
+   "Descendants of the Prophet's uncle Abbas raise a revolt in Khurasan with Arabs and Persians who resent the Umayyads. Early in 750 they defeat the last caliph, Marwan II, on the Great Zab, a tributary of the Tigris, and almost the whole Umayyad family is put to death. In 762 the new dynasty began to build Baghdad on the Tigris, and the centre of the empire moved from the Mediterranean towards Mesopotamia and Persia."
   ],
   "pepin": [
    "Pepin becomes king",
@@ -1680,7 +1733,7 @@
   ],
   "cordoba-emirate": [
    "Emirate of Córdoba",
-   "Abd al-Rahman I, a survivor of the Umayyad house, flees to Spain and takes power in Córdoba."
+   "When the Umayyads were massacred in Syria, Prince Abd al-Rahman escaped across North Africa and in 755 landed in Spain. In 756 he defeats the governor and makes himself emir in Córdoba, no longer answering to the Abbasids. About 785 he began the Great Mosque of Córdoba. In 929 one of his descendants took the title of caliph."
   ],
   "roncevaux": [
    "Roncevaux Pass",
@@ -1688,7 +1741,7 @@
   ],
   "lindisfarne": [
    "Raid on Lindisfarne",
-   "Vikings sack the monastery of Lindisfarne, conventionally the start of the Viking Age."
+   "On 8 June raiders from the north land on Lindisfarne, an island off north-eastern England, carry off the treasures of its monastery and kill or enslave the monks. It was one of the holiest places in England, and the scholar Alcuin wrote letters of grief from Charlemagne's court. For more than two centuries Norsemen raided, traded and settled far and wide: the Viking Age."
   ],
   "charlemagne-crowned": [
    "Charlemagne crowned",
@@ -1700,19 +1753,19 @@
   ],
   "rurik": [
    "Rurik at Novgorod",
-   "According to the Primary Chronicle, the Varangian Rurik is invited to rule Novgorod, founding the Rurikid dynasty."
+   "The Primary Chronicle tells how the quarrelling Slavic and Finnic tribes of the north invited the Varangians, Norsemen from over the sea, to rule them, and how Rurik came with two brothers. The story was written down over two hundred years later and cannot be verified, but excavations show that Norsemen did live in the area in the 9th century. The later princes of Rus' claimed descent from Rurik; the Moscow line died out in 1598."
   ],
   "cyril-methodius": [
    "Cyril and Methodius",
-   "The Byzantine missionary brothers arrive in Great Moravia and create an alphabet for Slavonic scripture."
+   "Prince Rastislav of Great Moravia asks Byzantium for priests who know the Slavic tongue. The brothers Cyril and Methodius of Thessalonica come with an alphabet of their own making, the Glagolitic, translate scripture and hold services in Slavonic. After their deaths their pupils were driven out. Some went to Bulgaria, where the Cyrillic alphabet took shape that Russian and Bulgarian use today."
   ],
   "edington": [
    "Battle of Edington",
-   "Alfred of Wessex defeats the Danish Great Army, and England is split between the English and the Danelaw."
+   "In January the Danes surprise Alfred, who hides in the marshes of Somerset. A few months later he gathers the local levies and in May wins at Edington. The Danish leader Guthrum is baptised and withdraws to the east; the north and east of England stay Danish and were later called the Danelaw. Alfred built fortified towns, had Latin books put into English and came to be called the Great."
   ],
   "oleg-kyiv": [
    "Oleg takes Kyiv",
-   "According to the Primary Chronicle, Oleg comes south from Novgorod, takes Kyiv and makes it his capital; Kievan Rus' is born."
+   "The Primary Chronicle says that after Rurik's death Oleg sails south with Rurik's young son Igor, lures the two chiefs who hold Kyiv to their deaths and declares it the mother of the cities of Rus'. Kyiv commands the Dnieper, the river road between the Baltic and Constantinople. Oleg later made a trade treaty with Byzantium."
   ],
   "magyar-conquest": [
    "Magyar conquest",
@@ -1744,7 +1797,7 @@
   ],
   "hugh-capet": [
    "Hugh Capet elected",
-   "The nobles of West Francia elect Hugh Capet king; his family will rule France for eight centuries."
+   "Louis V, the last Carolingian king of West Francia, dies after a hunting accident without children. The nobles pass over his uncle and choose Hugh Capet, Duke of the Franks. He controls little more than the land round Paris and Orléans, but he has his son crowned in his own lifetime, and the crown stays in the family. The Capetians and their branches, Valois and Bourbon, reigned until 1792 and for some thirty years more after 1814."
   ],
   "rus-baptism": [
    "Baptism of Rus'",
@@ -1804,15 +1857,15 @@
   ],
   "sicily-kingdom": [
    "Kingdom of Sicily founded",
-   "The Norman Roger II is crowned in Palermo, ruling southern Italy and Sicily."
+   "In the 11th century Norman knights won southern Italy and Sicily from the Byzantines, the Lombards and the Muslims. In 1130 Roger II is crowned king in Palermo. Latin, Greek and Arab scholars worked at his court, and the geographer al-Idrisi drew him a map of the world. His palace chapel in Palermo joins Byzantine mosaics to a painted wooden ceiling in the Arab style."
   ],
   "moscow-first": [
    "Moscow first recorded",
-   "A chronicle mentions the small town of Moscow for the first time."
+   "A chronicle records that Yuri Dolgoruky, prince of Suzdal, invites an ally to meet him in Moscow. It is the first time the town appears in writing, and later ages took this as the year of its founding. It was only a small post on the border and got wooden walls a few years later. From the 14th century its princes collected tribute for the Golden Horde and rose above the others."
   ],
   "henry-ii": [
    "Henry II becomes king",
-   "The Plantagenet dynasty begins; the Angevin Empire stretches from the Scottish border to the Pyrenees."
+   "Henry has his claim to England from his mother Matilda and Anjou from his father, and with his wife Eleanor comes Aquitaine: his lands run from the Scottish border to the Pyrenees. He sent judges round the country and had juries give evidence, the beginnings of English common law. In 1170 his knights murdered Thomas Becket, Archbishop of Canterbury, and from 1173 his sons rebelled again and again; he died in 1189, soon after defeat by one of them, Richard."
   ],
   "hattin": [
    "Battle of Hattin",
@@ -1828,23 +1881,23 @@
   ],
   "bouvines": [
    "Battle of Bouvines",
-   "Philip II of France defeats Emperor Otto IV and the allies of the English king, and French royal power grows."
+   "On 27 July, at Bouvines near Lille, Philip II defeats the emperor Otto IV, the count of Flanders and their English allies, and takes the count prisoner. King John of England loses his last hope of winning Normandy back, and the next year has to accept Magna Carta. Otto lost his throne to Frederick II, and the king of France was now one of the strongest rulers in western Europe."
   ],
   "magna-carta": [
    "Magna Carta",
-   "English barons force King John to accept limits on royal power."
+   "After defeats and heavy taxes the barons break with King John, and on 15 June, at Runnymede on the Thames, he agrees to the document later divided into 63 clauses. No free man is to be imprisoned without lawful judgment, and no extraordinary tax raised without common counsel. The pope declared it void within ten weeks and civil war broke out, but it was reissued several times after John's death and became a foundation for limiting royal power."
   ],
   "kalka": [
    "Battle of the Kalka River",
-   "The Mongols defeat an army of Rus' princes and Cumans for the first time."
+   "After chasing the shah of Khwarazm, who died in flight, Genghis Khan's generals Jebe and Subutai cross the Caucasus on to the steppe. The Cumans call on the princes of Rus' for help. After days of pursuit the Mongols turn on them at the Kalka River in today's eastern Ukraine. The princes do not act together and are all but wiped out; the prince of Kyiv surrenders and is killed. The Mongols went home and came back in force only in 1237."
   ],
   "kyiv-1240": [
    "Mongols take Kyiv",
-   "Batu's western campaign; the Rus' principalities become tributaries of the Golden Horde."
+   "Genghis Khan's grandson Batu had been conquering north-eastern Rus' since 1237. In December 1240 his battering rams breach the walls of Kyiv. People crowd into the Church of the Tithes, and it collapses on them. The papal envoy Carpini, passing through a few years later, wrote that barely two hundred houses were left. For more than two centuries the princes of north-eastern Rus' paid tribute to the Golden Horde."
   ],
   "legnica": [
    "Battle of Legnica",
-   "The Mongols defeat Polish and German knights in Silesia and win in Hungary the same year."
+   "On 9 April a Mongol detachment defeats the mainly Polish army of Duke Henry II at Legnica in Silesia, and Henry is killed. Two days later the main army under Batu and Subutai crushes the king of Hungary on the river Sajó. The Mongols crossed the Danube and their vanguard reached the Adriatic. In 1242 they suddenly withdrew. The traditional reason is the death of the Great Khan Ögedei, but historians still debate it."
   ],
   "ice": [
    "Battle on the Ice",
@@ -1856,15 +1909,15 @@
   ],
   "marco-polo": [
    "Marco Polo sets out",
-   "The Venetian merchant leaves with his father and uncle for Yuan China."
+   "Seventeen-year-old Marco Polo sets out with his father Niccolò and uncle Maffeo, carrying letters from the pope to Kublai Khan and oil from the Holy Sepulchre in Jerusalem. They travelled by Persia, the Pamirs and the Hexi Corridor and reached Shangdu after about three and a half years. He was back in Venice in 1295 and later told his story in a Genoese prison. Columbus owned a copy, probably acquired after his first voyage, its margins full of notes."
   ],
   "vespers": [
    "Sicilian Vespers",
-   "Sicilians rise against Angevin rule and the island passes to Aragon."
+   "Charles of Anjou has ruled Sicily since 1266, and his taxes and French officials are hated. On 30 March, Easter Monday, at the hour of vespers, a clash with French soldiers in Palermo sets off a rising, and within weeks most of the French on the island are killed. The Sicilians called in Peter III of Aragon. The war lasted until 1302, and Sicily and Naples went separate ways."
   ],
   "swiss-charter": [
    "Swiss Federal Charter",
-   "Uri, Schwyz and Unterwalden form an alliance, the origin of the Swiss Confederacy."
+   "Within a month of the death of King Rudolf I, the mountain communities of Uri, Schwyz and Nidwalden (Unterwalden) seal a pact in Latin early in August: they will help one another and accept no judges from outside. Switzerland keeps 1 August as its national day. The tale of William Tell and the apple was written down only some two hundred years later and is most likely a legend."
   ],
   "acre": [
    "Fall of Acre",
@@ -1872,19 +1925,19 @@
   ],
   "golden-spurs": [
    "Battle of the Golden Spurs",
-   "Flemish town militias defeat the French knights."
+   "Bruges and other Flemish towns rise against Philip IV of France. On 11 July, outside Kortrijk, townsmen on foot with pikes and heavy clubs make use of ditches and marshy ground and beat the French heavy cavalry. Hundreds of golden spurs were gathered from the field and hung in a church, which gave the battle its name. Foot soldiers had defeated knights, and Europe took notice. 11 July is Flanders' own holiday today."
   ],
   "avignon": [
    "Papacy moves to Avignon",
-   "Popes reside in Avignon for nearly seventy years, a period known as the Babylonian Captivity."
+   "After Philip IV's bitter quarrel with the papacy a Frenchman was elected as Clement V. He never went to Rome and in 1309 settles at Avignon on the Rhône. Seven popes in a row were French; they built a huge palace here and enlarged the Church's taxes and offices. Gregory XI went back to Rome in 1377, but the next year two popes were elected, and the Great Schism began."
   ],
   "bannockburn": [
    "Battle of Bannockburn",
-   "Robert the Bruce defeats England and secures Scottish independence."
+   "On 23 and 24 June, near Stirling Castle, Robert the Bruce with several thousand men meets the army of Edward II, by most estimates two or three times as large. The Scottish spearmen, packed in tight formations, drive the English back into marsh and stream, and Edward flees. England recognised Scottish independence only in 1328."
   ],
   "hundred-years": [
    "Hundred Years' War begins",
-   "Edward III of England claims the French throne; England and France fight on and off until 1453."
+   "Philip VI of France declares Gascony, the English king's land in France, forfeit; Edward III, whose mother was a French princess, claims the French crown. English longbows won at Crécy (1346), Poitiers (1356) and Agincourt (1415), and for a time the English held Paris. In 1429 Joan of Arc relieved Orléans and the tide turned. When the war ended in 1453, England had only Calais left on the Continent."
   ],
   "crecy": [
    "Battle of Crécy",
@@ -2004,15 +2057,15 @@
   ],
   "novgorod-1478": [
    "Moscow annexes Novgorod",
-   "Ivan III absorbs the Novgorod Republic into the Grand Duchy of Moscow."
+   "Novgorod was a trading republic in north-western Rus' whose assembly of townsmen chose its officials and whose lands reached the Arctic Ocean. Looking to Lithuania for help against Moscow, it was beaten by Ivan III in 1471. In January 1478 the city surrenders. Ivan takes the bell that called the assembly away to Moscow, and later confiscated great estates and moved many boyars and merchants elsewhere."
   ],
   "ugra": [
    "Great Stand on the Ugra",
-   "The Great Horde withdraws without a battle, and Rus' is free of Mongol rule."
+   "Moscow has stopped paying tribute, and Akhmat, khan of the Great Horde, marches to enforce it. In October he and the army of Ivan III face each other across the Ugra; every attempt to cross is driven back with arrows and guns. The help he expects from Poland-Lithuania does not come, and in November he leaves with the cold. Russian histories see this as the end of Mongol rule, though gifts still went to the khans of the steppe."
   ],
   "bosworth": [
    "Battle of Bosworth",
-   "Henry Tudor defeats Richard III and founds the Tudor dynasty."
+   "The houses of Lancaster and York have fought for the English throne for thirty years in what were later called the Wars of the Roses. On 22 August Henry Tudor, back from exile, defeats Richard III in Leicestershire; the Stanleys, who have held back, attack Richard at the critical moment and he is killed. Henry VII married Elizabeth of York and united the two houses. In 2012 Richard's bones were found under a car park in Leicester."
   ],
   "granada-1492": [
    "Fall of Granada",
@@ -2032,7 +2085,7 @@
   ],
   "sistine": [
    "Michelangelo paints the Sistine ceiling",
-   "The High Renaissance; Rome overtakes Florence as the centre of art (1508–1512)."
+   "Pope Julius II sets Michelangelo, famous as a sculptor, to paint the ceiling of the Sistine Chapel. Standing on scaffolding with his head thrown back, he painted over three hundred figures in four years; nine scenes along the middle tell stories from Genesis, the Creation of Adam among them. It was unveiled in autumn 1512. Close by, Raphael was painting the School of Athens in the pope's rooms, and Rome had become the centre of art."
   ],
   "ninety-five-theses": [
    "Ninety-five Theses",
@@ -2040,11 +2093,11 @@
   ],
   "charles-v": [
    "Charles V elected emperor",
-   "The Habsburgs now rule Spain, the Netherlands, Austria and southern Italy."
+   "From his mother's parents Charles inherited Spain, southern Italy and the Americas, from his father's Austria and the Netherlands. When his grandfather Maximilian I dies in 1519 he wins the electors over with huge loans from the Fugger bank and is chosen emperor ahead of Francis I of France. He spent his reign at war with France, the Ottomans and the Protestant princes, and about 1556 gave up his crowns and divided his lands between his brother and his son."
   ],
   "magellan": [
    "Magellan's fleet sets sail",
-   "The first circumnavigation of the globe (1519–1522)."
+   "On 20 September the Portuguese Ferdinand Magellan leaves Spain with five ships and over two hundred men to find a western route to the Spice Islands. He passed through the strait at the tip of South America and crossed the Pacific, but was killed in the Philippines in 1521. In September 1522 Juan Sebastián Elcano brought the Victoria home with eighteen of her European crew, the first ship to sail round the world."
   ],
   "worms": [
    "Diet of Worms",
@@ -2072,7 +2125,7 @@
   ],
   "copernicus": [
    "Copernicus publishes De revolutionibus",
-   "The heliocentric theory appears in print, and the Scientific Revolution begins."
+   "Copernicus, a churchman in Poland, had sketched his sun-centred system long before but held back from publishing the full work. The young scholar Rheticus persuades him, and De revolutionibus is printed in Nuremberg in 1543; the first copy is said to have reached him on his deathbed. The earth, it says, turns once a day and circles the sun once a year. In 1616 the Catholic Church suspended the book until it was corrected, but Kepler and Galileo secured its case."
   ],
   "trent": [
    "Council of Trent",
@@ -2080,7 +2133,7 @@
   ],
   "ivan-iv": [
    "Ivan IV crowned tsar",
-   "The Grand Duchy of Moscow becomes the Tsardom of Russia."
+   "On 16 January sixteen-year-old Ivan IV is crowned in Moscow as tsar. The word comes from \"Caesar\" and had been used for Byzantine emperors and Mongol khans. He reformed the law and the army, took Kazan in 1552 and Astrakhan in 1556 and opened the Volga. Later he set up the oprichnina and purged the nobility with great cruelty; he is known as Ivan the Terrible."
   ],
   "kazan-1552": [
    "Conquest of Kazan",
@@ -2168,7 +2221,7 @@
   ],
   "pereiaslav": [
    "Pereiaslav Agreement",
-   "The Cossack Hetmanate on the Dnieper accepts the rule of the Russian tsar."
+   "The Cossacks of the Dnieper had risen against Poland in 1648 under Bohdan Khmelnytsky, and their Crimean allies could not be relied on. In January 1654 they swear loyalty to the tsar at Pereiaslav in return for protection and self-rule. War between Russia and Poland followed, and in 1667 the two divided Ukraine along the Dnieper. Russian and Ukrainian historians still argue over what the agreement meant."
   ],
   "pyrenees": [
    "Treaty of the Pyrenees",
@@ -2256,11 +2309,11 @@
   ],
   "louis-xvi": [
    "Execution of Louis XVI",
-   "France enters the Jacobin Reign of Terror."
+   "France had abolished the monarchy in September 1792, and letters found in a secret cupboard in the palace showed that Louis XVI had dealt with its enemies. The Convention votes for death by a narrow majority, and on 21 January he is guillotined on what is now the Place de la Concorde. War with Britain and Spain followed. In autumn Queen Marie Antoinette was executed too, and the Jacobin Terror was under way."
   ],
   "partition-3": [
    "Third Partition of Poland",
-   "The Polish–Lithuanian Commonwealth disappears from the map."
+   "Tadeusz Kościuszko's rising failed in 1794, and in October 1795 Russia, Prussia and Austria agree to divide what is left: Lithuania, Volhynia and other eastern lands go to Russia, Warsaw to Prussia, Kraków and Lublin to Austria. The last king, Stanisław Poniatowski, abdicates. Poland was gone from the map for 123 years and became independent again only in 1918."
   ],
   "nile": [
    "Battle of the Nile",
@@ -2268,11 +2321,11 @@
   ],
   "united-kingdom": [
    "United Kingdom of Great Britain and Ireland",
-   "The Irish Parliament is abolished and Ireland joins the United Kingdom."
+   "After the failed Irish rising of 1798, which France supported, the British prime minister William Pitt decides to join the two countries. Won over with money and titles, the Irish Parliament votes itself out of existence, and on 1 January 1801 the United Kingdom comes into being, with a hundred Irish seats in the House of Commons. Pitt had led Catholics to expect the right to sit there, but the king refused, and it came only in 1829."
   ],
   "napoleon-emperor": [
    "Napoleon crowned emperor",
-   "The First French Empire is founded."
+   "The Senate proclaims Napoleon emperor in May and a plebiscite confirms it; on 2 December he is crowned in Notre-Dame. Pope Pius VII has come to Paris for it, but Napoleon puts the crown on his own head and then crowns Joséphine. The Civil Code published the same year laid down equality before the law for men, the right to property and civil marriage, and many countries copied it. In 1805 he was also crowned king of Italy."
   ],
   "trafalgar": [
    "Battle of Trafalgar",
@@ -2292,7 +2345,7 @@
   ],
   "dos-de-mayo": [
    "Dos de Mayo uprising",
-   "Madrid rises against French occupation, and the Peninsular War begins."
+   "On the pretext of attacking Portugal, Napoleon's troops have occupied Spain's strongholds, and the old king and the new one have been summoned to France. On 2 May, as more of the royal family are led away, the people of Madrid rise. That night and the next day the French shoot large numbers of them, the scene Goya later painted in The Third of May 1808. Days later both kings were made to give up the throne. Revolt spread, a British army landed in Portugal, and the war dragged on for six years. It gave the world the word \"guerrilla\"."
   ],
   "borodino": [
    "Battle of Borodino",
@@ -2300,7 +2353,7 @@
   ],
   "leipzig": [
    "Battle of Leipzig",
-   "In the Battle of the Nations, the allies decisively defeat Napoleon."
+   "From 16 to 19 October more than 300,000 Russians, Prussians, Austrians and Swedes close in on Napoleon's 200,000 men at Leipzig; nearly 100,000 are killed or wounded. The Saxons change sides in mid-battle, and as the French withdraw a bridge is blown up too soon, trapping their rearguard in the city. Napoleon lost Germany. The next year the allies entered Paris and sent him to Elba."
   ],
   "congress-of-vienna": [
    "Congress of Vienna",
@@ -2536,7 +2589,7 @@
   ],
   "marshall-plan": [
    "Marshall Plan",
-   "American aid rebuilds Western Europe."
+   "On 5 June the American Secretary of State George Marshall, speaking at Harvard, offers help to rebuild Europe. In the years from 1948 the United States sent goods and money worth about 13 billion dollars to more than a dozen countries of western Europe. The Soviet Union refused to take part and kept eastern Europe out as well. The body set up to share out the aid grew into the OECD."
   ],
   "berlin-blockade": [
    "Berlin Blockade",
@@ -2548,7 +2601,7 @@
   ],
   "treaty-of-rome": [
    "Treaty of Rome",
-   "The European Economic Community is founded."
+   "On 25 March France, West Germany, Italy, Belgium, the Netherlands and Luxembourg sign treaties in Rome that create the European Economic Community and Euratom. Tariffs among them are to go step by step, with common policies for foreign trade and farming. The Coal and Steel Community of 1951 had led the way. Britain stayed out and joined only in 1973."
   ],
   "berlin-wall-built": [
    "Berlin Wall built",
@@ -2560,11 +2613,11 @@
   ],
   "carnation-revolution": [
    "Carnation Revolution",
-   "Portugal's dictatorship ends."
+   "In the early hours of 25 April a song on the radio, \"Grândola, Vila Morena\", gives the signal. Young officers tired of the colonial wars in Africa occupy Lisbon, and a dictatorship over forty years old falls in a day, almost without bloodshed. People put carnations in the soldiers' rifles. The next year Portugal held free elections, and Angola, Mozambique and other colonies became independent."
   ],
   "franco-dies": [
    "Death of Franco",
-   "Spain begins its transition to democracy."
+   "Franco dies on 20 November after ruling Spain for thirty-six years since his victory in the Civil War. As he had arranged, Juan Carlos I becomes king, but he does not keep the old system. In 1977 Spain held its first free elections in forty-one years, and in 1978 it adopted a democratic constitution that gave Catalonia, the Basque Country and other regions self-government. A military coup in 1981 failed."
   ],
   "solidarity": [
    "Solidarity founded",
@@ -2572,7 +2625,7 @@
   ],
   "chernobyl": [
    "Chernobyl disaster",
-   "One of the worst nuclear power accidents in history."
+   "In the early hours of 26 April reactor no. 4 at Chernobyl in northern Ukraine explodes and burns during a safety test, and radioactive fallout drifts over most of Europe. The Soviet Union admits the accident in public only two days later. The nearby town of Pripyat is emptied, and over 300,000 people were moved away in all. About thirty died in the accident and the emergency work; estimates of later deaths differ widely."
   ],
   "berlin-wall-falls": [
    "Fall of the Berlin Wall",
@@ -2592,7 +2645,7 @@
   ],
   "maastricht": [
    "Maastricht Treaty",
-   "Twelve states sign; the European Union comes into being the next year."
+   "On 7 February twelve countries sign a treaty at Maastricht in the Netherlands that creates the European Union, sets the goal of a common currency, introduces EU citizenship and provides for co-operation in foreign policy and justice. Danish voters rejected it at first and accepted it a year later; in France it passed with only 51 per cent. It came into force on 1 November 1993. The financial tests for joining the euro go back to it."
   ],
   "velvet-divorce": [
    "Dissolution of Czechoslovakia",
@@ -2600,15 +2653,15 @@
   ],
   "dayton": [
    "Dayton Agreement",
-   "The Bosnian War ends."
+   "The war in Bosnia lasted from 1992 to 1995 and killed about 100,000 people. In July 1995 Bosnian Serb forces murdered some 8,000 Bosniak men and boys at Srebrenica, which international courts have ruled a genocide. After NATO air strikes the parties reach an agreement at Dayton, Ohio, in November and sign it in Paris in December. Bosnia stays one state, made up of the Bosniak-Croat Federation and the Serb Republic, with NATO-led troops to keep the peace."
   ],
   "euro": [
    "Euro introduced",
-   "The euro launches as an accounting currency and the European Central Bank sets a single monetary policy."
+   "On 1 January eleven EU countries fix their currencies to the euro. At first it is used only by banks and on financial markets, with interest rates set by the European Central Bank in Frankfurt. In January 2002 euro notes and coins replaced marks, francs, lire and the rest. Britain, Denmark and Sweden stayed out. Each country kept its own budget, a weakness that the debt crisis laid bare ten years later."
   ],
   "kosovo-war": [
    "Kosovo War",
-   "NATO bombs the Federal Republic of Yugoslavia."
+   "Most people in Kosovo are Albanians, and the province lost its autonomy in 1989. From 1998 Serbian forces fought the Kosovo Liberation Army and masses of civilians fled. When talks fail NATO, without a mandate from the United Nations, bombs Yugoslavia for 78 days from 24 March. Yugoslav troops withdrew and the UN took over the administration. Kosovo declared independence in 2008; Serbia still does not recognise it."
   ]
  },
  "stories": {
@@ -3523,7 +3576,7 @@
     ],
     [
      "The third-century crisis",
-     "In 212 Caracalla gave citizenship to almost every free person in the empire. After 235, however, the armies made and killed emperors at will, more than twenty in fifty years. In the East the Sasanians replaced the Parthians and in 260 captured the emperor Valerian; in the north Goths took to ships and plundered the Aegean. For a time the empire broke into three. The map shows the borders of 200, with Parthia still in the East.",
+     "In 212 Caracalla gave citizenship to almost every free person in the empire. After 235, however, the armies made and killed emperors at will, more than twenty in fifty years. In the East the Sasanians replaced the Parthians and in 260 captured the emperor Valerian; in the north Goths took to ships and plundered the Aegean. For a time the empire broke into three. The map shows 271: Gaul and Britain are a state of their own, Syria and Egypt belong to Queen Zenobia of Palmyra, and the emperor in Rome has the middle.",
      {
       "p": [
        "Cassius Dio says that the dying emperor Septimius Severus told his two sons: 'Agree with each other, enrich the soldiers, and scorn everyone else.' Before long Caracalla had killed his brother. His edict made provincials Romans in law; Dio says the point was to collect more tax. The soldiers' pay was raised again and again while the silver coinage was debased, until by the end of the 260s it held only a few per cent of silver. In 235 the last Severan emperor was murdered by mutinous troops near Mainz, and from then on each army put forward its own commander.",
@@ -4041,7 +4094,7 @@
     ],
     [
      "The empire divided",
-     "Charlemagne's son Louis the Pious inherited the empire, and Louis's three sons fought over it. The Treaty of Verdun in 843 split it in three: West, Middle and East Francia. The map shows 900. West Francia became France, East Francia the German kingdom and the Holy Roman Empire. The strip between them has already broken into the small kingdoms of Italy, Upper Burgundy and Provence, with Lotharingia gone to the east; the two sides would contest it for a thousand years.",
+     "Charlemagne's son Louis the Pious inherited the empire, and Louis's three sons fought over it. The Treaty of Verdun in 843 split it in three: West, Middle and East Francia. West Francia became France, East Francia the German kingdom and the Holy Roman Empire. The strip between them, from the North Sea to Italy, had within sixty years broken into the small kingdoms of Italy, Upper Burgundy and Provence, with Lotharingia gone to the east; the two sides would contest it for a thousand years.",
      {
       "p": [
        "Charlemagne died at Aachen in January 814, and his only surviving legitimate son, Louis, inherited the empire. Devout and determined to keep it whole, Louis decreed in 817 that his eldest son Lothar should have the imperial title and most of the lands, the two younger sons only border kingdoms. But his second wife bore him another son, the future Charles the Bald, and Louis's efforts to provide for the boy drove his older sons to rebel twice; in 833 they even deposed him for a time.",
@@ -4353,7 +4406,7 @@
     ],
     [
      "The turn to Constantinople",
-     "The Fourth Crusade meant to attack Egypt but could not pay Venice for its ships. It captured Zara on Venice's behalf, then was drawn into a quarrel over the Byzantine throne. In April 1204 the crusaders broke into Constantinople, sacked it for three days and shared out the empire. Byzantium recovered its capital in 1261, but never its strength. The map shows 1200: inner Anatolia has long belonged to the Sultanate of Rum, and Byzantium keeps only the southern Balkans and the coasts of Asia Minor.",
+     "The Fourth Crusade meant to attack Egypt but could not pay Venice for its ships. It captured Zara on Venice's behalf, then was drawn into a quarrel over the Byzantine throne. In April 1204 the crusaders broke into Constantinople, sacked it for three days and shared out the empire. Byzantium recovered its capital in 1261, but never its strength. The map shows 1212: the Latin Empire holds Constantinople, Venice has Crete, and the Greeks have fallen back on Nicaea, Epirus and Trebizond.",
      {
       "p": [
        "In 1201 the crusaders made a contract with Venice: ships for 33,500 men, with provisions, for 85,000 marks of silver. The next year only about a third of that number gathered in Venice, and the payment fell more than 30,000 marks short. The doge Dandolo, old and blind, proposed that they first recover Zara on the eastern shore of the Adriatic, and the debt could wait. Zara fell in November 1202. It was a Catholic city, and Pope Innocent III excommunicated them for it.",
@@ -4378,7 +4431,7 @@
     ],
     [
      "Other fronts",
-     "The popes granted crusaders' privileges for wars elsewhere too. In Spain the Christian kingdoms crushed the Almohads in 1212 and over the following decades took Córdoba and Seville; on the Baltic the Teutonic Knights conquered Prussia. The map shows 1279: Granada is the last Muslim state in Iberia, and the Knights have a land of their own.",
+     "The popes granted crusaders' privileges for wars elsewhere too. In Spain the Christian kingdoms crushed the Almohads in 1212 and over the following decades took Córdoba and Seville; on the Baltic the Teutonic Knights conquered Prussia. The map shows 1212: the Almohads still hold the south of the peninsula, where sixty-odd years later only Granada was left, and on the Baltic the crusaders have just gained a foothold round Riga.",
      {
       "p": [
        "War in Spain was older than the crusades to the East. In 1031 the caliphate of Córdoba broke up into many small kingdoms, and in 1085 Castile took Toledo. Two dynasties from North Africa, the Almoravids and then the Almohads, crossed the strait and held the Christian kingdoms back. Castile was badly beaten at Alarcos in 1195, and Pope Innocent III later proclaimed a crusade in its support. On 16 July 1212 the kings of Castile, Aragon and Navarre together routed the Almohad army at Las Navas de Tolosa.",
@@ -9741,6 +9794,58 @@
   "Kingdom of Sind": [
    "c. end of 5th century–712 · capital Aror (near Rohri)",
    "A kingdom of the lower Indus, ruled first by the Rai dynasty and from the early 7th century by the line of the brahmin Chach. Xuanzang passed through and saw Buddhist monasteries beside Hindu temples. In 711–712 the young Umayyad general Muhammad ibn al-Qasim took Debal and Aror; King Dahir was killed, and from then on governors sent by the caliphs ruled the land."
+  ],
+  "Neo-Babylonian Empire": [
+   "626–539 BC · capital Babylon",
+   "Nabopolassar, usually called a Chaldean, made himself king in Babylon in 626 BC and with the Medes took Nineveh in 612, ending Assyria. His son Nebuchadnezzar II won Syria, destroyed Jerusalem about 587 and moved many of its people to Babylon, which he rebuilt with vast walls and the Ishtar Gate. Cyrus II of Persia entered the city in 539."
+  ],
+  "Median Kingdom": [
+   "late 7th century–550 BC · capital Ecbatana (Hamadan)",
+   "Under Cyaxares the Median tribes of western Iran joined together, took Nineveh with the Babylonians in 612 BC and later fought Lydia, until an eclipse in 585 made both sides stop. Herodotus describes a great empire; many scholars today think it was a loose league. Cyrus II of Persia overthrew it in 550."
+  ],
+  "Lydia": [
+   "c. 680–c. 546 BC · capital Sardis (Sart, Turkey)",
+   "A kingdom in western Asia Minor, rich in gold from the river Pactolus; the first coins of the western world were struck here. Alyattes pushed its border to the river Halys, and the Greek cities of the coast submitted one by one. Croesus, its last king and a byword for wealth, was beaten by Cyrus II of Persia about 546."
+  ],
+  "Cilicia": [
+   "c. late 7th–early 4th century BC · capital Tarsus",
+   "A kingdom on the south-eastern coast of Asia Minor, astride the road from Anatolia to Syria. Its kings all bore the title Syennesis; one of them, together with Babylon, helped make peace between Lydia and the Medes in 585 BC. From the middle of the 6th century it was a vassal of Persia, and about 400 it became an ordinary province."
+  ],
+  "Brigantes": [
+   "recorded in the 1st century AD · northern England",
+   "The largest confederation of tribes in northern Britain. Queen Cartimandua kept on good terms with Rome and in 51 handed over Caratacus, a resistance leader who had fled to her. In 69 her former husband Venutius drove her out; in 71 the Romans marched north, built a legionary fortress at York and conquered the country within a few years."
+  ],
+  "Commagene": [
+   "c. 163 BC–AD 72 · capital Samosata (south-eastern Turkey)",
+   "A small kingdom on the west bank of the upper Euphrates that broke away from the Seleucids; its kings claimed both Greek and Persian descent. Antiochus I built his tomb on the summit of Mount Nemrut, where the giant statues of gods still stand. Caught between Rome and Parthia, it was joined to the province of Syria by Vespasian in 72."
+  ],
+  "Gallic Empire": [
+   "260–274 · capital Cologne, later Trier",
+   "Postumus, a Roman general on the Rhine, was proclaimed emperor by his troops in 260, and Gaul, Britain and Spain went over to him. He called himself Roman emperor, with consuls and coins of his own, and guarded the Rhine instead of marching on Rome. His soldiers killed him in 269 and Spain fell away. In 274 Tetricus lost to Aurelian, and the lands returned to Rome."
+  ],
+  "Palmyrene Empire": [
+   "c. 267–272 · capital Palmyra (Tadmur, Syria)",
+   "After Valerian was captured, Odaenathus, lord of the desert trading city of Palmyra, held the East for Rome. He was murdered about 267, and his wife Zenobia took power in the name of their young son. She seized Egypt in 270 and reached into Asia Minor. In 272 Aurelian won at Antioch and Emesa, and Zenobia was caught as she fled."
+  ],
+  "Middle Francia": [
+   "843–855 · Aachen and other seats",
+   "The middle share of the Treaty of Verdun of 843, given to Charlemagne's eldest grandson, the emperor Lothar I. It ran from the North Sea through Burgundy and Provence to Italy and took in both imperial cities, Aachen and Rome. Long, narrow and mixed in language and custom, it was hard to hold. When Lothar died in 855 his three sons split it into Italy, Lotharingia and Provence."
+  ],
+  "Latin Empire": [
+   "1204–1261 · capital Constantinople",
+   "The state the Fourth Crusade set up on Byzantine soil after storming Constantinople, with Baldwin, count of Flanders, as emperor. Within a year the Bulgarians had beaten and captured him; his brother Henry saved the situation. After that it shrank steadily and lived on help from the West; even the Crown of Thorns was pawned. Nicaean troops retook the capital in 1261."
+  ],
+  "Empire of Nicaea": [
+   "1204–1261 · capital Nicaea (İznik, Turkey)",
+   "After the fall of Constantinople Theodore Laskaris rebuilt a court in western Asia Minor. He was crowned emperor in 1208, and the Orthodox patriarch moved here as well. His successors won back Thrace and Thessalonica step by step. In 1261 their troops slipped into Constantinople while its garrison was away, and Michael VIII restored the Byzantine Empire."
+  ],
+  "Kingdom of Thessalonica": [
+   "1204–1224 · capital Thessalonica",
+   "Boniface of Montferrat, leader of the Fourth Crusade, was passed over as emperor and made himself a kingdom around Thessalonica, under the Latin Empire in name. He was killed fighting the Bulgarians in 1207, leaving an infant son, and the kingdom declined. The Greeks of Epirus took the city in 1224."
+  ],
+  "Crusader Livonia": [
+   "c. 1201–1237 · centred on Riga",
+   "The lands German priests and knights won in today's Latvia and Estonia. Bishop Albert founded Riga in 1201 and the Order of the Sword Brothers a year later, and converted the Livs and Latgalians by force. The Lithuanians crushed the order at Saule in 1236, and the next year the survivors joined the Teutonic Knights as the Livonian Order."
   ]
  },
  "art": {

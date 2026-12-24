@@ -161,7 +161,18 @@
   "open.after": "The maps end in {y}",
   "open.silk": "Silk Road",
   "open.globe": "The states of {places} on the globe",
-  "open.snap": "map of {y}"
+  "open.snap": "map of {y}",
+  "site": "Chronica",
+  "share": "Share this chapter",
+  "share.done": "Link copied",
+  "page.all": "All stories",
+  "page.about": "History told chapter by chapter, each step with a map of the borders of its time.",
+  "page.map": "See it on the map",
+  "page.open": "Open the map",
+  "page.prev": "Previous chapter",
+  "page.next": "Next chapter",
+  "page.text": "The stories as text",
+  "offmap": "{name} lies outside the view: go there"
  },
  "regions": {
   "europe": [

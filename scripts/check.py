@@ -9,6 +9,7 @@ Exits with status 1 if there are errors.
 import json, os, re, sys
 
 import build_globe
+import build_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load = lambda p: json.load(open(p, encoding="utf-8"))
@@ -51,7 +52,7 @@ def check_deploy(regions, unpublished):
     """an unpublished region must be left out of the deployment, and a region left out of it must be unpublished"""
     lines = [l.strip() for l in open(f"{ROOT}/.assetsignore", encoding="utf-8")]
     skipped = {m.group(1) for l in lines if (m := re.fullmatch(r"/regions/([\w-]+)/", l))}
-    for d in ("css", "fonts", "js", "globe"):
+    for d in ("css", "fonts", "js", "globe", "read"):
         if f"!/{d}/" not in lines:
             errors.append(f".assetsignore: add !/{d}/ (the page needs it)")
     for rid in sorted(set(unpublished) - set(regions)):
@@ -92,6 +93,21 @@ def check_globe(regions):
         path = f"{ROOT}/globe/{name}"
         if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
             errors.append(f"globe/{name}: out of date, run scripts/build_globe.py")
+
+
+def check_pages(regions, unpublished):
+    """the stories' plain pages repeat the locales' texts: say so when those have changed since"""
+    files = build_pages.build()
+    late = [p for p, text in files.items() if not os.path.exists(f"{ROOT}/{p}") or open(f"{ROOT}/{p}", encoding="utf-8").read() != text]
+    if late:
+        errors.append(f"{late[0]}{f' and {len(late) - 1} more pages' if len(late) > 1 else ''}: out of date, run scripts/build_pages.py")
+    for p in build_pages.stale(files):
+        errors.append(f"{p}: its chapter is gone or unpublished; delete it")
+    for r in set(regions) - set(unpublished):
+        art = f"{ROOT}/regions/{r}/art.json"
+        for ch in load(art) if os.path.exists(art) else []:
+            if not os.path.exists(f"{ROOT}/regions/{r}/art/{ch}-card.jpg"):
+                errors.append(f"regions/{r}/art/{ch}-card.jpg: missing, run scripts/build_pages.py cards")
 
 
 def check_routes(where, routes, stories, window):
@@ -337,6 +353,7 @@ def main():
     check_deploy(page_regions, unpublished)
     check_fonts()
     check_globe(page_regions)
+    check_pages(page_regions, unpublished)
     for rid in regions:
         if rid not in page_regions:
             warnings.append(f"regions/{rid}: not listed in REGIONS in index.html")

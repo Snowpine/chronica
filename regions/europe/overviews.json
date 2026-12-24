@@ -8,6 +8,14 @@
   "Urartu",
   "Hallstatt culture"
  ],
+ "-600": [
+  "babylonia",
+  "medes",
+  "Egypt",
+  "greeks",
+  "Kingdom of Judah",
+  "Lydia"
+ ],
  "-500": [
   "Achaemenid Empire",
   "greeks",
@@ -74,6 +82,14 @@
   "Pergamon",
   "persia"
  ],
+ "-146": [
+  "rome",
+  "Pergamon",
+  "Seleucid Kingdom",
+  "persia",
+  "numidia",
+  "Iberian peoples"
+ ],
  "-100": [
   "rome",
   "persia",
@@ -87,6 +103,13 @@
   "Armenia",
   "Judea",
   "bosporus"
+ ],
+ "70": [
+  "rome",
+  "persia",
+  "dacia",
+  "Brigantes",
+  "Armenia"
  ],
  "100": [
   "rome",
@@ -109,6 +132,12 @@
   "Armenia",
   "bosporus"
  ],
+ "271": [
+  "rome",
+  "Gallic Empire",
+  "Palmyrene Empire",
+  "persia"
+ ],
  "300": [
   "rome",
   "persia",
@@ -130,6 +159,15 @@
   "visigoths",
   "Ostrogoths",
   "Caucasian Alans"
+ ],
+ "451": [
+  "Hunnic Empire",
+  "rome",
+  "byzantine",
+  "visigoths",
+  "Vandals",
+  "Suebi",
+  "Burgundians"
  ],
  "476": [
   "Kingdom of Odoacer",
@@ -193,6 +231,15 @@
   "Avars",
   "norse"
  ],
+ "843": [
+  "france",
+  "hre",
+  "Middle Francia",
+  "byzantine",
+  "Aghlabid Emirate",
+  "bulgaria",
+  "moravia"
+ ],
  "900": [
   "hre",
   "france",
@@ -249,6 +296,17 @@
   "Principality of Vladimir-Suzdal",
   "novgorod",
   "Cuman Khanates"
+ ],
+ "1212": [
+  "Almohad Caliphate",
+  "spain",
+  "Aragón",
+  "Latin Empire",
+  "byzantine",
+  "Despotate of Epirus",
+  "Trebizond",
+  "Venice",
+  "britain"
  ],
  "1279": [
   "golden_horde",

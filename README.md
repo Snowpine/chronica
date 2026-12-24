@@ -2,7 +2,7 @@
 
 [中文说明](README.zh.md)
 
-Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧陆古今), which covers Europe from 700 BC to AD 2000: 59 border snapshots, the territory that changed hands between each pair of them, 329 events and 23 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
+Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧陆古今), which covers Europe from 700 BC to AD 2000: 66 border snapshots, the territory that changed hands between each pair of them, 329 events and 23 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
 
 The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中华古今), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 78 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 369 events, 88 cities with their names through history, and 19 story chapters, all with full texts.
 
@@ -53,12 +53,15 @@ The language button in the top right cycles through the languages listed in `LOC
 chronica/
   index.html                 the page and most of its code; neither region- nor language-specific
   css/atlas.css              all styles
+  css/read.css               the styles of the plain story pages
   js/ground.js               the map's ground: terrain, painted states, dissolves, tilt (WebGL 2)
   js/opening.js              the opening globe
   js/regions.js              the region picker under the title
   js/vendor/                 d3 and TopoJSON client, unchanged
   fonts/                     the fonts, cut to the characters in use (see Fonts)            — built
   globe/                     what the opening globe draws, from all regions                 — built
+  read/                      the stories as plain pages, by language and region (see Story pages) — built
+  sitemap.xml  robots.txt    what search engines read first                                 — built
   icon.svg                   the icon artwork; favicon.svg, apple-touch-icon.png and icon-512.png are made from it
   site.webmanifest           the name and icon used when the site is added to a phone's home screen
   og.png                     the image shown when a link to the site is shared
@@ -75,7 +78,7 @@ chronica/
       cities.json            cities: [latitude, longitude, rank, [[from year, name key], …]]
       overviews.json         the main powers of each snapshot, for its overview: {year: [identity id, …]}
       routes.json            optional: campaigns, voyages, migrations and trade drawn at story steps
-      art.json  art/         optional: one picture per story chapter
+      art.json  art/         optional: one picture per story chapter; the -card.jpg files are built
       locales/
         en.json  zh.json     the region's content: names, eras, events, stories, search aliases
       polities.py            how to read the border source: snapshots, lineages, corrections
@@ -89,6 +92,7 @@ chronica/
     topopack.py              the compact form in which borders.json stores its lines
     build_fonts.py           cuts the fonts to the characters the atlas uses
     build_globe.py           gathers the regions' borders and texts for the opening globe
+    build_pages.py           writes the stories as plain pages, the sitemap and the sharing pictures
     check.py                 checks regions and locales for gaps
     serve.py                 local preview server
   wrangler.jsonc             Cloudflare deployment (see Deploying)
@@ -323,11 +327,17 @@ Titles, years and names on the map have fonts of their own, served with the site
 
 `python3 scripts/build_fonts.py <folder>` (needs fontTools and brotli) cuts them from the source fonts, which its docstring lists. Run it when `check.py` reports a character that no slice has, or after adding a region, which gets a slice of its own. Until then such characters show in a system font.
 
+### Story pages: `read/`
+
+The atlas is one page that draws itself in the browser, so a search engine or a link preview sees little of it. `python3 scripts/build_pages.py` therefore writes every story chapter as a plain page of its own, `read/<language>/<region>/<chapter>/`, with the full texts, the chapter's title, summary and picture, and links into the atlas at each step. It also writes a list of all chapters per language, `sitemap.xml` and `robots.txt`. The pages use `css/read.css` and can be read without scripts. The share button on a story card hands out the address of the chapter's page with the step added (`?map=3`): the link preview comes from the page, and a browser goes straight on to that step in the atlas.
+
+Run it after changing a region's stories or texts; `check.py` reports when the pages are out of date. `python3 scripts/build_pages.py cards` (needs Pillow) makes the 1200×630 picture a shared link shows, `regions/<id>/art/<chapter>-card.jpg`, from the chapter's cover. Run it after adding or changing a cover.
+
 ## Deploying
 
 The site is plain static files, so any static host will do. The live site runs on Cloudflare as a Worker that only serves static files:
 - `wrangler.jsonc` names the Worker and its custom domain;
-- `.assetsignore` leaves everything out of the upload except the page, its styles, fonts and scripts, its icon and preview image, the globe's data, and the locale and region data. Scripts, Python tables, the regions' own source snapshots and READMEs are not uploaded;
+- `.assetsignore` leaves everything out of the upload except the page, its styles, fonts and scripts, its icon and preview image, the globe's data, the stories' plain pages, the sitemap, and the locale and region data. Scripts, Python tables, the regions' own source snapshots and READMEs are not uploaded;
 - regions listed in `UNPUBLISHED` in `index.html` stay out as well, each with a `/regions/<id>/` line;
 - `_headers` lets browsers keep fonts and libraries for a year, since their names change with their content, and pictures and terrain for a day. Everything else is checked for changes on each visit. When updating a library, give its file a new version number.
 

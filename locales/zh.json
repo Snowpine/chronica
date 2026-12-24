@@ -161,7 +161,18 @@
   "open.after": "地图到 {y} 年为止",
   "open.silk": "丝绸之路",
   "open.globe": "地球上的各国疆域：{places}",
-  "open.snap": "{y} 年地图"
+  "open.snap": "{y} 年地图",
+  "site": "寰宇古今",
+  "share": "分享这一章",
+  "share.done": "链接已复制",
+  "page.all": "全部故事",
+  "page.about": "历史一章一章讲，每一步都配着当时的疆域地图。",
+  "page.map": "在地图上看",
+  "page.open": "打开地图",
+  "page.prev": "上一章",
+  "page.next": "下一章",
+  "page.text": "故事文字版",
+  "offmap": "{name}在画面以外，点这里移过去"
  },
  "regions": {
   "europe": [

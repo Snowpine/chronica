@@ -6,8 +6,8 @@ Lineage ids must match the "lineages" in region.json, which gives each one its c
 """
 
 # the historical-basemaps snapshots used; negative years are BC (-500 = 500 BC, file world_bc500.geojson)
-YEARS = [-700, -500, -431, -400, -336, -323, -300, -218, -200, -100, -1, 100, 117, 200, 300, 378, 400, 476, 500, 555, 600, 700, 751, 800, 900,
-         1000, 1095, 1100, 1187, 1200, 1279, 1300, 1347, 1400, 1453, 1492, 1500, 1530, 1600, 1650, 1700, 1715, 1783, 1800, 1812, 1815,
+YEARS = [-700, -600, -500, -431, -400, -336, -323, -300, -218, -200, -146, -100, -1, 70, 100, 117, 200, 271, 300, 378, 400, 451, 476, 500, 555, 600, 700, 751, 800,
+         843, 900, 1000, 1095, 1100, 1187, 1200, 1212, 1279, 1300, 1347, 1400, 1453, 1492, 1500, 1530, 1600, 1650, 1700, 1715, 1783, 1800, 1812, 1815,
          1871, 1878, 1880, 1900, 1914, 1920, 1930, 1938, 1942, 1945, 1960, 1994, 2000]
 
 
@@ -19,9 +19,9 @@ LINEAGE_NAMES = {
               "Kingdom of Antigonus", "Kingdom of Kassander", "Kingdom of Lysimachus", "Seleucid Kingdom",
               "Ptolemaic Kingdom"],  # the Greek world and Alexander's successor kingdoms
     "rome": ["Roman Republic", "Roman Empire", "Western Roman Empire", "Eastern Roman Empire", "Byzantine Empire",
-             "Despotate of the Morea"],
+             "Empire of Nicaea", "Despotate of the Morea"],
     "persia": ["Achaemenid Empire", "Parthia", "Parthian Empire", "Sasanian Empire", "Safavid Empire", "Persia", "Iran"],
-    "franks": ["Franks", "Frankish Kingdom", "Carolingian Empire"],
+    "franks": ["Franks", "Frankish Kingdom", "Carolingian Empire", "Middle Francia"],
     "russia": ["Principality of Vladimir-Suzdal", "Grand Duchy of Moscow", "Tsardom of Muscovy", "Russian Empire",
                "USSR", "Russia"],
     "ottoman": ["Ottoman Beylik", "Ottoman Empire", "Ottoman Sultanate", "Republic of Turkey", "Turkey"],
@@ -41,7 +41,7 @@ LINEAGE_NAMES = {
 }
 # members of a lineage that are drawn in a colour of their own all the same, where two of them stand side by side as rivals:
 # NAME -> function of the year giving a colour of region.json's "colours", True for one of the neutral tones, or False
-OWN_COLOUR = {"Athens and allies": lambda y: "athens", "Sparta and allies": lambda y: "sparta", "Sparta": lambda y: "sparta",
+OWN_COLOUR = {"Middle Francia": lambda y: "lothar", "Athens and allies": lambda y: "athens", "Sparta and allies": lambda y: "sparta", "Sparta": lambda y: "sparta",
               "Epirus": lambda y: True, "Macedon": lambda y: y in (-431, -400),
               "Western Roman Empire": lambda y: y == 476 and "nepos"}  # Dalmatia, beside the Eastern Empire
 # overlord strings that appear in SUBJECTO but differ from a polity name
@@ -54,13 +54,15 @@ IDENTITY_GROUPS = {
     "macedon": ["Kingdom of Macedon", "Macedon", "Empire of Alexander", "Kingdom of Kassander", "Macedon and Hellenic League"],
     "sparta": ["Sparta and allies", "Sparta"],
     "rome": ["Roman Republic", "Roman Empire", "Western Roman Empire"],
-    "byzantine": ["Eastern Roman Empire", "Byzantine Empire",
+    "byzantine": ["Eastern Roman Empire", "Byzantine Empire", "Empire of Nicaea",
              "Despotate of the Morea"],
     "persia": ["Parthia", "Parthian Empire", "Sasanian Empire", "Safavid Empire", "Persia", "Iran"],
     "franks": ["Franks", "Frankish Kingdom", "Carolingian Empire"],
     "carthage": ["Carthaginian Empire", "Carthage"],
     "numidia": ["Kingdom of Syphax", "Numidia"],
     "dacia": ["Dacians", "Dacia"],
+    "babylonia": ["Babylonia", "Neo-Babylonian Empire"],
+    "medes": ["Medes", "Median Kingdom"],
     "bosporus": ["Bosporan Kingdom", "Bosporian Kingdom"],
     "visigoths": ["Visigoths", "Visigothic Kingdom"],
     "lombards": ["Lombards", "Lombard principalities", "Lombard duchies"],
@@ -810,7 +812,7 @@ ASSIGN = [
     ((1900,), EASTERN_RUMELIA, "Bulgaria", []),  # united in 1885
 ]
 # snapshots built from another year's historical-basemaps file: year -> source year
-BASE = {-431: -400, -336: -400, -218: -200, 117: 100, 378: 300, 476: 500, 555: 500, 751: 700, 1095: 1100, 1187: 1200, 1347: 1400, 1453: 1492, 1812: 1815, 1871: 1878, 1942: 1938}
+BASE = {-600: -700, -146: -100, 70: 100, 271: 300, 451: 500, 843: 800, 1212: 1200, -431: -400, -336: -400, -218: -200, 117: 100, 378: 300, 476: 500, 555: 500, 751: 700, 1095: 1100, 1187: 1200, 1347: 1400, 1453: 1492, 1812: 1815, 1871: 1878, 1942: 1938}
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -1123,7 +1125,7 @@ def like(year, base, skip=()):
     for table in (RENAMES, OVERLORD_FIXES):
         for name, tests in table.items():
             table[name] = [(lambda y, test=test: test(base if y == year else y), to) for test, to in tests]
-    REASSIGN.extend([(year, old, new, src) for y, old, new, src in REASSIGN if y == base])
+    REASSIGN.extend([(year, *rest) for y, *rest in REASSIGN if y == base])
     CUT[:] = [((*ys, year) if base in ys and year not in ys and to not in skip else ys, old, area, to) for ys, old, area, to in CUT]
     ASSIGN[:] = [((*ys, year) if base in ys and year not in ys else ys, area, to, keep) for ys, area, to, keep in ASSIGN]
     for _, _, spans in MISSING_LAND:
@@ -2010,3 +2012,183 @@ for y, lord in ((1000, "Byzantine Empire"), (1095, "Byzantine Empire"), (1100, "
     subject(y, lord, ["Ragusa"])
 subject(1347, "Sicily", ["Duchy of Athens"])  # the Catalan duchies of the house of Aragon in Sicily
 PEOPLES |= {"Galatians"}
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# 600 BC, 146 BC, 70, 271, 451, 843 and 1212: years whose stories were told on borders fifty years or more away from them. Each takes
+# over every correction made above to its base layer.
+for year, base, skip in ((-600, -700, ()), (-146, -100, ()), (70, 100, ()), (271, 300, ()), (451, 476, ()), (843, 800, ()), (1212, 1200, ("Almoravid dynasty",))):
+    like(year, base, skip)
+
+
+def without(year, area):
+    """Take the year out of the ASSIGN rows for that area."""
+    ASSIGN[:] = [(tuple(y for y in ys if y != year) if ring == area else ys, ring, to, keep) for ys, ring, to, keep in ASSIGN]
+
+
+# --- 600 BC: Assyria gone since 609; Nebuchadnezzar in Syria, Alyattes in Lydia, Necho II in Egypt; Greek towns from Gaul to the Black Sea
+called(-600, {"Assyria": "Neo-Babylonian Empire", "Babylonia": "Neo-Babylonian Empire", "Phrygians": "Lydia", "Medes": "Median Kingdom", "Cimerians": "Scythians",
+              "Proto-Scythian culture": "Scythians", "Arameans": "Arabian pastoral nomads"})
+subject(-600, "Neo-Babylonian Empire", ["Kingdom of Judah"])  # a vassal that rebelled about now; Jerusalem was taken in 597
+COLONIES_600 = [
+    [(4.95, 43.1), (4.95, 43.5), (5.9, 43.45), (5.9, 42.95)],  # Massalia
+    [(21.0, 32.35), (20.9, 32.9), (21.8, 33.1), (22.7, 32.95), (22.6, 32.45)],  # Cyrene
+    [(13.9, 36.9), (14.0, 37.3), (15.0, 37.6), (15.6, 37.0), (15.0, 36.5)], [(12.7, 37.45), (12.75, 37.72), (13.15, 37.7), (13.15, 37.35)],  # Gela, Selinus
+    [(13.65, 37.85), (13.65, 38.1), (14.05, 38.1), (14.05, 37.85)],  # Himera
+    [(23.15, 40.1), (23.2, 40.5), (24.1, 40.45), (24.5, 40.1), (24.1, 39.85), (23.4, 39.85)], [(19.2, 41.1), (19.2, 41.5), (19.75, 41.5), (19.75, 41.1)],  # Chalcidice, Epidamnus
+    [(28.6, 40.8), (28.7, 41.25), (29.3, 41.25), (29.35, 40.75)], [(27.35, 42.25), (27.35, 42.6), (27.95, 42.6), (27.95, 42.25)],  # Byzantium and Chalcedon, Apollonia
+    [(28.3, 44.25), (28.4, 44.75), (29.1, 44.75), (29.0, 44.2)], [(31.4, 46.45), (31.4, 46.95), (32.15, 46.95), (32.2, 46.45)],  # Istros, Olbia
+    [(34.7, 41.75), (34.8, 42.2), (35.45, 42.1), (35.4, 41.65)], [(39.35, 40.8), (39.35, 41.2), (40.1, 41.15), (40.1, 40.75)],  # Sinope, Trapezus
+]
+CUT += [
+    ((-600,), "Neo-Hittite states", [(32.7, 35.8), (33.1, 37.15), (34.6, 37.6), (36.2, 37.75), (37.0, 37.1), (36.4, 35.8)], "Cilicia"),
+    ((-600,), "Neo-Hittite states", [(30.0, 37.4), (32.2, 37.7), (33.3, 38.4), (33.5, 39.3), (34.0, 40.2), (33.5, 40.7), (30.0, 41.2)], "Lydia"),  # as far as the Halys
+    ((-600,), "Neo-Hittite states", EVERYWHERE, None),
+    ((-600,), "Lydia", rect(27.0, 35.8, 33.0, 37.35), None),  # Lycia and Pamphylia
+    ((-600,), "Neo-Babylonian Empire", [(41.6, 38.6), (42.0, 37.5), (43.6, 37.15), (44.6, 36.3), (45.3, 35.3), (46.6, 34.4), (47.5, 38.6)], "Median Kingdom"),  # the mountains
+]
+ASSIGN += [
+    ((-600,), [(43.4, 32.5), (43.7, 33.6), (45.4, 34.2), (46.4, 33.2), (47.4, 32.2), (47.9, 31.2), (48.6, 30.3), (48.3, 29.8), (47.2, 30.1), (45.6, 30.4), (44.3, 31.3)],
+     "Neo-Babylonian Empire", ["Elam"]),  # Uruk, Ur and the sea
+    ((-600,), [(9.6, 36.55), (9.7, 37.4), (11.2, 37.15), (10.9, 36.4)], "Carthage", []),
+    *[((-600,), ring, "Greek city-states", []) for ring in COLONIES_600],
+]
+
+# --- 146 BC: Carthage and Corinth destroyed; Viriathus in Spain; Pergamon still a kingdom, Mesopotamia still Seleucid
+without(-146, [(0.5, 42.3), (0.8, 43.6), (1.6, 44.1), (3.5, 44.3), (4.6, 45.6), (5.9, 46.2), (7.0, 45.9), (8.0, 44.5), (7.8, 43.2), (6.0, 42.3)])  # Narbonensis
+called(-146, {"Kushan Empire": "Bactria", "Judea": "Seleucid Kingdom"})  # Judaea free from 142
+subject(-146, "", ["Bactria"])
+CUT += [
+    ((-146,), "Roman Republic", [(-0.5, 42.75), (0.7, 42.7), (2.2, 42.42), (3.4, 42.4), (4.0, 42.0), (7.55, 43.0), (7.6, 44.0), (6.95, 45.0), (6.9, 46.8), (-0.5, 46.8)], "La Tène culture"),
+    ((-146,), "Roman Republic", [(-10.0, 37.3), (-7.6, 37.4), (-6.3, 38.3), (-5.6, 39.6), (-4.4, 40.6), (-3.0, 41.2), (-2.0, 41.45), (-1.7, 42.2), (-1.9, 42.8), (-2.0, 44.2), (-10.0, 44.2)],
+     "Iberian peoples"),  # Lusitanians, Celtiberians of Numantia, the north-west
+    # Lesbos, Chios and Samos; Caria, Lycia and Rhodes
+    *[((-146,), "Roman Republic", ring, "Greek city-states") for ring in ([(25.4, 37.5), (25.4, 39.5), (26.3, 39.5), (26.62, 39.15), (26.6, 38.9), (26.15, 38.65), (26.2, 38.2), (26.9, 37.85), (27.08, 37.7), (27.0, 37.5)],
+                                                                      [(26.0, 35.7), (26.0, 37.4), (27.2, 37.6), (28.2, 37.85), (29.1, 37.3), (29.7, 36.95), (30.6, 36.9), (30.6, 35.7)])],
+    ((-1,), "Judea", rect(36.75, 31.0, 39.0, 34.0), None),  # desert
+    ((-146,), "Roman Republic", rect(1.0, 38.5, 4.5, 40.2), None),  # the Balearic Islands, taken in 123
+    ((-146,), "Roman Republic", rect(32.0, 35.8, 36.5, 37.6), "Seleucid Kingdom"),  # Cilicia
+    ((-146,), "Roman Republic", rect(26.1, 36.0, 33.5, 41.0), "Pergamon"),
+    ((-146,), "Kingdom of Pontus", [(40.6, 41.2), (40.0, 44.0), (44.5, 43.6), (43.8, 41.3), (41.6, 41.2)], "Colchis"),
+    ((-146,), "Parthia", [(36.0, 39.0), (42.5, 38.6), (44.6, 37.0), (45.6, 35.6), (46.6, 34.4), (47.9, 33.4), (49.4, 32.6), (50.2, 31.5), (51.0, 30.2), (51.5, 28.5), (51.0, 24.0), (36.0, 24.0)],
+     "Seleucid Kingdom"),  # Babylonia until 141
+]
+ASSIGN += [
+    ((-146,), [(3.0, 43.0), (3.3, 43.4), (4.6, 43.75), (5.6, 43.65), (6.6, 43.6), (7.4, 43.85), (7.5, 43.5), (6.0, 42.8)], "Greek city-states", []),  # Massalia and its towns
+    *[((-146,), ring, "La Tène culture", ["Roman Republic", "Greek city-states"]) for ring in ([(6.3, 43.7), (6.3, 44.7), (7.3, 44.7), (7.6, 43.9), (7.4, 43.8)],
+                                                                                              [(2.0, 42.8), (2.2, 43.6), (3.3, 44.0), (3.5, 43.45), (3.0, 42.8)])],
+    ((-146,), [(21.8, 41.9), (21.8, 43.8), (22.1, 43.8), (23.1, 41.9)], "Illyrians", ["Roman Republic", "Odrysian Kingdom"]),  # the Dardanians
+    ((-146,), [(27.0, 35.8), (27.0, 37.4), (28.2, 37.85), (29.1, 37.3), (29.7, 36.95), (30.6, 36.9), (30.6, 35.8)], "Greek city-states", []),
+]
+
+# --- 70: Vespasian's first full year; no Roman yet beyond the Rhine, the Severn or the Humber
+without(70, AGRI_117)
+subject(70, "Roman Empire", ["Commagene"])  # annexed in 72
+CUT += [
+    ((70,), "Roman Empire", [(-3.7, 53.35), (-2.9, 53.3), (-2.2, 53.25), (-1.6, 53.3), (-0.9, 53.6), (-0.3, 53.68), (0.5, 53.5), (0.5, 55.4), (-4.0, 55.4)], "Brigantes"),
+    ((70,), "Roman Empire", [(-6.0, 51.3), (-3.6, 51.3), (-2.75, 51.55), (-2.85, 52.2), (-2.9, 52.9), (-2.9, 53.5), (-6.0, 53.6)], None),  # Silures, Ordovices
+    ((70,), "Roman Empire", [*TAUNUS[:1], (7.6, 50.4), (8.25, 50.03), (8.35, 49.8), (8.45, 49.4), (8.3, 49.0), (7.85, 48.5), (7.6, 47.9), (7.62, 47.6), (8.6, 47.6), (9.3, 47.55), (9.8, 47.6),
+                             (10.0, 48.1), (10.3, 48.5), (10.9, 48.72), (11.6, 48.78), (12.1, 49.02), (12.1, 49.6), (9.0, 51.0), (7.3, 50.9)], None),
+]
+ASSIGN += [((-1,), [(34.45, 31.2), (34.55, 31.6), (34.4, 32.0), (34.6, 32.6), (34.95, 32.6), (35.1, 32.9), (35.25, 33.1), (35.7, 33.2), (36.5, 33.2),
+                    (36.85, 32.85), (36.3, 32.7), (35.75, 32.7), (35.45, 32.35), (35.75, 32.2), (35.75, 31.6), (35.4, 30.95)], "Judea", [])]  # the lands of Herod's three sons, round the Decapolis
+ASSIGN += [((-1, 70, 100), [(35.3, 30.6), (35.6, 31.0), (35.7, 31.7), (36.05, 31.9), (36.1, 32.4), (36.35, 32.75), (36.9, 32.7), (37.6, 32.1),
+                                (37.6, 31.0), (37.0, 30.2), (36.0, 30.4)], "Nabatean Kingdom", [])]  # Moab and Bostra, until 106
+ASSIGN += [((70,), [(37.1, 37.15), (37.2, 37.9), (38.2, 38.1), (39.0, 37.75), (38.4, 37.3)], "Commagene", [])]
+
+# --- 271: an empire in three. Tetricus in Gaul, Zenobia in the East, Aurelian between them; Spain and the lands east of the Rhône had come back in 269
+subject(271, "Sasanian Empire", ["Armenia", "Kingdom of Iberia", "Caucasian Albania"])  # as Shapur's inscription lists them
+without(271, RHINE_BANK)
+CUT += [
+    ((271,), "Roman Empire", [(-8.0, 48.0), (-2.6, 45.5), (-1.9, 43.35), (-1.4, 43.05), (-0.7, 42.85), (0.7, 42.7), (1.6, 42.6), (3.4, 42.4), (4.0, 42.8), (4.75, 43.2), (4.8, 45.0), (5.3, 45.7),
+                              (6.1, 46.2), (6.9, 47.0), (7.6, 47.5), (9.0, 48.5), (9.0, 54.0), (2.0, 56.5), (-8.0, 56.5)], "Gallic Empire"),
+    ((271,), "Roman Empire", [(24.9, 24.0), (24.9, 33.0), (31.5, 33.2), (34.8, 33.9), (34.9, 35.95), (30.7, 35.9), (31.0, 37.0), (31.9, 38.3), (31.6, 39.6), (32.1, 40.35), (33.6, 40.6),
+                              (35.2, 40.3), (37.0, 40.0), (39.0, 39.7), (41.5, 39.6), (46.0, 38.0), (46.0, 24.0)], "Palmyrene Empire"),
+]
+ASSIGN += [((271,), RHINE_BANK, "Gallic Empire", [])]
+
+# --- 451: Attila in Gaul. The Vandals hold only what the treaty of 442 gave them; the Suebi most of Spain
+called(451, {"Kingdom of Odoacer": "Western Roman Empire", "Domain of Soissons": "Western Roman Empire"})
+subject(451, "Hunnic Empire", ["Gepids"])
+ROMAN_GAUL = [(-2.6, 43.35), (-1.4, 43.0), (1.6, 42.4), (3.5, 42.3), (7.6, 43.2), (7.7, 45.0), (7.0, 46.2), (7.6, 47.6), (6.9, 48.6), (7.1, 49.3), (7.3, 50.2), (6.0, 50.3), (4.9, 50.1),
+              (3.3, 50.0), (2.4, 50.0), (1.2, 50.2), (-2.6, 50.4)]
+VISIGOTHS_451 = [(-2.2, 43.3), (-1.4, 43.0), (0.5, 42.65), (1.6, 42.6), (2.2, 43.2), (2.1, 44.1), (1.4, 44.9), (0.9, 45.7), (0.8, 46.5), (0.0, 47.0), (-1.0, 47.2), (-2.8, 47.1), (-2.8, 44.0)]
+HUNS_451 = [(16.4, 48.25), (16.2, 47.5), (15.9, 46.6), (16.7, 46.0), (17.2, 45.3), (18.4, 44.85), (19.4, 44.75), (20.4, 44.75), (21.0, 44.8), (22.4, 44.6), (22.9, 43.87), (24.4, 43.72),
+            (25.6, 43.63), (26.8, 44.08), (27.9, 44.15), (28.1, 45.4), (29.7, 45.3), (30.7, 46.0), (32.4, 45.2), (33.4, 45.2), (35.0, 45.6), (36.8, 46.5), (39.5, 46.9), (44.0, 46.8), (47.2, 46.0),
+            (48.6, 47.0), (47.0, 49.5), (42.0, 50.6), (36.0, 50.8), (30.0, 50.4), (25.0, 50.4), (20.0, 50.4), (16.5, 50.5), (14.3, 50.3), (14.0, 49.3), (15.0, 48.6)]
+CUT += [
+    ((451,), "Vandals", rect(0.5, 38.3, 10.0, 43.5), "Western Roman Empire"),  # Sardinia, Corsica and the Balearics, taken after 455
+    ((451,), "Vandals", rect(-3.0, 30.0, 7.1, 38.0), "Western Roman Empire"), ((451,), "Vandals", rect(11.0, 28.0, 20.0, 33.6), "Western Roman Empire"),
+    ((451,), "Anglo-Saxons", rect(-2.0, 52.95, 0.75, 55.8), "Brittonic kingdoms"), ((451,), "Gepids", EVERYWHERE, "Hunnic Empire"),
+]
+ASSIGN += [
+    ((451,), ROMAN_GAUL, "Western Roman Empire", ["Alamans", "Armorica", "Basques"]),
+    ((451,), VISIGOTHS_451, "Visigoths", ["Basques", "Armorica"]),
+    ((451,), [(5.4, 45.4), (5.4, 46.1), (6.0, 46.9), (6.9, 47.0), (7.5, 46.5), (7.0, 45.9), (6.3, 45.3)], "Burgundians", []),  # Sapaudia, from 443
+    ((451,), [(-10.0, 35.9), (-10.0, 44.2), (-5.0, 43.8), (-4.6, 42.4), (-4.4, 41.3), (-3.6, 40.4), (-2.0, 39.5), (-1.5, 38.6), (-0.9, 38.1), (-0.5, 37.4), (-1.5, 36.4), (-5.3, 35.97)],
+     "Suebi", ["Basques"]),
+    ((451,), [(-4.6, 42.4), (-4.4, 41.3), (-3.6, 40.4), (-2.0, 39.5), (-1.5, 38.6), (-0.9, 38.1), (0.6, 38.4), (3.6, 41.8), (3.3, 42.42), (1.6, 42.5), (0.6, 42.65), (-1.8, 43.2), (-3.4, 43.0)],
+     "Western Roman Empire", ["Basques"]),
+    ((451,), HUNS_451, "Hunnic Empire", ["Eastern Roman Empire"]),
+    ((451,), [(21.0, 47.6), (21.3, 48.4), (22.6, 48.7), (24.2, 48.1), (24.4, 47.2), (23.4, 46.8), (21.8, 47.0)], "Gepids", []),  # the upper Tisza; the plain and Transylvania only after 454
+]
+
+# --- 843: the treaty of Verdun
+called(843, {"Essex": "Wessex", "Kent": "Wessex", "Picts": "Scotland", "Scots": "Scotland"})  # 825; Kenneth MacAlpin, by tradition in this year
+subject(843, "", ["East Anglia", "Wessex"])
+subject(843, "Middle Francia", ["Croatian kingdom", "Papal States"])  # the dukes answered to Lothar's Italy; Rome was under the emperor's oversight
+VERDUN_WEST = [(3.35, 51.45), (3.75, 51.1), (3.6, 50.75), (3.3, 50.35), (3.1, 50.1), (3.6, 49.95), (4.3, 49.95), (4.75, 49.75), (4.95, 49.3), (5.1, 48.7), (5.4, 48.1), (5.6, 47.7), (5.45, 47.3),
+               (5.1, 47.1), (4.95, 46.7), (4.8, 46.3), (4.7, 45.95), (4.25, 45.7), (4.4, 45.2), (4.4, 44.6), (4.15, 44.2), (4.3, 43.9), (4.6, 43.6), (4.7, 43.2), (4.0, 41.0), (-6.0, 41.0),
+               (-6.0, 52.0), (2.5, 52.0)]
+VERDUN_EAST = [(8.45, 54.2), (8.35, 53.5), (7.9, 53.1), (7.25, 53.0), (7.0, 52.4), (6.75, 51.9), (6.75, 51.4), (6.85, 51.05), (7.15, 50.75), (7.55, 50.4), (7.85, 50.0), (7.7, 49.65), (7.6, 49.25),
+               (7.95, 49.0), (8.2, 48.97), (7.85, 48.55), (7.58, 48.0), (7.6, 47.58), (8.2, 47.6), (8.0, 47.25), (7.75, 46.9), (8.1, 46.6), (8.6, 46.5), (9.3, 46.42), (10.1, 46.5), (10.6, 46.5),
+               (11.2, 46.5), (12.2, 46.65), (13.5, 46.55), (14.0, 46.2), (14.4, 45.75), (14.9, 45.4), (22.0, 45.0), (22.0, 55.5), (8.45, 55.5)]
+CUT += [
+    ((843,), "Carolingian Empire", VERDUN_WEST, "West Francia"), ((843,), "Carolingian Empire", VERDUN_EAST, "East Francia"),
+    ((843,), "Carolingian Empire", EVERYWHERE, "Middle Francia"),
+    ((843,), "Avars", EVERYWHERE, None),
+]
+ASSIGN += [
+    ((843,), [(-2.35, 50.3), (-1.8, 51.65), (-1.2, 51.62), (-0.9, 51.48), (-0.2, 51.48), (0.45, 51.47), (1.6, 51.5), (1.7, 50.6), (-0.5, 50.3)], "Wessex", ["West Francia"]),  # Surrey, Sussex and Kent
+    ((843,), [(-6.0, 49.8), (-5.6, 50.6), (-4.6, 50.95), (-4.0, 50.9), (-4.0, 50.0)], "Wessex", []),  # Cornwall, beaten in 838
+    ((843,), [(-2.3, 42.55), (-2.0, 43.15), (-1.3, 43.1), (-0.75, 42.85), (-1.0, 42.5), (-1.7, 42.4)], "Navarre", []),
+    ((843,), [(16.2, 48.7), (16.0, 49.4), (16.8, 49.9), (17.8, 49.7), (18.6, 49.4), (18.9, 48.6), (18.7, 47.85), (17.6, 47.8), (17.1, 48.0), (16.9, 48.5)], "Great Moravia", []),
+    ((843,), [(14.45, 45.2), (15.2, 45.3), (16.4, 45.0), (17.4, 44.3), (17.3, 43.6), (16.6, 43.65), (16.3, 43.6), (15.6, 43.95), (15.2, 44.35), (14.9, 44.7)], "Croatian kingdom", []),
+    ((843,), [(19.0, 43.3), (19.2, 44.0), (20.3, 44.2), (21.3, 43.7), (21.4, 42.9), (20.6, 42.75), (19.6, 42.8)], "Serbia", []),
+    ((843,), [(19.4, 45.3), (19.5, 44.85), (20.4, 44.3), (21.3, 43.7), (21.4, 42.9), (21.2, 42.2), (20.6, 41.6), (20.7, 41.0), (21.6, 40.95), (22.4, 41.25), (23.4, 41.45), (24.5, 41.6),
+              (24.9, 42.2), (26.5, 42.25), (28.0, 42.4), (28.9, 43.5), (30.0, 45.25), (28.6, 45.9), (26.6, 46.0), (24.5, 46.6), (22.4, 46.8), (20.5, 46.6), (20.2, 45.6)], "Danube Bulgars", ["Magyars"]),
+    ((843,), [(12.0, 37.3), (12.2, 38.3), (13.9, 38.2), (13.9, 37.6), (14.0, 37.0), (13.2, 37.1)], "Aghlabid Emirate", []),  # western Sicily, landed in 827
+    ((843,), CRETE, "Emirate of Crete", []),
+]
+
+# --- 1212: Las Navas de Tolosa; the crusaders of 1204 and the Greeks in exile; John has lost Normandy, Anjou and Poitiers
+called(1212, {"Shah-Armens": "Ayyubid Sultanate", "Saltukids": "Seljuk Caliphate", "Kara Khitai Khaganate": "Khwarazmian Empire"})
+subject(1212, "Kingdom of France", ["Britany"]), subject(1212, "Venice", ["Ragusa"])
+subject(1212, "Latin Empire", ["Kingdom of Thessalonica", "Duchy of Athens", "Principality of Achaea", "Duchy of the Archipelago"])
+CUT += [
+    ((1212,), "Angevin Empire", [(-2.8, 46.8), (-1.0, 46.7), (-0.1, 46.15), (0.5, 45.8), (0.9, 45.2), (1.2, 44.6), (1.8, 44.4), (3.4, 45.0), (3.6, 51.0), (1.6, 51.0), (0.0, 50.1), (-2.8, 50.0)],
+     "Kingdom of France"),
+    ((1212,), "Almohad Caliphate", [(-5.1, 38.95), (-5.0, 40.2), (-1.5, 40.2), (-1.5, 39.3), (-2.3, 38.65), (-3.4, 38.35), (-4.5, 38.45)], "Castilla"),  # La Mancha, won back that summer
+    ((1212,), "Byzantine Empire", rect(24.2, 36.2, 26.1, 38.05), "Duchy of the Archipelago"),
+    ((1212,), "Byzantine Empire", rect(29.6, 35.7, 34.0, 37.8), "Seljuk Caliphate"),  # Antalya fell in 1207
+    ((1212,), "Byzantine Empire", rect(31.3, 40.2, 43.0, 42.6), "Trebizond"),  # David Komnenos held the coast to Heraclea until 1214
+    ((1212,), "Byzantine Empire", CRETE, "Venice"), ((1212,), "Byzantine Empire", EUBOEA, "Venice"),
+    ((1212,), "Byzantine Empire", rect(27.4, 35.7, 28.5, 36.6), "Empire of Nicaea"),  # Rhodes, under Leo Gabalas
+    ((1212,), "Byzantine Empire", [(25.0, 37.5), (25.0, 40.7), (26.1, 40.2), (28.0, 40.62), (28.7, 40.35), (28.3, 39.9), (27.1, 39.55), (26.55, 39.45), (26.62, 39.1), (26.6, 38.9), (26.15, 38.65),
+                                   (26.2, 38.2), (26.9, 37.85), (27.08, 37.7), (27.0, 37.5)], "Latin Empire"),  # the Troad, Lesbos, Chios, Samos
+    ((1212,), "Byzantine Empire", [(26.3, 35.9), (26.3, 40.0), (28.0, 40.6), (29.0, 40.72), (29.15, 41.3), (33.0, 42.0), (33.0, 35.9)], "Empire of Nicaea"),
+    ((1212,), "Byzantine Empire", [(20.9, 36.2), (20.9, 38.3), (21.9, 38.36), (22.8, 38.05), (23.12, 37.95), (23.7, 37.3), (23.4, 36.0)], "Principality of Achaea"),
+    ((1212,), "Byzantine Empire", [(19.0, 42.4), (20.7, 42.4), (20.7, 41.7), (20.9, 41.1), (21.2, 40.2), (21.4, 39.3), (21.7, 38.75), (21.95, 38.3), (20.0, 37.9), (19.0, 39.9)], "Despotate of Epirus"),
+    ((1212,), "Byzantine Empire", [(21.7, 38.75), (22.5, 38.88), (23.2, 38.9), (24.6, 38.0), (24.3, 37.3), (23.12, 37.95), (22.8, 38.05), (21.95, 38.3)], "Duchy of Athens"),
+    ((1212,), "Byzantine Empire", [(21.4, 39.3), (21.2, 40.2), (20.9, 41.1), (21.6, 41.2), (23.6, 41.45), (24.5, 41.3), (24.75, 40.8), (24.6, 39.5), (23.6, 39.0), (22.5, 38.88), (21.7, 38.75)],
+     "Kingdom of Thessalonica"),
+    ((1212,), "Byzantine Empire", EVERYWHERE, "Latin Empire"),
+]
+ASSIGN += [
+    ((1212,), [(20.5, 41.15), (20.7, 42.2), (22.4, 42.35), (23.5, 41.75), (22.8, 41.25), (21.9, 40.85), (21.2, 40.9)], "Bulgar Khanate", ["Serbia"]),  # Ohrid, Skopje and Prosek
+    ((1212,), [(0.3, 46.7), (1.2, 46.5), (2.2, 46.5), (2.5, 46.1), (2.45, 45.2), (2.4, 44.85), (1.6, 45.05), (1.0, 45.2), (0.5, 45.8)], "Kingdom of France", ["Comté de Toulouse"]),
+    ((1212,), [(21.3, 39.3), (21.2, 39.95), (22.6, 40.0), (23.5, 39.6), (23.4, 39.0), (22.5, 38.88), (21.7, 38.75)], "Despotate of Epirus", ["Venice"]),  # Thessaly, that year
+    *[((1212,), ring, "Venice", []) for ring in ([(19.3, 41.15), (19.3, 41.6), (19.75, 41.6), (19.75, 41.15)], [(19.5, 39.3), (19.5, 39.9), (20.0, 39.85), (20.15, 39.3)],  # Durazzo, Corfu
+                                                [(21.6, 36.65), (21.65, 36.95), (22.05, 36.95), (22.05, 36.65)], [(14.9, 44.0), (15.0, 44.35), (15.5, 44.2), (15.45, 43.9)])],  # Modon and Coron, Zara
+    ((1212,), [(41.6, 41.5), (42.2, 40.5), (42.9, 40.1), (43.6, 40.0), (44.6, 39.75), (45.4, 39.5), (46.0, 40.0), (46.4, 40.6), (46.8, 41.2), (45.6, 41.5), (43.0, 41.9)], "Georgia", []),  # Kars, Ani, Dvin
+    ((1212,), [(23.95, 56.65), (23.9, 57.2), (24.3, 57.9), (25.3, 57.9), (26.4, 57.6), (27.2, 57.2), (27.3, 56.6), (26.5, 56.0), (25.2, 56.4)], "Crusader Livonia", []),
+]
