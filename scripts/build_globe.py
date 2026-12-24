@@ -12,12 +12,12 @@ globe/atlas.json, by region:
            people; a ring is a list of arcs, ~i for arc i backwards
   labels   { year: [[name key, lon, lat, area in 1000 km²], …] }, the largest states
 globe/text.<lang>.json, by region: the names and texts the globe and the "meanwhile" panel show."""
-import heapq, json, os
+import heapq, json, os, re
 
 from topopack import unpack
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REGIONS = ["china", "europe"]
+REGIONS = sorted(re.findall(r'"([\w-]+)"', re.search(r"const REGIONS = \[(.*?)\]", open(f"{ROOT}/index.html", encoding="utf-8").read()).group(1)))  # those the page lists
 GRID = 50                 # steps per degree
 SIMPLIFY = .012           # square degrees: a point is dropped if it moves the line by less than this triangle
 SMALL = .1                # square degrees: smaller islands and enclaves are left out
@@ -143,7 +143,7 @@ def texts(atlas, code):
         loc = json.load(open(f"{ROOT}/regions/{rid}/locales/{code}.json", encoding="utf-8"))
         keys = sorted({row[0] for rows in a["labels"].values() for row in rows})
         name = lambda k: loc["names"].get(k) or loc["names"].get(k.split("|")[0]) or k.split("|")[0]
-        out[rid] = {"title": base["regions"][rid][0], "place": base["ui"][f"place.{rid}"], "end": a["end"], "eras": loc["eras"],
+        out[rid] = {"title": base["regions"][rid][0], "place": base["ui"].get(f"place.{rid}", rid), "end": a["end"], "window": a["window"], "starts": a["eras"], "eras": loc["eras"],
                     "names": {k: name(k) for k in keys}, "overviews": loc["overviews"]}
     return out
 

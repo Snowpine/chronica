@@ -65,7 +65,17 @@ window.BOOT = (() => {
   for (const url of [`locales/${lang}.json`, ...files]) early.set(url, start(fetchJSON(url)));
   const modules = start(import(opening ? "./js/opening.js" : "./js/ground.js"));
   const libraries = opening ? null : start(Promise.all([script("js/vendor/d3-7.9.0.min.js"), script("js/vendor/topojson-3.0.2.min.js")])); // the opening does without them
-  return { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening, modules, libraries };
+  // the largest files of a region the reader seems about to open
+  const warmed = new Set();
+  const warm = id => {
+    if (warmed.has(id)) return;
+    warmed.add(id);
+    for (const f of ["region.json", "borders.json", `relief/${matchMedia("(max-width: 860px)").matches ? "shade-lite" : "shade"}.webp`, "relief/coast-lite.webp"]) {
+      const data = f.endsWith("json");
+      document.head.append(Object.assign(document.createElement("link"), { rel: "prefetch", href: `regions/${id}/${f}`, as: data ? "fetch" : "image", crossOrigin: data ? "anonymous" : null }));
+    }
+  };
+  return { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening, modules, libraries, warm };
 })();
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -103,8 +113,8 @@ window.BOOT = (() => {
   <header>
     <div class="brand">
       <a class="home" id="home" href="?" title="开场" data-i18n-attr="title:home,aria-label:home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.4 9.5h17.2M3.4 14.5h17.2"/></svg></a>
-      <h1 data-i18n="title">欧陆古今</h1>
-      <ul class="regions" id="regions"></ul>
+      <h1><button class="rgn" id="rgn" aria-expanded="false" aria-controls="regions" data-i18n-attr="title:region.pick"><span data-i18n="title">欧陆古今</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></h1>
+      <nav class="regions" id="regions" aria-label="切换地区" data-i18n-attr="aria-label:region.pick" hidden></nav>
     </div>
     <div class="modes" role="group" aria-label="模式" data-i18n-attr="aria-label:modes">
       <button data-mode="explore" aria-pressed="true" data-i18n="mode.explore">探索</button>
@@ -147,14 +157,14 @@ window.BOOT = (() => {
 <script>
 (async function () {
   const $ = s => document.querySelector(s);
-  const { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening: isOpening, modules, libraries } = window.BOOT;
+  const { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening: isOpening, modules, libraries, warm } = window.BOOT;
   const LANES_KEY = "chronica.lanes", RULER_KEY = "chronica.ruler";
   // The bare address opens on the globe, with both histories on one time axis (js/opening.js); an address that names a
   // region or a view goes straight to the map.
   if (isOpening) {
     document.documentElement.classList.add("opening");
     const { opening } = await modules;
-    return opening({ lang: pickLang(), langKey: LANG_KEY, locales: LOCALES, regions: OPEN, params, json: getJSON });
+    return opening({ lang: pickLang(), langKey: LANG_KEY, locales: LOCALES, regions: OPEN, params, json: getJSON, warm });
   }
   const pData = Promise.all([
     getJSON(`${RDIR}/region.json`),
@@ -194,17 +204,6 @@ window.BOOT = (() => {
   const typeName = type => LOC.types[type] ?? type;
   const cityLabel = key => LOC.cities[key] ?? key;
   // static text goes in before the borders file, the largest, has arrived, so the page starts in the right language
-  function linkRegions(year) {
-    document.querySelectorAll("#regions a").forEach(a => {
-      const q = new URLSearchParams(params);
-      q.set("region", a.dataset.region);
-      a.href = `?${q}` + (year == null ? "" : `#${hy(year)}`);
-      a.title = year == null ? "" : tr("region.same", { name: a.textContent, y: fy(year) });
-    });
-    const q = new URLSearchParams(params);
-    q.delete("region");
-    $("#home").href = q.size ? `?${q}` : "./";
-  }
   const hy = y => y < 0 ? `${-y}bc` : `${y}`; // a year in an address: 1650, 500bc
   function applyText() {
     document.documentElement.lang = LOC.meta.lang;
@@ -217,15 +216,9 @@ window.BOOT = (() => {
       }
     });
     if (matchMedia("(max-width: 860px)").matches) $("#q").placeholder = tr("search.short");
-    // the other regions stand beside the title, named in the active language (interface locale "regions"); syncHash()
-    // keeps their links on the year shown here
-    $("#regions").replaceChildren(...OPEN.filter(id => id !== RID).map(id => {
-      const a = document.createElement("a");
-      a.dataset.region = id;
-      a.textContent = (LOC.regions[id] || [id])[0];
-      return Object.assign(document.createElement("li"), { role: "none" }).appendChild(a).parentNode;
-    }));
-    linkRegions();
+    const home = new URLSearchParams(params);
+    home.delete("region");
+    $("#home").href = home.size ? `?${home}` : "./";
     // the language button names the next language in the list
     const codes = Object.keys(LOCALES), next = codes[(codes.indexOf(LOC.meta.code) + 1) % codes.length], btn = $("#lang");
     [btn.textContent, btn.lang] = LOCALES[next];
@@ -233,6 +226,40 @@ window.BOOT = (() => {
     document.documentElement.classList.add("i18n");
   }
   applyText();
+
+  // ---------- the region picker under the title (js/regions.js, fetched when it is first wanted) ----------
+  const rgnBtn = $("#rgn"), rgnNav = $("#regions");
+  let yearNow = () => null, picker = null, globeText = null; // yearNow: set once the map has a year; globeText: globe/text.<lang>.json
+  const loadGlobeText = () => globeText = globeText || getJSON(`globe/text.${LOC.meta.code}.json`).catch(() => globeText = null);
+  const loadPicker = () => picker = picker || import("./js/regions.js").then(m => m.regionPicker({
+    nav: rgnNav, ids: OPEN, here: RID, tr, warm,
+    name: id => LOC.regions[id] || [id],
+    href: (id, y) => { const q = new URLSearchParams(params); q.set("region", id); return `?${q}` + (y == null ? "" : `#${hy(y)}`); },
+  })).catch(() => picker = null);
+  async function openRegions(on) {
+    rgnBtn.setAttribute("aria-expanded", on);
+    if (!on) { rgnNav.hidden = true; return; }
+    const [p, texts] = await Promise.all([loadPicker(), loadGlobeText()]);
+    if (!p) { location.href = $("#home").href; return; } // the opening shows every region too
+    if (rgnBtn.getAttribute("aria-expanded") !== "true") return;
+    rgnNav.hidden = false;
+    p.render(texts, yearNow());
+  }
+  if (OPEN.length > 1) {
+    rgnBtn.addEventListener("click", () => openRegions(rgnNav.hidden));
+    rgnBtn.addEventListener("pointerenter", () => { loadPicker(); loadGlobeText(); });
+    document.addEventListener("pointerdown", ev => { if (!rgnNav.hidden && !ev.target.closest(".brand")) openRegions(false); });
+    document.querySelector(".brand").addEventListener("focusout", ev => { if (!rgnNav.hidden && ev.relatedTarget && !ev.relatedTarget.closest(".brand")) openRegions(false); });
+    document.querySelector(".brand").addEventListener("keydown", ev => {
+      if (rgnNav.hidden) return;
+      const cards = [...rgnNav.querySelectorAll("a.rg-card")], step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[ev.key];
+      if (ev.key === "Escape") { openRegions(false); rgnBtn.focus(); }
+      else if (step && cards.length) { const i = cards.indexOf(document.activeElement); cards[(i < 0 && step < 0 ? cards.length - 1 : i + step + cards.length) % cards.length].focus(); ev.preventDefault(); }
+      else return;
+      ev.stopPropagation(); // the map has these keys otherwise
+    });
+  } else rgnBtn.disabled = true;
+
   // the names' font starts now too: its slices are otherwise fetched only once the map is drawn
   const loadNameFont = () => document.fonts.load(`700 20px ${getComputedStyle(document.documentElement).getPropertyValue("--f-display")}`, tr("title") + Object.values(LOC.names).join("")).catch(() => {});
   loadNameFont();
@@ -305,7 +332,7 @@ window.BOOT = (() => {
   // lanes: the timeline's per-power lanes are open; chgAll: the side panel lists all of this snapshot's changes, not just the largest;
   // wide: the side panel is put away; tilt: which modes show the terrain in relief, tilted;
   // reading: a story is open in the reading layout (its full text beside the map); open: the side panel's folded sections
-  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, yearA: null, snapA: -1, lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, open: { chg: false, note: false, stat: false, mw: false, pre: false }, tilt: { explore: false, story: true, compare: false } };
+  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, yearA: null, snapA: -1, lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, open: { chg: false, note: false, stat: false, pre: false }, tilt: { explore: false, story: true, compare: false } };
   const STORIES = storyRows.map(ch => ({
     id: ch.id, span: ch.span, chart: ch.chart, title: ch.id, lede: "",
     // a step's year y sets the map; "when" is the year it tells of, where the map that shows it is of another year
@@ -1652,20 +1679,24 @@ window.BOOT = (() => {
     if (f) return fillOf(f.properties);
     return l ? `var(--lin-${l})` : `var(--n${hash(id) % 5})`;
   };
-  // the other region at this time: its snapshot that stands for the year (globe/text.<lang>.json, built for the opening)
+  // the other regions at this time: the snapshot of each that stands for the year (globe/text.<lang>.json, built for the
+  // opening), one line each, which opens in place
   let ELSEWHERE = null;
   async function loadElsewhere() {
-    try { ELSEWHERE = await getJSON(`globe/text.${LOC.meta.code}.json`); } catch (e) { return; } // an extra: the panel does without
+    ELSEWHERE = await loadGlobeText();
+    if (!ELSEWHERE) return; // an extra: the panel does without
     if (state.year != null) renderSide(true);
   }
   function meanwhileSec() {
     if (!ELSEWHERE || state.playing || state.mode !== "explore") return "";
-    return OPEN.filter(id => id !== RID && ELSEWHERE[id]).map(id => {
-      const o = ELSEWHERE[id], y = Object.keys(o.overviews).map(Number).sort((a, b) => a - b).filter(y => y <= state.year).pop();
-      if (y == null || state.year > o.end) return "";
+    const lines = OPEN.filter(id => id !== RID && ELSEWHERE[id]).sort((a, b) => ELSEWHERE[a].window[0][0] - ELSEWHERE[b].window[0][0]).map(id => {
+      const o = ELSEWHERE[id], k = `mw-${id}`, y = Object.keys(o.overviews).map(Number).sort((a, b) => a - b).filter(y => y <= state.year).pop();
+      if (y == null || state.year > o.end) return null;
       const [t, text] = o.overviews[y];
-      return `<section><h2>${foldBtn("mw", tr("meanwhile", { place: o.place }))} <span>${fy(y)} · ${esc(t)}</span></h2>${state.open.mw ? `<p class="note">${esc(text)}</p>` : ""}</section>`;
-    }).join("");
+      return { place: o.place, html: label => `${foldBtn(k, label)} <span>${fy(y)} · ${esc(t)}</span>`, note: state.open[k] ? `<p class="note">${esc(text)}</p>` : "" };
+    }).filter(Boolean);
+    if (lines.length < 2) return lines.map(l => `<section><h2>${l.html(tr("meanwhile", { place: l.place }))}</h2>${l.note}</section>`).join("");
+    return `<section class="mw"><h2>${esc(tr("meanwhile.all"))}</h2>${lines.map(l => `<h3>${l.html(l.place)}</h3>${l.note}`).join("")}</section>`;
   }
 
   const sparkX = y => 4 + tf(y) * 292; // 300 wide, 4 padding
@@ -1779,7 +1810,7 @@ window.BOOT = (() => {
     return `<section><h2>${foldBtn("chg", tr("changes"))} <span>${esc(range)}</span></h2>${rows || `<p class="empty">${esc(tr("changes.none"))}</p>`}${more}${off}</section>`;
   }
   // a section heading that folds its section (state.open)
-  const foldBtn = (k, label) => `<button class="fold" data-act="fold" data-k="${k}" aria-expanded="${state.open[k]}">${esc(label)}</button>`;
+  const foldBtn = (k, label) => `<button class="fold" data-act="fold" data-k="${k}" aria-expanded="${!!state.open[k]}">${esc(label)}</button>`;
   // what this atlas changed in the source's snapshot (locale "notes"): for the curious, so folded away
   function notesSec() {
     const y = YEARS[state.snap], text = LOC.notes[y];
@@ -1996,7 +2027,7 @@ window.BOOT = (() => {
     if (state.reading) return renderReader();
     const rec = recentEvents(), up = upcomingEvents(), s = state.sel;
     const key = [state.snap, eraIndex(state.year), s && s.kind, s && s.id, s && s.side, rec.map(e => e.id).join(","), up.map(e => e.id).join(","),
-      state.show.chg, state.chgAll, state.open.chg, state.open.note, state.open.stat, state.open.mw, state.open.pre, state.playing, oneColumn.matches, state.mode, state.story ? `${state.story.ch}-${state.story.step}-${curStep().y === state.year}` : "",
+      state.show.chg, state.chgAll, Object.keys(state.open).filter(k => state.open[k]).join(), state.playing, oneColumn.matches, state.mode, state.story ? `${state.story.ch}-${state.story.step}-${curStep().y === state.year}` : "",
       comparing() ? `${state.yearA}-${state.year}` : ""].join("|");
     if (key !== sideKey || force) {
       if (sidePressed) sidePending = true; // rebuild once the button is released, so its click still lands
@@ -2658,6 +2689,8 @@ window.BOOT = (() => {
     SEARCH = buildSearch();
     if (altWanted) loadAlt();
     loadNameFont();
+    globeText = null;
+    openRegions(false);
     loadElsewhere();
     applyStatic();
     closeResults();
@@ -2690,7 +2723,6 @@ window.BOOT = (() => {
     hashTimer = setTimeout(() => {
       if (state.playing) return;
       const h = stateHash(), want = "#" + h;
-      linkRegions(state.year);
       if (want !== location.hash) history.replaceState(null, "", want || location.pathname + location.search);
     }, 400);
   }
@@ -2753,6 +2785,7 @@ window.BOOT = (() => {
     svg.call(zoom.transform, centred(...zt.invert(mid()), .9));
     aim(d3.zoomIdentity, 1600, null);
   }
+  yearNow = () => { if (state.playing) stopPlay(); return state.year; };
   loadElsewhere();
 })().catch(err => {
   const el = document.getElementById("loading");

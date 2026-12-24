@@ -39,6 +39,9 @@ def check_shared(langs, regions):
             missing = set(base[section]) - set(loc.get(section, {}))
             if missing:
                 errors.append(f"locales/{code}.json {section}: missing {sorted(missing)}")
+        for r in regions:
+            if f"place.{r}" not in loc.get("ui", {}):
+                errors.append(f"locales/{code}.json: ui has no \"place.{r}\", the short name of the region's place")
         missing = [r for r in regions if len(loc.get("regions", {}).get(r, [])) != 2]
         if missing:
             errors.append(f"locales/{code}.json regions: no [name, subtitle] for {missing} (the region menu)")

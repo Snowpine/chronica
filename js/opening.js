@@ -4,13 +4,9 @@
 
 const RAD = Math.PI / 180;
 const OLD_WORLD = [-35, -5, 157, 79]; // globe/old-world.webp, as in build_relief.py
-const PAINT = [-28, 6, 150, 74];      // what the painted states cover: west, south, east, north
 const EDGE = 1.2, BLEND = 5;            // degrees: where two regions meet, their colours run on and blend over twice BLEND
 const DIST = 3.4;                     // the camera's distance from the globe's centre, in radii
 const LAND = "#54513f", PEOPLE = "#7d7762", NEUTRAL = ["#a8924f", "#8f7d63", "#7f9960", "#b0806c", "#6f8c92"];
-// where the camera comes to rest over each region, and which side its card stands on
-const PLACES = { europe: { lon: 14, lat: 44, side: "left" }, china: { lon: 106, lat: 34, side: "right" } };
-const VIEW = { lon: 61, lat: 25 };
 const FIRST = 100; // the year it opens on
 // the Silk Road's trunk, Chang'an to Rome, and the centuries it was in use
 const SILK = [[108.9, 34.3], [103.8, 36.1], [100.4, 38.9], [94.7, 40.1], [89.2, 42.9], [82.9, 41.7], [76, 39.5], [71.8, 40.4], [67, 39.7], [62.2, 37.7],
@@ -58,7 +54,7 @@ void main() {
   float facing = clamp(-dot(p, dir), 0., 1.);
   float fw = max(fwidth(c), .012), land = smoothstep(-fw * .7, fw * .7, c);
 
-  vec2 pu = vec2((ll.x - uPaint.x) / (uPaint.z - uPaint.x), (uPaint.w - ll.y) / (uPaint.w - uPaint.y));
+  vec2 pu = vec2((ll.x - 360. * floor((ll.x - uPaint.x) / 360.) - uPaint.x) / (uPaint.z - uPaint.x), (uPaint.w - ll.y) / (uPaint.w - uPaint.y));
   vec4 pa = texture(uA, pu), pb = texture(uB, pu);
   float n = vnoise(ll * .32 + uSeed) * .62 + vnoise(ll * 1.3 + uSeed) * .38;
   float k = smoothstep(n - .12, n + .12, uMix * 1.24 - .12);
@@ -97,7 +93,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
 
-export async function opening({ lang, langKey, locales, regions, params, json }) {
+export async function opening({ lang, langKey, locales, regions, params, json, warm }) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const narrow = matchMedia("(max-width: 860px)");
   let UI, TEXT;
@@ -110,17 +106,25 @@ export async function opening({ lang, langKey, locales, regions, params, json })
   await loadText(lang);
   const tr = (k, p) => String(UI.ui[k] ?? k).replace(/\{(\w+)\}/g, (m, n) => p && p[n] != null ? p[n] : "");
   const fy = y => y < 0 ? tr("bc", { y: -y }) : String(y);
-  const order = regions.filter(id => PLACES[id]).sort((a, b) => (PLACES[a].side === "left" ? 0 : 1) - (PLACES[b].side === "left" ? 0 : 1));
+  // everything about a region's place follows from its window: the order from west to east, where the camera looks, and
+  // what the painted states cover. Two regions have their cards left and right of the globe; more stand in a row, where
+  // one is marked: the globe turns to it, and its strip on the time axis is the tall one
+  const box = id => TEXT[id].window, mid = id => ({ lon: (box(id)[0][0] + box(id)[1][0]) / 2, lat: (box(id)[0][1] + box(id)[1][1]) / 2 });
+  const order = regions.filter(id => TEXT[id]).sort((a, b) => mid(a).lon - mid(b).lon), many = order.length > 2;
+  const PAINT = [[0, 0, -2], [0, 1, -2], [1, 0, 2], [1, 1, 2]].map(([i, j, by]) => Math[by < 0 ? "min" : "max"](...order.map(id => box(id)[i][j])) + by); // west, south, east, north
+  const [west, east] = [mid(order[0]).lon, mid(order[order.length - 1]).lon], middle = order[order.length - 1 >> 1];
+  const VIEW = { lon: east - west < 120 ? (west + east) / 2 : mid(middle).lon, lat: 25 };
+  const turnTo = (lon, lat) => { cam.lon = clamp(lon, PAINT[0] - 2, PAINT[2]); cam.lat = clamp(lat, -20, 62); };
 
   // ---------- the page ----------
   document.querySelector(".app").remove();
   const root = document.createElement("main");
-  root.className = "op";
+  root.className = `op${many ? " many" : ""}`;
   root.innerHTML = `<canvas class="op-globe" role="img"></canvas><canvas class="op-road" aria-hidden="true"></canvas>
     <div class="op-names" aria-hidden="true"></div>
     <header class="op-head"><h1></h1><p class="op-sub"></p><p class="op-line"></p></header>
     <button class="op-lang" type="button"></button>
-    <nav class="op-cards">${order.map(id => `<a class="op-card ${PLACES[id].side}" data-region="${id}"><span class="op-place"></span><b></b><p></p><span class="op-go"></span></a>`).join("")}</nav>
+    <nav class="op-cards">${order.map(id => `<a class="op-card ${many ? "" : id === order[0] ? "left" : "right"}" data-region="${id}"><span class="op-place"></span><b></b><p></p><span class="op-go"></span></a>`).join("")}</nav>
     <section class="op-deck">
       <button class="op-play" type="button"></button>
       <div class="op-year"><b></b><span></span></div>
@@ -152,16 +156,17 @@ export async function opening({ lang, langKey, locales, regions, params, json })
     root.classList.toggle("zh", lang === "zh");
     $("h1").textContent = tr("open.title");
     $(".op-sub").textContent = tr("open.sub");
-    $(".op-line").textContent = tr("open.line");
-    cv.setAttribute("aria-label", tr("open.globe"));
+    const places = new Intl.ListFormat(UI.meta.lang, { type: "conjunction" }).format(order.map(id => TEXT[id].place));
+    $(".op-line").textContent = tr("open.line", { places: order.length > 4 ? tr("open.world") : places });
+    cv.setAttribute("aria-label", tr("open.globe", { places }));
     timeEl.setAttribute("aria-label", tr("timeline"));
     timeEl.title = "";
     const codes = Object.keys(locales), next = codes[(codes.indexOf(lang) + 1) % codes.length], b = $(".op-lang");
     [b.textContent, b.lang] = locales[next];
     b.dataset.next = next;
     b.setAttribute("aria-label", `${tr("lang")}: ${locales[next][0]}`);
-    root.querySelectorAll(".op-go").forEach(el => { el.textContent = `${tr("open.enter")} →`; });
-    tracks.innerHTML = order.slice().reverse().map(id => {
+    root.querySelectorAll(".op-go").forEach(el => { el.innerHTML = `<span>${esc(tr("open.enter"))}</span> →`; });
+    tracks.innerHTML = (many ? order : order.slice().reverse()).map(id => {
       const a = ATLAS[id];
       return `<div class="op-track" data-region="${id}"><span class="op-of">${esc(TEXT[id].place)}</span>${a.eras.slice(0, -1).map((y0, i) => {
         const l = place(y0) * 100, w = (place(a.eras[i + 1]) - place(y0)) * 100;
@@ -169,6 +174,10 @@ export async function opening({ lang, langKey, locales, regions, params, json })
       }).join("")}</div>`;
     }).join("");
     ticks.innerHTML = [-2000, -1500, -1000, -500, 1, 500, 1000, 1500, 2000].map(y => `<span style="left:${(place(y) * 100).toFixed(3)}%">${esc(fy(y))}</span>`).join("");
+    root.style.setProperty("--of", `${Math.max(...[...tracks.querySelectorAll(".op-of")].map(el => el.offsetWidth))}px`); // room for the regions' names
+    const cur = marked || middle;
+    marked = null;
+    mark(cur, false);
     fitEras();
     setPlay(playing);
     shown = {};
@@ -341,6 +350,7 @@ export async function opening({ lang, langKey, locales, regions, params, json })
     if (narrow.matches) { R = Math.min(W * .53, H * .27); cy = H * .215 + R; } else { R = Math.min(W * .42, H * .68); cy = H * .685; }
     for (const c of [cv, road]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
     fitEras();
+    root.style.setProperty("--deck", `${$(".op-deck").offsetHeight}px`); // the cards stand above it
     invalidate();
   }
   const focal = () => R * cam.zoom * Math.sqrt(DIST * DIST - 1);
@@ -359,7 +369,7 @@ export async function opening({ lang, langKey, locales, regions, params, json })
     if (fade) { mix = clamp((t - fade.t0) / fade.ms, 0, 1); if (mix >= 1) fade = null; dirty = busy = true; }
     if (images[0] && fine < 1) { fine = Math.min(1, fine + dt / 500); dirty = busy = true; }
     if (vel && !drag) {
-      cam.lon = clamp(cam.lon + vel[0] * dt, -30, 150); cam.lat = clamp(cam.lat + vel[1] * dt, -20, 62);
+      turnTo(cam.lon + vel[0] * dt, cam.lat + vel[1] * dt);
       vel = vel.map(v => v * Math.exp(-dt / 260));
       if (Math.hypot(...vel) < .0008) vel = null;
       dirty = busy = true;
@@ -538,6 +548,22 @@ export async function opening({ lang, langKey, locales, regions, params, json })
     if (k >= 1) { year = run.to; show(); leg(t); } else show();
   }
 
+  // ---------- the marked region, when there are more than two ----------
+  let marked = null, marking = 0;
+  function mark(id, turn) {
+    if (!many || id === marked) return;
+    marked = id;
+    root.querySelectorAll(".op-card, .op-track").forEach(el => el.classList.toggle("cur", el.dataset.region === id));
+    fitEras();
+    const row = $(".op-cards"), card = row.querySelector(".cur");
+    if (!turn) row.scrollLeft = card.offsetLeft - (row.clientWidth - card.offsetWidth) / 2;
+    if (!turn || drag || root.classList.contains("leaving")) return;
+    const to = { lon: mid(id).lon, lat: clamp(mid(id).lat - 16, -20, 40), zoom: cam.zoom, sway: 0 };
+    vel = null; touched = 0;
+    if (calm.matches) Object.assign(cam, to); else fly = { t0: performance.now(), ms: 1100, from: { ...cam }, to };
+    invalidate();
+  }
+
   // ---------- hands ----------
   const stopIntro = () => { clearTimeout(intro); };
   play.addEventListener("click", () => { stopIntro(); setPlay(!playing); });
@@ -568,8 +594,7 @@ export async function opening({ lang, langKey, locales, regions, params, json })
   cv.addEventListener("pointermove", ev => {
     if (!drag) return;
     const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y, dt = Math.max(1, ev.timeStamp - drag.t), k = 57.3 / (R * cam.zoom) * .8;
-    cam.lon = clamp(cam.lon - dx * k, -30, 150);
-    cam.lat = clamp(cam.lat + dy * k, -20, 62);
+    turnTo(cam.lon - dx * k, cam.lat + dy * k);
     drag.v = [-dx * k / dt, dy * k / dt];
     drag.far += Math.abs(dx) + Math.abs(dy);
     [drag.x, drag.y, drag.t] = [ev.clientX, ev.clientY, ev.timeStamp];
@@ -592,19 +617,22 @@ export async function opening({ lang, langKey, locales, regions, params, json })
       stopIntro(); setPlay(false);
       const go = () => { location.href = a.href; };
       root.classList.add("leaving");
-      fly = { t0: performance.now(), ms: 1150, from: { ...cam }, to: { lon: PLACES[id].lon, lat: PLACES[id].lat - 9, zoom: 1.75, sway: 0 }, then: go };
+      fly = { t0: performance.now(), ms: 1150, from: { ...cam }, to: { lon: mid(id).lon, lat: mid(id).lat - 9, zoom: 1.75, sway: 0 }, then: go };
       setTimeout(go, 1500); // a hidden tab draws no frames
       invalidate();
     });
-    let fetched = false;
-    const warm = () => {
-      if (fetched) return;
-      fetched = true;
-      for (const f of ["region.json", "borders.json", "relief/shade.webp", "relief/coast-lite.webp"]) document.head.append(Object.assign(document.createElement("link"), { rel: "prefetch", href: `regions/${id}/${f}`, as: f.endsWith("json") ? "fetch" : "image", crossOrigin: f.endsWith("json") ? "anonymous" : null }));
-    };
-    a.addEventListener("pointerenter", warm);
-    a.addEventListener("focus", warm);
+    a.addEventListener("pointerenter", ev => { warm(id); if (ev.pointerType === "mouse") { clearTimeout(marking); marking = setTimeout(() => mark(id, true), 140); } });
+    a.addEventListener("pointerleave", () => clearTimeout(marking));
+    a.addEventListener("focus", () => { warm(id); mark(id, true); });
   });
+  // on a touch screen the row is swiped: the card that comes to rest in the middle is the marked one
+  if (many) $(".op-cards").addEventListener("scroll", () => {
+    clearTimeout(marking);
+    marking = setTimeout(() => {
+      const row = $(".op-cards"), at = row.scrollLeft / Math.max(1, row.scrollWidth - row.clientWidth);
+      if (matchMedia("(hover: none)").matches || narrow.matches) mark(order[Math.round(clamp(at, 0, 1) * (order.length - 1))], true);
+    }, 90);
+  }, { passive: true });
   addEventListener("pageshow", ev => { if (ev.persisted) { fly = null; Object.assign(cam, { ...VIEW, zoom: 1, sway: 0 }); root.classList.remove("leaving"); invalidate(); } });
   $(".op-lang").addEventListener("click", async () => {
     const next = $(".op-lang").dataset.next;
