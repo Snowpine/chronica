@@ -56,6 +56,15 @@
   "Kingdom of Lysimachus",
   "rome"
  ],
+ "-218": [
+  "carthage",
+  "rome",
+  "Celts",
+  "macedon",
+  "Aetolian League",
+  "Ptolemaic Kingdom",
+  "Seleucid Kingdom"
+ ],
  "-200": [
   "rome",
   "carthage",
@@ -105,6 +114,14 @@
   "persia",
   "Armenia",
   "Heruli"
+ ],
+ "378": [
+  "rome",
+  "Huns",
+  "Ostrogoths",
+  "Caucasian Alans",
+  "Armenia",
+  "persia"
  ],
  "400": [
   "rome",
@@ -160,6 +177,14 @@
   "lombards",
   "visigoths"
  ],
+ "751": [
+  "franks",
+  "lombards",
+  "byzantine",
+  "Duchy of Rome",
+  "Abbasid Caliphate",
+  "Al-Andalus"
+ ],
  "800": [
   "franks",
   "byzantine",
@@ -185,6 +210,16 @@
   "bulgaria",
   "cordoba",
   "Fatimid Caliphate"
+ ],
+ "1095": [
+  "byzantine",
+  "Seljuk Caliphate",
+  "Seljuk Empire",
+  "Fatimid Caliphate",
+  "Armenian lords",
+  "hre",
+  "france",
+  "Principality of Valencia"
  ],
  "1100": [
   "byzantine",
@@ -232,12 +267,30 @@
   "Mamluke Sultanate",
   "byzantine"
  ],
+ "1347": [
+  "britain",
+  "france",
+  "byzantine",
+  "Serbia",
+  "ottoman",
+  "golden_horde",
+  "Genoa"
+ ],
  "1400": [
   "ottoman",
   "byzantine",
   "Timurid Empire",
   "Mamluke Sultanate",
   "denmark"
+ ],
+ "1453": [
+  "ottoman",
+  "byzantine",
+  "Trebizond",
+  "france",
+  "britain",
+  "Burgundian State",
+  "Teutonic Knights"
  ],
  "1492": [
   "spain",

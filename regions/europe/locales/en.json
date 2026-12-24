@@ -76,28 +76,36 @@
   "-400": "The source gives Macedon, the coast of Thrace and southern Illyria to the Greek city-states; they are separated here, and Rome's southern limit is drawn back to about Anxur (Terracina) and its northern one to the Tiber: Veii, across the river, fell only in 396 BC. The interior of southern Italy is given to the Italic peoples, for the Greeks held only the coast.",
   "-336": "The source has no snapshot for this year; this one starts from the layer of 400 BC and shows Alexander's accession. Macedon includes Paeonia, Thessaly and Thrace south of the Haemus; the League of Corinth, in a paler shade, followed its king as commander. Byzantium, Chios, Rhodes, Crete and others are drawn as independent cities, though how they stood towards Macedon or Persia is not clear. The Macedonian advance force already in Asia Minor is not shown. The interior of southern Italy is given to the Lucanians, Bruttians and other Italic peoples, and the Senones, Gauls on the Adriatic, are counted with the Celts.",
   "-323": "The source leaves most of central Europe unrecorded in this snapshot, so peoples such as the Celts and Scythians come and go between neighbouring snapshots. Epirus, which Alexander did not rule, is drawn apart; Corsica is given to Carthage, and the coast of Liguria and Tuscany to the Etruscans. Phrygia, which the source gives to Cappadocia, is part of Alexander's empire here.",
-  "-300": "The source still gives Asia Minor and Syria to Antigonus. They are redrawn here as divided after the battle of Ipsus (301 BC); the lines are approximate.",
+  "-300": "The source still gives Asia Minor and Syria to Antigonus. They are redrawn here as divided after the battle of Ipsus (301 BC); the lines are approximate. The lands of the Gauls, Germans, Illyrians, Thracians and Iberians are added from the layer of 400 BC, and the coast around Marseille belonged to Greek colonies. Colchis is drawn apart, and southern Poland belongs to the La Tène culture.",
+  "-218": "The source has no snapshot for this year; this one starts from the layer of 200 BC and shows the spring, before Hannibal set out. Carthaginian Spain is drawn up to the Ebro, with a rough inland border. The Po valley is given to the Celts: Rome was only just founding two colonies there, and the Gauls rose at once. Syracuse was Rome's ally; Tyre and Ptolemais (Acre) had been handed to the Seleucids by their commander the year before; Achaeus had taken the title of king in Asia Minor in 220 BC. The Ptolemaic strongholds on the coasts of Thrace and Asia Minor and the Greek leagues are added, as are the Gauls, Germans, Illyrians, Thracians and Iberians, whose outlines come from the layer of 400 BC. All are approximate. The Celtic kingdom of Tylis in eastern Thrace is not shown.",
+  "-200": "The Po valley is given back to the Celts: after the Second Punic War Rome held only a few colonies there and reconquered it by about 191 BC. The Tripoli region is still Carthaginian; the Aetolian League, Sparta and the Ptolemaic posts in Asia Minor are drawn apart. The lands of the Gauls, Germans, Illyrians, Thracians and Iberians are added from the layer of 400 BC and are approximate. Bithynia, the Galatians, Pontus and Cappadocia in Asia Minor and Colchis are drawn apart too; the land east of the Don belongs to the Sarmatians, and Masinissa's Numidia has taken the place of the Massylii.",
+  "-100": "The lands of the Gauls, Germans, Illyrians, Dacians and the peoples of northern Iberia are added from the layer of 400 BC and are approximate. Bithynia, the Galatians and Cappadocia in Asia Minor are drawn apart.",
   "117": "The source has no snapshot for this year; this one starts from the layer of 100 and shows the position before Trajan's death. Dacia (with Wallachia), Arabia, Armenia and Mesopotamia are drawn as Roman provinces, and southern Mesopotamia as a kingdom dependent on Rome. By then Mesopotamia was in revolt and Rome's hold was far from firm. Whether the province of Assyria that some sources name was ever set up, and where, is still disputed; Hatra, inside the Roman line here, withstood Trajan's siege. The land between the upper Rhine and Danube, Colchis and the Marcomanni in Bohemia are redrawn for this atlas.",
   "200": "The source's outline of Dacia is well off and it leaves out the south of the province of Arabia; both are redrawn after standard historical atlases. The land between the upper Rhine and Danube and Colchis are given to Rome, and Bohemia to the Marcomanni.",
-  "300": "The source splits the empire of the Tetrarchy into four parts, shown here as one Roman Empire; the Parthians had been replaced by the Sasanians in 224, so they are shown as Sasanian.",
-  "400": "The empire was divided in 395, so in this snapshot's changes the Eastern Roman Empire 'gains' the eastern half. That was a division, not a conquest. The line between Rome and Persia in Armenia is redrawn after the partition of 387, with Erzurum on the Roman side.",
-  "476": "The source has no snapshot for this year; this one starts from the layer of 500 and shows the position after Romulus was deposed. The borders between Soissons, the Franks, the Burgundians, the Alamans and the Gepids are hardly recorded and are guesses. Provence passed to the Visigoths at about this time, and Sicily, all but its western tip (not shown), from the Vandals to Odoacer. The Rugii, north of the Danube in today's Lower Austria, are not shown either. Pannonia was split among several small peoples and is left unrecorded; the Goths on the lower Danube, allies of the East in name, are not drawn apart.",
-  "500": "The source labels the Britons around Wales 'Western Roman Empire'; they are shown here as the Brittonic kingdoms. The line between Rome and Persia in Armenia is redrawn after the partition of 387. The Visigoths' northern border is moved up to the Loire, and the Gepids are added in the eastern Carpathian Basin.",
-  "555": "The source has no snapshot for this year; this one starts from the 500 layer and is redrawn as things stood after Justinian's reconquest. Northern Italy was not yet fully subdued: the Franks still held part of Venetia, and Verona and Brescia became Roman only in the early 560s, though the map already counts them as imperial. The Lombards, Gepids and Lazica, and the line in southern Spain, are only roughly placed.",
+  "300": "The source splits the empire of the Tetrarchy into four parts, shown here as one Roman Empire; the Parthians had been replaced by the Sasanians in 224, so they are shown as Sasanian. The land between the upper Rhine and the upper Danube had been given up about 260; Rome kept only the northern tip of Morocco.",
+  "378": "The source has no snapshot for this year; this one starts from the layer of 300 and shows the time of the battle of Adrianople. Valens, Gratian and the child Valentinian II ruled separate parts, drawn here as one Roman Empire. The rebel Visigoths, on the move in Thrace, are not shown. The outlines of the Huns, Ostrogoths and Alans are guesses, as records are few; the Franks, Burgundians and Alamanni on the Rhine come from the layer of 400. Nisibis had been given up to Persia in 363 and is drawn so. The land between the upper Rhine and the upper Danube, given up about 260, belongs to the Alamanni; Rome kept only the northern tip of Morocco; Lazica, on the east coast of the Black Sea, was a Roman client.",
+  "400": "The empire was divided in 395, so in this snapshot's changes the Eastern Roman Empire 'gains' the eastern half. That was a division, not a conquest. The line between Rome and Persia in Armenia is redrawn after the partition of 387, with Erzurum on the Roman side. Nisibis had been given up to Persia in 363. The land between the upper Rhine and the upper Danube had been given up about 260; Rome kept only the northern tip of Morocco. Lazica, on the east coast of the Black Sea, was a client of the East.",
+  "476": "The source has no snapshot for this year; this one starts from the layer of 500 and shows the position after Romulus was deposed. The borders between Soissons, the Franks, the Burgundians, the Alamans and the Gepids are hardly recorded and are guesses. Provence passed to the Visigoths at about this time, and Sicily, all but its western tip (not shown), from the Vandals to Odoacer. The Rugii, north of the Danube in today's Lower Austria, are not shown either. Pannonia was split among several small peoples and is left unrecorded; the Goths on the lower Danube, allies of the East in name, are not drawn apart. Nisibis had been Persian since 363.",
+  "500": "The source labels the Britons around Wales 'Western Roman Empire'; they are shown here as the Brittonic kingdoms. The line between Rome and Persia in Armenia is redrawn after the partition of 387. The Visigoths' northern border is moved up to the Loire, and the Gepids are added in the eastern Carpathian Basin. Nisibis had been Persian since 363.",
+  "555": "The source has no snapshot for this year; this one starts from the 500 layer and is redrawn as things stood after Justinian's reconquest. Northern Italy was not yet fully subdued: the Franks still held part of Venetia, and Verona and Brescia became Roman only in the early 560s, though the map already counts them as imperial. The Lombards, Gepids and Lazica, and the line in southern Spain, are only roughly placed. Nisibis had been Persian since 363.",
   "600": "The source gives Septimania to the Franks, and Friuli and Spoleto to the Eastern Romans; here they go to the Visigoths and the Lombard duchies. East Anglia and Sussex are added; Thuringia and Bavaria are Frankish, Westphalia and Holstein Saxon.",
   "700": "The source still shows Iran as the Sasanian Empire, which fell in 651; here it is part of the Umayyad Caliphate. The source also gives most of Spain to the Arabs eleven years too early; it is shown as Visigothic. The source gives Septimania to the Franks, and Friuli and Spoleto to the Eastern Romans; here they go to the Visigoths and the Lombard duchies. The source also runs the Slavs almost to the Rhine; the land west of the Elbe goes to the Saxons and the Franks. East Anglia and Sussex are added, and Norway goes to the Norsemen.",
+  "751": "The source has no snapshot for this year; this one starts from the layer of 700 and shows the end of the year. The duchies of Aquitaine and Bavaria largely ran their own affairs and are drawn in a paler shade of the Frankish Kingdom; Septimania, around Narbonne, was still in Muslim hands. The Duchy of Rome was Byzantine in name, but the pope held the real power. The governor of Ifriqiya, around modern Tunisia, went his own way while acknowledging the Abbasids. The western Maghreb had broken away with the Berber revolt of 740. Cyprus was shared between Byzantium and the caliphate. All borders are approximate. The land north of the Duero, hardly governed since the Berber garrisons left, is left unrecorded; Carantania in the eastern Alps had the Franks as overlords and is in a paler shade.",
   "800": "The source runs Mercia down to Cornwall; here the south-west belongs to Wessex and the Cornish Britons. Kent, Essex and East Anglia were under Mercian control and are drawn as its dependencies; Mercia had already absorbed Sussex. Lithuania goes to the Baltic tribes.",
   "900": "The source still draws the middle as one Carolingian Empire. It is redrawn here as it stood after the break-up of 888: Italy, Upper Burgundy and Provence are kingdoms of their own, Lotharingia and Alsace belong to East Francia, and the Papal States and Venice are drawn apart. Berengar I and Louis of Provence fought over the crown of Italy this year. North-eastern England is the Danelaw, and the borders of Brittany, Navarre and Asturias are corrected. The Tulunids of Egypt and Syria and the Emirate of Crete are added. All the lines are approximate.",
-  "1000": "The source puts the Papal States inside the Holy Roman Empire and gives Galicia and the Brest region to Poland; here the first are drawn apart and the second belong to Kievan Rus'. Verdun is the Empire's, Lithuania the Baltic tribes', and Tbilisi is still a Muslim emirate.",
-  "1100": "The source leaves out the crusader states and still gives inner Anatolia to Byzantium. Both are redrawn here after historical atlases, with approximate borders. Brest and Grodno go to Kievan Rus' and Verdun to the Holy Roman Empire; Tbilisi is still a Muslim emirate, which Georgia took only in 1122.",
-  "1187": "The source has no snapshot for this year; this one starts from the layer of 1200 and shows the position before the battle of Hattin (4 July). The Kingdom of Jerusalem includes its lands beyond the Jordan. The Zengids of Mosul, who had submitted to Saladin, are drawn apart. The Bulgarians had risen in 1185 and are given only the land between the Haemus and the Danube; of the Seljuk Empire only western Iran was left. Merv and Tus in the far east are drawn as Khwarazmian but were held by Sultan Shah, the shah's brother and rival; southern Tunisia and Tripoli were in revolt against the Almohads. All the borders are approximate.",
-  "1200": "The source labels Egypt and Syria with the vanished Fatimids and gives inner Anatolia and southern Italy to Byzantium; these are corrected here. The crusader states and those south of the Caucasus are added, with approximate borders. The Balearic Islands are given to the last of the Almoravids, and Khwarazm itself to the Khwarazmian Empire. Cumbria, the coast of south Wales and the Limousin are given to the Angevin Empire, Abruzzo to Sicily, and La Rioja and Soria to Castile. Verdun is given to the Holy Roman Empire and Jämtland to Norway.",
-  "1279": "The last crusader towns on the coast, Cilician Armenia and the Latin states of Greece are missing from the source and added here, with approximate borders. Romagna, which the Empire gave up to the pope the year before, is in the Papal States; Bosnia is a vassal of Hungary, which also holds Belgrade; the Limousin is French and Murcia Castilian. Western Algeria is the Zayyanids'. Eastern Georgia is a vassal of the Ilkhans, while Imereti in the west has gone its own way.",
-  "1300": "Several of the source's borders do not fit this year and are corrected: Romagna is in the Papal States, the Wrocław region belongs to the Polish duchies, Bosnia is drawn apart and western Anatolia is shown as Turkish beyliks. The Zayyanids were left with little but their besieged capital, Tlemcen; the Marinids of Morocco had taken the rest of western Algeria. Imereti in western Georgia is drawn apart. The lines are approximate.",
-  "1400": "The source lumps northern and central Italy into a few blocks. Mantua, Ferrara and Modena, Lucca, and Siena, which had gone over to Milan the year before, are added; Romagna and Bologna are in the Papal States, though Bologna largely ran itself. Prussia and Gotland are the Teutonic Knights', Calais is English and Belgrade Hungarian; the Ottomans have already destroyed Bulgaria, and Ragusa has the king of Hungary as overlord. The lines are approximate.",
-  "1492": "Siena, Lucca, Mantua, and Ferrara and Modena are added in Italy. Trieste is the Empire's, Nice Savoy's, Calais England's, Belgrade Hungary's, Cilicia the Mamluks' and Tripoli the Hafsids'; Georgia and Shirvan are drawn apart, and Ragusa pays tribute to the Ottomans.",
-  "1500": "The small states of Italy, and Nice, Calais, Belgrade and other places, are corrected as for 1492. France had taken Milan the year before, so it is in the French paler shade; the mouth of the Neva is Moscow's.",
-  "1530": "The source still draws Hungary as one kingdom. It is divided here between the two rival kings after the battle of Mohács (1526); the line is approximate. Siena, Mantua, and Ferrara and Modena are drawn apart in Italy, and Parma was then papal. Spain held Oran and Tripoli, handing the latter to the Knights Hospitaller this year; the Lake Van region is Safavid and Calais still English.",
+  "1000": "The source puts the Papal States inside the Holy Roman Empire and gives Galicia and the Brest region to Poland; here the first are drawn apart and the second belong to Kievan Rus'. Verdun is the Empire's, Lithuania the Baltic tribes', and Tbilisi is still a Muslim emirate. Ragusa (Dubrovnik) is drawn apart, with Byzantium as overlord.",
+  "1095": "The source has no snapshot for this year; this one starts from the layer of 1100 and shows the time before the crusaders set out. Antioch, Aleppo, Damascus and Jerusalem are all given to the Seljuk Empire, though rival Seljuk princes and Turkish commanders held them; the coast from Ascalon to Tyre was Fatimid. The Armenian chiefs of Edessa, Marash, Melitene and the Taurus are lumped together as Armenian lords, with a rough outline. The Turkish chief of Smyrna and the small dynasty of Tripoli are not shown separately. Valencia and the Balearic Islands are added. Duklja and Raška are drawn together as Serbia; Naples, Capua and the Kingdom of the Isles around Man are drawn apart.",
+  "1100": "The source leaves out the crusader states and still gives inner Anatolia to Byzantium. Both are redrawn here after historical atlases, with approximate borders. Brest and Grodno go to Kievan Rus' and Verdun to the Holy Roman Empire; Tbilisi is still a Muslim emirate, which Georgia took only in 1122. León and Castile, both under Alfonso VI, are drawn as one kingdom; Valencia after the death of the Cid, the Muslim state of Mallorca and the Armenian lords of the upper Euphrates are added. Duklja and Raška are drawn together as Serbia; Ragusa, Naples and Capua are drawn apart; Biscay and La Rioja belong to León and Castile.",
+  "1187": "The source has no snapshot for this year; this one starts from the layer of 1200 and shows the position before the battle of Hattin (4 July). The Kingdom of Jerusalem includes its lands beyond the Jordan. The Zengids of Mosul, who had submitted to Saladin, are drawn apart. The Bulgarians had risen in 1185 and are given only the land between the Haemus and the Danube; of the Seljuk Empire only western Iran was left. Merv and Tus in the far east are drawn as Khwarazmian but were held by Sultan Shah, the shah's brother and rival; southern Tunisia and Tripoli were in revolt against the Almohads. All the borders are approximate. Ragusa (Dubrovnik) is drawn apart, with Sicily as overlord.",
+  "1200": "The source labels Egypt and Syria with the vanished Fatimids and gives inner Anatolia and southern Italy to Byzantium; these are corrected here. The crusader states and those south of the Caucasus are added, with approximate borders. The Balearic Islands are given to the last of the Almoravids, and Khwarazm itself to the Khwarazmian Empire. Cumbria, the coast of south Wales and the Limousin are given to the Angevin Empire, Abruzzo to Sicily, and La Rioja and Soria to Castile. Verdun is given to the Holy Roman Empire and Jämtland to Norway. Ragusa (Dubrovnik) is drawn apart, with Byzantium as overlord.",
+  "1279": "The last crusader towns on the coast, Cilician Armenia and the Latin states of Greece are missing from the source and added here, with approximate borders. Romagna, which the Empire gave up to the pope the year before, is in the Papal States; Bosnia is a vassal of Hungary, which also holds Belgrade; the Limousin is French and Murcia Castilian. Western Algeria is the Zayyanids'. Eastern Georgia is a vassal of the Ilkhans, while Imereti in the west has gone its own way. The Duchy of the Archipelago in the Aegean is drawn apart. Ragusa (Dubrovnik) is drawn apart, with Venice as overlord.",
+  "1300": "Several of the source's borders do not fit this year and are corrected: Romagna is in the Papal States, the Wrocław region belongs to the Polish duchies, Bosnia is drawn apart and western Anatolia is shown as Turkish beyliks. The Zayyanids were left with little but their besieged capital, Tlemcen; the Marinids of Morocco had taken the rest of western Algeria. Imereti in western Georgia is drawn apart. The lines are approximate. The Duchy of the Archipelago is drawn apart, and the Grand Duchy of Moscow, a vassal of the Golden Horde, is in a paler shade. Ragusa (Dubrovnik) is drawn apart, with Venice as overlord.",
+  "1347": "The source has no snapshot for this year; this one starts from the layer of 1400, with Scandinavia and the Rus lands from 1300, and is redrawn for the autumn. All borders are approximate. Serbia was just then taking Epirus and Thessaly, still drawn as Byzantine. Of the Turkish states of Anatolia the Ottomans, Karaman, Candar, Eretna and Dulkadir are shown and the rest merged. The Chobanids, Jalayirids, Injuids and Muzaffarids had divided the lands of the Ilkhanate. The prince of Galicia-Volhynia was a Lithuanian; Poland took Lviv two years later. Marinid Morocco occupied Tunis in September and lost it the next year. Caffa in the Crimea belonged to Genoa; the Duchy of Athens recognised the Aragonese house of Sicily, and Ragusa Venice.",
+  "1400": "The source lumps northern and central Italy into a few blocks. Mantua, Ferrara and Modena, Lucca, and Siena, which had gone over to Milan the year before, are added; Romagna and Bologna are in the Papal States, though Bologna largely ran itself. Prussia and Gotland are the Teutonic Knights', Calais is English and Belgrade Hungarian; the Ottomans have already destroyed Bulgaria, and Ragusa has the king of Hungary as overlord. The lines are approximate. Verona and Vicenza belong to Milan; Padua and the Duchy of the Archipelago are drawn apart; the Bryansk region is Lithuanian. The south coast of the Crimea, from Caffa to Balaklava, is Genoese.",
+  "1453": "The source has no snapshot for this year; this one starts from the layer of 1492 and shows the position after Bordeaux surrendered in October. All borders are approximate. The lands of the duke of Burgundy, half in the Holy Roman Empire and half in France, are drawn on their own. Serbia, Wallachia and the Duchy of Athens paid tribute to the Ottomans and are in a paler shade. Novgorod, Pskov, Tver and Ryazan were not yet part of the Grand Duchy of Moscow. The Venetian and Genoese posts in Greece and on the Black Sea, Karaman, Candar and Dulkadir in Anatolia, and the Black Sheep and White Sheep Turkmens are redrawn or added. Ravenna had been Venetian since 1441; the Principality of Theodoro in the Crimea is added.",
+  "1492": "Siena, Lucca, Mantua, and Ferrara and Modena are added in Italy. Trieste is the Empire's, Nice Savoy's, Calais England's, Belgrade Hungary's, Cilicia the Mamluks' and Tripoli the Hafsids'; Georgia and Shirvan are drawn apart, and Ragusa pays tribute to the Ottomans. The Duchy of the Archipelago is drawn apart, southern Transylvania is Hungarian, and the Ottomans had taken the Black Sea coast of Moldavia in 1484. Ravenna was Venetian from 1441 to 1509.",
+  "1500": "The small states of Italy, and Nice, Calais, Belgrade and other places, are corrected as for 1492. France had taken Milan the year before, so it is in the French paler shade; the mouth of the Neva is Moscow's. The Duchy of the Archipelago is drawn apart and southern Transylvania is Hungarian. Ravenna was Venetian from 1441 to 1509.",
+  "1530": "The source still draws Hungary as one kingdom. It is divided here between the two rival kings after the battle of Mohács (1526); the line is approximate. Siena, Mantua, and Ferrara and Modena are drawn apart in Italy, and Parma was then papal. Spain held Oran and Tripoli, handing the latter to the Knights Hospitaller this year; the Lake Van region is Safavid and Calais still English. The Duchy of the Archipelago is drawn apart.",
   "1600": "Hungary was divided between the Habsburgs, the Ottomans and Transylvania. The source does not separate them; approximate lines are added here. France had held Metz, Toul and Verdun since 1552 and Calais since 1558, and all are drawn as French. Parma, Mantua and Lucca are drawn apart; Ingria had gone back to Russia in 1595, and Oran is Spanish.",
   "1650": "The source leaves Metz, Toul, Verdun and part of Alsace inside the Holy Roman Empire. Here they are French, after the peace of 1648; Strasbourg is still a free city of the Empire. French troops already held Artois and Roussillon, which are drawn as French though Spain ceded them only in 1659. Catalonia, then under French protection, stays Spanish on the map. Trier is the Empire's, and Mantua and Parma are drawn apart.",
   "1700": "The lands around Hungary are redrawn after the Peace of Karlowitz of 1699: the Banat and Belgrade are still Ottoman, and Podolia is Polish again. Strasbourg and the rest of Alsace, and Lille, Arras and Cambrai, are French here; the Ottomans ceded Azov to Russia this year. Mantua, Parma and Ragusa are drawn apart, and Oran is Spanish.",
@@ -145,6 +153,10 @@
    "Kingdoms of the Successors",
    "After Alexander's death his generals fought for more than twenty years, and from 306 BC they took the title of king: Ptolemy in Egypt, Seleucus from Babylon eastwards, Cassander in Macedon and Lysimachus in Thrace. Last year Antigonus I, the strongest of them, was killed at Ipsus and his rivals divided Asia Minor and Syria; his son keeps only Cyprus and some islands and ports. In the west the Roman Republic won the Second Samnite War four years ago."
   ],
+  "-218": [
+   "Hannibal sets out",
+   "Having lost Sicily in the First Punic War, Carthage has built a new power in Spain under the Barcid family, and in 226 BC it agreed with the Roman Republic not to cross the Ebro in arms. Last year Hannibal took Saguntum, Rome's friend. This spring he marches from New Carthage, and in autumn he comes down from the Alps, where the Gauls of the Po valley join him. In the east the Seleucid and Ptolemaic kingdoms are fighting over southern Syria, and Philip V of Macedon and the Hellenic League are at war with the Aetolians and Sparta."
+  ],
   "-200": [
    "Rome defeats Carthage",
    "Two years ago Scipio defeated Hannibal at Zama; last year Carthage made peace, giving up Spain and its fleet, and the Roman Republic became master of the western Mediterranean. This year Rome declares war on Philip V of Macedon and begins to intervene in Greece. In the east Antiochus III of the Seleucid Kingdom is taking southern Syria from the Ptolemaic Kingdom. Pergamon is Rome's ally, and Parthia is still a small state south-east of the Caspian."
@@ -173,6 +185,10 @@
    "The Tetrarchy",
    "The third century brought the Roman Empire civil war and invasion: more than twenty emperors in fifty years, and in 260 Valerian was taken prisoner by the Sasanian Empire. Diocletian, emperor since 284, has restored order, and since 293 two senior and two junior emperors have shared the government, an arrangement known as the Tetrarchy. The junior emperor Galerius routed the Sasanians two years ago, and Armenia is now a Roman protectorate. In three years Diocletian will begin to persecute the Christians."
   ],
+  "378": [
+   "The battle of Adrianople",
+   "The Huns have crossed the Don and, in the 370s, overcome the Alans and then the Ostrogoths. In 376 crowds of Visigoths asked to cross the Danube for safety; cheated and starved by Roman officials, they rebelled. On 9 August this year Valens, emperor in the East, does not wait for his nephew Gratian from the West. He attacks near Adrianople, loses some two thirds of his army and is killed. On the map the borders of the Roman Empire are still whole, but from now on a Gothic army lives inside them that Rome cannot drive out. In the east it is at odds with Sasanian Persia over Armenia."
+  ],
   "400": [
    "An empire in two halves",
    "When Theodosius I died in 395 his two sons divided the empire. Arcadius rules the Eastern Roman Empire; in the Western Roman Empire the young Honorius reigns, but power lies with Stilicho. About thirty years ago the Huns reached the steppe north of the Black Sea and subdued the Ostrogoths and Alans. The Visigoths fled across the Danube; led by Alaric, they now hold part of the western Balkans, and in ten years they will sack Rome."
@@ -197,6 +213,10 @@
    "The Arab conquests",
    "Less than seventy years after Muhammad's death the Arabs have taken Syria and Egypt, destroyed the Sasanian Empire and built the Umayyad Caliphate, which runs from North Africa to Central Asia. The Visigoths still hold Spain; Arab armies will cross the strait in eleven years. The Eastern Roman Empire has lost most of its lands, and Danube Bulgaria has appeared to its north. In the Frankish Kingdom power has passed to the mayors of the palace."
   ],
+  "751": [
+   "Pepin becomes king",
+   "In November Pepin, mayor of the palace, is raised up as king of the Franks at Soissons and the last Merovingian is sent to a monastery: the Carolingian dynasty has begun. In the summer King Aistulf of the Lombards took Ravenna and ended Byzantine rule in northern and central Italy; the pope, left alone, will turn to Pepin for help. Last year the Abbasids overthrew the Umayyad caliphs. In al-Andalus Muslim factions are at each other's throats, and in five years an Umayyad prince who got away will found a state of his own there."
+  ],
   "800": [
    "Charlemagne crowned emperor",
    "On Christmas Day Pope Leo III crowns Charlemagne, king of the Franks, as emperor; the West has an emperor again after more than three hundred years. His Carolingian Empire has already annexed the Lombard kingdom and broken the Avar Khaganate. The Byzantine Empire is ruled by the empress Irene. The Abbasid Caliphate is at its height under Harun al-Rashid, though the Emirate of Córdoba has gone its own way. Seven years ago Norse raiders sacked the monastery of Lindisfarne."
@@ -208,6 +228,10 @@
   "1000": [
    "The year 1000",
    "Christianity is spreading north and east. Poland and Kievan Rus' were baptised late in the last century; this year the Holy Roman Emperor Otto III travels to Gniezno to recognise a Polish archbishopric, and next year Stephen I will be crowned king of Hungary. The Byzantine emperor Basil II is locked in war with Bulgaria, which he will annex in eighteen years. The Caliphate of Córdoba is at the height of its power, and the Fatimid Caliphate holds Egypt."
+  ],
+  "1095": [
+   "The call at Clermont",
+   "In November at Clermont Pope Urban II calls on knights to go east, help the Christians there and win back Jerusalem, and far more answer than he expected. The Byzantine emperor Alexios I had only asked for hired soldiers. Since the defeat at Manzikert in 1071 most of Anatolia has fallen to the Turks, and the Sultanate of Rum has its capital at Nicaea, not far from Constantinople. The Seljuk Empire has been torn by a war among its princes since the sultan died in 1092. In Spain the Cid took Valencia last year, and the south belongs to the Almoravids."
   ],
   "1100": [
    "After the First Crusade",
@@ -229,9 +253,17 @@
    "The first Jubilee",
    "Pope Boniface VIII has proclaimed this year the first Jubilee, but his quarrel with Philip IV of France is deepening, and in nine years the papacy will move to Avignon. Edward I of England has conquered Wales and is at war with Scotland. The Golden Horde is still overlord of the Rus' principalities, and early this year the Ilkhanate briefly held Damascus, a city of the Mamluk Sultanate. The Byzantine Empire is steadily losing ground in Anatolia."
   ],
+  "1347": [
+   "The plague lands in Europe",
+   "In October Genoese ships from the Black Sea bring the plague to Messina in Sicily; within four or five years between a third and a half of Europe's people will be dead. In August Edward III of England took Calais from France, ten years into the Hundred Years' War. Six years of civil war in the Byzantine Empire ended in February; Stefan Dušan of Serbia used them to seize Macedonia and had himself crowned emperor last year. The Ottomans are still one small state across the straits. The Golden Horde rules the eastern steppe, and the Ilkhanate in Iran has fallen apart."
+  ],
   "1400": [
    "Timur and the Ottomans",
    "Half a century after the Black Death Europe's population has not recovered, and the Church is split between two rival popes. Bayezid I of the Ottoman Empire crushed a crusade at Nicopolis four years ago and is blockading Constantinople, while the Byzantine emperor tours western Europe in search of help. This year the Timurid Empire invades Mamluk Syria, and in two years Timur will capture Bayezid at Ankara. In the north the Kalmar Union was formed three years ago."
+  ],
+  "1453": [
+   "Constantinople falls",
+   "On 29 May Sultan Mehmed II's Ottoman army, its great guns having broken the walls, storms Constantinople. The last emperor, Constantine XI, is killed, and the Byzantine Empire ends after more than a thousand years. The two despots of the Morea and Trebizond on the Black Sea hold out for another seven or eight years. In July the French win at Castillon and in October Bordeaux surrenders; England keeps only Calais on the Continent and the Hundred Years' War is over. The duke of Burgundy holds the rich Low Countries, and the towns of Prussia are about to rise against the Teutonic Order and turn to Poland."
   ],
   "1492": [
    "Granada and Columbus",
@@ -945,7 +977,44 @@
   "Subalpine Republic": "Subalpine Republic (Piedmont)",
   "Turkish beyliks": "Turkish beyliks",
   "Atlantic Bronze Age cultures": "Atlantic Bronze Age cultures",
-  "Yugoslavia|federal": "Federal Republic of Yugoslavia"
+  "Yugoslavia|federal": "Federal Republic of Yugoslavia",
+  "Aetolian League": "Aetolian League",
+  "Kingdom of Achaeus": "Kingdom of Achaeus",
+  "Syracuse": "Syracuse",
+  "Al-Andalus": "Al-Andalus",
+  "Ifriqiya": "Ifriqiya",
+  "Duchy of Aquitaine": "Duchy of Aquitaine",
+  "Duchy of Rome": "Duchy of Rome",
+  "Armenian lords": "Armenian lords",
+  "León and Castile": "León and Castile",
+  "Principality of Valencia": "Principality of Valencia",
+  "Taifa of Mallorca": "Taifa of Mallorca",
+  "Masovia": "Masovia",
+  "Verona": "Verona",
+  "Padua": "Padua",
+  "Pisa": "Pisa",
+  "Serbian Empire": "Serbian Empire",
+  "Ottoman Beylik": "Ottoman Beylik",
+  "Eretnids": "Eretnids",
+  "Karamanids": "Karamanids",
+  "Candarids": "Candarids",
+  "Dulkadirids": "Dulkadirids",
+  "Chobanids": "Chobanids",
+  "Jalayirids": "Jalayirids",
+  "Injuids": "Injuids",
+  "Muzaffarids": "Muzaffarids",
+  "Duchy of the Archipelago": "Duchy of the Archipelago",
+  "Black Sheep Turks": "Black Sheep Turks",
+  "Uzbek Khanate": "Uzbek Khanate",
+  "Burgundian State": "Burgundian State",
+  "Principality of Tver": "Principality of Tver",
+  "Despotate of the Morea": "Despotate of the Morea",
+  "Galatians": "Galatians",
+  "Kingdom of the Isles": "Kingdom of the Isles",
+  "Duchy of Naples": "Duchy of Naples",
+  "Principality of Capua": "Principality of Capua",
+  "Carantania": "Carantania",
+  "Principality of Theodoro": "Principality of Theodoro"
  },
  "short": {
   "Abbasid Caliphate": "Abbasids",
@@ -3545,7 +3614,7 @@
    "steps": [
     [
      "The call at Clermont",
-     "After the battle of Manzikert in 1071 Turks poured into Anatolia, and the Byzantine emperor asked the West for help. In November 1095, at Clermont, Pope Urban II called on knights to go east and win back Jerusalem, promising them remission of the penalties of sin. The next year tens of thousands set out. The map shows the borders of 1000, when Anatolia was still Byzantine.",
+     "After the battle of Manzikert in 1071 Turks poured into Anatolia, and the Byzantine emperor asked the West for help. In November 1095, at Clermont, Pope Urban II called on knights to go east and win back Jerusalem, promising them remission of the penalties of sin. The next year tens of thousands set out. On the map most of Anatolia is already the Sultanate of Rum, and Byzantium keeps only stretches of the coast.",
      {
       "p": [
        "Jerusalem had been under Muslim rule since 638, and Christian pilgrims mostly came and went unhindered. In the eleventh century the Seljuk Turks swept across western Asia, took Jerusalem from the Fatimids around 1073, and made the roads dangerous. In March 1095 envoys of the Byzantine emperor Alexios I asked a church council at Piacenza for troops. He wanted a body of hired knights; what he got was a mass movement. The eastern and western churches had been estranged since 1054, and Urban also hoped to heal the breach and raise the standing of the papacy.",
@@ -3832,7 +3901,7 @@
    "steps": [
     [
      "An old city falls, a new book is printed",
-     "On 29 May 1453 the Ottoman sultan Mehmed II stormed Constantinople, and the Byzantine Empire came to an end. Meanwhile Johannes Gutenberg of Mainz was setting the Bible in metal type. A capital of a thousand years changed hands, and a new craft began to change how knowledge travelled. The map shows 1400, when Ottoman land already ringed Constantinople.",
+     "On 29 May 1453 the Ottoman sultan Mehmed II stormed Constantinople, and the Byzantine Empire came to an end. Meanwhile Johannes Gutenberg of Mainz was setting the Bible in metal type. A capital of a thousand years changed hands, and a new craft began to change how knowledge travelled. The map shows the end of that year: the Ottomans on both sides of the straits, and nothing left of Byzantium but the Morea in southern Greece.",
      {
       "p": [
        "By the middle of the fifteenth century Byzantium was little more than its capital and some land in the Peloponnese, and about 50,000 people lived in the city. Mehmed II, aged 21, first built a fortress on the Bosporus to cut off ships from the Black Sea, and had a Hungarian founder named Orban cast enormous guns. The siege began in early April, with some 7,000 defenders, about 2,000 of them foreigners, against 70,000 or 80,000 attackers. A chain closed the mouth of the Golden Horn, so the sultan had dozens of ships hauled overland into it.",
@@ -5437,7 +5506,7 @@
   {
    "h": "Maps",
    "p": [
-    "Borders come from 53 snapshots of aourednik/historical-basemaps (GPL-3.0); errors found in that data are corrected here. Wrong names are changed, borders that were outdated or missing are redrawn after standard historical atlases, and islands left out in some years are filled in from neighbouring ones. In December 2026 an AI assistant also checked the owner of some three hundred towns on every snapshot and corrected more. Redrawn lines show only the approximate position, and years with large changes carry a note. Rivers, lakes and mountains are from Natural Earth (public domain) and are today's. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
+    "Borders come from 59 snapshots of aourednik/historical-basemaps (GPL-3.0); errors found in that data are corrected here. Wrong names are changed, borders that were outdated or missing are redrawn after standard historical atlases, and islands left out in some years are filled in from neighbouring ones. In December 2026 an AI assistant also checked the owner of some three hundred towns on every snapshot and corrected more. Redrawn lines show only the approximate position, and years with large changes carry a note. Rivers, lakes and mountains are from Natural Earth (public domain) and are today's. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
    ],
    "items": [
     [
@@ -8023,6 +8092,154 @@
   "Hallstatt culture": [
    "c. 800–450 BC · central and western Europe",
    "An early Iron Age culture named after the salt mines and cemetery beside the lake at Hallstatt in Austria. It grew out of the Urnfield culture. Salt and long-distance trade made some chiefs rich; they lived in hilltop strongholds and were buried in great mounds with four-wheeled wagons and Greek wine vessels. It is generally linked with the early Celts. The La Tène culture replaced it in the mid-5th century BC."
+  ],
+  "Aetolian League": [
+   "c. 4th century–167 BC · meeting place Thermos",
+   "A league of the hill country of western Greece. It won fame by driving the Celts from Delphi in 279 BC and for a time controlled most of central Greece. A lasting enemy of Macedon, it fought Philip V beside Rome and then called in the Seleucid Antiochus III against Rome. Beaten in 189 BC, it became a dependent of Rome and soon counted for little."
+  ],
+  "Kingdom of Achaeus": [
+   "220–213 BC · capital Sardis",
+   "Achaeus, a kinsman of the Seleucids, was sent to win back Asia Minor from Pergamon, and when he had done so he took the title of king in 220 BC. Antiochus III dealt with the Ptolemies first, then crossed the Taurus and besieged him in Sardis. The city fell in 213 BC, Achaeus was put to death and his lands became Seleucid again."
+  ],
+  "Syracuse": [
+   "c. 734–212 BC · south-eastern Sicily",
+   "Founded by Corinthians, it became the strongest Greek city of Sicily, destroyed an Athenian expedition and fought Carthage for centuries. In the First Punic War King Hiero II went over to Rome and ruled in peace for half a century. In 214 BC the city joined Hannibal; two years later the Romans took it, and Archimedes, who had built its war engines, was killed."
+  ],
+  "Al-Andalus": [
+   "711–756 · capital Seville, later Córdoba",
+   "The province formed by the Muslim conquest of Spain, under governors named by the Umayyad caliph or the governor of North Africa. Arab tribes fought one another, the Berber garrisons rebelled in the 740s, and governors came and went. After the fall of the Umayyads one of their princes, Abd al-Rahman, escaped here and in 756 founded the Emirate of Córdoba."
+  ],
+  "Ifriqiya": [
+   "late 7th century–800 · capital Kairouan",
+   "The caliphate's province in what is now Tunisia, western Libya and eastern Algeria, named after Roman Africa. After the Berber revolt of 740 a governor of the Fihri family ruled as he pleased, acknowledging the Abbasids in name. It fell into turmoil about 756, an Abbasid army recovered it in 761, and from 800 it was ruled by the Aghlabid dynasty."
+  ],
+  "Duchy of Aquitaine": [
+   "late 7th century–768 · Toulouse and Bourges",
+   "A duchy south of the Loire whose people thought of themselves as Romans and lived differently from the Franks of the north. Duke Odo crushed an Arab army at Toulouse in 721; beaten in 732, he turned to Charles Martel and accepted him as overlord. His successors obeyed and rebelled by turns. Pepin invaded year after year from 760 until Duke Waiofar was killed in 768 and the duchy joined the Frankish Kingdom."
+  ],
+  "Duchy of Rome": [
+   "late 6th century–756 · capital Rome",
+   "The Byzantine district around Rome, in theory under a duke sent by the exarch of Ravenna. The empire could not defend it, its taxes and its ban on images were hated, and the popes gradually took over the food supply, the walls and dealings with neighbours. After Ravenna fell in 751 they turned to the Franks, and in 756 Pepin gave them the lands he had won back: the beginning of the Papal States."
+  ],
+  "Armenian lords": [
+   "c. 1072–early 12th century · the Taurus and the upper Euphrates",
+   "After Manzikert the Armenian officers and chiefs of the Byzantine south-east held their towns on their own. Philaretos ruled for a time from Marash to Antioch; after him Thoros held Edessa, Gabriel Melitene, and the Rubenids the hills of Cilicia. When the crusaders came the others were absorbed one by one, while the Rubenids founded Armenian Cilicia."
+  ],
+  "León and Castile": [
+   "1072–1157 · León and Toledo",
+   "In 1072 Alfonso VI reunited the kingdoms his father had divided among his sons. He took Toledo in 1085 and called himself emperor of all Spain. The Almoravids, called over by the Muslim states, defeated him the next year and halted the advance. When Alfonso VII died in 1157 León and Castile parted again, to be joined for good only in 1230."
+  ],
+  "Principality of Valencia": [
+   "1094–1102 · capital Valencia",
+   "Rodrigo Díaz, the Cid, was a Castilian noble whom his king had banished and who had fought for the Muslim ruler of Zaragoza. In 1094, after a siege of nearly two years, he took Valencia and ruled it himself, with Christians and Muslims in his service. He beat off the Almoravids several times; after his death in 1099 his wife Jimena held the city until 1102."
+  ],
+  "Taifa of Mallorca": [
+   "1076–1116 · capital Madina Mayurqa (Palma)",
+   "A small Muslim state in the Balearic Islands. The rulers of Dénia had governed the islands until Zaragoza swallowed Dénia, and the governor then became independent. Its people lived by the sea and by raiding ships. In 1114–1115 a joint fleet from Pisa and Barcelona took and sacked the capital, and the next year the Almoravids moved in."
+  ],
+  "Masovia": [
+   "1138–1526 · Płock, Warsaw and others",
+   "A duchy on the middle Vistula under a branch of Poland's Piast dynasty. In 1226 Duke Konrad invited the Teutonic Knights to fight the Prussians, and so brought Poland a powerful enemy. From the mid-14th century its dukes, often several brothers at once, recognised the Polish king as overlord. Warsaw became the capital in the 15th century, and Poland took over when the last duke died in 1526."
+  ],
+  "Verona": [
+   "1262–1387 · capital Verona",
+   "A city state under the della Scala family. Cangrande I won Vicenza, Padua and Treviso and gave Dante a refuge at his court. His nephew Mastino II reached as far as Parma and Lucca, which brought Florence and Venice down on him together, and after 1339 only Verona and Vicenza were left. Milan took it in 1387 and Venice in 1405."
+  ],
+  "Padua": [
+   "1318–1405 · capital Padua",
+   "A city state under the Carrara family, with a university founded in 1222, frescoes by Giotto and, in his last years, Petrarch. For a time it belonged to Verona. It was restored in 1337 with help from Venice, yet later fought Venice again and again. Milan held it from 1388 to 1390; in 1405 Venice annexed it, and its last lord and his sons were strangled in prison."
+  ],
+  "Pisa": [
+   "11th century–1406 · capital Pisa",
+   "A maritime republic in Tuscany that fought Genoa for Sardinia and Corsica and had trading posts all over the eastern Mediterranean. Its cathedral and leaning tower date from its great days. It never recovered from its naval defeat by Genoa at Meloria in 1284, though it still ruled Lucca from 1342 to 1369. In 1406 Florence captured it and gained a way to the sea."
+  ],
+  "Serbian Empire": [
+   "1346–1371 · Skopje and Prizren",
+   "King Stefan Dušan used a Byzantine civil war to take Macedonia, Albania, Epirus and Thessaly. In 1346 he was crowned emperor of the Serbs and Greeks at Skopje, and he gave his lands a code of law. He died suddenly in 1355, his son Uroš V could not hold the great lords, and the empire broke up. When Uroš died without an heir in 1371 the Ottomans had just destroyed a Serbian army on the Maritsa."
+  ],
+  "Ottoman Beylik": [
+   "c. 1299–1362 · Söğüt, from 1326 Bursa",
+   "The state from which the Ottoman Empire grew. Osman I gathered fighters on the Byzantine frontier; his son Orhan took Bursa in 1326, then Nicaea and Nicomedia, and swallowed the neighbouring beylik of Karasi. In 1346 he married a daughter of the Byzantine emperor Kantakouzenos and sent him troops. In 1354, after an earthquake, his men occupied Gallipoli and stayed in Europe for good."
+  ],
+  "Eretnids": [
+   "1335–1381 · Sivas and Kayseri",
+   "Eretna, the Ilkhans' governor in Anatolia, became independent when their state broke up, took the Mamluks as nominal overlords and defeated the Chobanids in 1343. He held the central plateau, but his heirs were weak and power passed to the viziers. In 1381 one of these, the scholar Kadi Burhaneddin, took the throne; after 1398 the land went to the Ottomans."
+  ],
+  "Karamanids": [
+   "c. 1256–1487 · Karaman and Konya",
+   "One of the strongest Turkish states of Anatolia. It held Konya, the old capital of the Sultanate of Rum, and saw itself as heir to the Seljuks; in 1277 it ordered that only Turkish be used in government. It fought the Ottomans for more than a century: annexed in 1397, restored by Timur in 1402, conquered by Mehmed II about 1468 and finally ended in 1487."
+  ],
+  "Candarids": [
+   "c. 1291–1461 · Kastamonu and Sinope",
+   "A Turkish state on the southern shore of the Black Sea, made rich by the port of Sinope and the copper mines inland, and on close terms with Genoese merchants. The Ottomans took most of it in 1392. Timur restored it in 1402, and it then lived by marriages and tribute until Mehmed II took it over in 1461 on his way to Trebizond, giving its last ruler lands elsewhere."
+  ],
+  "Dulkadirids": [
+   "1337–1522 · Elbistan and Marash",
+   "A Turkmen state in the eastern Taurus, between the Mamluks and the powers of Anatolia, with the Mamluk sultan as its nominal overlord. In the 15th century Mamluks and Ottomans each backed a branch of the ruling family, and the Ottomans married into it. Selim I defeated and killed its ruler in 1515, and it was fully annexed in 1522."
+  ],
+  "Chobanids": [
+   "1338–1357 · capital Tabriz",
+   "When the Ilkhanate fell apart Hasan, grandson of its great minister Choban, took Azerbaijan and Armenia and ruled through puppet khans. His brother Ashraf, who followed in 1343, was so greedy that many people fled abroad. In 1357 Jani Beg of the Golden Horde marched south, captured him and had him put to death."
+  ],
+  "Jalayirids": [
+   "1335–1432 · Baghdad and Tabriz",
+   "Hasan the Elder, a Mongol commander of the Jalayir tribe, kept Iraq when the Ilkhanate broke up, and about 1360 his son Uways took Tabriz. Their court was famous for Persian poetry, calligraphy and miniature painting. Ahmad was driven out by Timur several times and came back each time, until the Black Sheep Turks killed him in 1410. A last branch held southern Iraq until 1432."
+  ],
+  "Injuids": [
+   "c. 1335–1357 · capital Shiraz",
+   "The family sent by the Ilkhans to run the royal estates (inju) in Fars became independent when their masters fell. Under Abu Ishaq Shiraz was full of poets, the young Hafez among them. He fought the neighbouring Muzaffarids for Kerman and Yazd, lost Shiraz in 1353, and was captured and put to death in 1357."
+  ],
+  "Muzaffarids": [
+   "1314–1393 · Yazd and Kerman, later Shiraz",
+   "They began as the Ilkhans' governors of Yazd, took Kerman when the Ilkhanate fell and in the 1350s destroyed the Injuids and won Fars and Isfahan. Hafez wrote in Shiraz in the days of their ruler Shah Shuja. The family fought among itself without end, and in 1393 Timur came and killed nearly all of them."
+  ],
+  "Duchy of the Archipelago": [
+   "1207–1566 · capital Naxos",
+   "After the Fourth Crusade the Venetian Marco Sanudo and his companions seized the Cyclades, and he called himself duke of the Archipelago. The Sanudo and then the Crispo family ruled the mostly Greek islanders under the protection of the Venetian fleet. The duchy paid tribute to the Ottomans from 1537; its last duke was deposed in 1566, and it was annexed in 1579."
+  ],
+  "Black Sheep Turks": [
+   "c. 1375–1468 · capital Tabriz",
+   "A Turkmen confederation, named after its banner or its flocks, that began around Lake Van under the Jalayirids. After Timur died Qara Yusuf took Tabriz and Baghdad, and about 1453 Jahan Shah went on to occupy central and western Iran. In 1467 Uzun Hasan of the White Sheep, his old enemies, surprised and killed him, and they took everything he had held."
+  ],
+  "Uzbek Khanate": [
+   "1428–1468 · Sighnaq and other towns on the lower Syr Darya",
+   "From 1428 Abu'l-Khayr, a descendant of Genghis Khan's grandson Shiban, united the tribes of the Kazakh steppe, and in 1446 he took the towns of the lower Syr Darya. About 1457 the Oirats defeated him, and some of his people left with two princes and became the Kazakh Khanate. His state broke up when he died in 1468; from 1500 his grandson Shaybani conquered Transoxiana."
+  ],
+  "Burgundian State": [
+   "1363–1477 · court at Dijon, later mostly Brussels",
+   "By marriage, purchase and war the Valois dukes of Burgundy, a branch of the French royal house, gathered Burgundy, Flanders, Brabant, Holland, Luxembourg and more under one ruler, half of them fiefs of France and half of the Empire. Philip the Good kept the most splendid court in Europe, and Jan van Eyck painted for him. Charles the Bold was killed at Nancy in 1477; France took the duchy itself, and the Low Countries went to the Habsburgs."
+  ],
+  "Principality of Tver": [
+   "mid-13th century–1485 · capital Tver",
+   "A Rus principality on the upper Volga. In the early 14th century it contended with Moscow for the title of grand prince of Vladimir, and several of its princes were put to death at the Horde. In 1327 the townspeople rose and killed the khan's envoy; Moscow marched with the Tatars to punish them, and Tver never recovered its lead, though it often allied with Lithuania. In 1485 Ivan III appeared before the city, its last prince fled, and Moscow took it over."
+  ],
+  "Despotate of the Morea": [
+   "1349–1460 · capital Mystras",
+   "The Byzantine Empire's lands in the Peloponnese, ruled by sons or brothers of the emperor with the title of despot. In the early 15th century they won back nearly the whole peninsula, and Mystras, where the philosopher Plethon taught, was a centre of late Byzantine learning. After Constantinople fell the two brothers who shared it paid tribute to the Ottomans and fought each other, until Mehmed II annexed it in 1460."
+  ],
+  "Galatians": [
+   "278–25 BC · around Ankara",
+   "Celts who had come south across the Danube and were called into Asia Minor by the king of Bithynia. After plundering its cities they settled on the central plateau as three tribes. Rome beat them in 189 BC and later had them as allies; when their last king, Amyntas, died in 25 BC Augustus made the country the province of Galatia."
+  ],
+  "Kingdom of the Isles": [
+   "c. 11th century–1266 · Isle of Man",
+   "A sea kingdom of mixed Norse and Gaelic people, made up of Man and the Hebrides. Godred Crovan took Man in 1079, ruled Dublin too for a time and died in 1095. In 1098 King Magnus III of Norway came over the sea and brought the islands under Norway, which gave them up to Scotland in 1266."
+  ],
+  "Duchy of Naples": [
+   "7th century–1137 · capital Naples",
+   "Once a Byzantine district in Italy, its dukes became hereditary and independent in all but name, steering between Lombards, Arabs and popes and living by sea trade. The Normans took everything around it, yet it lasted some decades more, until Duke Sergius VII was killed in battle in 1137 and it passed to Roger II of Sicily."
+  ],
+  "Principality of Capua": [
+   "900–1156 · capital Capua",
+   "A Lombard state split off from Benevento. The Norman Drengot family took Capua in 1058 and called themselves princes, the equals of their fellow Norman the duke of Apulia; they protected the reforming popes and the abbey of Monte Cassino. They declined from the end of the 11th century, and in the middle of the 12th Capua was absorbed by the Kingdom of Sicily."
+  ],
+  "Carantania": [
+   "7th century–c. 828 · north of today's Klagenfurt",
+   "A principality of the Slavs in the eastern Alps, in what is now southern Austria. In the 740s it asked Bavaria for help against the Avars and from then on had the Bavarian dukes and the Franks as overlords; Salzburg sent priests to convert it. The rite by which its dukes took office on a stone seat, in Slavic, lived on into the later Middle Ages. From the 820s Frankish counts governed it."
+  ],
+  "Principality of Theodoro": [
+   "14th century–1475 · capital Mangup",
+   "A small Orthodox state in the hills of south-western Crimea, peopled by Greeks, Goths and Alans, with its capital on the cliffs of Mangup. It fought the Genoese for a port on the coast and married into the ruling houses of Trebizond and Moldavia. In 1475 the Ottomans, having taken Genoese Caffa, besieged Mangup for months and destroyed it."
   ]
  },
  "art": {

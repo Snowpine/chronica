@@ -161,7 +161,12 @@ def check_region(rid, langs, types):
                 chart_names.add(r[0])
             else:
                 errors.append(f"{where}/stories.json {ch['id']} chart: {r} should be [name key, from, to, lane]")
+        told = [st.get("when", st["y"]) for st in ch["steps"]]  # the years the reader sees
+        if told != sorted(told) or not ch["span"][0] <= told[0] <= told[-1] <= ch["span"][1]:
+            errors.append(f"{where}/stories.json {ch['id']}: the steps' years {told} should run forward within {ch['span']}")
         for i, st in enumerate(ch["steps"]):
+            if st.get("when") == st["y"]:
+                errors.append(f"{where}/stories.json {ch['id']} step {i + 1}: \"when\" repeats the step's year")
             for k in st.get("ev", []):
                 if k not in event_keys:
                     errors.append(f"{where}/stories.json {ch['id']} step {i + 1}: unknown event {k!r}")

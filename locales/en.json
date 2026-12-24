@@ -95,6 +95,7 @@
   "stories.count": "{n} chapters",
   "story.steps": "{n} steps",
   "story.back": "Back to this step ({y})",
+  "story.map": "Map of {y}",
   "story.all": "‹ All stories",
   "story.stepLabel": "Step {n}: {t}",
   "story.prev": "Previous",

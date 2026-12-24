@@ -2,9 +2,9 @@
 
 [中文说明](README.zh.md)
 
-Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧陆古今), which covers Europe from 700 BC to AD 2000: 53 border snapshots, the territory that changed hands between each pair of them, 299 events and 17 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
+Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧陆古今), which covers Europe from 700 BC to AD 2000: 59 border snapshots, the territory that changed hands between each pair of them, 299 events and 17 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
 
-The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中华古今), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 71 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 369 events, 88 cities with their names through history, and 19 story chapters, all with full texts. The title at the top left switches between regions.
+The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中华古今), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 78 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 369 events, 88 cities with their names through history, and 19 story chapters, all with full texts. The title at the top left switches between regions.
 
 The site opens on a 3D globe that shows both regions in the same year on one time axis. The maps are drawn on shaded terrain, which can be tilted into relief.
 
@@ -67,7 +67,7 @@ chronica/
       physical.json          rivers, lakes, mountain ranges                                     — built
       relief/                hillshade, heights and coastline in the region's projection        — built
       events.json            events: [key, year, latitude, longitude, type]
-      stories.json           story chapters: per step a year, a map box, highlighted states, events; optionally a chart
+      stories.json           story chapters: per step a year (and `when`, if the map that shows it is of another year), a map box, highlighted states, events; optionally a chart
       cities.json            cities: [latitude, longitude, rank, [[from year, name key], …]]
       overviews.json         the main powers of each snapshot, for its overview: {year: [identity id, …]}
       routes.json            optional: campaigns, voyages, migrations and trade drawn at story steps

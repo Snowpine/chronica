@@ -95,6 +95,7 @@
   "stories.count": "{n} 章",
   "story.steps": "{n} 步",
   "story.back": "回到这一步（{y} 年）",
+  "story.map": "地图：{y} 年",
   "story.all": "‹ 全部故事",
   "story.stepLabel": "第 {n} 步：{t}",
   "story.prev": "上一步",

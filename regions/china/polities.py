@@ -15,22 +15,23 @@ from shapely.ops import substring
 # the snapshots used; negative years are BC (-500 = 500 BC, file world_bc500.geojson).
 # Redrawn: -1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, 111, 127, 177, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580, 589, 610, 619, 630, 669, 742, 763, 819, 851, 910, 926, 938,
 # 950, 958, 970, 1142, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1600, 1650, 1676, 1759, 1895 (and 1949).
-# 119 BC, 1644 and 1860 are drawn at the end of this file, from the layers of 100 BC, 1650 and 1900.
+# 119 BC, 1644 and 1860 are drawn at the end of this file, from the layers of 100 BC, 1650 and 1900; and 1046 BC, 89, 1206 and 1550 in
+# its last section, from those of 1000 BC, 100, 1200 and 1600.
 # Left out: 1200 (Liao still stands, no Jin;
 # 1142 replaces it), 1300 (= 1279), 1530 (= 1600), 1700 (keeps the Southern Ming, which ended in 1662), 1880 (= 1900).
-YEARS = [-1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, -200, -119, -100, -1, 100, 111, 127, 177, 200, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580,
+YEARS = [-1750, -1500, -1250, -1046, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, -200, -119, -100, -1, 89, 100, 111, 127, 177, 200, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580,
          589, 610, 619, 630, 669, 700, 742, 763, 800, 819, 851, 900, 910,
-         926, 938, 950, 958, 970, 1000, 1100, 1142, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1600, 1644, 1650, 1676, 1715, 1759, 1800, 1860, 1895, 1900, 1914, 1920, 1930, 1938, 1945, 1949, 1960,
+         926, 938, 950, 958, 970, 1000, 1100, 1142, 1206, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1550, 1600, 1644, 1650, 1676, 1715, 1759, 1800, 1860, 1895, 1900, 1914, 1920, 1930, 1938, 1945, 1949, 1960,
          2000]
 # For now the timeline ends with the Qing (region.json "end"); the later snapshots stay listed above for when it is
 # extended, and 2000 gives the "today's borders" layer.
 YEARS = [y for y in YEARS if y < 1912]
 MODERN = 2000
 # snapshots built from another year's historical-basemaps file: year -> source year
-BASE = {-1750: -1000, -1500: -1000, -1250: -1000, -800: -1000, -650: -500, -600: -500, -453: -400, -350: -400, -260: -300, -221: -200, -119: -100, 111: 100, 127: 100, 177: 100, 229: 200, 262: 200, 280: 300, 320: 300, 360: 300, 383: 400, 420: 400, 439: 500, 540: 600, 560: 600, 580: 600,
+BASE = {-1750: -1000, -1500: -1000, -1250: -1000, -1046: -1000, -800: -1000, -650: -500, -600: -500, -453: -400, -350: -400, -260: -300, -221: -200, -119: -100, 89: 100, 111: 100, 127: 100, 177: 100, 229: 200, 262: 200, 280: 300, 320: 300, 360: 300, 383: 400, 420: 400, 439: 500, 540: 600, 560: 600, 580: 600,
         589: 600, 610: 600, 619: 600, 630: 600,
         669: 700, 742: 700, 763: 800, 819: 800, 851: 800, 910: 1000, 926: 1000, 938: 1000, 950: 1000, 958: 1000, 970: 1000,
-        1142: 1200, 1234: 1279, 1330: 1279, 1420: 1400, 1449: 1400, 1644: 1650, 1676: 1650, 1759: 1783, 1860: 1900, 1895: 1900, 1949: 1960}
+        1142: 1200, 1206: 1200, 1234: 1279, 1330: 1279, 1420: 1400, 1449: 1400, 1550: 1600, 1644: 1650, 1676: 1650, 1759: 1783, 1860: 1900, 1895: 1900, 1949: 1960}
 
 
 # Lineage = a colour family that persists across renamings (and drives the timeline lanes). Dependencies whose overlord
@@ -433,6 +434,8 @@ WEI_WU_262 = [(122.5, 32.5), (120.5, 32.5), (119.3, 32.45), (118.6, 32.35), (118
 SHU_WU_262 = [T_262, (109.6, 31.0), (109.4, 30.0), (109.0, 29.0), (108.6, 27.5), (107.5, 25.5), (106.2, 24.2),
               (105.0, 23.3), (103.8, 22.7), (103.0, 21.0), (102.0, 20.0)]
 
+NINGZHOU_N_320 = [(95.0, 28.6), (101.0, 28.7), (103.3, 28.7), (104.4, 27.6), (106.0, 27.8), (108.6, 27.5)]  # Ningzhou fell to the Cheng Han only in 334
+
 # Liaodong, held by Goguryeo from 404 until 668
 LIAODONG = [(121.0, 38.6), (121.8, 40.2), (122.3, 41.0), (122.8, 42.2), (123.8, 43.4), (125.5, 44.5), (129.5, 44.5), (129.5, 38.5)]
 
@@ -667,8 +670,8 @@ SPLIT = [
       "Chu": [(112.2, 30.4)], "Eastern Zhou": [LUOYANG]}),
     ((229, 262), "Cao Wei", [WEI_SHU_262, WEI_WU_262, SHU_WU_262],
      {"Cao Wei": [LUOYANG], "Shu Han": [CHENGDU], "Eastern Wu": [JIANKANG, (113.26, 23.13)]}),
-    ((320,), "Jin", [EJIN_N_320, WEI_SHU_262, SHU_WU_262, ZHAOS_320, LIANG_E, DAI_S, MURONG_W],
-     {"Jin": [JIANKANG], "Han Zhao": [CHANGAN], "Later Zhao": [XIANGGUO], "Cheng Han": [CHENGDU],
+    ((320,), "Jin", [EJIN_N_320, WEI_SHU_262, SHU_WU_262, NINGZHOU_N_320, ZHAOS_320, LIANG_E, DAI_S, MURONG_W],
+     {"Jin": [JIANKANG, (102.7, 25.0)], "Han Zhao": [CHANGAN], "Later Zhao": [XIANGGUO], "Cheng Han": [CHENGDU],
       "Former Liang (Zhang)": [GUZANG], "Dai": [PINGCHENG], "Murong": [(121.5, 41.5)]}),
     ((360,), "Jin", [EJIN_N_360, QIN_YAN_360, LIANG_E, DAI_S],
      {"Jin": [JIANKANG, CHENGDU, LUOYANG], "Former Qin": [CHANGAN], "Former Yan": [YE], "Former Liang (Zhang)": [GUZANG],
@@ -948,7 +951,6 @@ CUT += [
     ((100, 200), "Southern Xiongnu", WORLD, None),  # drawn in the Alxa Gobi; redrawn in the Ordos and Shanxi below
     ((-1,), "Koguryo", rect(127.3, 37, 135, 46), None),  # Goguryeo was then on the Hun and middle Yalu
     # 320–900
-    ((320,), "Cheng Han", rect(95, 15, 110, 27.0), "Jin"),  # Ningzhou fell to the Cheng Han only in 334
     *[((y,), "Thai Kingdoms", CUAN, "Cuan clan") for y in (540, 560, 580, 589, 669, 700, 742)],
     ((700,), "Balhae", WORLD, None),  # the 700 layer gives Balhae all of Goguryeo; it was founded small in 698
     ((669, 700, 742), "Karluks", rect(96.5, 39.2, 102, 41.6), "Göktürks"),
@@ -1774,3 +1776,159 @@ ASSIGN += [
     ((1676,), BAIKAL_1676, "Tsardom of Muscovy", ()),
     ((1500,), EZO, "Ainus", ()), ((1600, 1644, 1650, 1676, 1715, 1759), EZO, "Ainu", ()),
 ]
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# 1046 BC, 89, 1206 and 1550: four more years for which the source has no layer, so that a story that begins with the year is told on
+# the borders of that year. Each takes over the corrections of the snapshot named with it, and then its own.
+for year, base in ((-1046, -1250), (89, 100), (1206, 1142), (1550, 1600)):
+    for table in (RENAMES, OVERLORD_FIXES):
+        for name, tests in table.items():
+            table[name] = [(lambda y, test=test, year=year, base=base: test(base if y == year else y), to) for test, to in tests]
+    REASSIGN += [(year, *row[1:]) for row in REASSIGN if row[0] == base]
+    UNNAMED += [((year,), *row[1:]) for row in UNNAMED if base in row[0]]
+    for table in (CUT, SPLIT, ASSIGN):
+        table[:] = [((*row[0], year), *row[1:]) if base in row[0] and year not in row[0] else row for row in table]
+
+
+def in_year(year, table, names):
+    """In the snapshot of that year only, RENAMES or OVERLORD_FIXES gives this instead: {NAME: NAME}."""
+    for name, to in names.items():
+        table.setdefault(name, []).insert(0, (lambda y: y == year, to))
+
+
+# --- 1046 BC, the eve of Muye. King Wen of Zhou had taken Mi, Li, Yu and Chong, from the Jing to the Taihang; the Shang had given up the
+# middle Yangtze and the Wei valley and were at war with the Yi of the east. The outlines are rough
+SHANG_1046 = [(113.15, 34.95), (113.6, 35.5), (113.75, 36.4), (113.9, 37.3), (114.4, 38.3), (115.3, 38.4), (116.4, 37.7), (117.3, 37.2), (118.3, 37.0), (118.6, 36.5), (118.0, 35.7), (117.5, 34.9),
+              (116.9, 34.2), (115.9, 33.7), (114.6, 33.5), (113.7, 33.9), (113.2, 34.5)]
+ZHOU_1046 = [(106.7, 34.3), (106.6, 34.9), (107.2, 35.6), (108.2, 36.1), (109.4, 35.9), (110.3, 35.7), (111.1, 36.1), (112.2, 36.6), (113.2, 36.6), (113.7, 36.3), (113.6, 35.5), (113.15, 34.95),
+             (112.5, 34.75), (111.4, 34.6), (110.4, 34.35), (109.6, 33.95), (108.5, 33.8), (107.4, 33.95)]
+DONGYI_1046 = [(118.3, 37.0), (119.0, 37.5), (123.0, 37.8), (123.0, 36.5), (120.4, 35.0), (120.4, 33.9), (119.3, 33.0), (117.6, 32.9), (116.2, 33.1), (115.9, 33.7), (116.9, 34.2), (117.5, 34.9),
+               (118.0, 35.7), (118.6, 36.5)]
+ASSIGN += [
+    ((-1046,), rect(111.0, 32.0, 119.0, 39.5), "Sinic", {"Northern Zone cultures", "Northeastern cultures", "Guifang", "Proto-Baiyue", "Dongyi"}),
+    ((-1046,), DONGYI_1046, "Dongyi", ()), ((-1046,), SHANG_1046, "Shang", ()), ((-1046,), ZHOU_1046, "Zhou (pre-dynastic)", {"Guifang", "Qiang"}),
+]
+
+# --- 89: the summer in which Dou Xian broke the Northern Xiongnu at Mount Jiluo. They still held Mongolia, though the Xianbei had killed
+# their chanyu two years before; there was no Protector of the Western Regions between 76 and 91
+N_XIONGNU_89 = [*N_XIONGNU[:5], (104.0, 51.0), (112.5, 51.2), (114.0, 48.5), (113.8, 45.0), (112.5, 42.3), (110.5, 41.6), (106.0, 41.6), (103.0, 41.6), (98.0, 41.4), *N_XIONGNU[7:]]
+ASSIGN += [
+    ((89,), TARIM, "Western Regions oasis states", {"Han"}),
+    ((89,), N_XIONGNU_89, "Northern Xiongnu", {"Han", "Southern Xiongnu", "Wusun", "Western Regions oasis states"}),
+]
+
+# --- 1206: Temüjin, master of the steppe from the Altai to the Khingan, takes the title of Genghis Khan. In India Aibak founded the
+# sultanate of Delhi the same summer, after the murder of the Ghurid sultan; the Khwarazm-Shah was taking Khorasan
+FOREST_PEOPLES = [(84.0, 48.8), (88.0, 50.3), (92.0, 51.2), (97.0, 51.4), (101.0, 51.3), (103.5, 52.0), (106.5, 53.0), (110.0, 54.0), (116.0, 55.2), (124.0, 56.0), (124.0, 60.0), (84.0, 60.0)]
+KIPCHAK_STEPPE = [(60.0, 46.2), (66.0, 46.2), (70.0, 46.6), (74.0, 47.4), (79.0, 47.6), (83.0, 48.6), (89.5, 50.5), (89.5, 58.0), (60.0, 58.0)]  # north of Lake Balkhash
+GHURIDS_1206 = [(60.0, 30.0), (60.0, 34.9), (62.6, 35.1), (64.2, 35.9), (65.5, 36.8), (67.0, 37.3), (69.5, 37.4), (71.6, 36.9), (71.7, 35.4), (71.6, 33.6), (70.9, 32.2), (69.6, 31.0), (67.0, 29.4), (64.0, 29.2)]
+DELHI_1206 = [(70.9, 32.2), (71.6, 33.6), (73.0, 34.2), (74.2, 33.2), (76.0, 32.2), (78.0, 30.2), (80.2, 28.9), (83.0, 27.6), (86.0, 26.6), (88.6, 26.4), (89.0, 25.0), (88.8, 23.2), (87.8, 23.2), (86.4, 24.4),
+              (84.0, 24.6), (81.6, 24.6), (80.0, 24.4), (78.2, 25.4), (76.8, 25.8), (75.6, 25.6), (74.2, 25.9), (73.4, 27.2), (72.6, 28.4), (71.2, 28.6), (70.2, 29.2), (69.6, 31.0)]
+SOUTH_OF_VINDHYA = [(72.6, 21.4), (75.0, 21.4), (77.5, 22.2), (80.5, 22.4), (82.0, 24.0), (84.0, 24.5), (86.4, 24.3), (88.0, 26.8), (93.0, 26.0), (94.0, 21.0), (90.0, 8.0), (72.3, 8.0), (72.4, 21.0)]
+E_GANGA = [(81.6, 17.0), (81.4, 18.4), (82.8, 20.0), (84.0, 21.6), (86.4, 22.4), (87.6, 21.8), (87.0, 19.6), (84.0, 17.6), (82.6, 16.4)]
+KHMER_1206 = [(99.2, 15.0), (98.8, 17.6), (100.6, 17.9), (101.4, 18.3), (102.6, 18.4), (104.4, 18.0), (105.6, 17.1), (105.8, 14.0), (99.2, 13.6)]  # Vientiane, by the inscription of Say Fong (1186)
+in_year(1206, RENAMES, {"Sultanate of Delhi": "Rajput kingdoms", "Imperial Japan (Fujiwara)": "Shogun Japan (Kamakura)", "Champa City States": "Champa", "Harapunchai": "Haripunjaya"})
+in_year(1206, OVERLORD_FIXES, {"Champa": "Khmer Empire", "Sultanate of Delhi": ""})  # a Khmer province from 1203 to 1220
+CUT += [
+    ((1206,), "Mongols", FOREST_PEOPLES, "Forest peoples"), ((1206,), "Mongols", WORLD, "Mongol Empire"),
+    *[((1142, 1206), n, KIPCHAK_STEPPE, "Cuman Khanates") for n in ("Kara Khitai Khaganate", "Mongols", "Forest peoples")],
+    ((1206,), "Seljuk Empire", rect(60.0, 24.0, 66.0, 29.9), None),  # Makran
+    ((1206,), "Ghaznavid Emirate", WORLD, "Ghurid Sultanate"), ((1206,), "Seljuk Empire", WORLD, "Khwarazmian dynasty"),
+    ((1100, 1142, 1206), "Mon state", WORLD, "Pagan"),  # Thaton fell in 1057; Pegu, Bassein and the coast were Pagan's until 1287
+    ((1142, 1206), "Rajput kingdoms", SOUTH_OF_VINDHYA, "Hindu kingdoms"),
+]
+ASSIGN += [
+    ((1206,), GHURIDS_1206, "Ghurid Sultanate", {"Kara Khitai Khaganate"}), ((1206,), DELHI_1206, "Sultanate of Delhi", {"Kingdom of Kashmir", "Nepal", "Tibet", "Ladakh"}),
+    ((1142, 1206), E_GANGA, "Orissa", ()), ((1142, 1206), [(97.0, 14.0), (97.0, 18.6), (98.0, 18.0), (98.7, 17.0), (99.2, 15.0), (99.6, 13.5), (98.0, 13.0)], "Pagan", ()),  # to Mergui
+    ((1206,), KHMER_1206, "Khmer Empire", {"Đại Việt", "Champa"}),
+]
+
+# --- 1550: Altan Khan before the walls of Beijing. Hami had gone to Turfan in 1513 and Shazhou had been given up; the Sur ruled
+# northern India and Humayun only Kabul and Kandahar; the restored Lê held Thanh Hóa and Nghệ An, the Mạc the rest
+TURPAN_1550 = [(85.6, 41.0), (85.6, 43.3), (88.0, 44.3), (91.0, 44.4), (94.0, 43.8), (98.0, 43.0), (98.0, 38.9), (95.0, 38.9), (92.6, 39.2), (91.0, 40.4), (89.0, 40.6)]
+KOKONOR = [(88.0, 33.5), (88.0, 39.8), (97.4, 39.5), (99.4, 38.5), (102.2, 37.0), (102.2, 33.5)]  # the Mongols moved in for good from 1559
+SEMIRECHYE_1550 = [(69.0, 41.6), (71.6, 42.3), (74.4, 42.75), (77.2, 42.9), (80.4, 43.0), (81.5, 44.0), (81.5, 46.5), (69.0, 46.5)]
+ISSYK_KUL = [(73.6, 39.6), (72.6, 41.6), (74.4, 42.75), (77.2, 42.9), (80.4, 43.0), (81.5, 43.6), (82.5, 42.4), (80.0, 40.8), (76.0, 40.0)]
+FERGHANA = [(69.6, 37.4), (69.6, 41.0), (70.6, 41.6), (72.6, 41.6), (73.6, 40.6), (73.8, 39.4), (73.8, 37.4)]
+SUR = [(71.6, 28.6), (70.4, 29.6), (71.0, 32.4), (72.2, 33.8), (73.6, 34.0), (74.2, 33.2), (76.4, 32.0), (78.0, 30.2), (80.2, 28.9), (83.0, 27.5), (86.0, 26.6), (88.6, 26.5), (90.0, 25.5), (92.2, 25.0),
+       (92.2, 23.8), (91.4, 22.6), (90.8, 21.4), (87.2, 21.2), (86.4, 22.6), (84.6, 23.6), (82.0, 24.2), (79.6, 24.0), (77.6, 22.2), (75.0, 22.0), (74.2, 23.4), (74.4, 25.0), (75.8, 26.2), (74.6, 27.6), (73.4, 28.4)]
+GUJARAT_1550 = [(68.0, 20.0), (68.0, 23.8), (70.6, 24.7), (72.6, 24.8), (74.2, 23.6), (74.4, 22.2), (73.8, 21.0), (72.9, 20.0)]
+SINDH_1550 = [(66.4, 24.0), (66.8, 25.6), (67.4, 28.0), (69.0, 29.2), (70.4, 29.6), (71.6, 28.6), (70.6, 27.0), (70.8, 25.6), (70.6, 24.7), (68.4, 23.6)]
+KABUL_1550 = [(64.8, 30.6), (64.8, 33.0), (66.5, 34.6), (68.2, 35.3), (69.2, 36.4), (69.4, 37.6), (74.0, 37.6), (74.0, 35.6), (72.2, 33.8), (71.0, 32.4), (69.6, 31.0), (67.0, 30.2)]
+MRAUK_U = [(91.6, 22.7), (92.4, 22.3), (92.9, 21.6), (93.6, 21.0), (94.2, 20.0), (94.6, 18.6), (94.7, 17.6), (94.0, 17.4), (91.6, 20.8)]
+PANDURANGA = [(106.8, 10.2), (107.2, 11.6), (108.2, 12.4), (109.0, 12.9), (110.0, 12.9), (110.0, 10.4)]  # Nha Trang fell in 1653, Phan Rang in 1692-1697
+LE_1550 = [(103.0, 20.6), (104.6, 20.5), (105.6, 20.25), (106.6, 19.9), (107.6, 19.0), (107.2, 18.0), (105.9, 17.9), (103.0, 18.2)]  # Thuận Hóa and Quảng Nam were Mạc until 1554
+TOUNGOO_1550 = [(95.7, 18.2), (95.7, 20.6), (97.6, 20.6), (97.6, 18.2)]  # all that was left to the dynasty after the king was killed in April; Pegu was Mon again
+AVA_1550 = [(93.0, 21.0), (95.2, 20.9), (97.0, 20.6), (101.0, 20.4), (101.0, 28.0), (93.0, 28.0)]  # held by the Shan of Mohnyin from 1527 to 1555
+in_year(1550, RENAMES, {"Tsardom of Muscovy": "Khanate of Sibir"})
+CUT += [
+    ((1550,), "Khanate of Sibir", rect(82.0, 51.5, 150.0, 60.0), "Siberians"), ((1550,), "Khanate of Sibir", rect(82.0, 40.0, 150.0, 51.5), "Oirat Confederation"),
+    ((1550,), "Oirat Confederation", rect(91.0, 51.5, 101.0, 60.0), "Siberians"), ((1550,), "Khanate of Sibir", rect(60.0, 40.0, 82.0, 54.6), "Quazaq Khanate"),
+    ((1550, 1600), "Ming Chinese Empire", rect(126.0, 41.0, 131.0, 43.0), "Jurchens"),  # north of the upper Yalu and the Tumen
+    ((1550, 1600), "Oirat Confederation", SEMIRECHYE_1550, "Quazaq Khanate"), ((1550, 1600), "Oirat Confederation", ISSYK_KUL, "Yarkent Khanate"),
+    ((1550, 1600), "Oirat Confederation", rect(70.6, 41.0, 74.5, 43.0), "Quazaq Khanate"),
+    *[((1550, 1600, 1644, 1650, 1676), n, FERGHANA, "Khanate of Bukhara") for n in ("Oirat Confederation", "Dzungar Khanate", "Yarkent Khanate")],
+    *[((1550, 1600), "Oirat Confederation", a, n) for a, n in ((rect(69.0, 36.0, 73.7, 41.6), "Khanate of Bukhara"), (rect(73.7, 30.0, 98.0, 41.6), "Yarkent Khanate"), (rect(94.5, 40.0, 98.0, 43.2), "Yarkent Khanate"))],
+    ((1550,), "Yarkent Khanate", TURPAN_1550, "Turpan Khanate"),
+    ((1550,), "Burmese kingdoms", AVA_1550, "Shan states"), ((1550,), "Burmese kingdoms", TOUNGOO_1550, "Toungoo dynasty"), ((1550,), "Pegu", TOUNGOO_1550, "Toungoo dynasty"),
+    *[((1500, 1550, 1600), n, MRAUK_U, "Arakan") for n in ("Burmese kingdoms", "Pegu", "Toungoo dynasty", "Shan states", "Islamic and Hindu states", None)],
+    ((1550,), "Mughal Empire", rect(60, 8, 95, 40), "Islamic and Hindu states"), ((1550,), "Bengal", rect(84.0, 19.0, 87.1, 21.4), "Orissa"), ((1550,), "Bengal", WORLD, "Sur Empire"),
+]
+ASSIGN += [
+    ((1550,), KOKONOR, "Tibet", {"Ming Chinese Empire", "Yarkent Khanate", "Turpan Khanate"}), ((1550,), [(73.2, 23.8), (72.6, 24.8), (73.4, 28.4), (74.6, 27.6), (75.8, 26.2), (74.6, 24.6), (74.4, 23.4)], "Rajputana", ()),  # with Mewar
+    ((1550,), KABUL_1550, "Mughal Empire", {"Khanate of Bukhara", "Yarkent Khanate"}), ((1550,), SUR, "Sur Empire", {"Nepal", "Tibet", "Koch kingdom", "Ladakh"}),
+    ((1550,), GUJARAT_1550, "Gujarat Sultanate", {"Ahmadnagar"}), ((1550,), SINDH_1550, "Sindh", ()), ((1550,), KASHMIR, "Kashmir Sultanate", {"Ladakh"}),
+    ((1550,), LE_1550, "Revival Lê", {"Lan Xang", "Cambodia", "Champa", "Ming Chinese Empire", "Ayutthaya"}),
+    *[((y,), PANDURANGA, "Champa", {"Cambodia"}) for y in (1550, 1600, 1644, 1650)], ((1676,), [(106.8, 10.2), (107.2, 11.4), (108.4, 11.75), (110.0, 11.75), (110.0, 10.4)], "Champa", {"Cambodia"}),
+]
+CUT += [((1550,), "Đại Việt", WORLD, "Mạc dynasty")]
+PEOPLES |= {"Forest peoples"}
+LINEAGE_NAMES["vietnam"] += ["Mạc dynasty", "Revival Lê"]
+
+# --- after a second reader had gone over these four maps: faults they share with their neighbours are corrected in all of them
+YONGCHANG = [(98.4, 24.3), (98.4, 26.0), (99.3, 27.3), (100.2, 27.8), (101.6, 27.4), (102.3, 25.6), (102.0, 24.4), (100.6, 23.6), (99.2, 23.6)]  # Dali and Baoshan: counties of Yizhou, then Yongchang, given up in 342
+WENSHAN = [(102.9, 31.2), (102.8, 32.5), (103.2, 33.0), (104.6, 33.0), (104.6, 31.2)]  # with Songpan, the Han march of Jiandi
+JUYAN = [(99.7, 39.7), (99.9, 41.0), (100.4, 42.4), (101.9, 42.5), (101.7, 41.3), (100.8, 39.7)]  # the forts down the Ejin River, from 102 BC
+KANGJU = [(63.2, 39.3), (63.6, 41.0), (65.6, 42.2), (67.2, 43.8), (70.0, 44.4), (73.4, 44.2), (74.0, 42.6), (71.6, 41.9), (70.0, 41.2), (69.6, 40.0), (68.6, 39.3), (67.0, 38.9), (65.0, 38.9)]  # "Suyi belongs to Kangju", Hou Hanshu 88
+KABUL_PUNJAB = [(66.2, 35.2), (65.6, 33.8), (67.4, 32.5), (69.5, 31.3), (70.5, 29.6), (72.5, 29.2), (75.4, 30.4), (76.4, 32.6), (75.0, 34.4), (73.5, 35.4), (70.0, 35.6)]  # Kujula took Gaofu and Jibin
+KUSHAN_200 = [(64.4, 37.4), (66.5, 38.6), (68.5, 38.8), (71.5, 38.2), (73.4, 36.8), (75.0, 34.4), (76.6, 32.4), (77.9, 30.4), (78.6, 27.4), (76.6, 26.9), (74.4, 28.6), (72.5, 29.2), (70.5, 29.6), (69.5, 31.3), (67.4, 32.5), (65.0, 33.8), (63.8, 35.6)]
+W_SICHUAN = [(100.0, 28.6), (100.0, 33.8), (104.2, 33.8), (104.1, 32.4), (103.4, 31.9), (102.9, 31.2), (102.5, 30.6), (102.35, 29.9), (102.3, 29.3), (101.9, 28.9), (101.4, 28.4), (100.9, 28.0)]  # the Song ended at Weizhou and the Dadu River
+THREE_GUARDS = [(112.0, 40.0), (123.4, 42.3), (123.9, 43.4), (123.8, 44.6), (124.4, 45.6), (124.8, 47.4), (124.3, 48.6), (121.0, 50.0), (112.0, 50.0)]  # the Uriankhai, later the Khorchin and the southern Khalkha
+SYR_1550 = [(66.0, 40.4), (65.8, 43.8), (68.6, 44.1), (70.4, 42.6), (71.8, 42.2), (71.8, 40.4)]  # Tashkent and Turkestan were the Uzbek Nawruz Ahmad's; Kazakh from 1598
+BERAR = [(75.9, 20.0), (76.0, 21.6), (77.5, 21.8), (79.5, 21.4), (79.6, 20.0), (78.0, 19.5)]  # its own sultanate from 1490 to 1574
+NAIMANS_1206 = [(81.5, 46.6), (82.0, 49.4), (86.0, 50.4), (88.6, 49.4), (90.2, 47.7), (90.6, 46.2), (86.0, 45.8)]  # Kuchlug and the Merkits, on the Irtysh until the winter of 1208-1209
+JAND = [(60.0, 43.0), (60.0, 46.2), (66.4, 46.2), (67.4, 44.6), (66.4, 43.4), (64.0, 42.4)]
+LINGNAN = [(106.8, 21.2), (107.4, 24.6), (113.0, 27.0), (122.0, 30.0), (123.0, 24.0), (114.0, 20.0), (108.2, 20.9)]
+HIMALAYA = [(72.0, 33.4), (72.0, 38.0), (76.5, 37.6), (92.0, 31.0), (92.0, 26.9), (88.0, 26.8), (84.0, 27.3), (80.0, 29.0), (77.0, 31.4), (74.6, 32.9)]
+HUAI_S = [(115.6, 31.2), (116.0, 33.2), (117.6, 33.0), (119.3, 33.1), (120.4, 34.0), (122.5, 33.6), (122.5, 31.9), (119.9, 32.25), (118.7, 32.15), (118.3, 31.6), (117.6, 30.9)]
+E_OF_122 = [(122.0, 41.0), (122.0, 58.0), (150.0, 58.0), (150.0, 41.0)]
+OVERLORD_FIXES["Suren Kingdom"] = [(always, "")]  # no source makes it a vassal of the Kushans
+RENAMES.setdefault("Suren Kingdom", []).insert(0, (lambda y: 230 < y < 439, "Sasanian Empire"))
+CUT += [
+    *[((-1750, -1500, -1250, -1046), "Austro-Asiatic rice cultures", LINGNAN, "Proto-Baiyue"), ((-1000, -800, -700, -453, -350), "Austro-Asiatic rice cultures", LINGNAN, "Baiyue")],
+    ((-1750, -1500, -1250, -1046), "Proto-Baiyue", rect(119.5, 10.0, 123.0, 25.6), None),  # Taiwan and Luzon
+    ((-1750, -1500, -1250, -1046, -1000, -800), "Dravidians", HIMALAYA, None),
+    ((-1250, -1046), "Sinic", HUAI_S, "Dongyi"), ((-1250, -1046), "Sinic", rect(117.2, 29.0, 123.0, 32.2), "Proto-Baiyue"),  # the Huai Yi; the Hushu culture
+    ((-1750, -1500, -1250, -1046), "Proto-Altaic pastoralists", E_OF_122, "Northeastern cultures"), ((-1000, -800, -700, -650, -600, -500, -453, -350), "Proto-Altaic pastoralists", E_OF_122, "Sushen"),
+    ((89,), "Yueban", WORLD, None),  # what was left of the Northern Xiongnu when their chanyu fled in 91
+    *[(ys, "Kalinga", rect(80.0, 22.4, 90.0, 28.0), n) for ys, n in (((-1, 89, 100, 111, 127, 177, 280), "Hindu kingdoms"), ((200, 229, 262), "Magadha"), ((320, 360), "Gupta Empire"))],
+    ((1142, 1206), "Jurchens", WORLD, "Jurchen Jin"),  # the circuits of Helan and Huligai
+    ((1400, 1449, 1500, 1550, 1600), "Jurchens", THREE_GUARDS, "Northern Yuan"),
+    ((89, 100, 111, 127, 177, 200, 229), "Saka Kingdom", rect(75.0, 32.8, 77.5, 34.3), "Kushan Empire"), ((1600,), "Burmese kingdoms", rect(94.0, 17.1, 94.8, 17.7), "Arakan"),
+    ((1644, 1650, 1676), "Dzungar Khanate", rect(69.0, 37.0, 74.5, 41.6), "Khanate of Bukhara"),
+    ((1550,), "Quazaq Khanate", SYR_1550, "Khanate of Bukhara"), ((1500, 1550), "Ahmadnagar", BERAR, "Berar Sultanate"),
+    ((1500, 1550), "Northern Yuan", rect(86.0, 45.6, 95.5, 52.5), "Oirat Confederation"),  # driven west of the Altai later in the century
+    ((1500, 1550, 1600), None, rect(126.0, 33.0, 127.1, 33.7), "Korea"), ((1550, 1600), "Islamic and Hindu states", rect(88.8, 26.8, 92.2, 28.5), "Tibet"),
+]
+ASSIGN += [
+    *[(ys, YONGCHANG, n, ()) for ys, n in (((-100, -1, 89, 100, 111, 127, 177, 200), "Han"), ((229, 262), "Shu Han"), ((280, 320), "Jin"))],
+    *[(ys, WENSHAN, n, {"Jin"} - {n}) for ys, n in (((-1, 89, 100, 111, 127, 177, 200), "Han"), ((229, 262), "Shu Han"), ((280,), "Jin"), ((320,), "Cheng Han"))],
+    *[(ys, JUYAN, n, ()) for ys, n in (((-100, -1, 89, 100, 111, 127, 177, 200), "Han"), ((229, 262), "Cao Wei"), ((280,), "Jin"), ((320, 360), "Former Liang (Zhang)"))],
+    ((-119, -100, -1, 89, 100, 111, 127, 177, 200, 229, 262, 280), KANGJU, "Kangju", {"Wusun", "Yuezhi", "Dayuan"}), ((-1, 89, 100, 111, 127, 177, 200, 229, 262, 280), DAYUAN, "Dayuan", {"Wusun"}),
+    ((89, 100, 111, 127, 177), KABUL_PUNJAB, "Kushan Empire", ()), ((200, 229), KUSHAN_200, "Kushan Empire", {"Kangju", "Dayuan", "Western Regions oasis states"}),
+    ((910, 926, 938, 950, 958, 970, 1000, 1100, 1142, 1206, 1234), W_SICHUAN, "Tibet", {"Dali", "Dachanghe", "Tsongkha", "Western Xia", "Mongol Empire"}),
+    ((1100, 1142, 1206), rect(79.6, 5.5, 82.2, 9.95), "Sinhalese kingdom", ()),  # Polonnaruwa, free of the Cholas since 1070
+    ((1206,), JAND, "Khwarazmian dynasty", ()), ((1206,), NAIMANS_1206, "Naimans", {"Kingdom of Qocho", "Cuman Khanates"}),
+]
+PEOPLES |= {"Kangju"}

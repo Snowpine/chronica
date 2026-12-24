@@ -288,7 +288,8 @@
   const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, yearA: null, snapA: -1, lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, open: { chg: false, note: false, stat: false, mw: false, pre: false }, tilt: { explore: false, story: true, compare: false } };
   const STORIES = storyRows.map(ch => ({
     id: ch.id, span: ch.span, chart: ch.chart, title: ch.id, lede: "",
-    steps: ch.steps.map(st => ({ ...st, t: "", b: "", evIds: (st.ev || []).map(k => EVENTS.findIndex(e => e.key === k)).filter(i => i >= 0) })),
+    // a step's year y sets the map; "when" is the year it tells of, where the map that shows it is of another year
+    steps: ch.steps.map(st => ({ ...st, when: st.when ?? st.y, t: "", b: "", evIds: (st.ev || []).map(k => EVENTS.findIndex(e => e.key === k)).filter(i => i >= 0) })),
   }));
   // event and story text come from the active locale
   function localizeContent() {
@@ -609,6 +610,15 @@
     const s = state.wide && !state.reading ? 16 : side.offsetWidth + 32;
     return state.reading ? { l: 0, t: 0, r: s, b: 0 } : { l: 0, t: 68, r: s, b: deck.offsetHeight + 32 };
   }
+  function measureCovered() {
+    const r = mapEl.getBoundingClientRect();
+    covered = [...document.querySelectorAll(".zoomctl, .brand, .modes")].map(n => {
+      const c = n.getBoundingClientRect();
+      return [c.left - r.left - 6, c.top - r.top - 6, c.right - r.left + 6, c.bottom - r.top + 6];
+    });
+  }
+  // the zoom buttons slide to their place beside the panel after a refit
+  $(".zoomctl").addEventListener("transitionend", e => { if (e.propertyName === "right" && W) { measureCovered(); placeOverlay(); } });
   let fitted = "";
   function fit() {
     const r = mapEl.getBoundingClientRect();
@@ -625,10 +635,7 @@
     const keep = !goal && W && (zt.k !== 1 || zt.x || zt.y) ? proj.invert(zt.invert(mid())) : null;
     W = r.width; H = r.height;
     V = [m.l, m.t, W - m.r, H - m.b];
-    covered = [...document.querySelectorAll(".zoomctl, .brand, .modes")].map(n => {
-      const c = n.getBoundingClientRect();
-      return [c.left - r.left - 6, c.top - r.top - 6, c.right - r.left + 6, c.bottom - r.top + 6];
-    });
+    measureCovered();
     svg.attr("viewBox", `0 0 ${W} ${H}`);
     const pad = oneColumn.matches ? 10 : 26;
     proj.fitExtent([[V[0] + pad, V[1] + pad * .6], [V[2] - pad, V[3] - pad * .6]], FOCUS);
@@ -664,6 +671,7 @@
       ground.place(proj);
       ground.setWindow(new Path2D(path(EXTENT)));
       $("#tilt").hidden = !ground.can3d;
+      measureCovered();
       repaint("now");
       applyTilt();
       moved();
@@ -797,23 +805,41 @@
       }).filter(o => o.fs >= LABEL_MIN);
       if (!fits.length) continue;
       const pick = fits[0].txt === pname(c.p.n) && fits[0].fs >= LABEL_MIN + 1 ? fits[0] : fits.reduce((a, b) => b.fs > a.fs ? b : a);
-      const txt = pick.txt, fs = pick.fs;
-      let w = textW(txt, fs);
-      const big = fs >= 15;
-      if (big) w += txt.length * fs * .22;
+      const txt = pick.txt;
+      let fs, w, big;
+      const size = v => { fs = v; w = textW(txt, fs); big = fs >= 15; if (big) w += txt.length * fs * .22; };
+      size(pick.fs);
+      const abroad = (x, y) => {
+        const q = ground.unproject(x, y);
+        return !inside(c.ft, q) && list.some(o => o.properties.n && o.properties.i !== "_none" && inside(o, q));
+      };
       // a name cut off at the map's edge reads as a different one: a large polity's name moves in a little, others are dropped
-      const at = (cx, cy) => {
+      const at = (cx, cy, own) => {
         const dx = Math.max(0, V[0] + w / 2 + 2 - cx) || Math.min(0, V[2] - cx - w / 2 - 2);
         const dy = Math.max(0, V[1] + fs * .65 - cy) || Math.min(0, V[3] - cy - fs * .65);
         if (Math.abs(dx) > s * .3 || Math.abs(dy) > s * .3) return null;
-        const x = cx + dx, y = cy + dy, b = [x - w / 2 - 2, y - fs * .65, x + w / 2 + 2, y + fs * .65];
+        const x = cx + dx, y = cy + dy;
+        // it would stand on a neighbour (a small name may reach over the border, as everywhere on the map)
+        if (own && (fs > 14 ? abroad(x - w * .3, y) || abroad(x + w * .3, y) : abroad(x, y))) return null;
+        const b = [x - w / 2 - 2, y - fs * .65, x + w / 2 + 2, y + fs * .65];
         return labelBoxes.some(q => q[0] < b[2] && b[0] < q[2] && q[1] < b[3] && b[1] < q[3]) ? null : { x, y, b };
       };
       // when the usual spot is taken or near the edge, try the middle of the part that is in view
-      let spot = at(c.x, c.y);
-      if (!spot && !c.moved) {
-        const v = inView(c.ft);
-        if (v && (!side || side(v[0]))) spot = at(v[0], v[1]);
+      // (a corner of a large polity: in a smaller size too, but not on top of a neighbour)
+      let spot = c.moved ? null : at(c.x, c.y);
+      if (!spot) {
+        const pts = [[c.x, c.y], c.moved ? null : inView(c.ft)].filter(v => v && (!side || side(v[0]))), fs0 = fs;
+        // beside the buttons, where the name would run under them
+        const beside = ([x, y]) => {
+          const q = covered.find(q => q[0] < x + w / 2 + 2 && x < q[2] && q[1] < y + fs * .65 && y - fs * .65 < q[3]);
+          return q ? [q[0] - w / 2 - 3, y] : [x, y];
+        };
+        for (const f of [fs0, 17, 14]) {
+          if (f > fs0) continue;
+          size(f);
+          for (const v of pts) if (spot ||= at(...beside(v), true)) break;
+          if (spot) break;
+        }
       }
       if (!spot) continue;
       labelBoxes.push(spot.b);
@@ -1215,7 +1241,7 @@
     const ch = state.story && STORIES[state.story.ch], code = LOC.meta.code;
     const top = [!!ch, code, w].join("|"), row = [ch ? ch.id : "", code].join("|");
     if (top !== pkKeys[0]) {
-      const items = ch ? STORIES.map(c => ({ n: c.title, y: d3.extent(c.steps, st => st.y) }))
+      const items = ch ? STORIES.map(c => ({ n: c.title, y: c.span }))
         : ERAS.map((y, i) => ({ n: LOC.eras[i], s: LOC.erasShort[i], y }));
       const fill = short => {
         pkTop.innerHTML = items.map((o, i) => `<button data-i="${i}" title="${esc(`${o.n} · ${fyr(...o.y)}`)}">${esc(short && o.s || o.n)}</button>`).join("");
@@ -1226,7 +1252,7 @@
     }
     if (row !== pkKeys[1]) {
       const card = (i, y, title, era) => `<button data-i="${i}" title="${esc(`${fy(y)} · ${title}`)}"><b>${fy(y)}${era ? `<i>${esc(tr("pick.held", { e: era }))}</i>` : ""}</b><span>${esc(title)}</span></button>`;
-      pkRow.innerHTML = ch ? ch.steps.map((st, i) => card(i, st.y, st.t)).join("")
+      pkRow.innerHTML = ch ? ch.steps.map((st, i) => card(i, st.when, st.t)).join("")
         : YEARS.map((y, i) => card(i, y, mapTitle(y), LOC.erasShort[eraIndex(y)] || LOC.eras[eraIndex(y)])).join("");
       pkRow.setAttribute("aria-label", tr(ch ? "pick.steps" : "pick.maps"));
     }
@@ -1314,7 +1340,7 @@
   function stepGoal(dir) {
     if (state.story) {
       const { ch, step } = state.story, st = STORIES[ch].steps[step + dir];
-      if (st) return { text: `${fy(st.y)} ${st.t}`, i: step + dir };
+      if (st) return { text: `${fy(st.when)} ${st.t}`, i: step + dir };
       return dir > 0 && STORIES[ch + 1] ? { text: STORIES[ch + 1].title, top: ch + 1 } : { text: tr("story.all").replace(/^‹\s*/, "") };
     }
     const y = snapStep(state.year, dir), i = YEARS.indexOf(y);
@@ -1533,7 +1559,7 @@
         gS.append("circle").attr("class", "sdot" + (i === state.story.step ? " on" : ""))
           .attr("cx", X(st.y) + dup * 11).attr("cy", slim ? axisY : eraY + eraH + 1).attr("r", i === state.story.step ? 5.5 : 4) // on the strip's lower edge, clear of the eras' names
           .on("click", () => goStep(i))
-          .append("title").text(`${fy(st.y)} · ${st.t}`);
+          .append("title").text(`${fy(st.when)} · ${st.t}`);
       });
     }
     movePlayhead();
@@ -1779,12 +1805,12 @@
     }
     const c = STORIES[state.story.ch], i = state.story.step, st = c.steps[i], last = i === c.steps.length - 1;
     const nextCh = STORIES[state.story.ch + 1];
-    const away = state.year !== st.y ? `<button class="link" data-act="sback">${esc(tr("story.back", { y: fy(st.y) }))}</button>` : "";
+    const away = state.year !== st.y ? `<button class="link" data-act="sback">${esc(tr("story.back", { y: fy(st.when) }))}</button>` : "";
     const nextLabel = last ? (nextCh ? tr("story.nextChapter", { t: nextCh.title }) : tr("story.done")) : tr("story.next");
     return `<div class="story">
       <div class="story-top"><button class="back" data-act="chapters">${esc(tr("story.all"))}</button><span class="tag">${i + 1} / ${c.steps.length}</span></div>
       <div class="story-ch">${esc(c.title)} · ${fyr(...c.span)}</div>
-      <div class="cy">${fy(st.y)}</div><h4>${esc(st.t)}</h4><p>${esc(st.b)}</p>${routeKeys()}${away}
+      <div class="cy">${fy(st.when)}${mapOf(st)}</div><h4>${esc(st.t)}</h4><p>${esc(st.b)}</p>${routeKeys()}${away}
       ${hasLong(c) ? `<button class="link" data-act="read">${esc(tr("story.read"))} →</button>` : ""}
       <div class="story-dots">${c.steps.map((o, j) =>
         `<button class="sd${j === i ? " on" : ""}" data-act="sstep" data-i="${j}" aria-label="${esc(tr("story.stepLabel", { n: j + 1, t: o.t }))}"></button>`).join("")}</div>
@@ -1792,6 +1818,12 @@
         <button class="btn primary" data-act="snext">${esc(nextLabel)}</button></div>
       ${c.chart ? `<div class="story-chart"><div class="cap">${esc(tr("chart", { t: c.title }))}</div>${chartSlot(state.story.ch, st.y)}</div>` : ""}</div>`;
   }
+
+  // beside a step's year, the year of its map where that is another
+  const mapOf = st => {
+    const y = YEARS[snapIndexFor(st.y)];
+    return y === st.when ? "" : `<small>${esc(tr("story.map", { y: fy(y) }))}</small>`;
+  };
 
   // A chapter's chart (stories.json "chart"): the states that stood side by side, one bar per state as
   // [name key, from, to, lane]. States that follow one another share a lane, so a lane reads as a line of succession.
@@ -1857,15 +1889,15 @@
     const c = STORIES[state.story.ch], nextCh = STORIES[state.story.ch + 1];
     const facts = f => f && f.length ? `<dl class="facts"><dt>${esc(tr("read.facts"))}</dt>${f.map(([k, v]) =>
       `<dd><span>${esc(k)}</span><b>${esc(v)}</b></dd>`).join("")}</dl>` : "";
-    const yw = Math.max(...c.steps.map(st => textW(fy(st.y), 1))); // one width for the TOC's years, so the titles line up
+    const yw = Math.max(...c.steps.map(st => textW(fy(st.when), 1))); // one width for the TOC's years, so the titles line up
     return `<article class="reader">
       <div class="rd-bar"><span>${esc(c.title)} · <b class="rd-n"></b> / ${c.steps.length}</span>
         <button class="x" data-act="unread" aria-label="${esc(tr("read.close"))}" title="${esc(tr("read.close"))}">×</button></div>
       ${artFigure(c)}<header class="rd-head"><div class="rd-span">${fyr(...c.span)}</div><h2>${esc(c.title)}</h2><p>${esc(c.lede)}</p>
         ${chartSlot(state.story.ch, c.steps[state.story.step].y)}
-        <ol class="rd-toc">${c.steps.map((st, j) => `<li><button data-act="rd-go" data-i="${j}"><span class="yr" style="min-width: ${yw}em">${fy(st.y)}</span>${esc(st.t)}</button></li>`).join("")}</ol></header>
+        <ol class="rd-toc">${c.steps.map((st, j) => `<li><button data-act="rd-go" data-i="${j}"><span class="yr" style="min-width: ${yw}em">${fy(st.when)}</span>${esc(st.t)}</button></li>`).join("")}</ol></header>
       ${c.steps.map((st, j) => `<section class="rd-step" data-i="${j}">
-        <div class="rd-k">${esc(tr("read.step", { n: j + 1 }))} · ${fy(st.y)}</div><h3>${esc(st.t)}</h3>
+        <div class="rd-k">${esc(tr("read.step", { n: j + 1 }))} · ${fy(st.when)}${mapOf(st)}</div><h3>${esc(st.t)}</h3>
         <p class="rd-lead">${esc(st.b)}</p>${(st.long ? st.long.p : []).map(t => `<p>${esc(t)}</p>`).join("")}${facts(st.long && st.long.facts)}</section>`).join("")}
       <div class="rd-end">${nextCh ? `<button class="btn" data-act="rd-next">${esc(tr("story.nextChapter", { t: nextCh.title }))}</button>` : ""}
         <button class="btn primary" data-act="unread">${esc(tr("read.close"))}</button></div></article>`;

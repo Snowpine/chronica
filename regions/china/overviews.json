@@ -19,6 +19,14 @@
   "Dongyi",
   "Ancient Shu"
  ],
+ "-1046": [
+  "Shang",
+  "zhou",
+  "Dongyi",
+  "Qiang",
+  "Guifang",
+  "Ancient Shu"
+ ],
  "-1000": [
   "Zhou states",
   "Rong and Di",
@@ -149,6 +157,14 @@
   "Wuhuan",
   "Buyeo",
   "Koguryo"
+ ],
+ "89": [
+  "Han",
+  "Northern Xiongnu",
+  "Southern Xiongnu",
+  "Xianbei",
+  "Western Regions oasis states",
+  "Wusun"
  ],
  "100": [
   "Han",
@@ -503,6 +519,16 @@
   "korea",
   "Tibet"
  ],
+ "1206": [
+  "yuan",
+  "Jurchen Jin",
+  "Song Empire",
+  "xia",
+  "Kara Khitai Khaganate",
+  "Kingdom of Qocho",
+  "Khwarazmian dynasty",
+  "Sultanate of Delhi"
+ ],
  "1234": [
   "yuan",
   "Song Empire",
@@ -564,6 +590,16 @@
   "Jurchens",
   "korea",
   "vietnam"
+ ],
+ "1550": [
+  "Ming Chinese Empire",
+  "northern_yuan",
+  "oirats",
+  "Yarkent Khanate",
+  "Turpan Khanate",
+  "Tibet",
+  "vietnam",
+  "Sur Empire"
  ],
  "1600": [
   "Ming Chinese Empire",

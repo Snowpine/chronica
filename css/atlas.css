@@ -439,6 +439,7 @@ h2 + .row, h3 + .row { border-top: 0; }
 .back:hover { color: var(--ink); }
 .story-ch { margin-top: 12px; font-size: 13px; color: var(--muted); }
 .story .cy { margin-top: 6px; font: 900 42px/1.1 var(--f-display); color: var(--accent); }
+:is(.cy, .rd-k) small { margin-left: 12px; font: 400 13px var(--f-body); color: var(--muted); white-space: nowrap; }
 .story p { margin: 0; font-size: 15px; line-height: 1.9; }
 .story .link { margin-top: 14px; }
 /* the routes drawn on the map at this step */
