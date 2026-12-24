@@ -1932,3 +1932,58 @@ ASSIGN += [
     ((1206,), JAND, "Khwarazmian dynasty", ()), ((1206,), NAIMANS_1206, "Naimans", {"Kingdom of Qocho", "Cuman Khanates"}),
 ]
 PEOPLES |= {"Kangju"}
+
+# --- names kept too long, or given too early. The Satavahanas broke up in the 220s; from the time of Pravarasena I (c. 270-330) the
+# Vakatakas ruled the northern Deccan, and the Kadambas Banavasi from about 345. The outlines of 439 stand in for the maps before it.
+# Paithan was the Satavahana capital; Nashik and Junnar were theirs too, but for the years of the Saka Nahapana before Gautamiputra
+DECCAN_N = [(72.0, 17.5), (72.0, 20.3), (73.6, 20.6), (75.5, 21.0), (77.5, 21.5), (79.6, 21.8), (80.7, 21.2), (80.0, 18.0)]
+PAITHAN = [(74.7, 18.0), (74.7, 20.7), (75.5, 21.0), (77.5, 21.5), (79.6, 21.8), (80.7, 21.2), (80.0, 18.0)]
+ANDHRA_COAST = [(78.8, 12.6), (78.8, 15.2), (79.3, 17.1), (81.2, 19.5), (85.0, 19.4), (86.0, 19.0), (84.0, 16.5), (81.0, 13.0)]  # Samudragupta marched through but did not stay
+VAKATAKA_YEARS = (320, 360, 383, 400, 420)
+RENAMES["Satavahanihara"] = [(lambda y: y > 224, "Hindu kingdoms")]
+REASSIGN += [(y, n, "Vakataka", 439) for y in VAKATAKA_YEARS for n in ("Hindu kingdoms", "Saka Kingdom", "Gupta Empire")]
+REASSIGN += [(y, "Hindu kingdoms", "Kadambas", 439) for y in VAKATAKA_YEARS if y > 345]
+CUT += [
+    ((-1, 127, 177, 200), "Saka Kingdom", DECCAN_N, "Satavahanihara"), ((89, 100, 111), "Saka Kingdom", PAITHAN, "Satavahanihara"),
+    ((229, 262, 280), "Saka Kingdom", DECCAN_N, "Hindu kingdoms"),  # the Abhiras at Nashik
+    ((439, 500), "Gupta Empire", rect(79.0, 9.0, 81.0, 13.4), "Pallavas"),  # the shore below Kanchi
+    ((383, 400, 420, 439), "Gupta Empire", ANDHRA_COAST, "Hindu kingdoms"), ((500,), "Gupta Empire", ANDHRA_COAST, "Vishnu-Kundins"),
+]
+# the last Arsacid fell in 224; what the sources of 300 and 400 call Parthia and Persia near Herat was Sasanian
+RENAMES["Parthian Empire"] = [(lambda y: y >= 224, "Sasanian Empire")]
+RENAMES["Persia"] = [(lambda y: y < 651, "Sasanian Empire")]
+# the Rashtrakutas ruled the Deccan until Tailapa II, the first of the Western Chalukyas, overthrew them in 973
+RENAMES["Rashtrakuta state"] = [(always, "Rashtrakuta")]
+RENAMES["Chalukya Empire"] = [(lambda y: y < 973, "Rashtrakuta"), (always, "Western Chalukyas")]
+# 1100: the Gahadavalas held Kannauj and Varanasi from about 1090, the Palas Patna, the Chandellas the land south of the Yamuna;
+# Kumaon, Garhwal and Mithila had kings of their own. The Ghaznavids kept the Punjab, with Lahore, until 1186
+RENAMES["Pratiharas"] = [(lambda y: y == 1100, "Gahadavalas")]
+N_OF_YAMUNA = [(78.0, 28.2), (78.2, 27.3), (79.0, 26.7), (79.75, 26.15), (80.6, 25.85), (81.4, 25.45), (81.9, 25.4), (82.5, 25.0), (83.3, 24.8), (84.4, 24.7), (84.4, 27.4), (80.0, 28.6)]
+GHAZNAVID_PUNJAB = [(69.0, 29.4), (71.2, 28.9), (73.0, 29.7), (74.4, 30.6), (75.4, 31.1), (76.0, 31.5), (75.4, 32.3), (74.2, 33.0), (73.4, 34.2), (72.0, 35.2), (69.0, 35.2)]
+CUT += [
+    ((1100,), "Gahadavalas", HIMALAYA, "Hindu kingdoms"), ((1100,), "Gahadavalas", rect(84.6, 25.65, 88.6, 28.0), "Hindu kingdoms"),
+    ((1100,), "Gahadavalas", rect(84.6, 24.0, 88.6, 25.65), "Palas"), *[((1100,), n, N_OF_YAMUNA, "Gahadavalas") for n in ("Chandellas", "Klachuris")],
+    ((1100,), "Klachuris", rect(84.0, 24.7, 86.0, 26.4), "Palas"),
+    ((1100,), "Hindu kingdoms", GHAZNAVID_PUNJAB, "Ghaznavid Emirate"), ((1142,), "Rajput kingdoms", GHAZNAVID_PUNJAB, "Ghaznavid Emirate"),
+]
+# Okinawa: three small kingdoms until Shō Hashi of Chūzan took Hokuzan in 1416 and Nanzan in 1429; the source draws only the first
+OKINAWA = rect(127.4, 25.9, 128.6, 27.0)
+MISSING_LAND = [(OKINAWA, 1500, [(1400, 1420, "Chūzan"), (1449, 1449, None)])]
+CUT += [((1400, 1420), "Chūzan", rect(127.4, 25.9, 128.0, 26.19), "Nanzan"), ((1420,), "Hokuzan", WORLD, "Chūzan")]
+ASSIGN += [((1449,), RYUKYU, "Ryukyu Kingdom", ())]
+IDENTITY_GROUPS["ryukyu"] = ["Chūzan", "Ryukyu Kingdom"]
+# the Dutch held the coast of Ceylon from 1658 to 1796 and Cochin from 1663, but not Travancore, Calicut or Tanjore; the Company
+# had the Circars from 1766, Malabar from 1792 and Kanara from 1799
+RENAMES["Ceylon"] = [(lambda y: 1658 <= y < 1796, "Ceylon (Dutch)")]
+RENAMES["Ceylon (Dutch)"] = [(lambda y: y >= 1796, "Ceylon")]
+OVERLORD_FIXES |= {
+    "Ceylon (Dutch)": [(always, "Netherlands")], "Ceylon": [(lambda y: y >= 1796, "United Kingdom")],
+    "Hindu kingdoms": [(lambda y: y == 1715, "")], "Travancore": [(always, "")], "Cochin": [(lambda y: y > 1790, "")],
+    "Malabar": [(lambda y: y < 1792, ""), (always, "East India Company")], "Madras": [(lambda y: y == 1800, "East India Company")],
+    "Kanara": [(always, "East India Company")], "Circars": [(always, "East India Company")],
+}
+# 900: the plain north of the Ganges, with Varanasi, was the Gurjara-Pratiharas', not Tibet's; the hills had kings of their own
+CUT += [
+    ((900,), "Tibet", [(78.2, 29.9), (80.0, 28.9), (82.0, 27.9), (84.0, 27.3), (85.0, 27.0), (85.0, 24.0), (79.0, 25.5), (77.0, 28.0)], "Gurjara Pratihara"),
+    ((900,), "Tibet", [(85.0, 27.0), (88.6, 26.7), (88.6, 24.5), (85.0, 24.5)], "Palas"),
+]

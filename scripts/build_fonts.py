@@ -82,7 +82,7 @@ def ranges(cs):
 
 
 def cut(data, cs, features, family=None):
-    font = TTFont(io.BytesIO(data))
+    font = TTFont(io.BytesIO(data), recalcTimestamp=False)  # no build time in the file: same characters, same name
     o = subset.Options(layout_features=features, name_IDs=["*"], notdef_outline=True, hinting=False, desubroutinize=True, drop_tables=["DSIG", "MVAR", "vhea", "vmtx", "VORG", "VVAR"])
     s = subset.Subsetter(o)
     s.populate(text="".join(cs))
@@ -104,7 +104,7 @@ def job(a):
 
 def main(src):
     latin = LATIN | {c for p in glob.glob(f"{ROOT}/**/locales/en.json", recursive=True) + [f"{ROOT}/globe/text.en.json"] for c in chars(load(p)) if ord(c) < 0x2e80}
-    serif = TTFont(f"{src}/NotoSerifSC.ttf")
+    serif = TTFont(f"{src}/NotoSerifSC.ttf", recalcTimestamp=False)
     parts = slices()
     # first down to the characters in use, so that the slices are cut from a small font
     s = subset.Subsetter(subset.Options(layout_features=["kern", "locl", "ccmp"], name_IDs=["*"], hinting=False))
