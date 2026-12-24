@@ -149,6 +149,33 @@
   "Buyeo",
   "Koguryo"
  ],
+ "111": [
+  "Han",
+  "Xianling Qiang",
+  "Northern Xiongnu",
+  "Western Regions oasis states",
+  "Southern Xiongnu",
+  "Xianbei",
+  "Koguryo"
+ ],
+ "127": [
+  "Han",
+  "Protectorate of the Western Regions",
+  "Northern Xiongnu",
+  "Southern Xiongnu",
+  "Xianbei",
+  "Kushan Empire",
+  "Koguryo"
+ ],
+ "177": [
+  "Han",
+  "Xianbei confederation",
+  "Protectorate of the Western Regions",
+  "Southern Xiongnu",
+  "Kushan Empire",
+  "Buyeo",
+  "Koguryo"
+ ],
  "200": [
   "Han",
   "Xianbei",
@@ -327,7 +354,27 @@
   "nanzhao",
   "japan"
  ],
+ "763": [
+  "Tang Empire",
+  "Tibetan Empire",
+  "Uyghurs",
+  "Weibo",
+  "Chengde",
+  "Yan (Youzhou)",
+  "nanzhao",
+  "Balhae"
+ ],
  "800": [
+  "Tang Empire",
+  "Tibetan Empire",
+  "Uyghurs",
+  "Weibo",
+  "Ziqing",
+  "nanzhao",
+  "Balhae",
+  "korea"
+ ],
+ "819": [
   "Tang Empire",
   "Tibetan Empire",
   "Uyghurs",
@@ -336,15 +383,25 @@
   "korea",
   "japan"
  ],
+ "851": [
+  "Tang Empire",
+  "Guiyi Circuit",
+  "Western Uyghurs",
+  "Tibet",
+  "Tatar tribes",
+  "nanzhao",
+  "Balhae",
+  "korea"
+ ],
  "900": [
   "Tang Empire",
-  "Tibet",
+  "Xuanwu",
+  "Jin (Hedong)",
+  "Qi (Fengxiang)",
+  "Wu (Yang)",
+  "Former Shu",
   "liao",
-  "Balhae",
-  "nanzhao",
-  "Kingdom of Qocho",
-  "Tatar tribes",
-  "korea"
+  "nanzhao"
  ],
  "910": [
   "Later Liang",

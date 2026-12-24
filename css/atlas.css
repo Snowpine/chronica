@@ -453,7 +453,8 @@ h2 + .row, h3 + .row { border-top: 0; }
 /* always at hand, however long the step's text */
 .story-nav { position: sticky; bottom: 0; z-index: 1; display: flex; justify-content: space-between; gap: 8px; }
 .story-nav::before { content: ""; position: absolute; inset: -14px -24px -28px; z-index: -1; background: linear-gradient(transparent, var(--panel) 14px); }
-.story-nav .btn { height: 42px; padding: 0 20px; font-size: 14px; border-radius: 11px; }
+.story-nav .btn { height: auto; min-height: 42px; padding: 5px 20px; font-size: 14px; line-height: 1.3; border-radius: 11px; } /* a long next title takes two lines */
+.story-nav .btn:not(.primary) { flex: none; }
 .story-chart { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .story-chart .cap { font-size: 12.5px; color: var(--muted); }
 .chart-slot { margin: 8px 0 2px; }

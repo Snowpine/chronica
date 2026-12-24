@@ -85,6 +85,9 @@
   "-100": "The four Hexi commanderies, the four Korean commanderies, Yizhou in Yunnan and the far south of Vietnam are added for this atlas, as are the Wusun, Wuhuan and Buyeo.",
   "-1": "The Protectorate of the Western Regions and Lelang are added for this atlas; Goguryeo was then a small state on the Hun and middle Yalu, and the south of Korea is shown as the Samhan.",
   "100": "The source puts the Southern Xiongnu in the Alxa desert; here they are in the Ordos. The Xianbei hold the steppe; the Protectorate of the Western Regions and southern Lelang are added for this atlas. Southern Korea is the Samhan; Silla was still Saro, around Gyeongju.",
+  "111": "The source has no snapshot for this year; this one starts from the 100 layer. The Xianling Qiang and the Northern Xiongnu are rough outlines after the histories; of the four commanderies moved, Longxi's seat went only as far as Xiangwu. The oasis states paid tribute to the Northern Xiongnu and are drawn in the paler shade.",
+  "127": "The source has no snapshot for this year; this one starts from the 100 layer. The oases under the Chief Clerk are drawn in the paler shade. The Northern Xiongnu under Prince Huyan still held the country north of the Tianshan and towards the Altai; the outline is a guess. The Kushan lands in India follow the Rabatak inscription; 127 is the usual date for Kanishka's accession, but it is still argued over.",
+  "177": "The source has no snapshot for this year; this one starts from the 100 layer. The Xianbei confederation is drawn after the extent given in the History of the Later Han; its edges in the steppe are guesses. The Chief Clerk of the Western Regions still existed but controlled little. The Kushan lands are those of 127.",
   "200": "The Southern Xiongnu are drawn in Bingzhou (Shanxi), the Xianbei hold the steppe, and Lelang and Daifang are still Han. Southern Korea, the Han basin included, is the Samhan; Silla is only the area around Gyeongju.",
   "229": "The source has no snapshot for this year; this one starts from the 200 layer, with the borders of Wei, Shu, Wu and the Gongsun of Liaodong drawn for this atlas. The Gongsun were vassals of Wei in name but ruled for themselves, so they are drawn apart, from just west of the Liao River to Lelang and Daifang in Korea. Wei's frontier is drawn inside the Great Wall; the Ordos and the land beyond the Yin mountains are Xianbei.",
   "262": "The source has no snapshot for this year; this one starts from the 200 layer, with the borders of Wei, Shu and Wu drawn for this atlas. Wei's frontier is drawn inside the Great Wall; the Ordos and the land beyond the Yin mountains are Xianbei. Southern Korea, the Han basin included, is the Samhan; Silla is only the area around Gyeongju.",
@@ -106,8 +109,11 @@
   "669": "The source has no snapshot for this year; this one is redrawn from the 700 layer. The paler lands are protectorates and jimi ('loose rein') prefectures: local chiefs held Tang titles under a Tang protector, in places with a garrison, and were governed more lightly than the interior. Anbei took its name this year (it had been Hanhai); the Khitans and the Kumo Xi formed the Songmo and Raole commands; the former Paekche was the Ungjin command until Silla took it some years later; the Cuan and the Six Zhaos in Yunnan were jimi lands too. Sogdiana and Tokharistan bore Tang prefecture titles but ruled themselves, so they are not drawn as Tang.",
   "700": "The source puts Nanzhao in northern Burma and an 'Uyghur Khaganate' in the Qaidam; here they become the Six Zhaos around Erhai and Tibetan land. Balhae, just founded, is redrawn small.",
   "742": "The source has no snapshot for this year; this one starts from the 700 layer. The Tang hold on the Western Regions is drawn for this atlas. The source puts Nanzhao in northern Burma; here it is at Erhai. Its 'Uyghur Khaganate' in the Qaidam is Tibetan land (the khaganate began only in 744), and Balhae and the lands north of it are redrawn. The source runs the Türgesh over Sogdia and the Pamirs; here they are back on the Chu and the Ili, and Sogdia is Umayyad.",
-  "800": "The source gives Nanzhao's heartland to Tibet and puts Nanzhao in Guangxi; here it is in western Yunnan. Liaodong is no longer Tang. Silla's northern frontier is the Taedong.",
-  "900": "The source still draws the Tibetan empire and the Uyghur Khaganate at their height, though they broke up after 842 and 840. Here Tibet is pulled back to the plateau, the steppe is shown as Tatar tribes, and the Guiyi circuit, the Ganzhou and Qocho Uyghurs, Khotan and the Kara-Khanids are added. The Tang is drawn as in 800, though by 900 it had lost the west and the provinces were in the hands of governors. Silla's northern frontier is the Taedong.",
+  "763": "The source has no snapshot for this year; this one starts from the 800 layer and shows the end of the year. The four provinces of Hebei (Xiangwei, Weibo, Chengde and Lulong) named their own officials and kept their taxes, and are drawn in the Tang's paler shade; their borders and the part of Longyou just lost to Tibet are rough. Hexi, Anxi and Beiting are drawn as Tang as in 742, though Liangzhou fell the next year. Yingzhou was already in the hands of the Xi and Khitans.",
+  "800": "The source gives Nanzhao's heartland to Tibet and puts Nanzhao in Guangxi; here it is in western Yunnan. Liaodong is no longer Tang. Silla's northern frontier is the Taedong. The three garrisons of Hebei, Ziqing and Huaixi named their own officials and kept their taxes, and are drawn in the Tang's paler shade. The border with Tibet follows, roughly, the line sworn at Qingshui in 783; Yingzhou goes to the Xi and Khitans.",
+  "819": "The source has no snapshot for this year; this one starts from the 800 layer, with all the provinces of Hebei and Shandong drawn as Tang. The submission of the three garrisons lasted only until 821–822. The Uyghurs had driven the Tibetans from Beshbalik, Kucha and the other oases along the Tianshan; the outline follows the Karabalgasun inscription, roughly.",
+  "851": "The source has no snapshot for this year; this one starts from the 800 layer. The Guiyi circuit is drawn only from Ganzhou to Hami: who really held Lanzhou, Shanzhou, Hezhou, Minzhou and Kuozhou is doubtful, and they stay with the Tibetan principalities. The Uyghurs around Karashahr and Kucha are a guess. Mongolia is shown as Tatar tribes, as the Kyrgyz soon went back to the upper Yenisei. The three garrisons of Hebei are in the Tang's paler shade.",
+  "900": "The source still draws the Tibetan empire and the Uyghur Khaganate at their height, though they broke up after 842 and 840. Here Tibet is pulled back to the plateau, the steppe is shown as Tatar tribes, and the Guiyi circuit, the Ganzhou and Qocho Uyghurs, Khotan and the Kara-Khanids are added. The paler parts of the Tang are the provinces that ruled themselves, with borders roughly after those of 910: Chengde includes Yiwu, Zhu Wen's block includes his dependants, and the smaller ones are lumped together as 'Other governors'. Silla's northern frontier is the Taedong.",
   "910": "The source has no snapshot for this year; this one starts from the 1000 layer, with the borders of the Five Dynasties and Ten Kingdoms drawn for this atlas. Hebei's governors of Zhenzhou and Dingzhou, nominally Later Liang's, are drawn inside it; the Ganzhou Uyghurs stand for the several powers of the Hexi Corridor. Qocho, Khotan and the Kara-Khanids in the west are added for this atlas; the Dingnan circuit held only Xia, Sui, Yin and You, and Lingzhou was still Chinese. Korea is in its Later Three Kingdoms: Taebong, Later Baekje and Silla. South of the Hoành Sơn pass is Champa, and the steppe is the Tatar tribes'.",
   "926": "The source has no snapshot for this year; this one starts from the 1000 layer, with the borders drawn for this atlas. The Later Tang had just conquered the Former Shu (925). Qocho, Khotan and the Kara-Khanids in the west are added for this atlas; the Dingnan circuit held only Xia, Sui, Yin and You, and Lingzhou was still Chinese. Silla and Later Baekje still stand; the Liao's north is extended to the Mongolian steppe and the Songhua–Nen plain. Goryeo ends at the Chongchon, with the Jurchens beyond; south of the Hoành Sơn pass is Champa, and the steppe is the Tatar tribes'.",
   "938": "The source has no snapshot for this year; this one starts from the 1000 layer, with the borders drawn for this atlas. The Sixteen Prefectures were ceded to the Khitans this year. Qocho, Khotan and the Kara-Khanids in the west are added for this atlas; the Dingnan circuit held only Xia, Sui, Yin and You, and Lingzhou was still Chinese. Goryeo ends at the Chongchon, with the Jurchens beyond; south of the Hoành Sơn pass is Champa, and the steppe is the Tatar tribes'.",
@@ -206,6 +212,18 @@
    "The Eastern Han at its height",
    "Liu Xiu, Emperor Guangwu, restored the Han in AD 25 with his capital at Luoyang. Under Emperor He, Ban Chao has spent nearly thirty years in the Western Regions, where he re-established the Protectorate and three years ago sent Gan Ying towards Rome as far as the Persian Gulf. Dou Xian broke the Northern Xiongnu in 89–91, and the Xianbei have taken over the Mongolian steppe. The Southern Xiongnu live along the frontier as Han dependants."
   ],
+  "111": [
+   "The Han and the Qiang rising",
+   "Four years ago the Han gave up its Protectorate, and what is left of the Northern Xiongnu controls the Western Regions again. The Qiang have been in revolt since 107; Dianling, who called himself Son of Heaven at Beidi, holds the land east of the Long mountains. This year the court moves the seats of four frontier commanderies inland. Empress Dowager Deng governs through floods, droughts and an empty treasury, and Xianbei and Southern Xiongnu raid the north."
+  ],
+  "127": [
+   "Ban Yong reopens the west",
+   "Ban Yong, Ban Chao's son and Chief Clerk of the Western Regions, has won back the oases south of the Tianshan in a few years. Karashahr submits this year, and he is jailed for arriving late. Two years ago nineteen eunuchs put Emperor Shun on the throne by a coup. The Qiang rising ended nine years ago, and the last three displaced commanderies will go home in 129. In Central Asia the Kushans reach their height under Kanishka, as far as the middle Ganges."
+  ],
+  "177": [
+   "Tanshihuai unites the Xianbei",
+   "Tanshihuai has joined the Xianbei tribes from Liaodong to the Wusun and holds the old lands of the Xiongnu. In the eighth month Emperor Ling sends three columns of cavalry against him; seven or eight men in ten do not come back. At court the eunuchs are in charge and their critics are barred from office, while the classics are being carved in stone outside the Academy. Epidemics keep returning, and Zhang Jue's Way of Great Peace is spreading; in seven years it will rise."
+  ],
   "200": [
    "The battle of Guandu",
    "Since the Yellow Turban rising of 184 the Eastern Han has been an empire in name, its provinces held by governors and generals. This year Cao Cao defeats the much larger army of Yuan Shao at Guandu and goes on to unite the north. Sun Ce has just died, leaving the lower Yangtze to Sun Quan; Liu Bei is still a guest in other men's camps. Emperor Xian is in Cao Cao's hands, a figurehead."
@@ -290,9 +308,21 @@
    "The Tang at its height",
    "The Kaiyuan era of Emperor Xuanzong was the Tang's golden age; this year the reign title changes to Tianbao. Tang power reaches the Pamirs, and Chang'an is one of the largest cities in the world. To the north the Turkic khaganate will fall to the Uyghurs in two years; in the south-west Tibet contests the Western Regions, and Nanzhao has just united the Erhai basin. The An Lushan rebellion is 13 years away."
   ],
+  "763": [
+   "The rebellion ends",
+   "In the first month Shi Chaoyi killed himself, and the An Lushan rebellion was over after more than seven years. The court left four surrendered rebel generals in Hebei, each with a province. With the north-western armies long since called away, Tibet took Longyou and in the tenth month entered Chang'an, which it held for fifteen days. Hexi, Anxi and Beiting are still Tang but cut off from China. The Uyghurs rule the steppe, and Nanzhao has gone over to Tibet."
+  ],
   "800": [
    "After An Lushan",
    "The An Lushan rebellion (755–763) broke the Tang's strength: the governors of Hebei rule as they please, and the court lives on the taxes of the south. Tibet seized Hexi and Longyou and briefly entered Chang'an in 763. The Tang garrisons of the Western Regions have been cut off for years; Beiting fell in 790, and the region is now fought over by Tibet and the Uyghurs. The Uyghur khaganate, which helped put down the rebellion, dominates the steppe; Nanzhao, after siding with Tibet, returned to the Tang alliance in 794."
+  ],
+  "819": [
+   "The Yuanhe restoration",
+   "Two years ago Li Su took Caizhou on a snowy night and ended the war in Huaixi. In the second month of this year Li Shidao of Ziqing was killed by his own officer, and Chengde and Lulong have submitted: for the first time since An Lushan every province answers to the court. In the first month Emperor Xianzong had the Buddha's finger bone brought to Chang'an; Han Yu objected and was sent to Chaozhou. Next year Xianzong will die suddenly, and by 822 Hebei will be lost again."
+  ],
+  "851": [
+   "After the Uyghurs and Tibet",
+   "The Kyrgyz destroyed the Uyghur Khaganate in 840, and the Tibetan empire has been breaking up since 842. Zhang Yichao has driven the Tibetan commander from Shazhou, and this year the maps and registers of eleven prefectures reach Chang'an; the court creates the Guiyi army with him as governor. The Tang has also taken back Qinzhou, Yuanzhou and other places in the west. Emperor Xuanzong is reopening the monasteries that Wuzong pulled down six years ago. The three garrisons of Hebei still go their own way."
   ],
   "900": [
    "The last years of Tang",
@@ -1135,6 +1165,94 @@
   "Western Guards": [
    "1375–early 16th century · west of Jiayuguan",
    "The guards the Ming set up between Jiayuguan and Hami, among them Anding, Aduan, Quxian, Handong, Shazhou, Chigil and Hami, later known as the Seven Guards West of the Pass. Their chiefs, mostly Mongol and Yellow Uyghur nobles, held hereditary Ming titles and sent tribute. From the mid-15th century, under pressure from the Oirats, Turfan and Mongols in Qinghai, some moved inside the frontier and others broke up."
+  ],
+  "Northern Xiongnu": [
+   "48–c. 150s",
+   "The Xiongnu who stayed north of the Gobi when the people split in 48. Beaten by the Han in 89–91, they lost their chanyu to the west and the steppe to the Xianbei. The rest held on around the Altai and the eastern Tianshan, controlled the Western Regions again after 107 and fought the Han for them under the Huyan princes. After the mid-2nd century the records fall silent."
+  ],
+  "Xianling Qiang": [
+   "108–118 · based in Beidi",
+   "A Qiang people from the upper Yellow River and the Huang valley, resettled inside the Han frontier. When the tribes rebelled in 107 their chief Dianling called himself Son of Heaven at Beidi the next year; his son Lingchang followed him, and for a time they held the land east of the Long mountains. Their leaders were assassinated in 117–118. The outline here is a rough guess."
+  ],
+  "Chief Clerk of the Western Regions": [
+   "123–late 2nd century · seat at Liuzhong (Lukchun)",
+   "The Han office for the Western Regions after the Protectorate was given up in 107. Ban Yong took up the post at Liuzhong in 123 and within a few years had reopened the oases south of the Tianshan. A Chief Clerk had lower rank and fewer men than a Protector, and his authority waned from about 132, but the office was still filled late in the century."
+  ],
+  "Xianbei confederation": [
+   "mid-2nd century–c. 181 · court at Mount Danhan",
+   "The league in which Tanshihuai united the Xianbei tribes, from Liaodong and Buyeo to the Wusun, in an eastern, a central and a western division. He refused the title and the marriage that the Han offered him, raided the frontier every year and in 177 routed three Han armies. He died about 181 and the league broke up."
+  ],
+  "Weibo": [
+   "763–915 · seat at Weizhou (Daming, Hebei)",
+   "One of the three garrisons of Hebei, founded by the surrendered rebel general Tian Chengsi. Its guards were famous fighters and made and unmade its governors. Tian Hongzheng brought it back to the court in 812; ten years later it broke away again. In 906 Luo Shaowei had the guards massacred with Zhu Wen's help, and Weibo passed to Later Liang and then to Li Cunxu."
+  ],
+  "Xiangwei": [
+   "763–775 · seat at Xiangzhou (Anyang, Henan)",
+   "The province given to Xue Song, a surrendered rebel general and grandson of the early Tang commander Xue Rengui, with Xiang, Wei, Xing, Ming and other prefectures. He died in 773; two years later Tian Chengsi of Weibo seized Xiang, Wei and others, and the rest went to the loyal Zhaoyi army."
+  ],
+  "Chengde": [
+   "762–921 · seat at Hengzhou, later Zhenzhou (Zhengding, Hebei)",
+   "One of the three garrisons of Hebei, founded by the surrendered rebel general Li Baochen and ruled after him by the families of Wang Wujun and Wang Tingcou. It submitted briefly around 819, until Wang Tingcou killed the governor Tian Hongzheng in 821. His house lasted a century; the last of it, Wang Rong, Prince of Zhao, was murdered by his own men in 921."
+  ],
+  "Lulong": [
+   "763–913 · seat at Youzhou (Beijing)",
+   "One of the three garrisons of Hebei, also called Youzhou, founded by the surrendered rebel general Li Huaixian. It guarded the frontier against the Xi and Khitans and changed masters in mutiny after mutiny. Liu Rengong took it in 895; his son Liu Shouguang imprisoned him in 907, called himself emperor of Yan in 911 and was destroyed by Li Cunxu in 913."
+  ],
+  "Ziqing": [
+   "765–819 and 882–903 · seat at Qingzhou, for a time Yunzhou",
+   "Also called Pinglu, in Shandong. Li Zhengji, of Goguryeo descent, took it in 765, and three generations of his family held up to fifteen prefectures. In 819 Li Shidao was killed by his officer Liu Wu, and the court split his twelve prefectures among three commands. Late in the dynasty Wang Jingwu and his son Wang Shifan held Qingzhou until Zhu Wen forced its surrender in 903."
+  ],
+  "Huaixi": [
+   "786–817 · seat at Caizhou (Runan, Henan)",
+   "Also called Zhangyi, with the prefectures of Shen, Guang and Cai: small, but with hard-fighting troops astride the road to the south. Wu Shaocheng held it from 786, and it came down to Wu Yuanji. Emperor Xianzong fought him for three years, until Li Su took Caizhou on a snowy night in the winter of 817."
+  ],
+  "Hedong": [
+   "883–907 · seat at Taiyuan",
+   "The Shatuo chief Li Keyong was made governor of Hedong in 883 for retaking Chang'an and Prince of Jin in 895, and was Zhu Wen's chief rival. After the Tang fell he and his son Li Cunxu kept its calendar, and the map calls their state Jin; in 923 Li Cunxu founded the Later Tang."
+  ],
+  "Xuanwu": [
+   "883–907 · seat at Bianzhou (Kaifeng)",
+   "Zhu Wen, a general who had left Huang Chao, became governor of Xuanwu in 883. In twenty years he swallowed Caizhou, Xuzhou, Yanzhou and Yunzhou and became the strongest governor in the empire. He controlled the court from 903, and in 907 deposed the last emperor and founded Later Liang. The map shows what he and his dependants held in 900."
+  ],
+  "Huainan": [
+   "892–907 · seat at Yangzhou",
+   "Yang Xingmi of Luzhou came out on top of the wars around Yangzhou and became governor of Huainan in 892. In 897 he routed Zhu Wen's army at Qingkou and kept the lands between the Huai and the Yangtze. Made Prince of Wu in 902, he was the founder of Wu, one of the Ten Kingdoms."
+  ],
+  "Zhenhai": [
+   "893–907 · seat at Hangzhou",
+   "Qian Liu, once a salt smuggler, rose at Hangzhou, became governor of Zhenhai in 893 and in 896 destroyed Dong Chang, who had called himself emperor at Yuezhou; both halves of Zhejiang were his. Later Liang made him King of Wuyue in 907, and the map changes the name."
+  ],
+  "Fujian": [
+   "893–909 · seat at Fuzhou",
+   "The brothers Wang Chao and Wang Shenzhi came south from Guangzhou in Henan with an army of refugees, took Fuzhou in 893 and held all Fujian. Shenzhi succeeded in 898 with the title of governor of Weiwu. Later Liang made him Prince of Min in 909, and the map changes the name."
+  ],
+  "Jiangxi": [
+   "882–906 · seat at Hongzhou (Nanchang)",
+   "Zhong Chuan raised a force of his own in Huang Chao's time, took Hongzhou in 882 and governed Jiangxi for over twenty years; Fuzhou in Jiangxi, Jizhou and Qianzhou had strongmen of their own who obeyed him only in name. When he died in 906 his sons quarrelled and the Yang of Huainan took his lands."
+  ],
+  "Hunan": [
+   "896–907 · seat at Tanzhou (Changsha)",
+   "Ma Yin came to Hunan with the remains of Sun Ru's army and was chosen its leader in 896. In a few years he had all its prefectures, and in 900 he took Guizhou, today's Guilin, as well. Later Liang made him Prince of Chu in 907, and the map changes the name."
+  ],
+  "Xichuan": [
+   "891–907 · seat at Chengdu",
+   "Wang Jian, an officer of the palace army, took Chengdu in 891 and became governor of Xichuan; in 897 he added Dongchuan and held most of Sichuan. Made Prince of Shu in 903, he called himself emperor when the Tang fell in 907: his state is known as Former Shu."
+  ],
+  "Fengxiang": [
+   "887–907 · seat at Fengxiang (Shaanxi)",
+   "Li Maozhen became governor of Fengxiang in 887 and held the country west of Chang'an and the Hanzhong basin. He marched on the court more than once and from 901 kept Emperor Zhaozong in his city. After a siege of over half a year he had to give him up to Zhu Wen, and Wang Jian took Hanzhong. After 907 he kept the Tang calendar, and the map calls his state Qi."
+  ],
+  "Other governors": [
+   "late 9th–early 10th century",
+   "The smaller provinces of the last Tang years, drawn in one colour though none obeyed another: Zhao Kuangning at Xiangyang, Du Hong at Ezhou, Lei Man at Langzhou, the Shuofang army at Lingzhou, Qianzhong and others. Later Liang, Wu, Chu and Former Shu divided them up."
+  ],
+  "Western Uyghurs": [
+   "840s–late 9th century · centred on Karashahr",
+   "Uyghurs who moved west under Pang Tegin when their khaganate fell and settled around Karashahr and Kucha. He took the title of qaghan and was recognised by the Tang in 856. In 866 Pugu Jun took Turfan and Beshbalik, and from this grew the Kingdom of Qocho."
+  ],
+  "Guiyi Circuit": [
+   "851–early 11th century · seat at Shazhou (Dunhuang)",
+   "The Tang command created in 851 after Zhang Yichao drove out the Tibetans. At its height it held most of Hexi; from the 890s only Guazhou and Shazhou were left. Power passed from the Zhang to the Cao family about 914, and they lived by marriage alliances with the Ganzhou Uyghurs and Khotan until the Western Xia took over around 1036. Both families paid for many of Dunhuang's murals."
   ]
  },
  "presets": {
@@ -1152,7 +1270,12 @@
   "1800-1900": "The Qing in the 19th century",
   "589-610": "The Sui expands",
   "1400-1420": "The Yongle expansion",
-  "1715-1759": "The end of the Dzungars"
+  "1715-1759": "The end of the Dzungars",
+  "100-111": "The west given up",
+  "127-177": "The Xianbei unite",
+  "742-763": "Before and after An Lushan",
+  "819-851": "The fall of the Uyghurs and Tibet",
+  "900-910": "From governors to kingdoms"
  },
  "names": {
   "_none": "Unclaimed or unrecorded",
@@ -1665,7 +1788,28 @@
   "Jaunpur Sultanate": "Jaunpur Sultanate",
   "Malwa Sultanate": "Malwa Sultanate",
   "Himalayan hill states": "Himalayan hill states",
-  "British East India Company": "British East India Company"
+  "British East India Company": "British East India Company",
+  "Northern Xiongnu": "Northern Xiongnu",
+  "Xianling Qiang": "Xianling Qiang",
+  "Chief Clerk of the Western Regions": "Chief Clerk of the Western Regions",
+  "Xianbei confederation": "Xianbei confederation",
+  "Weibo": "Weibo",
+  "Xiangwei": "Xiangwei",
+  "Chengde": "Chengde",
+  "Lulong": "Lulong",
+  "Ziqing": "Ziqing",
+  "Huaixi": "Huaixi",
+  "Hedong": "Hedong (Li Keyong)",
+  "Xuanwu": "Xuanwu (Zhu Wen)",
+  "Huainan": "Huainan (Yang Xingmi)",
+  "Zhenhai": "Zhenhai (Qian Liu)",
+  "Fujian": "Fujian (Wang Shenzhi)",
+  "Jiangxi": "Jiangxi (Zhong Chuan)",
+  "Hunan": "Hunan (Ma Yin)",
+  "Xichuan": "Xichuan (Wang Jian)",
+  "Fengxiang": "Fengxiang (Li Maozhen)",
+  "Other governors": "Other governors",
+  "Western Uyghurs": "Western Uyghurs"
  },
  "short": {
   "China": "China",
@@ -1693,7 +1837,18 @@
   "minor Hindu and Buddhist states": "Hindu and Buddhist states",
   "Lower Xiajiadian culture": "Lower Xiajiadian",
   "Kunling and Mengchi Protectorates": "Kunling and Mengchi",
-  "Hoysala Kingdom": "Hoysalas"
+  "Hoysala Kingdom": "Hoysalas",
+  "Chief Clerk of the Western Regions": "Western Regions",
+  "Xianbei confederation": "Xianbei",
+  "Hedong": "Hedong",
+  "Xuanwu": "Xuanwu",
+  "Huainan": "Huainan",
+  "Zhenhai": "Zhenhai",
+  "Fujian": "Fujian",
+  "Jiangxi": "Jiangxi",
+  "Hunan": "Hunan",
+  "Xichuan": "Xichuan",
+  "Fengxiang": "Fengxiang"
  },
  "cities": {
   "changan": "Chang'an",
@@ -2298,13 +2453,57 @@
    "Inscription at Yanran",
    "Dou Xian crushes the Northern Xiongnu; Ban Gu's victory inscription on Mount Yanran is rediscovered in 2017."
   ],
+  "gan-ying": [
+   "Gan Ying sent to Rome",
+   "Ban Chao sends Gan Ying towards the Roman empire; at the western sea sailors' warnings turn him back."
+  ],
+  "shuowen": [
+   "Shuowen Jiezi",
+   "Xu Shen drafts his dictionary: 9,353 characters under 540 radicals, the first systematic study of their forms."
+  ],
   "cai-lun-paper": [
    "Cai Lun improves papermaking",
    "The court official Cai Lun presents paper made from bark, hemp, rags and old fishing nets."
   ],
+  "western-regions-abandoned": [
+   "The Protectorate given up",
+   "With the oases in revolt and the roads cut, the Han abolishes its Protectorate and brings the garrisons home."
+  ],
+  "qiang-revolt": [
+   "The great Qiang rising",
+   "Qiang conscripts desert and rebel; the war lasts until 118 and costs over 24 billion coins."
+  ],
+  "ban-yong": [
+   "Ban Yong goes west",
+   "Ban Chao's son takes five hundred men to Liuzhong as Chief Clerk and in a few years reopens the Western Regions."
+  ],
   "zhang-heng": [
    "Zhang Heng's seismoscope",
    "The astronomer Zhang Heng builds an instrument that signals the direction of distant earthquakes."
+  ],
+  "an-shigao": [
+   "An Shigao translates sutras",
+   "The Parthian An Shigao comes to Luoyang about now; some thirty Buddhist translations are credited to him."
+  ],
+  "liang-ji": [
+   "Fall of Liang Ji",
+   "Emperor Huan and five eunuchs destroy the all-powerful Liang Ji; the eunuchs take his place."
+  ],
+  "andun-envoy": [
+   "Men from Rome in Rinan",
+   "Travellers who say that Andun, king of Daqin, sent them arrive by sea with ivory, rhinoceros horn and tortoiseshell."
+  ],
+  "danggu": [
+   "The proscriptions begin",
+   "Li Ying and some two hundred 'partisans' are arrested and barred from office; a second purge in 169 kills over a hundred."
+  ],
+  "xiping-stone": [
+   "Xiping Stone Classics",
+   "Cai Yong and others fix the text of the classics, carved on forty-six slabs outside the Academy in Luoyang."
+  ],
+  "tanshihuai": [
+   "Tanshihuai routs the Han",
+   "Three Han cavalry columns ride against the Xianbei of Tanshihuai; seven or eight men in ten are lost."
   ],
   "yellow-turbans": [
    "Yellow Turban Rebellion",
@@ -2630,13 +2829,49 @@
    "Tibetans take Chang'an",
    "As the rebellion ends, a Tibetan army seizes the Tang capital and holds it for fifteen days."
   ],
+  "guo-ziyi-uyghurs": [
+   "Guo Ziyi and the Uyghurs",
+   "Guo Ziyi rides out to the Uyghur army with a few men and talks it into turning on its Tibetan allies."
+  ],
   "two-tax-law": [
    "Two-tax system",
    "Chancellor Yang Yan replaces the old taxes with two payments a year, assessed on property."
   ],
+  "cha-jing": [
+   "Lu Yu's Classic of Tea",
+   "The first book on tea anywhere, finished about now, as the habit of tea-drinking spreads through China."
+  ],
+  "jingyuan-mutiny": [
+   "Jingyuan mutiny",
+   "Troops on their way to the front mutiny in Chang'an; Emperor Dezong flees to Fengtian and is besieged there."
+  ],
+  "cangshan-alliance": [
+   "Oath on Mount Cang",
+   "Tang envoy Cui Zuoshi and King Yimouxun swear an alliance; Nanzhao leaves Tibet for the Tang."
+  ],
+  "jia-dan-map": [
+   "Jia Dan's great map",
+   "The minister presents a map of China and its neighbours about ten metres square, at an inch to a hundred li."
+  ],
+  "pipa-xing": [
+   "Bai Juyi's Song of the Lute",
+   "Demoted to Jiangzhou, the poet hears a woman play the pipa on the river one night and writes her story."
+  ],
+  "li-su": [
+   "Li Su takes Caizhou",
+   "Li Su marches nine thousand men through a snowstorm by night and captures Wu Yuanji, master of Huaixi."
+  ],
+  "buddha-bone": [
+   "The Buddha's finger bone",
+   "Emperor Xianzong brings the Famen Temple relic to Chang'an; Han Yu protests and is exiled to Chaozhou."
+  ],
   "tang-tibet-treaty": [
    "Tang–Tibet Treaty",
    "Tang and Tibet swear peace in Chang'an and Lhasa; the text still stands on a pillar in Lhasa."
+  ],
+  "sweet-dew": [
+   "Sweet Dew Incident",
+   "Emperor Wenzong's plot against the eunuchs fails; four chief ministers and over a thousand others are killed."
   ],
   "uyghur-khaganate-falls": [
    "Fall of the Uyghur Khaganate",
@@ -2646,13 +2881,33 @@
    "Huichang persecution",
    "Emperor Wuzong destroys over 4,600 monasteries and returns some 260,000 monks and nuns to lay life."
   ],
+  "zhang-yichao": [
+   "Zhang Yichao frees Shazhou",
+   "Zhang Yichao drives the Tibetans from Dunhuang; in 851 the Tang makes him governor of the new Guiyi army."
+  ],
+  "nanzhao-annan": [
+   "Nanzhao takes Annam",
+   "Nanzhao storms Jiaozhi, now Hanoi, for the second time; Gao Pian retakes it only in 866."
+  ],
   "diamond-sutra": [
    "Diamond Sutra printed",
    "The oldest surviving dated printed book is made; it is found in a Dunhuang cave in 1900."
   ],
+  "pang-xun": [
+   "Pang Xun's mutiny",
+   "Soldiers kept six years at Guilin choose Pang Xun as leader and fight their way home to Xuzhou."
+  ],
   "huang-chao": [
    "Huang Chao Rebellion",
    "Rebels led by Wang Xianzhi and then Huang Chao sweep across China and take Chang'an."
+  ],
+  "huang-chao-changan": [
+   "Huang Chao in Chang'an",
+   "On 8 January Huang Chao enters the capital and soon proclaims himself emperor of Great Qi; Xizong flees to Chengdu."
+  ],
+  "move-to-luoyang": [
+   "The court moved to Luoyang",
+   "Zhu Wen pulls down Chang'an, forces Emperor Zhaozong to Luoyang and has him murdered in the eighth month."
   ],
   "tang-ends": [
    "End of the Tang",
@@ -4055,6 +4310,212 @@
     ]
    ]
   },
+  "eastern-han": {
+   "title": "The Eastern Han in Decline",
+   "lede": "Ban Chao comes home, the Qiang rise, and consort families and eunuchs take turns in power; paper, the seismoscope and the Stone Classics belong to the same hundred years.",
+   "steps": [
+    [
+     "Ban Chao Comes Home",
+     "In 91 Ban Chao became Protector-General of the Western Regions, with his seat at Kucha, and when he took Karashahr in 94 more than fifty states acknowledged the Han. In 97 he sent Gan Ying towards Daqin, that is, Rome; at the edge of a western sea sailors warned him of the crossing, and he turned back. In 102 Ban Chao, now about seventy, returned to Luoyang and died within a month. The map shows the year 100.",
+     {
+      "p": [
+       "In 90 the Kushans sent a viceroy over the Pamirs with 70,000 men, because Ban Chao had turned away their request for a Han princess. He cleared the country of grain, stayed behind his walls and killed the envoys they sent to Kucha for help. The army ran out of food and went home, and the Kushans sent tribute from then on. The next year Kucha, Aksu and Uch-Turpan submitted and Ban Chao was made Protector-General, seated near Kucha, with Xu Gan as his Chief Clerk at Kashgar. In 94 he led 70,000 men from eight states, with 1,400 Han soldiers and merchants, against Karashahr, which had killed an earlier Protector nearly twenty years before. A marquisate followed.",
+       "Daqin was the Han name for the Roman empire. Gan Ying, one of Ban Chao's officers, crossed Parthia and came to the 'western sea' in Tiaozhi, usually taken to be the Persian Gulf. Sailors on the Parthian border told him that the sea was vast: three months to cross with a good wind, two years with a bad one, so that everyone took grain for three years; and men at sea grew so homesick that some died. He did not sail. The Parthians, it is often guessed, exaggerated because they did not want Han and Rome to trade directly. Though he never saw Rome, no Han envoy on record went farther west.",
+       "Ban Chao had been thirty-one years in the west. In 100 he wrote to the throne that he did not dare hope for Jiuquan, only to enter the Jade Gate alive, and his sister Ban Zhao pleaded for him too. He reached Luoyang in the eighth month of 102 and died in the ninth. He had advised his successor Ren Shang to forgive small faults and hold to essentials; Ren Shang thought this commonplace, and within a few years the Western Regions rebelled. Their brother Ban Gu had died in prison in 92 after Dou Xian's fall, leaving the Book of Han without its tables and its treatise on astronomy, and Emperor He had Ban Zhao complete it. She taught the empress and the ladies of the palace."
+      ],
+      "facts": [
+       [
+        "Ban Chao as Protector",
+        "91–102"
+       ],
+       [
+        "Gan Ying's journey",
+        "97, as far as Tiaozhi"
+       ],
+       [
+        "States submitting",
+        "over fifty"
+       ]
+      ]
+     }
+    ],
+    [
+     "Paper and Empress Dowager Deng",
+     "In 105 the eunuch Cai Lun reported to the throne a way of making paper from tree bark, hemp ends, rags and old fishing nets, and paper slowly began to replace bamboo strips. In the last month of that year Emperor He died. His widow Deng Sui set two child emperors on the throne in turn and governed as empress dowager for sixteen years. Frugal and studious, with her brother Deng Zhi and able ministers, she carried the empire through years of flood, drought and war with the Qiang.",
+     {
+      "p": [
+       "Cai Lun ran the palace workshops. Paper existed before him: pieces from the Western Han have been dug up at Fangmatan, Xuanquanzhi and other sites in Gansu, but most are coarse and few bear writing. His bark, hemp, rags and nets were cheap and gave a finer, more even sheet, and once the emperor approved it the process spread. Bamboo was heavy and silk dear; with cheap paper, books, documents and letters could be copied in quantity. The strips did not vanish at once, and only in the 4th and 5th centuries did paper replace them altogether. Cai Lun was made a marquis in 114, and in 121 he took poison when an old palace crime was laid to his charge.",
+       "In the same years Xu Shen of Runan was writing a dictionary. Scholars were explaining characters as they pleased from the clerical script of the day; Xu went back to the older scripts, set 9,353 characters in order under 540 radicals, and explained the form and first meaning of each. The Shuowen Jiezi was drafted by 100 and presented to the court by his son in 121. It is China's first systematic study of how characters are built, and no one could read the oracle bones or the early bronzes without it. Ban Zhao wrote her Lessons for Women, which preached humility and obedience; Empress Dowager Deng opened a school in 119 where boys and girls of the imperial and Deng families read the classics.",
+       "Emperor He had come to the throne at nine under Empress Dowager Dou, and in 92 he overthrew her brother Dou Xian with the help of the eunuch Zheng Zhong; from then on eunuchs had a part in government. After his death Deng Sui enthroned a baby a hundred days old, who died within months, and then the twelve-year-old Emperor An. She cut the costs of the palace, sent hundreds of palace women home, saw to famine relief and heard appeals in the Luoyang prison herself. But she would not hand over power when An grew up. When she died in 121 he turned on her family, urged on by eunuchs and his old nurse, and Deng Zhi starved himself to death. Consort families ruling, emperors calling in eunuchs against them: it would happen again and again."
+      ],
+      "facts": [
+       [
+        "Cai Lun's paper",
+        "reported in 105"
+       ],
+       [
+        "Shuowen Jiezi",
+        "9,353 characters, 540 radicals"
+       ],
+       [
+        "Deng Sui's regency",
+        "105–121"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Qiang Rise, the West Is Given Up",
+     "In 107, with one revolt after another in the Western Regions, the court abolished the Protectorate and brought its farming garrisons home. Qiang horsemen conscripted for the task deserted on the road, and their flight grew into a rising across the whole north-west; the next year Dianling called himself Son of Heaven at Beidi. In 111 the seats of four frontier commanderies were moved inland and the people forced to follow. On the map the Han has lost the land east of the Long mountains. Peace came only in 118.",
+     {
+      "p": [
+       "Ren Shang, who followed Ban Chao, was harsh, and in 106 the oasis states besieged him in Kashgar. Duan Xi took his place and held Kucha, but the roads were cut and no word got through. In the sixth month of 107 the court decided that the west was too far to help and its colonies too costly. It abolished the post of Protector and sent troops to fetch Duan Xi and the garrisons of Hami and Liuzhong. What was left of the Northern Xiongnu took over the oases again, and for years drove them to raid the Hexi Corridor.",
+       "The horsemen sent to meet them were Qiang, called up in the commanderies of Jincheng, Longxi and Hanyang. They feared that they would never come back, and by Jiuquan they were deserting in numbers. The commanderies sent troops to stop them and tore down their camps, and one tribe after another rebelled. They had lived under the Han so long that they had no weapons: they took bamboo poles and branches for spears and boards for shields, and some held up bronze mirrors to look like arms. In the winter of 108 Dianling of the Xianling Qiang beat Ren Shang at Pingxiang, killing over eight thousand. He proclaimed himself Son of Heaven at Beidi; his men raided east to the plains of Hebei and south to Hanzhong, and cut the road over the Long mountains.",
+       "Most frontier officials came from the interior, had no wish to die there and begged to be moved. In the third month of 111 Longxi's seat was sent to Xiangwu, Anding's to Meiyang, Beidi's to Chiyang and Shang's to Ya. When the people would not go, officials cut down their crops and pulled down their houses, and more than half died on the way. In 117 and 118 Ren Shang and Deng Zun had the leaders Lingchang and Langmo assassinated, and the rising fell apart. It had cost over 24 billion coins and ruined two provinces. The Qiang rose twice more, from 140 and from 159, until Duan Jiong crushed them in 169 with great slaughter."
+      ],
+      "facts": [
+       [
+        "Protectorate abolished",
+        "sixth month of 107"
+       ],
+       [
+        "Qiang rising",
+        "107–118"
+       ],
+       [
+        "Cost to the treasury",
+        "over 24 billion coins"
+       ]
+      ]
+     }
+    ],
+    [
+     "Ban Yong Reopens the West",
+     "The Northern Xiongnu raided Hexi year after year, and some at court wanted simply to shut the Jade Gate. Ban Chao's son Ban Yong argued for going back. In 123 he led five hundred men out as Chief Clerk of the Western Regions and settled at Liuzhong. Within a few years he had won over Shanshan and Kucha, taken Turfan and driven off the Xiongnu prince Huyan; in 127 Karashahr submitted and the west was open again. With the lands beyond the Pamirs, though, ties by land were cut.",
+     {
+      "p": [
+       "In 119 the governor of Dunhuang sent Suo Ban with over a thousand men to Yiwu, today's Hami, and the kings of Turfan and Shanshan came over. A few months later the Northern Xiongnu and their allies from beyond the Tianshan killed him. The governor asked for five thousand men to avenge him; most ministers preferred to close the Jade Gate and give up the west. Ban Yong, called in for advice, was against both. If the west was lost, he said, Hexi would be next: put three hundred men and a deputy commandant at Dunhuang, and a Chief Clerk with five hundred at Loulan. Empress Dowager Deng adopted only the first half, and the raids went on.",
+       "In 123 another governor of Dunhuang laid out the choices again, the minister Chen Zhong agreed, and Ban Yong was sent out as Chief Clerk with five hundred unshackled convicts to Liuzhong, now Lukchun in the Turfan basin. He knew the country well. Early the next year Shanshan joined him, and the king of Kucha came with the kings of Aksu and Uch-Turpan, bound as a sign of surrender. With over ten thousand local troops he drove a Xiongnu prince from the royal seat at Turfan. In 125 he took and beheaded the king of Further Jushi, north of the mountains, and in 126 he chased off Prince Huyan, over twenty thousand of whose people surrendered.",
+       "In 127 only Karashahr still held out, and Zhang Lang, governor of Dunhuang, was to attack it with Ban Yong from two sides. Zhang, who had a crime to redeem, rushed ahead and took the surrender himself. Ban Yong came on the agreed day and was jailed for being late; he was later pardoned and died at home. Much of what we know of the region, Gan Ying's journey included, comes from his notes, the basis of the Later Han history's chapter on the west. The Han never named another Protector, only Chief Clerks, and from about 132 their authority waned. In the same years the Kushans reached their height under Kanishka, and Buddhism was travelling east along this road."
+      ],
+      "facts": [
+       [
+        "Garrison",
+        "500 unshackled convicts at Liuzhong"
+       ],
+       [
+        "The west reopened",
+        "123–127"
+       ],
+       [
+        "His notes",
+        "main source for the Han history of the west"
+       ]
+      ]
+     }
+    ],
+    [
+     "Zhang Heng and the Imperial Academy",
+     "In 132 the court astronomer Zhang Heng built an instrument for detecting earthquakes: eight dragons held bronze balls in their mouths, and the one facing the shock dropped its ball into the mouth of a toad below. He also improved the armillary sphere, worked out a value for pi and wrote the Rhapsody on the Two Capitals. Emperor Shun rebuilt the Imperial Academy, which would one day have thirty thousand students. But Shun himself owed his throne to nineteen eunuchs.",
+     {
+      "p": [
+       "Zhang Heng came from Nanyang and was twice Prefect of the Grand Scribes, in charge of astronomy and the calendar. The History of the Later Han says that his seismoscope was cast in fine bronze, eight Han feet across and shaped like a wine jar, with a central pillar inside and dragons and toads around it. Once a ball fell though no one in Luoyang had felt anything; a few days later a courier brought news of an earthquake in Longxi, and the doubters were convinced. The instrument is lost and the description runs to no more than a couple of hundred characters, so every model seen today is a guess.",
+       "He compared the sky to an egg and the earth to its yolk, and drove an armillary sphere with the drip of a water clock, so that its stars were said to rise and set with the real ones. In his Spiritual Constitution of the Universe he wrote that the moon shines by the sun's light and is eclipsed when the earth blocks it, and that the named constellations held 2,500 stars. He spent ten years on his rhapsodies on Chang'an and Luoyang, which mock the luxury of the great as well as describing it. When court and country believed in books of prophecy, he asked for them to be banned. Eunuchs worked against him; in 136 he was sent out as chancellor of Hejian, and he died in 139.",
+       "When Emperor An died in 125 his empress, Yan, wanted a small child on the throne and shut out the deposed crown prince Liu Bao. One night in the eleventh month Sun Cheng and eighteen other eunuchs staged a coup and made the ten-year-old boy emperor: this was Shun. All nineteen became marquises, and he later let eunuchs pass their titles to adopted sons. In 131 the ruined Academy was rebuilt, with 240 buildings and 1,850 rooms, and in the reigns that followed its students passed thirty thousand. They came from every commandery, passed judgement on public men and talked politics, and became a force to be reckoned with. From 132, too, men recommended for office had to be forty and to sit an examination in the capital."
+      ],
+      "facts": [
+       [
+        "Seismoscope",
+        "132, now lost"
+       ],
+       [
+        "On the moon",
+        "it shines by the sun's light"
+       ],
+       [
+        "Imperial Academy",
+        "over 30,000 students at its height"
+       ]
+      ]
+     }
+    ],
+    [
+     "Liang Ji and the Eunuchs",
+     "From 141 Liang Ji, brother of one empress dowager and then of an empress, was General-in-Chief for almost twenty years and put two emperors on the throne. One of them, a child, called him a bully to his face, and Liang had him poisoned. In 159 Emperor Huan plotted with a eunuch in the privy, and five eunuchs had Liang's mansion surrounded; he killed himself. His property fetched over three billion coins. But power had only passed from the in-laws to the eunuchs.",
+     {
+      "p": [
+       "Emperor Shun's empress was a Liang and her father Liang Shang was General-in-Chief; when he died in 141 his son Liang Ji took over. Shun died in 144. An infant followed him and was dead within months, and against the advice of the minister Li Gu, Liang Ji chose another small boy, Emperor Zhi. He was bright. 'There goes an overbearing general,' he said in open court, looking at Liang. In 146 Liang had poison put in his cakes; he was no more than eight. Next came the fourteen-year-old marquis Liu Zhi, about to marry Liang's sister: Emperor Huan. The year after, Li Gu and another minister, Du Qiao, died in prison.",
+       "The Liang counted seven marquises, three empresses, six imperial consorts and two generals-in-chief. Liang Ji and his wife Sun Shou built rival mansions across a Luoyang street, fenced off great parks and seized several thousand free people as slaves. When the empress, his sister, died in 159, Huan went to the privy, called in the eunuch Tang Heng alone and asked who in the palace hated the Liang. With him and four others, Shan Chao, Zuo Guan, Xu Huang and Ju Yuan, he made a plan, and they sealed it in blood from Shan Chao's arm. In the eighth month Ju Yuan led over a thousand men to the mansion, and Liang and his wife killed themselves that day. Dozens of high officials died with them and more than three hundred were dismissed; the court was almost empty.",
+       "The sale of Liang's estate let the court remit half that year's taxes. The five eunuchs became marquises on one day, and their brothers and cousins went out to govern and plunder the provinces. In the same reign Buddhism took root in Luoyang. An Shigao, a Parthian, arrived about 148 and is credited with some thirty translations in twenty years or so; Lokaksema, a Yuezhi, came about 167 and translated scriptures of the Great Vehicle. In the palace Huan sacrificed to the Yellow Emperor, Laozi and the Buddha together: to most people the Buddha was still one more immortal."
+      ],
+      "facts": [
+       [
+        "Liang Ji in power",
+        "141–159"
+       ],
+       [
+        "Property seized",
+        "over 3 billion coins"
+       ],
+       [
+        "An Shigao",
+        "in Luoyang from about 148"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Proscriptions",
+     "Scholar-officials and students attacked the eunuchs and were accused of forming a faction. In 166 Li Ying and over two hundred others were arrested; they were let go, but barred from office for life. In 168 the regent Dou Wu and the old minister Chen Fan planned to kill the eunuchs, failed and died. The next year a second purge took the lives of Li Ying, Fan Pang and more than a hundred others. The ban lasted eighteen years, until the Yellow Turbans rose.",
+     {
+      "p": [
+       "The eunuchs' relatives and hangers-on did as they liked in the provinces, and some officials punished them without mercy. Li Ying, in charge of the capital region, once broke into the house of the eunuch Zhang Rang, dragged his brother out of a hollow pillar and had him put to death; the students called him a model for the world. The soothsayer Zhang Cheng foresaw an amnesty and told his son to commit a murder. Li Ying executed the son, amnesty or not, and in 166 the eunuchs had a pupil of Zhang's accuse him and the students of forming a faction and slandering the court. Over two hundred 'partisans' were arrested. Li Ying's testimony named so many eunuchs' relatives that the eunuchs took fright, and in the sixth month of 167 the prisoners went home, their names on file, barred for life.",
+       "Emperor Huan died without a son in the twelfth month of 167, and Empress Dowager Dou and her father Dou Wu chose Emperor Ling, a boy of eleven or so. In the ninth month of 168 Dou Wu and Chen Fan meant to put the eunuchs Cao Jie and Wang Fu to death. Word got out; the eunuchs seized the emperor and the dowager and called up the troops. Dou Wu killed himself, and Chen Fan, past seventy, burst through the palace gate sword in hand with some eighty staff and students and was killed the same day. In the tenth month of 169 the purge began again. Li Ying, Du Mi, Fan Pang and over a hundred more died in prison, and six or seven hundred were killed, exiled or barred. Families risked death to shelter the fugitive Zhang Jian on his way beyond the frontier. In 176 the ban was widened to the partisans' students, former staff and kin.",
+       "In 166 there also came rare visitors: men who said that Andun, king of Daqin, had sent them landed in Rinan with ivory, rhinoceros horn and tortoiseshell. The History of the Later Han calls this the first direct contact. Andun is probably Antoninus Pius or his heir Marcus Aurelius; the men may have been only merchants, and no Roman source mentions them. In 175 Cai Yong and others asked that the text of the classics be settled, and Emperor Ling had it carved in stone outside the Academy. Over a thousand carts of people came every day to look and to copy, and blocked the streets. These Xiping Stone Classics, forty-six slabs, were finished in 183; only fragments are left."
+      ],
+      "facts": [
+       [
+        "First proscription",
+        "166–167"
+       ],
+       [
+        "Second proscription",
+        "169–184"
+       ],
+       [
+        "Xiping Stone Classics",
+        "175–183, 46 slabs"
+       ]
+      ]
+     }
+    ],
+    [
+     "Tanshihuai's Xianbei",
+     "Once the Northern Xiongnu had gone, the steppe belonged to the Xianbei. In the middle of the 2nd century Tanshihuai united their tribes from Buyeo in the east to the Wusun in the west, set up three divisions and raided the Han year after year. In 177 Emperor Ling sent three columns of horse over two thousand li into the steppe; they were routed, and seven or eight men in ten died. Tanshihuai died four years later and his league fell apart. At home the court was selling offices, and the Way of Great Peace was spreading.",
+     {
+      "p": [
+       "Tanshihuai held court at Mount Danhan, somewhere near Shangyi and Xinghe, on today's border of Hebei and Inner Mongolia. The History of the Later Han gives him a domain over 14,000 li from east to west and 7,000 from north to south. The eastern division ran from Youbeiping to Liaodong, the central from Youbeiping to Shanggu, the western on to Dunhuang and the Wusun, each under its chiefs. Emperor Huan sent him a seal and the title of king and offered a marriage; he refused both and raided harder. Good iron leaked out of China, Cai Yong wrote, and deserters gave him advice, so that the Xianbei had sharper weapons and faster horses than the Xiongnu ever had.",
+       "In 177 Xia Yu, commandant for the Wuhuan, asked for a great offensive, and the disgraced general Tian Yan hoped to win back his rank by it. Cai Yong objected: trouble on the border was a rash on the hands and feet, distress at home an ulcer on the chest and back. The emperor did not listen. In the eighth month Xia Yu marched from Gaoliu, Tian Yan from Yunzhong and Zang Min from Yanmen with the southern chanyu, ten thousand horse each. Tanshihuai sent his three divisions to meet them. The Han lost everything down to their staffs of office and their baggage; each general came back with a few dozen riders, went to prison in a cage and bought his way out as a commoner. The dynasty never took the offensive on the steppe again.",
+       "In 178 Emperor Ling opened a school at the Hongdu Gate for men good at verse, calligraphy and painting, and gave them posts whatever their birth, to the disgust of the scholar-officials. The same year he began to sell offices openly in the Western Garden: twenty million coins for a post of two thousand bushels, four million for one of four hundred, and in private ten million for one of the Three Excellencies and five for a minister. The buyers got their money back from the people they governed. Epidemics had been breaking out since 171, and Zhang Jue of Julu healed the sick with charms and water; in ten years and more he had hundreds of thousands of followers in eight provinces. Their rising in 184 opens the story of the Three Kingdoms."
+      ],
+      "facts": [
+       [
+        "Three columns",
+        "eighth month of 177, 10,000 horse each"
+       ],
+       [
+        "Tanshihuai's domain",
+        "over 14,000 li from east to west"
+       ],
+       [
+        "Offices for sale",
+        "from 178, at fixed prices"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "three-kingdoms": {
    "title": "The Three Kingdoms",
    "lede": "From the Yellow Turbans to the fall of Wu: the century of division after the collapse of the Han, the age later retold in the Romance of the Three Kingdoms.",
@@ -4910,18 +5371,224 @@
     ]
    ]
   },
+  "late-tang": {
+   "title": "The Tang after An Lushan",
+   "lede": "From the Tibetans in Chang'an to the last emperor: the provinces slip away and are won back once, the Uyghur and Tibetan empires fall, and Zhang Yichao brings Hexi home.",
+   "steps": [
+    [
+     "Rebels in Office, Enemies at the Gate",
+     "The An Lushan rebellion ended in 763, but the rebel generals who gave up kept Hebei, and Tibet, having taken Longyou, broke into Chang'an that autumn. In 765 the renegade general Pugu Huai'en brought the Tibetans and the Uyghurs back; Guo Ziyi rode into the Uyghur camp with a few horsemen and talked them into changing sides. The map shows 763: the paler provinces are those of the four generals, and Hexi and the far west are still Tang but cut off.",
+     {
+      "p": [
+       "Shi Chaoyi, last of the rebel emperors, killed himself in the first month of 763. Pugu Huai'en, who had finished off the rebellion, asked that its generals keep their commands: Xue Song at Xiang and Wei, Tian Chengsi at Weibo, Li Baochen at Heng and Zhao, Li Huaixian at Youzhou. The court wanted peace and agreed. They appointed their own officials, kept their taxes, married into each other's families and left their posts to sons and brothers. In 775 Tian swallowed most of Xiang and Wei, leaving Weibo, Chengde and Lulong, the 'three garrisons of Hebei'. With the north emptied by war the court lived on the Yangtze and Huai. Liu Yan cleared the canal, reformed the salt monopoly and brought hundreds of thousands of bushels of grain to the capital each year.",
+       "Pugu Huai'en was a Tiele Turk. Forty-six of his family had died for the Tang and his daughter was married to the Uyghur qaghan, yet eunuchs accused him of treason, and in 764 he rebelled. In 765 he called in Uyghurs, Tibetans, Tuyuhun and Tanguts, several hundred thousand in all, it was said, and died of illness on the march. They surrounded Jingyang, where Guo Ziyi had ten thousand men. The Uyghurs had come because Pugu told them that Guo was dead; so Guo took off his armour and rode out with a handful of men. Their commander Yaoluoge and his chiefs got down and bowed. They poured out wine and swore an oath, then turned together on the Tibetans and beat them west of Lingtai.",
+       "The Tibetans had left Chang'an after fifteen days but kept Longyou. The Tang had lost the pastures and military farms of the north-west, and every year it brought troops from the east to 'guard against the autumn'. Liangzhou fell in 764, and the governor of Hexi drew back to Ganzhou and Shazhou. Beyond lay the Four Garrisons and Beiting, a thousand miles off; only in 781, when their envoys came round through Uyghur country, did the court learn that they were still holding out. Guo Xin, who commanded at Anxi, was Guo Ziyi's nephew. His men cast their own coins with the reign titles Dali and Jianzhong, which still turn up around Kucha."
+      ],
+      "facts": [
+       [
+        "Rebellion ends",
+        "first month of 763"
+       ],
+       [
+        "Guo Ziyi meets the Uyghurs",
+        "tenth month of 765, Jingyang"
+       ],
+       [
+        "Liangzhou lost",
+        "764"
+       ]
+      ]
+     }
+    ],
+    [
+     "Four Kings and a Mutiny",
+     "Emperor Dezong did not mean to let provinces pass from father to son. When Li Baochen of Chengde died in 781 he refused to appoint the son, and governors in Hebei and Shandong rose together; in 782 four of them took the title of king on one day. In 783 troops from Jingyuan, passing through Chang'an on their way to the front, mutinied over their poor rations, and Dezong fled to Fengtian. It was 786 before it was over, and the court had to accept things as they were. The map is that of 763, without the Ziqing command in Shandong.",
+     {
+      "p": [
+       "Dezong came to the throne in 779 with high hopes. He adopted Yang Yan's two-tax system, which filled the treasury, refused special gifts from the provinces and kept the eunuchs at a distance. In 781 Li Baochen of Chengde died and he refused the son, who took up arms with Tian Yue of Weibo, Li Zhengji of Ziqing and Liang Chongyi of Xiangyang. Li Zhengji soon died, and his son Li Na fought on. At first the court did well, and in 782 Chengde's own general Wang Wujun killed his master. But Dezong shared out the rewards badly, and Wang and Zhu Tao of Youzhou rebelled as well. In the eleventh month Zhu Tao, Wang Wujun, Tian Yue and Li Na of Ziqing made themselves kings of Ji, Zhao, Wei and Qi, and Li Xilie of Huaixi then joined them.",
+       "In the tenth month of 783 Yao Lingyan brought five thousand men from Jingyuan to the capital in the rain. They hoped for rich gifts and got coarse rice and vegetable cakes. They kicked over the food and marched back into the city shouting. Dezong called out the palace guard and not a man came; he fled with his consorts and a hundred or so eunuchs. The mutineers put up Zhu Ci, Zhu Tao's elder brother, who took the title of emperor of Qin and besieged Fengtian for over a month. Hun Zhen held the walls until Li Huaiguang came from Hebei to relieve him. Then the minister Lu Qi kept Li Huaiguang from seeing the emperor, and he rebelled in his turn; Dezong fled on to Hanzhong. Li Sheng retook Chang'an in the fifth month of 784, and Zhu Ci was killed by his own men.",
+       "On New Year's Day 784, on Lu Zhi's advice, Dezong published an edict blaming himself and pardoning everyone but Zhu Ci, and Tian Yue, Wang Wujun and Li Na gave up their titles. Li Xilie, who held Bianzhou, called himself emperor of Chu. The old minister and calligrapher Yan Zhenqing, sent to win him back, would not bend and was strangled; in 786 one of Li's own officers poisoned him. After that Dezong mostly let the provinces be. He turned to the eunuchs, and from 796 they formally commanded the Shence Army. In these years Lu Yu, living in retirement at Huzhou, wrote the Classic of Tea, the first book on tea anywhere. The habit spread through the empire, and in 793 the court began to tax it."
+      ],
+      "facts": [
+       [
+        "Four kings",
+        "eleventh month of 782"
+       ],
+       [
+        "Jingyuan mutiny",
+        "tenth month of 783"
+       ],
+       [
+        "Chang'an retaken",
+        "fifth month of 784"
+       ]
+      ]
+     }
+    ],
+    [
+     "Wei Gao and Nanzhao's Return",
+     "Nanzhao had gone over to Tibet in the middle of the 8th century and paid for it every year in men and grain. Wei Gao, governor of western Sichuan, set about winning it back, and in 794 a Tang envoy and King Yimouxun swore an alliance on Mount Cang by the lake at Dali. In 801 Wei Gao beat the Tibetans badly. The map shows 800: Tibet holds Hexi, Longyou and most of the Western Regions, and the Tang border has fallen back to the Long mountains and the highlands of western Sichuan.",
+     {
+      "p": [
+       "Twice in the 750s Tang armies attacked Nanzhao and lost, it is said, nearly 200,000 men between them. King Geluofeng turned to Tibet, which named him the tsenpo's younger brother, and he set up a great inscription at his capital Taihe to explain that he had been driven to it. In 779 his grandson Yimouxun joined Tibet in an invasion of Sichuan and was thrown back by Li Sheng and others. Tibet only raised its demands, built forts at Nanzhao's passes and called for troops every year. Zheng Hui, a Tang magistrate captured long before, had been the king's teacher and was now his chief minister, and he urged him to go back to the Tang.",
+       "Wei Gao governed western Sichuan for twenty-one years from 785. He won over the tribes in between, then wrote to Yimouxun again and again. In 793 the king sent three parties of envoys by different roads with gold, cinnabar, silk floss and the herb danggui, 'should return', as signs of a firm will and a wish to come home. In the first month of 794 Cui Zuoshi swore the oath with him at the shrine on Mount Cang: one copy for the emperor, one for the shrine, one sunk in the lake, one for the king's archive. Yimouxun at once fell on the Tibetans, beat them at the Iron Bridge on the upper Yangtze and took sixteen towns. Yuan Zi went to invest him as king of Nanzhao; the inscription he left at Shimen Pass is still on the cliff at Yanjin in Yunnan.",
+       "In 801 the Tibetans attacked the Ordos frontier, and Dezong told Wei Gao to draw them off. He sent several columns into the mountains and between the eighth and tenth months, it was said, defeated 160,000 Tibetans; he took seven towns and laid siege to Weizhou; early the next year he captured Lon Mangje, who had come to relieve it. From then on neither side gained much. Nanzhao sent its young men to school in Chengdu, about a thousand of them in fifty years. In 801 too the minister Jia Dan presented his map of China and the lands around it, about ten metres each way at an inch to a hundred li, with old names in black and present ones in red. It is lost, but the Huayi tu, cut in stone in 1136 and now in Xi'an, is generally thought to go back to it."
+      ],
+      "facts": [
+       [
+        "Oath on Mount Cang",
+        "first month of 794"
+       ],
+       [
+        "Wei Gao in Sichuan",
+        "785–805"
+       ],
+       [
+        "Jia Dan's map",
+        "801, an inch to a hundred li"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Yuanhe Restoration",
+     "Emperor Xianzong set out to bring the provinces to heel. In the winter of 817 Li Su marched through the snow by night to Caizhou and captured Wu Yuanji, master of Huaixi. The governors of Hebei took fright and submitted one after another, and in 819 Li Shidao of Ziqing was killed by his own men. For the first time in nearly sixty years, as the map shows, every province answered to the court. But in 820 Xianzong died suddenly in the palace, at a eunuch's hand, it was said.",
+     {
+      "p": [
+       "Xianzong came to the throne in 805 and built up his war chest from the two taxes and the wealth of the south. He put down Liu Pi in Sichuan, Yang Huilin in the Ordos and Li Qi on the lower Yangtze. In 812 the soldiers of Weibo set up Tian Hongzheng, who brought its six prefectures over to the court. When Wu Shaoyang of Huaixi died in 814 his son Wu Yuanji took command without leave and sent his men out to plunder. The emperor's armies fought him for three years without winning, while Wang Chengzong of Chengde and Li Shidao of Ziqing helped him in secret. One morning in the sixth month of 815 assassins killed the chief minister Wu Yuanheng, who had pressed for the war, in the streets of Chang'an, and wounded Pei Du in the head. Xianzong made Pei Du chief minister and went on.",
+       "In the eighth month of 817 Pei Du went to the front himself. Li Su, commander on the western side, treated captured officers well, and one of them, Li You, told him that Caizhou's best troops were all outside and the city empty. One day in the tenth month he set out with nine thousand men, and by night into a blizzard that split the flags and froze men and horses on the road. After 130 li they reached the walls in the last hours of the night, stirred up the geese and ducks on a pond to cover the noise, and climbed in. No imperial soldier had been seen there for more than thirty years. Wu Yuanji was asleep; he was sent to Chang'an and beheaded. Wang Chengzong gave up two prefectures, and in the second month of 819 Li Shidao's officer Liu Wu turned on him and Ziqing's twelve prefectures were taken.",
+       "The court's name stood high again, but Xianzong grew extravagant and took alchemists' elixirs. In the first month of 819 he had the finger bone of the Buddha brought from the Famen Temple into the palace. Chang'an went wild, and people burned their heads and arms as offerings. Han Yu, vice-minister of justice, attacked the affair in a memorial, barely escaped death and was sent to govern Chaozhou, in the far south. He wanted prose to go back to the plain style of the Han and before, and with Liu Zongyuan he led what became known as the Classical Prose Movement. It was a great age of verse as well: Bai Juyi, demoted to Jiangzhou, wrote his Song of the Lute there in 816. Xianzong died in the first month of 820, and everyone said that the eunuch Chen Hongzhi had killed him."
+      ],
+      "facts": [
+       [
+        "Caizhou taken",
+        "tenth month of 817"
+       ],
+       [
+        "The Buddha's finger bone",
+        "first month of 819"
+       ],
+       [
+        "Ziqing recovered",
+        "second month of 819"
+       ]
+      ]
+     }
+    ],
+    [
+     "Hebei Lost Again, and the Sweet Dew",
+     "The restoration lasted two or three years. In 821 Lulong and Chengde mutinied and in 822 Weibo followed; the three garrisons of Hebei were gone again, this time for good. At court the factions of Niu and Li fought for forty years, and the eunuchs decided who was emperor. In 835 Emperor Wenzong and his ministers plotted to be rid of them, and the eunuchs killed over a thousand people. The map is that of 819, before Hebei broke away.",
+     {
+      "p": [
+       "Under Emperor Muzong the court believed that peace had come to stay and secretly told each province to shed eight soldiers in every hundred a year; the men turned bandit. In the seventh month of 821 the Youzhou troops locked up Zhang Hongjing, the governor whom the court had sent, and chose Zhu Kerong; Chengde's killed Tian Hongzheng, newly posted there, and chose Wang Tingcou. Well over a hundred thousand men marched against them and got nowhere. In the first month of 822 Shi Xiancheng of Weibo drove Tian Hongzheng's son Tian Bu to suicide and took his place, and the court recognised them all. In the same months the Tang and Tibet swore peace, first in Chang'an and then in Lhasa, and fixed their border; the west was mostly quiet afterwards.",
+       "From Muzong to Zhaozong every emperor but one was put on the throne by eunuchs, and that one, Jingzong, was murdered by them. They commanded the Shence Army and served as palace secretaries and as army supervisors in the provinces, and ministers could hardly stand up to them. The officials were split as well. One faction followed Niu Sengru and Li Zongmin, the other Li Deyu, and each drove out the other when its turn came. In 831 Xidamou, the Tibetan commander of Weizhou, offered his town to the Tang. Li Deyu, governing Sichuan, wanted it; Niu, chief minister, said that a treaty must be kept. Town and men were handed back, and the Tibetans put them to death at the border. It was easier, Wenzong sighed, to be rid of the rebels in Hebei than of the factions at court.",
+       "Wenzong meant to break the eunuchs and relied on Li Xun and Zheng Zhu. At the morning audience on the 21st of the eleventh month of 835 it was announced that sweet dew, a lucky sign, had fallen on a pomegranate tree in the Left Guard's courtyard, and the chief eunuch Qiu Shiliang was sent to look. Behind the curtains he saw armed men. He ran back, had the emperor carried off, and let loose the Shence Army, which killed whomever it met: the chief ministers Li Xun, Wang Ya, Jia Su and Shu Yuanyu, and over a thousand people in all. From then on the eunuchs decided and the ministers signed. Wenzong said that he was worse off than the last rulers of Zhou and Han, being the prisoner of his own slaves, and died in the first month of 840. Li Shangyin wrote two poems on the massacre, when few dared to speak."
+      ],
+      "facts": [
+       [
+        "Hebei lost",
+        "821–822"
+       ],
+       [
+        "Niu–Li factions",
+        "some forty years"
+       ],
+       [
+        "Sweet Dew Incident",
+        "eleventh month of 835"
+       ]
+      ]
+     }
+    ],
+    [
+     "Zhang Yichao Brings Back Hexi",
+     "In 840 the Kyrgyz destroyed the Uyghur capital; in 842 the Tibetan emperor was assassinated and his empire came apart. The Tang's two great neighbours had fallen almost together. In 848 Zhang Yichao of Shazhou, today's Dunhuang, drove out its Tibetan commander, and in 851 he sent the maps and registers of eleven prefectures to Chang'an. The court named his army Guiyi, 'Return to Allegiance', and made him its governor. After most of a century Hexi was using the Tang calendar again.",
+     {
+      "p": [
+       "The Uyghurs had been weakened by feuds, epidemic and heavy snow when one of their generals called in the Kyrgyz, a hundred thousand horsemen, it was said, who killed the qaghan and burned his city. The people scattered. Fifteen tribes went west to the Karluks, others to Tibet and to Anxi; thirteen that had camped near the qaghan came south to the Tang frontier under a new one, Wujie. The chief minister Li Deyu fed them and prepared for war, and in 843 Shi Xiong routed Wujie and brought home Princess Taihe, who had been married to a qaghan. Those who went west founded kingdoms at Qocho and Ganzhou; today's Uyghurs and Yugurs both have roots among them.",
+       "Emperor Wuzong was a Daoist and resented the people, land and metal that the monasteries held. In 845 he left four in each capital and one in each of the chief provincial towns, and had the rest pulled down: over 4,600 monasteries and 40,000 chapels. Some 260,500 monks and nuns were returned to lay life and 150,000 temple slaves released; bronze statues were melted for coin and iron ones for ploughs. The Church of the East and Zoroastrianism were banned as well; Manichaeism had gone already, when the Uyghurs fell. The Japanese monk Ennin, in China to study, wrote it all down in his diary. In 846 Wuzong died, poisoned by elixirs, it is said, and Emperor Xuanzong reopened the temples.",
+       "With Tibet at war with itself its garrisons were left to fend for themselves. In 849 the Tang took back Qin, Yuan and Anle prefectures and seven passes; over a thousand old and young from the lost lands came to Chang'an, and as the emperor looked on from the gate they threw off their foreign clothes for Chinese ones and danced. Zhang Yichao, of a leading Shazhou family, had risen in 848. He took Shazhou and Guazhou, then Ganzhou, Suzhou and Hami; his messengers had to go round by the northern steppe, and in 851 his brother Zhang Yitan delivered the registers. In 861 he took Liangzhou, and in 867 he went to court and stayed. The map draws Guiyi only from Ganzhou to Hami, for it is doubtful who really held the prefectures farther east. A mural in Mogao Cave 156 shows him riding out with his army."
+      ],
+      "facts": [
+       [
+        "Uyghur capital falls",
+        "840"
+       ],
+       [
+        "Suppression of Buddhism",
+        "845, some 260,000 laicised"
+       ],
+       [
+        "Guiyi army created",
+        "851"
+       ]
+      ]
+     }
+    ],
+    [
+     "From Guilin to Chang'an",
+     "Nanzhao's king made himself emperor and fell out with the Tang; he took Annam in 863, and it was 866 before Gao Pian drove him out. Soldiers from Xuzhou, sent to Guilin to guard against him, were kept there six years. In 868 they chose Pang Xun to lead them and fought their way home. A few years after his defeat Huang Chao rose in Shandong, crossed half of China and back, and at the start of 881 entered Chang'an and made himself emperor. Emperor Xizong fled to Chengdu. The map shows 851.",
+     {
+      "p": [
+       "In 859 the new king of Nanzhao, Shilong, whose name broke the taboo on Tang emperors' names, was refused investiture, and called himself emperor of Great Li. Twice he took Annam. When Jiaozhi fell in the first month of 863 the commander Cai Xi was killed; his aide Fan Chuo escaped across the river with the seal and wrote the Book of the Barbarians, still the best source on Nanzhao. Gao Pian retook the city in 866 and enlarged its walls; it is now Hanoi. Nanzhao had already broken into the suburbs of Chengdu in 829 and carried off tens of thousands of craftsmen and others, besieged the city in 870 and came close again late in 874. The wars used up what the court had saved.",
+       "The eight hundred Xuzhou men at Guilin had been promised relief after three years and after six were told to wait again. In the seventh month of 868 they killed their officers, took the supply officer Pang Xun as leader, went down the Xiang and the Yangtze and up from the Huai, and in the tenth month took Xuzhou. Poor farmers flocked to them, and for a time they cut the grain route from the south. The court borrowed the cavalry of the Shatuo chief Zhuye Chixin, and Pang Xun fell in the ninth month of 869. The chief was rewarded with the name Li Guochang; his son was Li Keyong. 'Huang Chao destroyed the Tang,' the New History of the Tang concludes, 'but the trouble began at Guilin.' In 868 too a man called Wang Jie had a Diamond Sutra printed as a blessing for his parents; it is now in the British Library.",
+       "In 875 Huang Chao, a salt smuggler, joined Wang Xianzhi's revolt. After Wang was killed he crossed the Yangtze, cut seven hundred li of road through the mountains into Fujian and in 879 took Guangzhou. Disease broke out in his army and he turned north again. In 880 he crossed the Huai and took Luoyang and the Tong Pass, and on 8 January 881 he entered Chang'an; a few days later he was emperor of Great Qi. The Tang counter-attacked, the city changed hands and was stripped bare. Wei Zhuang's long poem The Lament of the Lady of Qin tells of the palace stores burned to ash and the bones of ministers trodden into the avenues. Huang Chao left in 883 and died the next year. The story of the Five Dynasties takes it from there."
+      ],
+      "facts": [
+       [
+        "War for Annam",
+        "863–866"
+       ],
+       [
+        "Pang Xun's mutiny",
+        "seventh month of 868, Guilin"
+       ],
+       [
+        "Huang Chao in Chang'an",
+        "8 January 881"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Eve of the End",
+     "The map shows 900. The paler provinces are ruled by their own governors; the court still appoints officials only in a corner of the Wei valley and in far-off places such as Lingnan. Li Keyong has Hedong, Zhu Wen Henan, and Li Maozhen sits just west of Chang'an; the emperor has been in the hands of one or another of them more than once. In 904 Zhu Wen forced Emperor Zhaozong to move to Luoyang and pulled Chang'an down, killed him within months, and three years later ended the dynasty.",
+     {
+      "p": [
+       "Zhaozong, emperor from 888, tried to rebuild the court's power, raised troops and lost again and again. In 895 Li Maozhen, Wang Xingyu and Han Jian marched into the capital and killed ministers; in 896 Li came again and burned palaces and markets. The emperor fled to Huazhou, where Han Jian kept him for two years and had eleven princes killed. In the eleventh month of 900 the eunuch Liu Jishu locked him up in a palace courtyard and passed in his food through a hole in the wall; he was freed at the New Year. Then the chief minister Cui Yin turned to Zhu Wen and the eunuch Han Quanhui to Li Maozhen. In the winter of 901 the eunuchs carried Zhaozong off to Fengxiang. Zhu Wen besieged it for more than half of the next year while people starved and froze inside, and in the first month of 903 Li gave the emperor up.",
+       "Most of the masters of these provinces, or their heirs, went on to found the Five Dynasties and Ten Kingdoms. Zhu Wen's Xuanwu became Later Liang; Li Keyong's Hedong passed to his son Li Cunxu, who founded Later Tang; Yang Xingmi's Huainan was the start of Wu; Qian Liu's Zhenhai became Wuyue, Wang Shenzhi's Fujian became Min, Ma Yin's Hunan became Chu and Wang Jian's Xichuan Former Shu. The Tangut Li family of Dingnan lasted all the way to the Western Xia. The three garrisons of Hebei went on as before, though Lulong had passed to Liu Rengong. The smaller provinces share one colour here, and all the lines are approximate.",
+       "In 903 Zhu Wen and Cui Yin had the eunuchs of the palace killed, several hundred of them. After more than a century their power was broken, and the emperor had no one left to lean on. In the first month of 904 Zhu Wen moved the court to Luoyang. The people of Chang'an had to go too, household by household, weeping on the road, and the timbers of palaces, offices and homes were thrown into the Wei to float down the Yellow River. In the eighth month Zhaozong was murdered, and a boy of eleven or twelve succeeded him. Chang'an was never again the capital of a united empire. Wealth had long since moved south: Yangzhou first, Chengdu second, as people said. In the fourth month of 907 Zhu Wen deposed the boy, and the Tang ended after 289 years."
+      ],
+      "facts": [
+       [
+        "Zhaozong held at Fengxiang",
+        "901–903"
+       ],
+       [
+        "Court moved to Luoyang",
+        "first month of 904"
+       ],
+       [
+        "End of the Tang",
+        "fourth month of 907"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "five-dynasties": {
    "title": "Five Dynasties and Ten Kingdoms",
    "lede": "From the fall of the Tang in 907 to the surrender of the Northern Han in 979, five dynasties followed one another in the north while ten kingdoms, most of them in the south, ruled the rest.",
    "steps": [
     [
      "The End of the Tang",
-     "From about 875 Wang Xianzhi and Huang Chao led a revolt in Henan and Shandong, and at the end of 880 Huang took Chang'an. The rising failed in 884, but the Tang never recovered: the rebel turned loyalist Zhu Wen held Bianzhou, modern Kaifeng, the Shatuo Turk Li Keyong held Taiyuan, and governors ruled the rest. In 907 Zhu Wen deposed the last Tang emperor. The map still shows 900.",
+     "From about 875 Wang Xianzhi and Huang Chao led a revolt in Henan and Shandong, and at the end of 880 Huang took Chang'an. The rising failed in 884, but the Tang never recovered: the rebel turned loyalist Zhu Wen held Bianzhou, modern Kaifeng, the Shatuo Turk Li Keyong held Taiyuan, and governors ruled the rest. In 907 Zhu Wen deposed the last Tang emperor. The map shows 900; the paler provinces already ruled themselves.",
      {
       "p": [
        "The late Tang lived on the revenues of the Yangtze and Huai valleys, while taxes and the price of salt kept rising and drought and locusts struck the north-east. Late in 874 the salt smuggler Wang Xianzhi rose at Changyuan, and Huang Chao, another smuggler, joined him the next year. Wang was killed in 878; Huang led the rebels south and in 879 sacked Guangzhou, where, an Arab account claims, 120,000 foreigners died, probably an exaggeration. In 880 he turned north, took Luoyang and the Tong Pass, and at the end of the year entered Chang'an and proclaimed himself emperor of Great Qi. Emperor Xizong fled to Chengdu.",
        "The rebellion was crushed not by the court's armies but by the governors. In 882 Huang's general Zhu Wen went over to the Tang, was renamed Quanzhong, 'Perfect Loyalty', and became governor of Xuanwu at Bianzhou. Li Keyong, chief of the Shatuo Turks, brought his horsemen south, retook Chang'an in 883 and became governor of Hedong at Taiyuan. In 884 Huang Chao was beaten and died near Mount Tai. That year Zhu Wen feasted Li Keyong at Bianzhou and attacked him in the night; Li escaped over the wall in a storm, and they became mortal enemies. Over twenty years Zhu absorbed the commands of Henan and Shandong.",
-       "In 903 Zhu Wen seized Emperor Zhaozong from Li Maozhen, governor of Fengxiang, and massacred the palace eunuchs. In 904 he moved the emperor to Luoyang and had Chang'an's palaces and houses torn down and their timber floated away; the great city never recovered. That year he murdered Zhaozong and set up a boy emperor, and in 905 more than thirty officials were killed and thrown into the Yellow River. In 907 Zhu Wen took the throne as emperor of the Later Liang. The Tang on the map looks whole, but Yang Xingmi in Huainan, Qian Liu in Zhejiang, Wang Jian in Sichuan and others already ruled on their own."
+       "In 903 Zhu Wen seized Emperor Zhaozong from Li Maozhen, governor of Fengxiang, and massacred the palace eunuchs. In 904 he moved the emperor to Luoyang and had Chang'an's palaces and houses torn down and their timber floated away; the great city never recovered. That year he murdered Zhaozong and set up a boy emperor, and in 905 more than thirty officials were killed and thrown into the Yellow River. In 907 Zhu Wen took the throne as emperor of the Later Liang. On the map Yang Xingmi in Huainan, Qian Liu in Zhejiang, Wang Jian in Sichuan and others are already on their own."
       ],
       "facts": [
        [
@@ -6148,10 +6815,50 @@
    "white-horse-temple": [
     "Buddhism in China"
    ],
+   "gan-ying": [
+    "Daqin",
+    "Rome"
+   ],
+   "shuowen": [
+    "Xu Shen",
+    "radicals"
+   ],
    "cai-lun-paper": [
     "Four Great Inventions",
     "paper",
     "papermaking"
+   ],
+   "western-regions-abandoned": [
+    "Protectorate of the Western Regions"
+   ],
+   "qiang-revolt": [
+    "Dianling"
+   ],
+   "ban-yong": [
+    "Chief Clerk of the Western Regions"
+   ],
+   "an-shigao": [
+    "Buddhism",
+    "Parthian"
+   ],
+   "liang-ji": [
+    "Emperor Huan"
+   ],
+   "andun-envoy": [
+    "Marcus Aurelius",
+    "Antoninus Pius",
+    "Daqin",
+    "Rome"
+   ],
+   "danggu": [
+    "Li Ying",
+    "partisans"
+   ],
+   "xiping-stone": [
+    "Cai Yong"
+   ],
+   "tanshihuai": [
+    "Xianbei"
    ],
    "red-cliffs": [
     "Three Kingdoms",
@@ -6200,9 +6907,61 @@
    "an-lushan-rebellion": [
     "An Shi Rebellion"
    ],
+   "guo-ziyi-uyghurs": [
+    "Pugu Huai'en"
+   ],
+   "cha-jing": [
+    "Cha jing",
+    "tea"
+   ],
+   "jingyuan-mutiny": [
+    "Zhu Ci",
+    "Emperor Dezong"
+   ],
+   "cangshan-alliance": [
+    "Wei Gao",
+    "Nanzhao"
+   ],
+   "jia-dan-map": [
+    "cartography"
+   ],
+   "pipa-xing": [
+    "Bo Juyi",
+    "Pipa xing"
+   ],
+   "li-su": [
+    "Wu Yuanji",
+    "Huaixi"
+   ],
+   "buddha-bone": [
+    "Han Yu",
+    "Famen Temple"
+   ],
+   "sweet-dew": [
+    "Qiu Shiliang",
+    "Emperor Wenzong"
+   ],
+   "zhang-yichao": [
+    "Guiyi",
+    "Dunhuang"
+   ],
+   "nanzhao-annan": [
+    "Gao Pian",
+    "Hanoi"
+   ],
    "diamond-sutra": [
     "woodblock printing",
     "printing"
+   ],
+   "pang-xun": [
+    "Guilin"
+   ],
+   "huang-chao-changan": [
+    "Great Qi"
+   ],
+   "move-to-luoyang": [
+    "Emperor Zhaozong",
+    "Zhu Quanzhong"
    ],
    "tang-ends": [
     "Five Dynasties and Ten Kingdoms"
@@ -6478,7 +7237,7 @@
   {
    "h": "Maps",
    "p": [
-    "Borders start from the historical base maps of aourednik/historical-basemaps (GPL-3.0). That data is coarse for China, and all 65 snapshots are revised for this atlas: the extent of the Xia, Shang and Western Zhou, and the borders between the states of the Spring and Autumn and Warring States, the Northern and Southern dynasties, the Five Dynasties and other periods of division, are rough outlines after the standard historical atlases (chiefly the picture given by Tan Qixiang's Historical Atlas of China), not traced from them. Read them as sketches. In November 2026 an AI assistant also checked every snapshot against the histories, polity by polity, and corrected those the source puts in the wrong place, under the wrong name or far beyond their real extent (Nanzhao drawn in Burma, for one); the corrections too are rough outlines.",
+    "Borders start from the historical base maps of aourednik/historical-basemaps (GPL-3.0). That data is coarse for China, and all 71 snapshots are revised for this atlas: the extent of the Xia, Shang and Western Zhou, and the borders between the states of the Spring and Autumn and Warring States, the Northern and Southern dynasties, the Five Dynasties and other periods of division, are rough outlines after the standard historical atlases (chiefly the picture given by Tan Qixiang's Historical Atlas of China), not traced from them. Read them as sketches. In November 2026 an AI assistant also checked every snapshot against the histories, polity by polity, and corrected those the source puts in the wrong place, under the wrong name or far beyond their real extent (Nanzhao drawn in Burma, for one); the corrections too are rough outlines.",
     "Where the histories put a border on the Huai, the Yangtze or the Yellow River between Shanxi and Shaanxi, it follows the river as drawn by Natural Earth (public domain). Rivers and coastlines are today's; their changes over time are not shown. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
    ],
    "items": [
@@ -6649,6 +7408,22 @@
   "chen-tang-south": "Southern column over Pamirs",
   "dou-xian-north": "Dou Xian marches north",
   "south-xiongnu-join": "Southern Xiongnu join",
+  "gan-ying-west": "Gan Ying goes west",
+  "ban-chao-home": "Ban Chao comes home",
+  "garrisons-home": "The garrisons come home",
+  "qiang-east": "Qiang raids to the east",
+  "qiang-south": "Into Sichuan's gateway",
+  "commandery-beidi": "Beidi moves inland",
+  "commandery-shang": "Shang moves inland",
+  "ban-yong-out": "Ban Yong to Liuzhong",
+  "ban-yong-huyan": "After Prince Huyan",
+  "ban-yong-yanqi": "Ban Yong to Karashahr",
+  "an-shigao-east": "An Shigao comes east",
+  "andun-voyage": "The men from Daqin reach Rinan",
+  "andun-to-luoyang": "On to Luoyang",
+  "xia-yu-177": "Xia Yu from Gaoliu",
+  "tian-yan-177": "Tian Yan from Yunzhong",
+  "zang-min-177": "Zang Min from Yanmen",
   "cao-cao-south": "Cao Cao marches south",
   "liu-bei-to-xiakou": "Liu Bei falls back",
   "zhou-yu-upriver": "Zhou Yu sails upriver",
@@ -6706,6 +7481,33 @@
   "tibet-to-changan": "Tibetans take Chang'an",
   "tibet-takes-hexi": "Tibet takes the northwest",
   "uighur-horse-trade": "Silk-for-horses trade",
+  "huaien-765": "Uyghurs and Tibetans, 765",
+  "guo-ziyi-pursuit": "Tang and Uyghurs against Tibet",
+  "daizong-to-shan": "Daizong flees to Shanzhou",
+  "jingyuan-troops": "Troops from Jingyuan",
+  "dezong-flight": "Dezong's flight",
+  "li-huaiguang": "Li Huaiguang to the rescue",
+  "li-xilie": "Li Xilie takes Bianzhou",
+  "yuan-zi": "Yuan Zi's embassy",
+  "nanzhao-iron-bridge": "Nanzhao takes the Iron Bridge",
+  "wei-gao-801": "Wei Gao against Weizhou",
+  "li-su-caizhou": "Li Su to Caizhou",
+  "pei-du-front": "Pei Du goes to the front",
+  "tian-hongzheng-yunzhou": "Tian Hongzheng to Yunzhou",
+  "han-yu-chaozhou": "Han Yu's exile to Chaozhou",
+  "pei-du-chengde": "Pei Du from Taiyuan",
+  "tian-bu-north": "Tian Bu marches north",
+  "kyrgyz-840": "Kyrgyz attack, 840",
+  "uyghurs-west": "Uyghurs move west",
+  "uyghurs-south": "Wujie comes south",
+  "yichao-envoys": "Shazhou's envoys to Chang'an",
+  "pang-xun-home": "Pang Xun's way home",
+  "nanzhao-to-annan": "Nanzhao takes Annam",
+  "gao-pian-annan": "Gao Pian retakes Jiaozhi",
+  "xizong-to-chengdu": "Xizong flees to Chengdu",
+  "zhaozong-fengxiang": "Zhaozong taken to Fengxiang",
+  "zhu-wen-fengxiang": "Zhu Wen besieges Fengxiang",
+  "timber-to-luoyang": "The court moves to Luoyang",
   "huang-chao-south": "Huang Chao goes south",
   "huang-chao-north": "Huang Chao takes Chang'an",
   "li-keyong-south": "Li Keyong retakes Chang'an",
@@ -6846,6 +7648,10 @@
    "Zhang Qian sets out for the Western Regions (Mogao Cave 323, detail)",
    "Early Tang, 7th century · Dunhuang"
   ],
+  "eastern-han": [
+   "A banquet, from a mural in the Dahuting tomb in Henan, late Eastern Han (detail)",
+   "Unknown artist · late Eastern Han · Dahuting tomb, Xinmi, Henan"
+  ],
   "three-kingdoms": [
    "Guan Yu Captures General Pang De (detail)",
    "Shang Xi · Ming, c. 1430 · Palace Museum, Beijing"
@@ -6865,6 +7671,10 @@
   "tang": [
    "Emperor Taizong receives the Tibetan envoy Gar Tongtsen (detail)",
    "Attributed to Yan Liben · Tang, 7th century, perhaps a Song copy · Palace Museum, Beijing"
+  ],
+  "late-tang": [
+   "Banner, drummers and guards from the mural of Zhang Yichao riding out, Mogao Cave 156, c. 861–865 (detail)",
+   "Unknown artist · late Tang · Mogao Caves, Dunhuang"
   ],
   "five-dynasties": [
    "The Night Revels of Han Xizai (detail)",

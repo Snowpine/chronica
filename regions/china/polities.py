@@ -13,12 +13,12 @@ from shapely.geometry import LineString, Point
 from shapely.ops import substring
 
 # the snapshots used; negative years are BC (-500 = 500 BC, file world_bc500.geojson).
-# Redrawn: -1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580, 589, 610, 619, 630, 669, 742, 910, 926, 938,
+# Redrawn: -1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, 111, 127, 177, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580, 589, 610, 619, 630, 669, 742, 763, 819, 851, 910, 926, 938,
 # 950, 958, 970, 1142, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1600, 1650, 1676, 1759, 1895 (and 1949).
 # Left out: 1200 (Liao still stands, no Jin;
 # 1142 replaces it), 1300 (= 1279), 1530 (= 1600), 1700 (keeps the Southern Ming, which ended in 1662), 1880 (= 1900).
-YEARS = [-1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, -200, -100, -1, 100, 200, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580,
-         589, 610, 619, 630, 669, 700, 742, 800, 900, 910,
+YEARS = [-1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, -200, -100, -1, 100, 111, 127, 177, 200, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580,
+         589, 610, 619, 630, 669, 700, 742, 763, 800, 819, 851, 900, 910,
          926, 938, 950, 958, 970, 1000, 1100, 1142, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1600, 1650, 1676, 1715, 1759, 1800, 1895, 1900, 1914, 1920, 1930, 1938, 1945, 1949, 1960,
          2000]
 # For now the timeline ends with the Qing (region.json "end"); the later snapshots stay listed above for when it is
@@ -26,9 +26,9 @@ YEARS = [-1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -
 YEARS = [y for y in YEARS if y < 1912]
 MODERN = 2000
 # snapshots built from another year's historical-basemaps file: year -> source year
-BASE = {-1750: -1000, -1500: -1000, -1250: -1000, -800: -1000, -650: -500, -600: -500, -453: -400, -350: -400, -260: -300, -221: -200, 229: 200, 262: 200, 280: 300, 320: 300, 360: 300, 383: 400, 420: 400, 439: 500, 540: 600, 560: 600, 580: 600,
+BASE = {-1750: -1000, -1500: -1000, -1250: -1000, -800: -1000, -650: -500, -600: -500, -453: -400, -350: -400, -260: -300, -221: -200, 111: 100, 127: 100, 177: 100, 229: 200, 262: 200, 280: 300, 320: 300, 360: 300, 383: 400, 420: 400, 439: 500, 540: 600, 560: 600, 580: 600,
         589: 600, 610: 600, 619: 600, 630: 600,
-        669: 700, 742: 700, 910: 1000, 926: 1000, 938: 1000, 950: 1000, 958: 1000, 970: 1000,
+        669: 700, 742: 700, 763: 800, 819: 800, 851: 800, 910: 1000, 926: 1000, 938: 1000, 950: 1000, 958: 1000, 970: 1000,
         1142: 1200, 1234: 1279, 1330: 1279, 1420: 1400, 1449: 1400, 1676: 1650, 1759: 1783, 1895: 1900, 1949: 1960}
 
 
@@ -744,8 +744,8 @@ RENAMES.update({
     "Silla": [(lambda y: y == -1, "Samhan")],  # Silla was then a statelet around Gyeongju
     "Palas": [(lambda y: y < 750, "Hindu kingdoms")],  # the 700 layer has them half a century early
     "Uyghurs": [(lambda y: y in (669, 700, 742), "Tibetan Empire"),  # the 700 layer's "Uyghurs" sit in the Qaidam
-                (lambda y: y == 900, "Tatar tribes")],  # the khaganate fell in 840
-    "Rajput Clans and Small States": [(lambda y: y == 800, "Mon-Khmer")],  # the 800 layer's label for mainland South-East Asia
+                (lambda y: y in (851, 900), "Tatar tribes")],  # the khaganate fell in 840
+    "Rajput Clans and Small States": [(lambda y: y in (763, 800, 819, 851), "Mon-Khmer")],  # the 800 layer's label for mainland South-East Asia
     "Annam": [(lambda y: y < 939, "Tĩnh Hải"), (lambda y: y < 968, "Ngô dynasty"), (lambda y: y < 1054, "Đại Cồ Việt"),
               (lambda y: y == 1400, "Đại Ngu"), (lambda y: y < 1804, "Đại Việt")],
     "Đại Việt": [(lambda y: y == 1400, "Đại Ngu")],  # the Hồ dynasty's name, 1400–1407
@@ -1350,7 +1350,7 @@ CUT += [
 ]
 ASSIGN += [((630,), SONGMO_RAOLE, "Khitan and Kumo Xi tribes", ()), ((630,), YARLUNG_630, "Tibetan Empire", ()), ((630,), ZHANGZHUNG_630, "Zhangzhung Kingdom", ())]
 PEOPLES |= {"Khitan and Kumo Xi tribes"}
-OVERLORD_FIXES["Khitan and Kumo Xi tribes"] = OVERLORD_FIXES["Dingxiang and Yunzhong Commands"] = [(always, "Tang Empire")]
+OVERLORD_FIXES["Khitan and Kumo Xi tribes"] = OVERLORD_FIXES["Dingxiang and Yunzhong Commands"] = [(lambda y: y == 630, "Tang Empire")]
 
 # 1400-1449: India after Timur's raid; the source still has the Delhi sultanate of the 1330s
 INDIA_1400 = [
@@ -1422,3 +1422,138 @@ for _y, _west, _dyn, _steppe in ((540, "Tuyuhun", "Western Wei", "Ruanruan"), (5
              "Western Gokturk Khaganate", "Dingxiang and Yunzhong Commands", "Khitan and Kumo Xi tribes", "Liu Wuzhou", "Luo Yi", "Gao Kaidao", "Koguryo", "Tungus"}
     ASSIGN += [((_y,), a, n, _keep) for a, n in zip(NORTH_GAPS, (_west, _dyn, _steppe, "Koguryo"))]
 ASSIGN += [((610,), NORTH_GAPS[4], "Sui Empire", {"Western Gokturk Khaganate", "Eastern Turkic Khaganate"})]
+
+
+def as_in(old, *new):
+    """the CUT, SPLIT and ASSIGN rules of the snapshot `old` also hold for the snapshots `new`"""
+    for table in (CUT, SPLIT, ASSIGN):
+        table[:] = [((*r[0], *new), *r[1:]) if old in r[0] else r for r in table]
+
+
+# 111, 127, 177: the Later Han after the pull-back of 107. The Western Regions, given up that year, fell back under the Northern
+# Xiongnu; in 111 the rising of the Xianling Qiang under Dianling, who called himself Son of Heaven at Beidi, made the court move the
+# seats of Longxi, Anding, Beidi and Shang inland. Ban Yong brought the Tarim back in 123-127 as Chief Clerk (no Protector was
+# named again). By 177 Tanshihuai had united the Xianbei from Liaodong to the Wusun. The edges in the steppe are guesses
+as_in(100, 111, 127, 177)
+XIANLING = [(103.0, 35.3), (102.5, 36.2), (103.2, 37.0), (104.5, 37.1), (105.2, 38.0), (105.8, 39.0), (106.7, 39.0), (107.6, 38.1), (108.7, 37.5), (109.3, 37.0),
+            (108.7, 36.2), (107.9, 35.6), (106.9, 35.2), (105.8, 35.15), (104.6, 35.0)]
+N_XIONGNU = [(84.5, 43.7), (84.0, 45.6), (86.0, 48.5), (90.0, 50.0), (96.0, 50.0), (98.0, 49.5), (98.0, 42.6), (95.5, 42.6), (92.6, 42.9), (90.0, 43.5), (87.0, 43.4)]
+XIANBEI_177 = [(88.0, 44.4), (88.5, 48.5), (95.0, 51.0), (110.0, 51.5), (120.0, 51.5), (125.0, 48.5), (124.5, 44.5), (122.0, 42.6), (118.0, 41.8), (114.0, 41.7), (111.5, 41.4),
+               (107.5, 41.6), (104.0, 42.0), (101.0, 42.0), (96.5, 42.2), (93.0, 43.4), (90.5, 44.0)]
+KUSHAN_INDIA = [(69.0, 33.5), (73.0, 34.6), (76.0, 33.0), (78.5, 30.8), (81.0, 28.4), (83.5, 27.0), (83.2, 25.1), (80.0, 25.2), (77.5, 26.0), (75.0, 27.4), (72.5, 28.4), (70.0, 28.0)]
+ASSIGN += [
+    ((111,), TARIM, "Western Regions oasis states", {"Han"}),
+    ((111, 127), N_XIONGNU, "Northern Xiongnu", {"Han", "Wusun", "Western Regions oasis states", "Protectorate of the Western Regions"}),
+    ((111,), XIANLING, "Xianling Qiang", {"Southern Xiongnu"}),
+    ((127, 177), TARIM, "Chief Clerk of the Western Regions", {"Han", "Northern Xiongnu"}),
+    ((127, 177), KUSHAN_INDIA, "Kushan Empire", ()),  # the Rabatak inscription: Kanishka's rule reached the middle Ganges in his first year
+    ((177,), XIANBEI_177, "Xianbei confederation", {"Han", "Buyeo", "Koguryo", "Wusun", "Chief Clerk of the Western Regions"}),
+]
+CUT += [((177,), "Xianbei", WORLD, "Xianbei confederation")]
+ASSIGN += [((177,), XIANBEI, "Xianbei confederation", {"Han", "Southern Xiongnu", "Koguryo", "Buyeo"})]
+IDENTITY_GROUPS["Protectorate of the Western Regions"] = ["Protectorate of the Western Regions", "Chief Clerk of the Western Regions"]
+LINEAGE_NAMES["steppe"] += ["Northern Xiongnu", "Xianbei confederation"]
+OVERLORD_FIXES["Chief Clerk of the Western Regions"] = [(always, "Han")]
+OVERLORD_FIXES["Western Regions oasis states"] = [(lambda y: y == 111, "Northern Xiongnu")]
+
+# 763, 800, 819, 851, 900: the Tang after An Lushan. The western border follows the line sworn at Qingshui in 783 (the Liupan and Long
+# mountains, the Western Hills of Sichuan, the Dadu); the source drew it through Chengdu. The provinces that named their own governors
+# and kept their taxes are drawn in the Tang's paler shade: the four given to An's generals in 763; five in 800; none in 819, when
+# Emperor Xianzong had brought the last of them back; the three of Hebei, lost again in 821-822, in 851; nearly all in 900.
+as_in(800, 763, 819, 851)
+LONGYOU_763 = [(101.5, 35.0), (101.5, 36.4), (103.0, 36.5), (104.2, 36.9), (105.2, 37.0), (105.9, 36.7), (106.4, 36.4), (106.6, 35.6), (106.65, 35.1), (106.2, 34.7), (106.25, 34.1),
+               (105.7, 33.7), (105.2, 33.2), (104.6, 32.7), (103.9, 32.2), (101.5, 32.0)]
+LONGYOU_800 = [(101.5, 38.0), (104.3, 38.4), (105.0, 37.4), *LONGYOU_763[5:]]
+LONGYOU_851 = [(101.5, 38.0), (104.3, 38.4), (104.9, 37.7), (105.2, 37.0), (105.6, 36.2), (105.5, 35.5), (105.1, 35.0), (104.9, 34.4), (104.5, 33.7), (103.9, 33.4), (103.7, 32.9),
+               (103.9, 32.4), (101.5, 32.0)]  # Qin, Yuan, Anle and seven passes came back in 849
+JIANNAN_763 = [(105.0, 32.7), (104.6, 32.7), (103.9, 32.2), (103.5, 31.6), (103.1, 31.0), (102.7, 30.5), (102.3, 29.9), (102.3, 29.3), (103.0, 29.1), (103.6, 28.6), (104.0, 28.0),
+               (104.3, 27.0), (105.0, 27.0)]
+JIANNAN_800 = [*JIANNAN_763[:7], (102.1, 29.2), (101.8, 28.4), (101.5, 27.5), (101.4, 27.2), (102.2, 26.7), (103.0, 26.5), (104.6, 26.4), (105.0, 27.0)]  # with Xizhou
+JIANNAN_851 = [(105.0, 32.7), (103.9, 32.4), (103.3, 31.9), (102.9, 31.4), *JIANNAN_800[4:]]  # with Weizhou, handed over in 849
+YINGZHOU = [(118.0, 42.2), (118.9, 41.0), (119.9, 40.6), (120.5, 40.7), (121.6, 41.0), (122.6, 41.6), (125.4, 41.9), (125.4, 43.3), (122.6, 43.3), (120.0, 42.6)]
+WEIBO_763 = [(114.9, 36.1), (115.0, 36.5), (115.3, 36.75), (115.9, 36.9), (116.0, 37.4), (116.0, 38.0), (115.9, 38.6), (116.4, 38.9), (117.0, 38.75), (118.2, 38.6), (118.2, 37.9),
+             (117.2, 37.45), (116.6, 36.9), (116.6, 36.6), (116.3, 36.3), (115.7, 35.95)]
+WEIBO = [(113.7, 35.2), (113.9, 36.2), (114.2, 36.45), (114.9, 36.5), (115.2, 37.2), (115.75, 37.45), (116.1, 37.3), (116.5, 36.9), (116.6, 36.6), (116.3, 36.3), (115.7, 35.9),
+         (115.3, 35.55), (114.6, 35.3)]
+XIANGWEI = [(113.7, 35.2), (113.8, 36.2), (113.6, 36.8), (113.7, 37.3), (114.5, 37.35), (115.2, 37.2), (115.75, 37.45), (116.0, 37.4), (115.9, 36.9), (115.3, 36.75), (115.0, 36.5),
+            (114.9, 36.1), (115.0, 35.6), (114.6, 35.3)]
+CHENGDE_763 = [(113.7, 37.75), (113.8, 38.5), (114.0, 39.1), (114.7, 39.6), (115.5, 39.6), (115.7, 39.2), (115.55, 38.75), (115.9, 38.6), (116.0, 38.0), (115.75, 37.45), (115.2, 37.2),
+               (114.5, 37.35)]
+CHENGDE_800 = [(113.7, 37.75), (113.8, 38.5), (114.4, 38.75), (115.0, 38.35), (115.6, 38.35), (116.0, 38.15), (116.7, 38.0), (117.6, 38.0), (118.3, 37.8), (117.6, 37.3), (116.6, 37.2),
+               (116.1, 37.3), (115.75, 37.45), (115.2, 37.2), (114.5, 37.35)]  # with De and Di
+CHENGDE_851 = [*CHENGDE_800[:6], (116.1, 37.75), *CHENGDE_800[12:]]
+LULONG_763 = [(115.55, 38.75), (115.7, 39.2), (115.5, 39.6), (114.9, 39.9), (114.6, 40.4), (114.9, 41.2), (117.0, 41.1), (118.9, 41.0), (119.9, 40.6), (120.4, 39.8), (119.0, 38.8),
+              (117.0, 38.75), (116.4, 38.9), (115.9, 38.6)]
+LULONG = [*LULONG_763[:11], (117.4, 38.7), (116.9, 38.6), (116.7, 38.0), (116.0, 38.15), (115.6, 38.35)]
+ZIQING = [(115.1, 35.0), (115.3, 35.55), (115.7, 35.9), (116.3, 36.3), (116.6, 36.6), (116.5, 36.9), (116.6, 37.2), (117.6, 37.3), (118.3, 37.8), (118.9, 38.5), (123.5, 38.5),
+          (123.5, 36.0), (120.3, 34.3), (119.0, 34.1), (118.3, 34.4), (117.5, 34.8), (116.6, 34.95), (115.8, 34.85)]
+HUAIXI = [(113.4, 32.0), (113.6, 33.2), (114.3, 33.5), (115.0, 33.2), (115.6, 32.7), (115.6, 31.9), (114.9, 31.6), (113.9, 31.7)]
+CUT += [((y,), "Tang Empire", a, "Tibetan Empire") for y, a in ((763, LONGYOU_763), (800, LONGYOU_800), (819, LONGYOU_800))]
+CUT += [((y,), "Tibetan Empire", a, "Tang Empire") for y, a in ((763, JIANNAN_763), (800, JIANNAN_800), (819, JIANNAN_800))]
+CUT += [((y,), "Tang Empire", LONGYOU_851, "Tibet") for y in (851, 900)] + [((851,), "Tibet", JIANNAN_851, "Tang Empire"), ((900,), "Tibet", JIANNAN_763, "Tang Empire")]
+CUT += [((763, 800, 819, 851), "Tang Empire", YINGZHOU, "Khitan and Kumo Xi tribes"), ((900,), "Tang Empire", YINGZHOU, "Khitans")]
+CUT += [((y,), "Tang Empire", a, n) for y, n, a in (
+    (763, "Xiangwei", XIANGWEI), (763, "Weibo", WEIBO_763), (763, "Chengde", CHENGDE_763), (763, "Lulong", LULONG_763),
+    (800, "Weibo", WEIBO), (800, "Chengde", CHENGDE_800), (800, "Lulong", LULONG), (800, "Ziqing", ZIQING), (800, "Huaixi", HUAIXI),
+    (851, "Weibo", WEIBO), (851, "Chengde", CHENGDE_851), (851, "Lulong", LULONG))]
+ASSIGN += [((763, 800, 819, 851), SONGMO_RAOLE, "Khitan and Kumo Xi tribes", ())]
+OVERLORD_FIXES["Khitan and Kumo Xi tribes"].append((lambda y: y in (763, 800, 819), "Uyghurs"))  # until 842
+OVERLORD_FIXES["Nanzhao"] = [(lambda y: y == 763, "Tibetan Empire")]  # "younger brother" of the tsenpo from 752 to 794
+# 763: the Hexi corridor, the Tarim and Beiting were still Tang, cut off; Liangzhou fell in 764, Shazhou about 786, Beiting in 790
+ASSIGN += [((763,), a, "Tang Empire", {"Abbasid Caliphate"}) for a in (HEXI_CORRIDOR, WESTERN_REGIONS)]
+ASSIGN += [((763, 800, 819, 851, 900), [(120.6, 40.3), (120.5, 40.75), (121.6, 41.05), (122.6, 41.65), (125.4, 41.95), (125.6, 41.0), (123.0, 40.5)], None,
+            {"Balhae", "Khitans", "Khitan and Kumo Xi tribes"})]  # east of the Liao, given up with the Andong command
+# 819: the Uyghurs had driven the Tibetans from the oases along the Tianshan (the Karabalgasun inscription); the south stayed Tibetan
+UYGHUR_TIANSHAN = [(79.0, 41.2), (80.5, 42.2), (83.0, 42.8), (84.0, 44.2), (84.0, 46.7), (91.5, 46.2), (91.5, 45.0), (93.5, 44.2), (94.6, 42.7), (92.0, 41.8), (89.5, 41.6), (86.5, 40.9),
+                   (84.0, 40.9), (81.5, 40.7)]
+# 851: Zhang Yichao, who drove the Tibetans from Shazhou in 848, sent the registers of eleven prefectures to Chang'an and was made
+# governor of Guiyi; drawn as far as Ganzhou and Hami. The Uyghurs who had fled west in 840 held Karashahr and Kucha
+GUIYI_851 = [(93.0, 39.4), (92.4, 40.6), (92.4, 42.6), (93.3, 43.3), (94.6, 43.2), (95.6, 42.3), (96.5, 41.0), (98.5, 40.3), (100.5, 39.9), (101.8, 39.2), (101.5, 38.2), (99.5, 38.4),
+             (97.3, 39.2), (95.0, 39.1)]
+WEST_UYGHUR = [(81.5, 40.9), (82.0, 42.3), (84.5, 43.4), (86.5, 43.4), (88.0, 42.6), (88.0, 41.6), (86.0, 41.0), (84.0, 40.9)]
+ASSIGN += [((819,), UYGHUR_TIANSHAN, "Uyghurs", ()), ((851,), WESTERN_REGIONS, None, ()), ((851,), WEST_UYGHUR, "Western Uyghurs", ()), ((851,), KHOTAN, "Khotan", ()),
+           ((851,), GUIYI_851, "Guiyi Circuit", ()), ((851,), KYRGYZ, "Yenisei Kirghiz", ())]
+OVERLORD_FIXES["Guiyi Circuit"] = [(lambda y: y == 851, "Tang Empire")]
+RENAMES["Chen-La"] = [(lambda y: y > 802, "Khmer Empire")]
+RENAMES["Pyu state"].insert(0, (lambda y: y == 851, "Pagan"))  # Nanzhao sacked the Pyu capital in 832
+# 900: who held what late in the year, after the lines of 910; the darker red is what still took governors from the court
+GOVERNORS_900 = [
+    ("Hedong", [(113.6, 42.0), (113.5, 40.2), (113.8, 39.3), (114.0, 38.8), (113.8, 38.5), (113.7, 37.75), (113.7, 36.9), (113.8, 36.2), (113.5, 35.6), (112.6, 35.3), (111.6, 35.9),
+                *along(YELLOW, (110.45, 36.2), (111.3, 39.5)), (109.5, 40.0), (109.5, 42.0)]),
+    ("Weibo", WEIBO), ("Chengde", CHENGDE_763),
+    ("Lulong", [(113.5, 40.2), (113.6, 42.0), (118.0, 42.0), *LULONG_763[7:11], (118.7, 38.2), (118.3, 37.8), (117.2, 37.3), (116.5, 36.9), (116.1, 37.3), (115.75, 37.45), (116.0, 38.0),
+                (115.9, 38.6), (115.55, 38.75), (115.7, 39.2), (115.5, 39.6), (114.7, 39.6), (114.0, 39.1), (113.8, 39.3)]),
+    ("Ziqing", [(116.6, 36.6), (116.5, 36.9), (117.2, 37.3), (118.3, 37.8), (118.9, 38.5), (123.5, 38.5), (123.5, 36.0), (120.3, 35.0), (119.0, 35.3), (118.0, 35.7), (117.2, 36.2)]),
+    ("Xuanwu", [(110.9, 34.2), (111.2, 34.85), (112.0, 35.2), (112.6, 35.3), (113.5, 35.6), (113.7, 35.2), (114.6, 35.3), (115.3, 35.55), (115.7, 35.9), (116.3, 36.3), (116.6, 36.6), (117.2, 36.2),
+                (118.0, 35.7), (119.0, 35.3), (119.0, 34.9), (118.6, 34.2), (118.0, 33.7), (117.2, 33.3), (116.3, 32.9), (115.4, 32.5), (114.9, 31.8), (113.9, 31.7), (113.3, 32.4), (112.4, 33.0),
+                (111.4, 33.6)]),
+    ("Huainan", [(120.3, 35.0), (119.0, 35.3), (119.0, 34.9), (118.6, 34.2), (118.0, 33.7), (117.2, 33.3), (116.3, 32.9), (115.4, 32.5), (114.9, 31.8), (115.3, 31.1), (115.8, 30.1), (116.3, 29.9),
+                 (117.2, 30.2), (117.6, 29.6), (118.5, 29.4), (119.0, 30.0), (119.2, 30.6), (119.8, 31.2), (120.0, 31.6), (120.6, 32.0), (122.5, 31.85), (122.5, 34.6)]),
+    ("Zhenhai", [(120.0, 31.6), (119.8, 31.2), (119.2, 30.6), (119.0, 30.0), (118.5, 29.4), (118.3, 28.5), (118.9, 27.6), (119.6, 27.3), (120.6, 27.1), (123.0, 27.5), (123.0, 31.85), (120.6, 32.0)]),
+    ("Fujian", [(118.3, 28.5), (118.9, 27.6), (119.6, 27.3), (120.6, 27.1), (121.0, 25.5), (118.5, 23.3), (117.2, 23.7), (116.8, 24.0), (116.3, 25.3), (116.4, 26.3), (117.0, 27.3), (117.6, 27.9)]),
+    ("Jiangxi", [(115.8, 30.1), (116.3, 29.9), (117.2, 30.2), (117.6, 29.6), (118.5, 29.4), (118.3, 28.5), (117.6, 27.9), (117.0, 27.3), (116.4, 26.3), (116.3, 25.3), (115.4, 24.6), (114.3, 24.7),
+                 (113.9, 25.5), (114.0, 26.2), (113.9, 27.0), (114.0, 28.0), (113.9, 28.9), (113.8, 29.5), (114.6, 29.4)]),
+    ("Hunan", [(113.8, 29.5), (113.9, 28.9), (114.0, 28.0), (113.9, 27.0), (114.0, 26.2), (113.9, 25.5), (113.3, 24.9), (112.2, 24.6), (111.2, 24.2), (110.2, 24.3), (109.5, 25.0), (109.5, 26.2),
+               (110.0, 27.2), (110.6, 28.3), (112.2, 28.8), (113.0, 29.4)]),
+    ("Jingnan", JINGNAN_950),
+    ("Xichuan", [(105.0, 32.6), (106.3, 32.0), (107.3, 31.6), (107.9, 30.8), (108.0, 30.0), (107.6, 29.2), (106.6, 28.4), (105.6, 27.8), (104.4, 27.4), (104.0, 26.8), (101.0, 28.0), (101.0, 32.5),
+                 (104.0, 33.0)]),
+    ("Fengxiang", [(103.0, 33.4), (104.0, 33.0), (105.0, 32.6), (106.3, 32.0), (107.3, 32.1), (108.3, 32.6), (108.4, 33.2), (108.2, 33.9), (108.2, 34.5), (108.5, 35.2), (108.3, 36.0), (107.2, 36.6),
+                   (105.9, 36.7), (104.5, 36.8), (103.5, 35.0)]),
+    ("Dingnan", [(107.4, 37.4), (107.4, 38.6), (108.2, 39.6), (109.5, 40.0), *along(YELLOW, (111.3, 39.5), (110.62, 37.5)), (109.6, 37.0), (108.6, 37.1)]),
+    ("Other governors", [(107.3, 31.6), (107.3, 32.1), (108.3, 32.6), (108.4, 33.2), (109.5, 33.4), (111.4, 33.6), (112.4, 33.0), (113.3, 32.4), (113.9, 31.7), (114.9, 31.8), (115.3, 31.1), (115.8, 30.1),
+                         (114.6, 29.4), (113.8, 29.5), (113.0, 29.4), (112.2, 28.8), (110.6, 28.3), (110.0, 27.2), (109.5, 26.2), (107.0, 26.6), (105.6, 27.8), (106.6, 28.4), (107.6, 29.2),
+                         (108.0, 30.0), (107.9, 30.8)]),
+    ("Other governors", [(103.0, 36.8), (103.0, 42.0), (109.5, 42.0), (109.5, 40.0), (108.2, 39.6), (107.4, 38.6), (107.4, 37.4), (107.2, 36.6), (105.9, 36.7)]),
+]
+CUT += [((900,), "Tang Empire", a, n) for n, a in GOVERNORS_900]
+# what the lines above leave between two provinces: Xing, Ming and Ci, which Zhu Wen had taken in 898, and strips along the edges
+CUT += [((900,), "Tang Empire", rect(113.0, 35.3, 116.0, 37.9), "Xuanwu"), ((900,), "Tang Empire", rect(106.8, 31.4, 108.7, 32.7), "Other governors"), ((900,), "Tang Empire", rect(101.0, 32.0, 106.5, 37.0), "Fengxiang"),
+        ((763, 800, 851, 900), "Tang Empire", rect(114.9, 40.0, 121.5, 42.6), "Lulong")]
+for n in ("Weibo", "Xiangwei", "Chengde", "Lulong", "Ziqing", "Huaixi", "Hedong", "Xuanwu", "Huainan", "Zhenhai", "Fujian", "Jiangxi", "Hunan", "Xichuan", "Fengxiang", "Other governors"):
+    OVERLORD_FIXES[n] = [(always, "Tang Empire")]
+# the governors of 900 and the states that they or their heirs made of their provinces after 907
+IDENTITY_GROUPS.update({"Jin (Hedong)": ["Jin (Hedong)", "Hedong"], "Yan (Youzhou)": ["Yan (Youzhou)", "Lulong"], "Qi (Fengxiang)": ["Qi (Fengxiang)", "Fengxiang"],
+                        "Wu (Yang)": ["Wu (Yang)", "Huainan"], "Wuyue": ["Wuyue", "Zhenhai"], "Min": ["Min", "Fujian"], "Ma Chu": ["Ma Chu", "Hunan"],
+                        "Former Shu": ["Former Shu", "Xichuan"]})
+OVERLORD_FIXES["Jingnan"] = OVERLORD_FIXES["Dingnan"] = [(lambda y: y == 900, "Tang Empire")]
