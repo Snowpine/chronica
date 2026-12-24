@@ -70,12 +70,12 @@
   "franks": "Frankish realm"
  },
  "notes": {
-  "-700": "In this snapshot the source maps most of Europe as archaeological cultures rather than states. The kingdom of Israel had fallen to Assyria in 722 BC, so the source's 'Kingdom of David and Solomon' is shown as the Kingdom of Judah; its extent is too large. The land north of Greece, which the source gives to the Greek city-states, is left unrecorded.",
+  "-700": "In this snapshot the source maps most of Europe as archaeological cultures rather than states. It gives central and western Europe to the Urnfield culture, which was then at its end; here it is the Hallstatt culture that followed. Britain and Ireland are shown apart as Atlantic Bronze Age cultures, and in Italy the Etruscans, the Italic peoples and the first Greek colonies are drawn. The kingdom of Israel had fallen to Assyria in 722 BC, so the source's 'Kingdom of David and Solomon' is shown as the Kingdom of Judah; its extent is too large. The land north of Greece, which the source gives to the Greek city-states, is left unrecorded.",
   "-500": "The source does not map the peoples and cultures of central and eastern Europe in this snapshot, so those areas show as unrecorded. Macedon, then a vassal of Persia, is added for this atlas. The Boii whom the source puts in northern Italy had not yet arrived, and their land is given to the Etruscans.",
   "-431": "The source has no snapshot for this year; this one starts from the layer of 400 BC and is redrawn after the lists of allies in Thucydides. Most of Athens' allies were small coastal cities, drawn here as narrow strips along the shore. Places that stayed out or were divided are lumped together as 'Greek city-states': Argos, Achaea, Crete, Epirus, and Thessaly, which did send Athens some cavalry; so are Potidaea and the Olynthus area, which had revolted from Athens the year before. In southern Italy the Greeks held only the coast, and the interior is given to the Italic peoples.",
   "-400": "The source gives Macedon, the coast of Thrace and southern Illyria to the Greek city-states; they are separated here, and Rome's southern limit is drawn back to about Anxur (Terracina) and its northern one to the Tiber: Veii, across the river, fell only in 396 BC. The interior of southern Italy is given to the Italic peoples, for the Greeks held only the coast.",
   "-336": "The source has no snapshot for this year; this one starts from the layer of 400 BC and shows Alexander's accession. Macedon includes Paeonia, Thessaly and Thrace south of the Haemus; the League of Corinth, in a paler shade, followed its king as commander. Byzantium, Chios, Rhodes, Crete and others are drawn as independent cities, though how they stood towards Macedon or Persia is not clear. The Macedonian advance force already in Asia Minor is not shown. The interior of southern Italy is given to the Lucanians, Bruttians and other Italic peoples, and the Senones, Gauls on the Adriatic, are counted with the Celts.",
-  "-323": "The source leaves most of central Europe unrecorded in this snapshot, so peoples such as the Celts and Scythians come and go between neighbouring snapshots. Epirus, which Alexander did not rule, is drawn apart; Corsica is given to Carthage, and the coast of Liguria and Tuscany to the Etruscans.",
+  "-323": "The source leaves most of central Europe unrecorded in this snapshot, so peoples such as the Celts and Scythians come and go between neighbouring snapshots. Epirus, which Alexander did not rule, is drawn apart; Corsica is given to Carthage, and the coast of Liguria and Tuscany to the Etruscans. Phrygia, which the source gives to Cappadocia, is part of Alexander's empire here.",
   "-300": "The source still gives Asia Minor and Syria to Antigonus. They are redrawn here as divided after the battle of Ipsus (301 BC); the lines are approximate.",
   "117": "The source has no snapshot for this year; this one starts from the layer of 100 and shows the position before Trajan's death. Dacia (with Wallachia), Arabia, Armenia and Mesopotamia are drawn as Roman provinces, and southern Mesopotamia as a kingdom dependent on Rome. By then Mesopotamia was in revolt and Rome's hold was far from firm. Whether the province of Assyria that some sources name was ever set up, and where, is still disputed; Hatra, inside the Roman line here, withstood Trajan's siege. The land between the upper Rhine and Danube, Colchis and the Marcomanni in Bohemia are redrawn for this atlas.",
   "200": "The source's outline of Dacia is well off and it leaves out the south of the province of Arabia; both are redrawn after standard historical atlases. The land between the upper Rhine and Danube and Colchis are given to Rome, and Bohemia to the Marcomanni.",
@@ -84,33 +84,42 @@
   "476": "The source has no snapshot for this year; this one starts from the layer of 500 and shows the position after Romulus was deposed. The borders between Soissons, the Franks, the Burgundians, the Alamans and the Gepids are hardly recorded and are guesses. Provence passed to the Visigoths at about this time, and Sicily, all but its western tip (not shown), from the Vandals to Odoacer. The Rugii, north of the Danube in today's Lower Austria, are not shown either. Pannonia was split among several small peoples and is left unrecorded; the Goths on the lower Danube, allies of the East in name, are not drawn apart.",
   "500": "The source labels the Britons around Wales 'Western Roman Empire'; they are shown here as the Brittonic kingdoms. The line between Rome and Persia in Armenia is redrawn after the partition of 387. The Visigoths' northern border is moved up to the Loire, and the Gepids are added in the eastern Carpathian Basin.",
   "555": "The source has no snapshot for this year; this one starts from the 500 layer and is redrawn as things stood after Justinian's reconquest. Northern Italy was not yet fully subdued: the Franks still held part of Venetia, and Verona and Brescia became Roman only in the early 560s, though the map already counts them as imperial. The Lombards, Gepids and Lazica, and the line in southern Spain, are only roughly placed.",
-  "600": "The source gives Septimania to the Franks, and Friuli and Spoleto to the Eastern Romans; here they go to the Visigoths and the Lombard duchies.",
-  "700": "The source still shows Iran as the Sasanian Empire, which fell in 651; here it is part of the Umayyad Caliphate. The source also gives most of Spain to the Arabs eleven years too early; it is shown as Visigothic. The source gives Septimania to the Franks, and Friuli and Spoleto to the Eastern Romans; here they go to the Visigoths and the Lombard duchies.",
-  "900": "The middle part that the source still labels the Carolingian Empire is shown as Middle Francia, following the Treaty of Verdun (843). The Tulunids of Egypt and Syria and the Emirate of Crete are added here.",
-  "1100": "The source leaves out the crusader states and still gives inner Anatolia to Byzantium. Both are redrawn here after historical atlases, with approximate borders.",
+  "600": "The source gives Septimania to the Franks, and Friuli and Spoleto to the Eastern Romans; here they go to the Visigoths and the Lombard duchies. East Anglia and Sussex are added; Thuringia and Bavaria are Frankish, Westphalia and Holstein Saxon.",
+  "700": "The source still shows Iran as the Sasanian Empire, which fell in 651; here it is part of the Umayyad Caliphate. The source also gives most of Spain to the Arabs eleven years too early; it is shown as Visigothic. The source gives Septimania to the Franks, and Friuli and Spoleto to the Eastern Romans; here they go to the Visigoths and the Lombard duchies. The source also runs the Slavs almost to the Rhine; the land west of the Elbe goes to the Saxons and the Franks. East Anglia and Sussex are added, and Norway goes to the Norsemen.",
+  "800": "The source runs Mercia down to Cornwall; here the south-west belongs to Wessex and the Cornish Britons. Kent, Essex and East Anglia were under Mercian control and are drawn as its dependencies; Mercia had already absorbed Sussex. Lithuania goes to the Baltic tribes.",
+  "900": "The source still draws the middle as one Carolingian Empire. It is redrawn here as it stood after the break-up of 888: Italy, Upper Burgundy and Provence are kingdoms of their own, Lotharingia and Alsace belong to East Francia, and the Papal States and Venice are drawn apart. Berengar I and Louis of Provence fought over the crown of Italy this year. North-eastern England is the Danelaw, and the borders of Brittany, Navarre and Asturias are corrected. The Tulunids of Egypt and Syria and the Emirate of Crete are added. All the lines are approximate.",
+  "1000": "The source puts the Papal States inside the Holy Roman Empire and gives Galicia and the Brest region to Poland; here the first are drawn apart and the second belong to Kievan Rus'. Verdun is the Empire's, Lithuania the Baltic tribes', and Tbilisi is still a Muslim emirate.",
+  "1100": "The source leaves out the crusader states and still gives inner Anatolia to Byzantium. Both are redrawn here after historical atlases, with approximate borders. Brest and Grodno go to Kievan Rus' and Verdun to the Holy Roman Empire; Tbilisi is still a Muslim emirate, which Georgia took only in 1122.",
   "1187": "The source has no snapshot for this year; this one starts from the layer of 1200 and shows the position before the battle of Hattin (4 July). The Kingdom of Jerusalem includes its lands beyond the Jordan. The Zengids of Mosul, who had submitted to Saladin, are drawn apart. The Bulgarians had risen in 1185 and are given only the land between the Haemus and the Danube; of the Seljuk Empire only western Iran was left. Merv and Tus in the far east are drawn as Khwarazmian but were held by Sultan Shah, the shah's brother and rival; southern Tunisia and Tripoli were in revolt against the Almohads. All the borders are approximate.",
-  "1200": "The source labels Egypt and Syria with the vanished Fatimids and gives inner Anatolia and southern Italy to Byzantium; these are corrected here. The crusader states and those south of the Caucasus are added, with approximate borders. The Balearic Islands are given to the last of the Almoravids, and Khwarazm itself to the Khwarazmian Empire. Cumbria, the coast of south Wales and the Limousin are given to the Angevin Empire, Abruzzo to Sicily, and La Rioja and Soria to Castile.",
-  "1279": "The last crusader towns on the coast, Cilician Armenia and the Latin states of Greece are missing from the source and added here, with approximate borders.",
-  "1530": "The source still draws Hungary as one kingdom. It is divided here between the two rival kings after the battle of Mohács (1526); the line is approximate.",
-  "1600": "Hungary was divided between the Habsburgs, the Ottomans and Transylvania. The source does not separate them; approximate lines are added here.",
-  "1700": "The lands around Hungary are redrawn after the Peace of Karlowitz of 1699: the Banat and Belgrade are still Ottoman, and Podolia is Polish again.",
-  "1783": "From this snapshot on, the source data draws the Holy Roman Empire as its member states, so some of these changes come from that rather than from land changing hands.",
-  "1800": "The source still has the borders from before the Revolution. The Belgian and Rhineland areas that France annexed, and the Cisalpine Republic in northern Italy, are redrawn here from the treaties of the time.",
+  "1200": "The source labels Egypt and Syria with the vanished Fatimids and gives inner Anatolia and southern Italy to Byzantium; these are corrected here. The crusader states and those south of the Caucasus are added, with approximate borders. The Balearic Islands are given to the last of the Almoravids, and Khwarazm itself to the Khwarazmian Empire. Cumbria, the coast of south Wales and the Limousin are given to the Angevin Empire, Abruzzo to Sicily, and La Rioja and Soria to Castile. Verdun is given to the Holy Roman Empire and Jämtland to Norway.",
+  "1279": "The last crusader towns on the coast, Cilician Armenia and the Latin states of Greece are missing from the source and added here, with approximate borders. Romagna, which the Empire gave up to the pope the year before, is in the Papal States; Bosnia is a vassal of Hungary, which also holds Belgrade; the Limousin is French and Murcia Castilian. Western Algeria is the Zayyanids'. Eastern Georgia is a vassal of the Ilkhans, while Imereti in the west has gone its own way.",
+  "1300": "Several of the source's borders do not fit this year and are corrected: Romagna is in the Papal States, the Wrocław region belongs to the Polish duchies, Bosnia is drawn apart and western Anatolia is shown as Turkish beyliks. The Zayyanids were left with little but their besieged capital, Tlemcen; the Marinids of Morocco had taken the rest of western Algeria. Imereti in western Georgia is drawn apart. The lines are approximate.",
+  "1400": "The source lumps northern and central Italy into a few blocks. Mantua, Ferrara and Modena, Lucca, and Siena, which had gone over to Milan the year before, are added; Romagna and Bologna are in the Papal States, though Bologna largely ran itself. Prussia and Gotland are the Teutonic Knights', Calais is English and Belgrade Hungarian; the Ottomans have already destroyed Bulgaria, and Ragusa has the king of Hungary as overlord. The lines are approximate.",
+  "1492": "Siena, Lucca, Mantua, and Ferrara and Modena are added in Italy. Trieste is the Empire's, Nice Savoy's, Calais England's, Belgrade Hungary's, Cilicia the Mamluks' and Tripoli the Hafsids'; Georgia and Shirvan are drawn apart, and Ragusa pays tribute to the Ottomans.",
+  "1500": "The small states of Italy, and Nice, Calais, Belgrade and other places, are corrected as for 1492. France had taken Milan the year before, so it is in the French paler shade; the mouth of the Neva is Moscow's.",
+  "1530": "The source still draws Hungary as one kingdom. It is divided here between the two rival kings after the battle of Mohács (1526); the line is approximate. Siena, Mantua, and Ferrara and Modena are drawn apart in Italy, and Parma was then papal. Spain held Oran and Tripoli, handing the latter to the Knights Hospitaller this year; the Lake Van region is Safavid and Calais still English.",
+  "1600": "Hungary was divided between the Habsburgs, the Ottomans and Transylvania. The source does not separate them; approximate lines are added here. France had held Metz, Toul and Verdun since 1552 and Calais since 1558, and all are drawn as French. Parma, Mantua and Lucca are drawn apart; Ingria had gone back to Russia in 1595, and Oran is Spanish.",
+  "1650": "The source leaves Metz, Toul, Verdun and part of Alsace inside the Holy Roman Empire. Here they are French, after the peace of 1648; Strasbourg is still a free city of the Empire. French troops already held Artois and Roussillon, which are drawn as French though Spain ceded them only in 1659. Catalonia, then under French protection, stays Spanish on the map. Trier is the Empire's, and Mantua and Parma are drawn apart.",
+  "1700": "The lands around Hungary are redrawn after the Peace of Karlowitz of 1699: the Banat and Belgrade are still Ottoman, and Podolia is Polish again. Strasbourg and the rest of Alsace, and Lille, Arras and Cambrai, are French here; the Ottomans ceded Azov to Russia this year. Mantua, Parma and Ragusa are drawn apart, and Oran is Spanish.",
+  "1715": "The source still gives Estonia, Ingria and Vyborg to Sweden. Russia had taken them all by 1710 and they are Russian here, though Sweden ceded them only in 1721. Russian troops also held Finland, but most of it was later returned, so it stays Swedish. The duchy of Lorraine is inside the Holy Roman Empire; Mantua went to Austria in 1708 and is drawn with Milan.",
+  "1783": "From this snapshot on, the source data draws the Holy Roman Empire as its member states, so some of these changes come from that rather than from land changing hands. The source gives the free cities and church lands of Franconia and Swabia to Bavaria, and Cologne and Münster to Prussia; here they are back in the Holy Roman Empire. Poland is redrawn after the first partition of 1772: Gdańsk and Toruń are still Polish, and Polotsk, Vitebsk and Mogilev Russian. Genoa, Parma and Ragusa are drawn apart, and Oran is Spanish.",
+  "1800": "The source still has the borders from before the Revolution. The Belgian and Rhineland areas that France annexed, and the Cisalpine Republic in northern Italy, are redrawn here from the treaties of the time. Genoa and Piedmont are the Ligurian and Subalpine republics, set up by France; Savoy has been annexed, and the king of Sardinia is left with his island. Parma is still a separate duchy in name.",
   "1812": "The source has no snapshot for this year; this one starts from the 1815 layer and shows Europe on the eve of Napoleon's invasion of Russia in June 1812. States dependent on France are in a paler French blue; only the larger members of the Confederation of the Rhine are drawn. Napoleon's brother Joseph was king in Madrid, but Spain was still at war and is not marked as a dependency; Catalonia, annexed to France on paper early in the year, is left in Spain. Switzerland, governed under Napoleon's Act of Mediation and bound to send him troops, is not marked as a dependency either, and the Serbian rising against the Ottomans is not drawn.",
-  "1815": "The source gives western Galicia, and also Batum and Akhaltsikhe, to Russia; here they go to Austria and the Ottoman Empire.",
+  "1815": "The source gives western Galicia, and also Batum and Akhaltsikhe, to Russia; here they go to Austria and the Ottoman Empire. Abruzzo goes to the Two Sicilies, and Nice and Novara to the Kingdom of Sardinia; Electoral Hesse is drawn apart.",
   "1871": "The source has no snapshot for this year; this one starts from the 1878 layer and shows Europe after the Treaty of Frankfurt of May 1871. The Balkans and the Caucasus have the borders from before the Russo-Turkish War of 1877–1878: Bulgaria and Bosnia are Ottoman, Romania has southern Bessarabia but not the Dobruja, and Kars and Batum are still Ottoman.",
   "1878": "The source draws Bulgaria and Greece far too large; the Balkans are redrawn here as settled at the Congress of Berlin that year. Bessarabia is given back to Russia, and Montenegro is reduced to its size under the treaty. Savoy is given back to France, which had held it since 1860, the land east of the Caspian is shown as Turkmen, and Tunis is drawn apart.",
   "1880": "The source data shows no significant territorial change since the 1878 snapshot.",
   "1900": "The source gives Bessarabia to Romania and Novi Pazar to Serbia and Montenegro; here they go back to Russia and the Ottoman Empire. Savoy is given back to France, and the country around Merv to Russia.",
   "1914": "The source gives Bessarabia to Romania; here it is Russian, as it was until 1918. Southern Dobruja is Romanian from 1913. Kars is given back to Russia and Syrmia to Austria-Hungary.",
-  "1930": "The source data labels the Soviet Union “White Russia” in this year; it is treated as the Soviet Union here. Saudi Arabia took that name only in 1932; it is used here two years early.",
+  "1930": "The source data labels the Soviet Union “White Russia” in this year; it is treated as the Soviet Union here. Saudi Arabia took that name only in 1932; it is used here two years early. The Antioch region belongs to French-mandated Syria; Turkey annexed it only in 1939.",
   "1942": "The source has no snapshot for this year; this one starts from the 1938 layer and shows the beginning of November 1942. The front, the lines between the German zones of occupation and the partition of Yugoslavia are only roughly placed. Countries under Axis occupation are in a paler shade of the power that held them; Denmark, occupied but still with a government of its own, keeps its own colour. Syria and Lebanon, under British and Free French control, and Iraq and Iran, where Allied troops were stationed, are not marked. Greece was in fact divided between Italy, Germany and Bulgaria; apart from the Bulgarian north-east it is drawn here as Italian-occupied. Most of these annexations and occupations were never recognised abroad, and they were undone after the war.",
-  "2000": "The source data shows no significant territorial change since the 1994 snapshot."
+  "1994": "Serbia and Montenegro then formed the Federal Republic of Yugoslavia; the source draws them apart, and they are joined here.",
+  "2000": "The source data shows no significant territorial change since the 1994 snapshot. Kosovo had been under UN administration, with NATO troops, since June 1999; the map leaves it inside the Yugoslav federation."
  },
  "overviews": {
   "-700": [
    "Assyria dominates the Near East",
-   "The great powers of the day lie in the Near East. Sennacherib rules Assyria and last year marched on the Kingdom of Judah and besieged Jerusalem. Egypt is under the Nubian kings of the Twenty-fifth Dynasty, Phrygia lies in Anatolia and Urartu round Lake Van. The Greek city-states are founding colonies overseas. The rest of Europe has left no written records; the Urnfield culture on the map, by now giving way to Hallstatt, and its neighbours are archaeological cultures, not states."
+   "The great powers of the day lie in the Near East. Sennacherib rules Assyria and last year marched on the Kingdom of Judah and besieged Jerusalem. Egypt is under the Nubian kings of the Twenty-fifth Dynasty, Phrygia lies in Anatolia and Urartu round Lake Van. The Greek city-states are founding colonies overseas. The rest of Europe has left no written records; the Hallstatt culture on the map and its neighbours are archaeological cultures, not states."
   ],
   "-500": [
    "The Persian Empire of Darius",
@@ -194,7 +203,7 @@
   ],
   "900": [
    "The Carolingian world breaks up",
-   "Charlemagne's empire was split in three by the Treaty of Verdun in 843 and fell apart after 888. East Francia and West Francia have kings of their own, and Middle Francia has broken into Lotharingia, Burgundy and Italy. Norsemen raid far and wide, and the Magyars, who began crossing the Carpathians five years ago, will destroy Great Moravia within a few years. In the east, the chronicle says, Oleg made Kyiv his capital in 882, and Kievan Rus' is rising."
+   "Charlemagne's empire was split in three by the Treaty of Verdun in 843 and fell apart after 888. East Francia and West Francia have kings of their own; the middle has broken into the small kingdoms of Italy, Upper Burgundy and Provence, and Lotharingia has gone to the east. Norsemen raid far and wide, and the Magyars, who began crossing the Carpathians five years ago, will destroy Great Moravia within a few years. In the east, the chronicle says, Oleg made Kyiv his capital in 882, and Kievan Rus' is rising."
   ],
   "1000": [
    "The year 1000",
@@ -250,7 +259,7 @@
   ],
   "1715": [
    "The death of Louis XIV",
-   "In September Louis XIV dies after reigning for seventy-two years, and his five-year-old great-grandson succeeds as Louis XV. The War of the Spanish Succession ended last year: the Bourbons keep Spain, but the southern Netherlands, Milan and Naples go to the Habsburg Monarchy. The Great Northern War is nearly over. Russia has occupied Sweden's provinces on the eastern Baltic, still Swedish on the map, and will keep them by treaty in six years."
+   "In September Louis XIV dies after reigning for seventy-two years, and his five-year-old great-grandson succeeds as Louis XV. The War of the Spanish Succession ended last year: the Bourbons keep Spain, but the southern Netherlands, Milan and Naples go to the Habsburg Monarchy. The Great Northern War is nearly over. Russia has occupied Sweden's provinces on the eastern Baltic and will keep them by treaty in six years."
   ],
   "1783": [
    "American independence, Russian Crimea",
@@ -341,7 +350,6 @@
  "names": {
   "_none": "Unclaimed or unrecorded",
   "Abbasid Caliphate": "Abbasid Caliphate",
-  "Abdelouadides": "Zayyanids",
   "Abkhazia": "Kingdom of Abkhazia",
   "Achaemenid Empire": "Achaemenid Empire",
   "Afghanistan": "Afghanistan",
@@ -678,7 +686,6 @@
   "Mercia": "Mercia",
   "Merinides": "Marinids",
   "Mesopotamia (GB)": "British Mandate of Mesopotamia",
-  "Middle Francia": "Middle Francia",
   "Milan": "Milan",
   "Milano (Austria)": "Austrian Milan",
   "Milograd culture": "Milograd culture",
@@ -854,7 +861,6 @@
   "United Kingdom of Netherlands": "United Kingdom of Netherlands",
   "United Kingdom|great-britain": "Kingdom of Great Britain",
   "Urartu": "Urartu",
-  "Urnfield cultures": "Urnfield culture",
   "USA": "United States",
   "USSR": "Soviet Union",
   "Uzbekistan": "Uzbekistan",
@@ -881,7 +887,7 @@
   "White Russia": "Byelorussia",
   "Württemberg": "Württemberg",
   "Yugoslavia": "Yugoslavia",
-  "Zayyanid Caliphate": "Zayyanid Caliphate",
+  "Zayyanid Caliphate": "Zayyanid Kingdom",
   "Andorra": "Andorra",
   "Hohenzollern": "Hohenzollern",
   "Malta": "Malta",
@@ -924,7 +930,22 @@
   "Armenian Kingdom of Cilicia|barony": "Cilician Armenia",
   "Italic peoples": "Italic peoples",
   "Saltukids": "Saltukids",
-  "Mengujekids": "Mengujekids"
+  "Mengujekids": "Mengujekids",
+  "Kingdom of Italy (medieval)": "Kingdom of Italy (medieval)",
+  "Upper Burgundy": "Upper Burgundy",
+  "Provence": "Provence",
+  "East Anglia": "East Anglia",
+  "Sussex": "Sussex",
+  "Danelaw": "Danelaw",
+  "Ragusa": "Republic of Ragusa",
+  "Siena": "Siena",
+  "Mantua": "Mantua",
+  "Ferrara and Modena": "Ferrara and Modena",
+  "Ligurian Republic": "Ligurian Republic",
+  "Subalpine Republic": "Subalpine Republic (Piedmont)",
+  "Turkish beyliks": "Turkish beyliks",
+  "Atlantic Bronze Age cultures": "Atlantic Bronze Age cultures",
+  "Yugoslavia|federal": "Federal Republic of Yugoslavia"
  },
  "short": {
   "Abbasid Caliphate": "Abbasids",
@@ -3493,7 +3514,7 @@
     ],
     [
      "The empire divided",
-     "Charlemagne's son Louis the Pious inherited the empire, and Louis's three sons fought over it. The Treaty of Verdun in 843 split it in three: West, Middle and East Francia. The map's 900 snapshot shows the divided realm. West Francia became France, East Francia the German kingdom and the Holy Roman Empire, and the strip between them a borderland the two would contest for a thousand years.",
+     "Charlemagne's son Louis the Pious inherited the empire, and Louis's three sons fought over it. The Treaty of Verdun in 843 split it in three: West, Middle and East Francia. The map shows 900. West Francia became France, East Francia the German kingdom and the Holy Roman Empire. The strip between them has already broken into the small kingdoms of Italy, Upper Burgundy and Provence, with Lotharingia gone to the east; the two sides would contest it for a thousand years.",
      {
       "p": [
        "Charlemagne died at Aachen in January 814, and his only surviving legitimate son, Louis, inherited the empire. Devout and determined to keep it whole, Louis decreed in 817 that his eldest son Lothar should have the imperial title and most of the lands, the two younger sons only border kingdoms. But his second wife bore him another son, the future Charles the Bald, and Louis's efforts to provide for the boy drove his older sons to rebel twice; in 833 they even deposed him for a time.",
@@ -4092,7 +4113,7 @@
     ],
     [
      "The new map",
-     "This step switches to the 1650 snapshot; the hatching marks land that changed hands since the previous one. Sweden was the biggest winner. Western Pomerania, granted by the peace, is only a small piece; more came from Denmark-Norway (1645), Poland-Lithuania (1629) and Russia (1617), just before and during the war. Switzerland's separation from the Empire is on the map too. France's gains of Metz, Toul, Verdun and rights in Alsace are not drawn in this data.",
+     "This step switches to the 1650 snapshot; the hatching marks land that changed hands since the previous one. Sweden was the biggest winner. Western Pomerania, granted by the peace, is only a small piece; more came from Denmark-Norway (1645), Poland-Lithuania (1629) and Russia (1617), just before and during the war. France moved towards the Rhine: Metz, Toul and Verdun, which it had long held, were now formally its own, and part of Alsace was added. Switzerland's separation from the Empire is on the map too.",
      {
       "p": [
        "Sweden, a northern kingdom of only a million or so people, emerged from the Thirty Years' War as a great power. Its expansion had begun before it entered the war. The Treaty of Stolbovo in 1617 gave it Ingria and part of Karelia from Russia, shutting Russia out of the Baltic; the Truce of Altmark in 1629 left Sweden holding most of Livonia, including Riga.",
@@ -5416,7 +5437,7 @@
   {
    "h": "Maps",
    "p": [
-    "Borders come from 53 snapshots of aourednik/historical-basemaps (GPL-3.0); errors found in that data are corrected here. Wrong names are changed, borders that were outdated or missing are redrawn after standard historical atlases, and islands left out in some years are filled in from neighbouring ones. Redrawn lines show only the approximate position, and years with large changes carry a note. Rivers, lakes and mountains are from Natural Earth (public domain) and are today's. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
+    "Borders come from 53 snapshots of aourednik/historical-basemaps (GPL-3.0); errors found in that data are corrected here. Wrong names are changed, borders that were outdated or missing are redrawn after standard historical atlases, and islands left out in some years are filled in from neighbouring ones. In December 2026 an AI assistant also checked the owner of some three hundred towns on every snapshot and corrected more. Redrawn lines show only the approximate position, and years with large changes carry a note. Rivers, lakes and mountains are from Natural Earth (public domain) and are today's. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
    ],
    "items": [
     [
@@ -5771,10 +5792,6 @@
    "c. 9th–6th century BC · capital Tushpa (Van, Turkey)",
    "A highland kingdom centred on Lake Van, Assyria's great rival to the north. It wrote its own language in cuneiform and left stone fortresses, canals and fine bronzework. Sargon II of Assyria defeated it in 714 BC, and it fell around the early 6th century BC. The highlands then became the home of the Armenians."
   ],
-  "Urnfield cultures": [
-   "c. 1300–750 BC · central and western Europe",
-   "A late Bronze Age culture named after its cemeteries, where the ashes of the dead were buried in urns. Its people were farmers and skilled bronze-casters who often fortified hilltops. The Iron Age Hallstatt culture replaced it after about 750 BC, so the map's 700 BC shows its last traces."
-  ],
   "Greek city-states": [
    "c. 8th century–338 BC · Athens, Sparta and others, each independent",
    "The Greeks lived in hundreds of self-governing cities and from the 8th century BC founded colonies in Sicily, southern Italy and the Black Sea. Together they beat back Persia around 480 BC; Athens created democracy, and its philosophy and drama lived on. Macedon defeated them in 338 BC. For 323 BC the map marks only cities in and around Italy."
@@ -6001,7 +6018,7 @@
   ],
   "Cantia": [
    "c. 5th century–825 · capital Canterbury",
-   "By tradition founded in the mid-5th century by the Jutish leader Hengist, Kent was the first Anglo-Saxon kingdom to become Christian. King Æthelberht received Augustine, the pope's missionary, in 597 and was overlord as far as the Humber. The map covers most of south-eastern England; Kent proper was only its corner."
+   "By tradition founded in the mid-5th century by the Jutish leader Hengist, Kent was the first Anglo-Saxon kingdom to become Christian. King Æthelberht received Augustine, the pope's missionary, in 597 and was overlord as far as the Humber. Mercia controlled it in the later 8th century, and in 825 it passed to Wessex."
   ],
   "Dumnonia": [
    "c. 5th–9th century · Devon and Cornwall",
@@ -6141,7 +6158,7 @@
   ],
   "Celtic kingdoms": [
    "c. 5th–13th century · west and north of the British Isles",
-   "Lands in the British Isles still under Celtic rulers. For 800 and 900 the map means Strathclyde, whose seat on Dumbarton Rock fell to Vikings in 870 and which Scotland absorbed in the 11th century. From 1000 to 1200 it means Ireland and Wales, each with several kings at once; from 1171 the king of England was overlord of Ireland."
+   "Lands in the British Isles still under Celtic rulers. Before 1000 the map means chiefly Strathclyde, and in 800 Cornwall as well. Strathclyde's seat on Dumbarton Rock fell to Vikings in 870, and Scotland absorbed it in the 11th century. From 1000 to 1200 it means Ireland and Wales, each with several kings at once; from 1171 the king of England was overlord of Ireland."
   ],
   "Volga Bulgars": [
    "c. 9th century–1236 · capital Bolghar, later Bilär",
@@ -6177,7 +6194,7 @@
   ],
   "Serbia": [
    "from c. the 9th century · capital Belgrade today",
-   "The Serbs had a state in the inner Balkans by the 9th century. It became a kingdom in 1217, and in the mid-14th century Stefan Dušan took the title of emperor. An Ottoman vassal after Kosovo in 1389, it was extinguished in 1459. Serbia became independent again in 1878, joined Yugoslavia in 1918 and was under German occupation in 1941–1944; in 1994 and 2000 it formed a federation with Montenegro."
+   "The Serbs had a state in the inner Balkans by the 9th century. It became a kingdom in 1217, and in the mid-14th century Stefan Dušan took the title of emperor. An Ottoman vassal after Kosovo in 1389, it was extinguished in 1459. Serbia became independent again in 1878, joined Yugoslavia in 1918 and was under German occupation in 1941–1944; in 1992 it formed a federation with Montenegro, and since 2006 it has been a state of its own."
   ],
   "Arran": [
    "Shaddadid rule 951–1075 · capital Ganja (Azerbaijan)",
@@ -6545,7 +6562,7 @@
   ],
   "Lombardy": [
    "region of northern Italy · centre Milan",
-   "The plain of the middle Po, named after the Lombards. On the maps of 1650–1715 the name marks the Gonzaga duchy of Mantua, which Austria took in 1708; in 1783 it marks Bergamo and Brescia, then Venetian. Lombardy went to Austria in 1815 and to the Kingdom of Sardinia in 1859."
+   "The plain of the middle Po, named after the Lombards. In the 12th century its many cities formed the Lombard League and beat the emperor Frederick Barbarossa. In 1815 it went to Austria, which joined it with Venetia in one kingdom under a viceroy; in 1859 it passed to the Kingdom of Sardinia."
   ],
   "Lucca": [
    "1160–1847 · capital Lucca",
@@ -6625,7 +6642,7 @@
   ],
   "Bavaria": [
    "ruled by the Wittelsbachs 1180–1918 · capital Munich",
-   "The largest state of southern Germany and a stronghold of Catholicism, an electorate from 1623. As Napoleon's ally it became a kingdom in 1806 and gained large parts of Franconia and Swabia; the 1783 map already counts these lands, then held by many small states, as Bavarian. It joined the German Empire in 1871 and became a republic in 1918."
+   "The largest state of southern Germany and a stronghold of Catholicism, an electorate from 1623. As Napoleon's ally it became a kingdom in 1806 and gained large parts of Franconia and Swabia. It joined the German Empire in 1871 and became a republic in 1918."
   ],
   "Holstein": [
    "1474–1866 · seats at Glückstadt, Kiel and elsewhere",
@@ -6681,7 +6698,7 @@
   ],
   "Netherlands": [
    "kingdom since 1815 · capital Amsterdam, government at The Hague",
-   "Still the Dutch Republic on the 1783 map, it was under French control in 1795–1813 and became a kingdom in 1815; Belgium broke away in 1830. Neutral in the First World War, it was occupied by Germany in the Second. It recognised Indonesia's independence in 1949, built the Delta Works after the great flood of 1953, and helped found the European Community."
+   "Successor of the Dutch Republic, it was under French control in 1795–1813 and became a kingdom in 1815; Belgium broke away in 1830. Neutral in the First World War, it was occupied by Germany in the Second. It recognised Indonesia's independence in 1949, built the Delta Works after the great flood of 1953, and helped found the European Community."
   ],
   "Afghanistan": [
    "founded 1747 · capital Kandahar, from the 1770s Kabul",
@@ -7003,10 +7020,6 @@
    "843–962 · Regensburg, Frankfurt and others",
    "The eastern share of 843, given to Charlemagne's grandson Louis the German and made up of duchies such as Saxony, Franconia, Swabia and Bavaria. When its Carolingians died out in 911 the nobles began electing kings. Otto I crushed the Magyars at the Lechfeld in 955 and was crowned emperor in 962, the start of the Holy Roman Empire."
   ],
-  "Middle Francia": [
-   "843–855 · Aachen and Rome",
-   "The middle share of 843, given to the eldest grandson, Lothair I, who kept the title of emperor and lands from the North Sea to Italy. On his death in 855 his three sons divided it again; the northern part, Lotharingia, gave Lorraine its name. The map still draws the whole strip in 900, when it had already split into Italy, Burgundy and others."
-  ],
   "Saffarids": [
    "861–1003 · capital Zaranj, on today's Iran–Afghanistan border",
    "A dynasty founded in Sistan by Yaqub, a coppersmith by trade, which is what its name means. He took Kabul and Khorasan and marched on Baghdad in 876, only to be beaten on the way. The Samanids captured his brother Amr in 900, and the family fell back on Sistan until the Ghaznavids annexed it in 1003."
@@ -7173,7 +7186,7 @@
   ],
   "La Tène culture": [
    "c. 450–1st century BC · central Europe",
-   "An Iron Age culture named after a site on Lake Neuchâtel in Switzerland. It belonged to the Celts in their age of expansion and is known for flowing tendril ornament, long swords and gold torcs. From the 4th century BC it spread to Britain, northern Italy and the Balkans. The map's date of 700 BC is too early for it."
+   "An Iron Age culture named after a site on Lake Neuchâtel in Switzerland. It belonged to the Celts in their age of expansion and is known for flowing tendril ornament, long swords and gold torcs. From the 4th century BC it spread to Britain, northern Italy and the Balkans."
   ],
   "Slavonic tribes": [
    "Recorded from the 6th century · central Europe and the east European plain",
@@ -7530,10 +7543,6 @@
   "Cuman-Kipchak confederation": [
    "c. mid-11th century–1241 · steppe north of the Black and Caspian seas",
    "Turkic-speaking nomads, also called Kipchaks, and Polovtsy in the chronicles of Rus'. From the mid-11th century they held the steppe from the lower Danube to Kazakhstan. Each group had its own khan, and they fought the princes of Rus' in some years and married into their families in others. The Mongols beat them on the Kalka in 1223 and then took the steppe; some fled to Hungary."
-  ],
-  "Abdelouadides": [
-   "1236–1554 · capital Tlemcen",
-   "A Berber dynasty that broke away as the Almohads declined and ruled the west of today's Algeria. Tlemcen was a northern end of the gold route across the Sahara. Lying between the Marinids and the Hafsids, it was twice occupied by the Marinids in the 14th century. Spain took Oran in 1509, and the Ottomans of Algiers annexed the kingdom in 1554."
   ],
   "Peshemegs": [
    "9th–11th century · steppe north of the Black Sea",
@@ -7950,6 +7959,70 @@
   "Mengujekids": [
    "Late 11th–later 13th century · Erzincan and Divriği",
    "A small Turkish dynasty on the upper Euphrates in eastern Anatolia, later split between Erzincan and Divriği. The first branch passed to the Sultanate of Rum in 1228; the second lasted into the later 13th century. The Great Mosque of Divriği, finished about 1229 and famous for its carved stone portals, is a World Heritage Site."
+  ],
+  "Kingdom of Italy (medieval)": [
+   "774–962 · capital Pavia",
+   "The Lombard kingdom that Charlemagne took in 774, later called the Kingdom of Italy; its kings were usually crowned at Pavia. After the Carolingian empire broke up in 888 several noble houses fought for the throne. Berengar I was badly beaten by the Magyars on the Brenta in 899, and the next year Louis of Provence was invited in as a rival king. After Otto I became emperor in 962 the crown went with that of Germany."
+  ],
+  "Upper Burgundy": [
+   "888–933 · centre at Saint-Maurice",
+   "When the Carolingian empire broke up in 888, Rudolf I of the house of Welf had himself made king at the abbey of Saint-Maurice. He held both sides of the Jura, today's western Switzerland and Franche-Comté. About 933 his kingdom was joined with Provence to the south, and was later known as the Kingdom of Arles. Its last king died in 1032, and the Holy Roman Empire took it over the next year."
+  ],
+  "Provence": [
+   "879–933 · Vienne and Arles",
+   "Also called Lower Burgundy: the Rhône valley down to the Mediterranean. In 879 the nobleman Boso was elected king at Mantaille, a startling step for a man who was not a Carolingian. His son Louis became king in Italy in 900 and emperor the next year, but in 905 his rival Berengar captured and blinded him; he is known as Louis the Blind. About 933 the kingdom was joined to Upper Burgundy."
+  ],
+  "East Anglia": [
+   "c. 6th century–869 · today's Norfolk and Suffolk",
+   "The kingdom of the East Angles. The treasure-filled ship burial dug up at Sutton Hoo in 1939 is usually taken to be that of its king Rædwald, who died about 625. Mercia controlled it from the later 8th century until the 820s. A Danish army killed King Edmund, later honoured as a saint, in 869. The kingdom became part of the Danelaw, and Wessex won it back early in the 10th century."
+  ],
+  "Sussex": [
+   "by tradition from 477, to the late 8th century · south coast of England",
+   "The kingdom of the South Saxons, cut off to the north by a great forest and one of the last Anglo-Saxon kingdoms to turn Christian. Bishop Wilfrid, driven out of Northumbria, preached here in the 680s. Offa of Mercia annexed it in the later 8th century, and in 825 it passed to Wessex."
+  ],
+  "Danelaw": [
+   "late 9th century–954 · York, Lincoln, Leicester and others",
+   "A Danish army landed in England in 865, took southern Northumbria, East Anglia and eastern Mercia, and settled down to farm. By a treaty between Alfred and the Danish leader Guthrum the border ran roughly along the Thames, the Lea and Watling Street. Danish law held beyond it, hence the name; there was no single king. Wessex won it back in the first half of the 10th century and drove the last Norse king from York in 954."
+  ],
+  "Ragusa": [
+   "1358–1808 · today's Dubrovnik, Croatia",
+   "A republic of nobles on the eastern Adriatic, rich from shipping and transit trade. It left Venice in 1358 for the overlordship of the king of Hungary. From the 15th century it paid tribute to the Ottoman sultan in return for trading rights in the Balkans, and always ran its own affairs. An earthquake destroyed most of the city in 1667. Napoleon's army abolished the republic in 1808."
+  ],
+  "Siena": [
+   "12th century–1555 · capital Siena",
+   "A city republic in southern Tuscany and the old enemy of Florence, which it crushed at Montaperti in 1260. Its banks flourished in the 13th century, and the shell-shaped Campo and the cathedral date from its great days. The Black Death of 1348 killed more than half the people, and it never fully recovered. It submitted to Milan for a few years from 1399. Spanish and Florentine troops took the city in 1555, and Florence absorbed it."
+  ],
+  "Mantua": [
+   "1328–1708 · capital Mantua",
+   "A small state on the middle Po ruled by the Gonzaga, marquises from 1433 and dukes from 1530. Its court was famous for the arts: Mantegna painted here, and Monteverdi's opera Orfeo was first performed here in 1607. The emperor's troops sacked the city in 1630. In 1708 the last duke was stripped of his lands, and Mantua went to Austria."
+  ],
+  "Ferrara and Modena": [
+   "13th century–1598 · capital Ferrara",
+   "The lands of the house of Este. Ferrara was in name a fief of the pope, Modena and Reggio of the Holy Roman Empire; the head of the family was made Duke of Modena in 1452 and of Ferrara in 1471. The court at Ferrara was a centre of the Renaissance, where the poets Ariosto and Tasso wrote. In 1598 the pope took Ferrara back and the Este moved to Modena."
+  ],
+  "Ligurian Republic": [
+   "1797–1805 · capital Genoa",
+   "In 1797 Napoleon brought down the old republic of nobles at Genoa and put a new one, obedient to France, in its place. In the spring of 1800 the French under Masséna were besieged in the city for two months; many starved before they gave it up, but the victory at Marengo soon brought it back. France annexed it in 1805, and in 1815 it went to the Kingdom of Sardinia."
+  ],
+  "Subalpine Republic": [
+   "1800–1802 · capital Turin",
+   "French troops occupied Piedmont at the end of 1798 and the king of Sardinia withdrew to his island; the next year a Russian and Austrian army drove them out. After the battle of Marengo in June 1800 the French came back and set up a dependent republic, whose name means 'at the foot of the Alps'. France annexed it in 1802 and returned it to the king in 1814."
+  ],
+  "Turkish beyliks": [
+   "late 13th–15th century · western and southern Anatolia",
+   "The many small states that Turkish chiefs carved out as the Sultanate of Rum decayed, among them Germiyan, Aydin, Karasi and Menteshe; the map draws them as one. With Byzantium looking elsewhere, they took over the Aegean coast. The Ottomans began as one of them and from the 14th century swallowed the others. Timur restored several in 1402, but they disappeared again in the course of the century."
+  ],
+  "Atlantic Bronze Age cultures": [
+   "c. 1300–700 BC · Atlantic coast",
+   "Archaeologists' name for a world held together by sea routes. From western Iberia and Brittany to Britain and Ireland people used similar bronze swords and cauldrons and buried hoards of bronze, though they were not one people. The map uses it only for Britain and Ireland, where iron slowly came into use from the 8th century BC."
+  ],
+  "Yugoslavia|federal": [
+   "1992–2003 · capital Belgrade",
+   "The union that Serbia and Montenegro formed in April 1992 after Yugoslavia broke up. It claimed to be the old state's successor, but the United Nations did not accept this and admitted it as a new member only in 2000. In 1999 NATO bombed it for 78 days over the conflict in Kosovo, which then came under UN administration. It was renamed Serbia and Montenegro in 2003, and Montenegro became independent in 2006."
+  ],
+  "Hallstatt culture": [
+   "c. 800–450 BC · central and western Europe",
+   "An early Iron Age culture named after the salt mines and cemetery beside the lake at Hallstatt in Austria. It grew out of the Urnfield culture. Salt and long-distance trade made some chiefs rich; they lived in hilltop strongholds and were buried in great mounds with four-wheeled wagons and Greek wine vessels. It is generally linked with the early Celts. The La Tène culture replaced it in the mid-5th century BC."
   ]
  },
  "art": {

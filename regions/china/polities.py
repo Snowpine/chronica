@@ -1135,7 +1135,7 @@ ASSIGN += [
     ((1100,), rect(81.5, 41.0, 84.5, 42.5), "Karkhanids", ()),  # Kucha, Kara-Khanid by 1096
     ((1100, 1142), EJIN, "Xixia", ()),  # Kara-Khoto
     ((910, 926), HEHUANG, "Tibet", ()),
-    ((1000,), HEHUANG, "Tsongkha", ()),
+    ((1100,), XINING_1142, "Tsongkha", ()),
     ((1142,), XINING_1142, "Xixia", ()),  # taken from the Jin in 1136
     ((910, 926), JIANCHANG, "Dachanghe", ()),  # the Song–Dali border was the Dadu River
     ((938, 950, 958, 970, 1000, 1100, 1142, 1234), JIANCHANG, "Dali", ()),
@@ -1157,7 +1157,7 @@ ASSIGN += [
     ((1400,), LAN_XANG, "Lan Xang", {"Sukhothai"}),
     ((1400,), LAN_NA, "Lan Na", ()),
     ((1400,), VN_NORTH, "Đại Ngu", {"Lan Xang"}),
-    ((1500,), VN_NORTH, "Đại Việt", {"Laos"}),
+    ((1500,), VN_NORTH, "Đại Việt", {"Laos", "Lan Xang"}),
     ((1400, 1500), YANBIAN, "Jurchens", ()),
     ((1500,), TUMEN_S, "Korea", ()),
     ((1400, 1500, 1600), JIUQUAN, "Ming Chinese Empire", ()),
@@ -1656,3 +1656,121 @@ CUT += [
      "Khanate of Kalat"),
 ]
 ASSIGN += [((-119,), MINYUE, "Min-Yue", {"Nan-Yue"})]
+
+# --- after checking the owner of some 200 towns on every snapshot against histories of each place (December 2026) ---
+KASHMIR_W = [(72.0, 32.6), (72.0, 35.6), (75.0, 35.4), (75.7, 34.5), (75.7, 33.4), (75.2, 32.6)]
+BHUTAN = [(88.7, 26.6), (88.8, 27.6), (89.4, 28.2), (90.6, 28.2), (91.7, 27.95), (92.2, 26.8), (91.0, 26.7), (89.8, 26.65)]
+LIAO_PLAIN = [(121.6, 40.9), (121.9, 41.9), (122.8, 42.4), (124.1, 42.4), (124.6, 41.6), (124.4, 40.6), (123.0, 40.3)]  # Shenyang, in the commandery of Liaodong
+LIAODONG_KOG = [(121.0, 38.4), (121.0, 39.6), (122.0, 40.5), (122.2, 41.2), (122.7, 42.2), (123.6, 43.1), (126.0, 43.1), (127.0, 41.0), (126.0, 39.2), (124.0, 38.4)]
+YALU_S = [(124.0, 39.4), (124.4, 40.2), (125.2, 40.9), (126.4, 41.4), (128.6, 41.4), (128.6, 39.4)]
+NINGXIA = [(105.0, 36.9), (105.1, 37.6), (105.6, 38.3), (105.9, 39.1), (106.6, 39.3), (106.9, 38.6), (107.3, 37.9), (107.4, 37.3), (107.0, 36.8)]
+RINAN = [(104.6, 19.8), (106.0, 20.4), (106.6, 19.6), (107.3, 17.6), (108.4, 16.2), (107.8, 15.9), (106.6, 17.0), (105.6, 18.4), (104.8, 19.2)]
+LINYI_360 = [(105.6, 18.0), (106.6, 18.05), (107.8, 17.2), (108.7, 16.3), (109.6, 14.0), (108.8, 13.4), (107.8, 14.6), (106.9, 16.2)]  # from the Hoành Sơn pass
+CAMBODIA = [(102.3, 14.2), (104.5, 14.9), (105.9, 14.9), (107.2, 13.8), (107.3, 12.2), (107.7, 11.5), (107.7, 10.3), (107.0, 7.9), (103.6, 7.9), (102.2, 11.6)]
+XIONGNU_E = [(116.2, 41.6), (116.2, 43.6), (118.2, 45.0), (121.0, 45.2), (121.8, 43.8), (121.0, 42.4), (119.4, 41.5), (117.6, 41.3)]  # the upper Liao: the Yuwen, then the Kumo Xi and Khitans
+SHAZHOU = [(92.9, 38.6), (92.9, 42.0), (97.9, 42.0), (97.7, 40.2), (97.4, 39.3), (97.2, 38.6)]
+LIANGZHOU = [(101.7, 37.0), (101.5, 38.2), (101.8, 39.3), (103.0, 39.7), (104.4, 39.0), (104.8, 37.8), (104.2, 36.9), (102.6, 36.8)]
+TAO_MIN = [(100.8, 33.6), (100.8, 35.4), (104.2, 35.5), (104.8, 35.1), (104.75, 34.6), (104.4, 34.1), (103.8, 33.6)]  # Tao, Min, He and Xi prefectures
+QINZHOU = [(104.75, 34.6), (104.8, 35.1), (105.5, 35.25), (106.4, 35.05), (107.0, 34.6), (107.0, 33.9), (106.0, 33.3), (105.0, 33.1), (104.4, 33.4), (104.4, 34.1)]
+TIANDE_ZHENWU = [(105.6, 39.9), (105.6, 41.5), (109.0, 41.6), (112.0, 41.4), (113.6, 41.1), (113.6, 39.4), (110.0, 39.4)]
+TRANSOXIANA = [(62.0, 38.4), (62.0, 42.4), (66.0, 43.4), (69.0, 43.2), (71.0, 42.2), (73.4, 41.2), (73.6, 40.0), (72.4, 38.6), (71.5, 37.0), (68.0, 36.9), (65.0, 37.3), (63.4, 38.4)]
+CHU_ILI = [(69.0, 43.2), (71.0, 42.2), (73.4, 41.2), (73.0, 39.4), (73.5, 39.0), (75.0, 40.6), (78.0, 41.8), (80.5, 42.2), (82.0, 43.4), (80.5, 45.4), (77.0, 45.8), (73.0, 45.2), (70.0, 44.2)]
+SOUTH_OF_OXUS = [(60.0, 31.0), (63.5, 31.5), *HINDU_KUSH[:7], (74.0, 39.0), (70.0, 42.0), (60.0, 42.0)]  # Merv, Herat, Balkh
+MAURYAN_WEST = [*HINDU_KUSH, (80.0, 37.0), (80.0, 15.0), (60.0, 15.0), (60.0, 31.0), (64.0, 32.6)]  # what Seleucus ceded about 303 BC
+BIHAR_1600 = [(83.0, 23.6), (83.0, 27.2), (84.8, 27.5), (88.0, 26.6), (88.8, 25.4), (88.6, 24.0), (88.9, 21.4), (87.0, 21.0), (85.0, 19.6), (84.0, 20.4), (85.0, 22.4)]
+BHATI_1600 = [(88.6, 24.0), (88.8, 25.4), (90.0, 25.4), (92.2, 25.0), (92.2, 23.8), (91.2, 22.4), (91.0, 21.4), (88.9, 21.4)]  # Isa Khan and the twelve chiefs
+GUJARAT_SIND_1600 = [(66.6, 23.0), (67.4, 27.6), (69.8, 29.4), (70.4, 26.6), (70.6, 24.6), (73.2, 23.6), (75.8, 24.4), (78.2, 24.2), (80.6, 24.2), (80.0, 22.6), (76.0, 21.6), (73.8, 21.2), (72.6, 20.2),
+                     (68.4, 20.2)]
+EZO = [(138.0, 42.3), (140.4, 42.3), (141.2, 42.2), (143.2, 41.6), (147.8, 43.0), (147.8, 45.0), (144.6, 44.7), (142.4, 45.7), (138.0, 45.7)]  # Hokkaido north of the Matsumae domain
+BAIKAL_1676 = [(101.0, 51.8), (103.5, 51.6), (105.8, 50.9), (108.0, 50.6), (111.0, 50.7), (115.0, 51.0), (119.0, 51.5), (121.4, 53.0), (122.0, 58.0), (100.0, 58.0)]  # Selenginsk 1665, Nerchinsk 1658
+WEST_MONGOLIA = [(90.4, 45.6), (89.6, 47.6), (87.8, 49.0), (88.5, 51.5), (100.0, 53.0), (100.0, 45.0)]  # east of the Altai
+FERGHANA_1500 = [(63.0, 37.0), (63.0, 41.2), (67.8, 41.2), (69.2, 40.7), (70.6, 41.6), (73.4, 41.3), (73.8, 39.8), (72.0, 39.2), (72.0, 36.0), (68.0, 35.0)]
+LAOS_W = [(99.5, 23.0), (102.9, 22.4), (103.5, 21.4), (104.3, 20.7), (104.9, 19.4), (105.7, 18.1), (106.3, 17.2), (105.5, 14.0), (99.5, 14.0)]  # west of the Annamite range
+
+PEOPLES |= {"Yuwen Xianbei", "Southwestern Yi"}
+RENAMES.setdefault("Champa", []).insert(0, (lambda y: 439 <= y < 658, "Linyi"))  # the name Champa is first attested in 658
+RENAMES.setdefault("Buwayhid Emirates", []).insert(0, (lambda y: y in (1100, 1142), "Seljuk Empire"))  # the Buyids fell in 1055-1062
+OVERLORD_FIXES["Nepal"] = [(lambda y: y in (669, 700), "Tibetan Empire")]  # the Licchavi kings, from 641 to the early 8th century
+
+CUT += [
+    # 300-200 BC: the Mauryas south of the Hindu Kush; no "Thai" in Burma or the Himalayas yet, no Dingling in Manchuria
+    ((-300, -260), "Seleucid Kingdom", MAURYAN_WEST, "Mauryan Empire"),
+    ((-221, -200), "Thai", rect(78, 25.5, 93, 32), "Proto-Tibetan cultures"), ((-221, -200), "Thai", rect(97.5, 21.8, 112, 30.5), "Southwestern Yi"), ((-221, -200), "Thai", WORLD, "Mon-Khmer"),
+    ((-221, -200), "Bactria", TARIM, "Western Regions oasis states"), ((-100,), "Yuezhi", TARIM, "Western Regions oasis states"),
+    ((-221,), "Dingling", EAST_OF_KHINGAN, "Sushen"), ((-221,), "Dingling", rect(102.5, 36.5, 107, 42.5), "Xiongnu"),
+    ((-221, -200), "Tungus", KOREA_S, "Paleo-Koreans"), ((-221, -200), "Tungus", WORLD, "Sushen"),
+    ((-1,), "Koguryo", KOREA_S, "Samhan"),
+    # 910-1142: the Samanids to 999, then the Karakhanids north of the Oxus and the Ghaznavids south of it; the Seljuks took Khorasan in 1040
+    ((910, 926, 938, 950, 958, 970), "Ghaznavid Emirate", WORLD, "Samanid Empire"), ((1100, 1142), "Ghaznavid Emirate", SOUTH_OF_OXUS, "Seljuk Empire"),
+    (FIVE, "Buyid Emirate", WORLD, None), ((910, 926), "Buwayhid Emirates", WORLD, None),
+    ((1142,), "Khwarazmian dynasty", WORLD, "Soomra Emirate"),
+    ((1142,), "Seljuk Empire", rect(68.5, 33, 77, 37.5), None),  # Badakhshan and Chitral
+    ((1142,), "Bhutan", WORLD, "Kamarupa"),
+    ((*FIVE, 1100), "Senas", WORLD, None),  # they rose in western Bengal at the end of the 11th century, not in Assam
+    *[((y,), "Dingnan", rect(100, 36, 105.4, 42), None) for y in FIVE],
+    ((910,), "Khitans", TIANDE_ZHENWU, "Jin (Hedong)"),  # the Khitans took Zhenwu in 916 and Tiande in 920
+    ((1330,), "Chagatai Khanate", WEST_MONGOLIA, "Great Khanate"),
+    ((1234, 1279, 1330), "Đại Việt", LAOS_W, None),
+    ((1234, 1279, 1330), "Kashmir and Ladakh", KASHMIR_W, "Kingdom of Kashmir"), ((1400, 1420, 1449), "Kashmir and Ladakh", KASHMIR_W, "Kashmir Sultanate"),
+    ((1234, 1279, 1330, 1400, 1420, 1449), "Kashmir and Ladakh", WORLD, "Ladakh"),
+    ((1500, 1600), "Laos", WORLD, "Lan Xang"), ((1644, 1650, 1676), "Laotian states", WORLD, "Lan Xang"),  # divided in 1707
+    ((1500, 1600), "Ayutthaya", rect(104.8, 13.2, 108.5, 19.5), "Lan Xang"),  # Champasak
+    ((1500,), "Moghulistan", FERGHANA_1500, "Timurid Emirates"),  # Babur took Samarkand back from the Uzbeks late in the year
+    ((1600, 1644, 1650, 1676, 1715), "Khiva Khanate", WORLD, "Khanate of Bukhara"),  # Khiva lay further west, on the lower Amu Darya
+    ((1600,), "Bengal", BIHAR_1600, "Mughal Empire"), ((1600,), "Islamic and Hindu states", BHATI_1600, "Bengal"),
+    *[((1600,), "Islamic and Hindu states", a, "Mughal Empire") for a in (BIHAR_1600, GUJARAT_SIND_1600)],
+]
+ASSIGN += [
+    # antiquity
+    ((-260,), LIAO_PLAIN, "Yan", ()), ((-221,), LIAO_PLAIN, "Qin Empire", ()), ((-200, -119, -100), LIAO_PLAIN, "Han", {"Gojoseon"}),
+    ((-119,), [(99.0, 22.4), (99.5, 27.6), (102.1, 28.9), (103.6, 28.95), (104.6, 28.2), (108.5, 28.2), (109.6, 26.4), (107.6, 23.6), (104.6, 22.9)], "Southwestern Yi",
+     {"Dian", "Yelang", "Nan-Yue", "Han"}),
+    ((-260, -221, -200), KASHMIR, "Mauryan Empire", ()), ((-350, -300, -119, -100), KASHMIR, None, ()),
+    ((-300, -260, -221, -200), KOREA_S, "Paleo-Koreans", {"Gojoseon"}), ((-300, -260, -221, -200), [(124.0, 37.3), (124.0, 39.0), (125.2, 38.6), (126.4, 38.2), (125.9, 37.3)], "Gojoseon", ()), ((-119, -100, -1), SAMHAN, "Samhan", {"Han", "Gojoseon", "Silla"}),
+    ((-119, -100), NINGXIA, "Han", ()),  # Beidi, settled after 127 BC
+    ((-119, -100), HEHUANG, "Qiang", {"Han"}),
+    ((-100,), TARIM, "Western Regions oasis states", {"Han", "Wusun", "Dayuan"}),
+    ((200, 229, 262, 280), TARIM, "Western Regions oasis states", {"Han", "Cao Wei", "Jin", "Wusun"}),
+    ((-1, 100, 111, 127, 177), RINAN, "Han", ()),  # Rinan; only Xianglin, its southernmost county, broke away in 192
+    # Dunhuang, the westernmost commandery, from the Han to the Northern Liang
+    *[(ys, DUNHUANG, n, {"Tuyuhun"}) for ys, n in (((-1, 100, 111, 127, 177, 200), "Han"), ((229, 262), "Cao Wei"), ((280,), "Jin"), ((320, 360), "Former Liang (Zhang)"),
+                                                   ((383,), "Former Qin"), ((400, 420), "Western Liang (Li)"), ((439,), "Northern Liang"))],
+    # Gaochang (Turfan), a commandery of the Former Liang from 327, held for a time by whoever held Dunhuang
+    ((360,), GAOCHANG, "Former Liang (Zhang)", ()), ((383,), GAOCHANG, "Former Qin", ()), ((420,), GAOCHANG, "Western Liang (Li)", ()),
+    ((400, 439), GAOCHANG, "Western Regions oasis states", ()),
+    # the north-east and Korea, 320-630
+    ((320,), XIONGNU_E, "Yuwen Xianbei", {"Murong", "Dai", "Later Zhao"}), ((360,), XIONGNU_E, "Former Yan", {"Dai"}),
+    ((383, 400, 420, 439, 500), XIONGNU_E, "Khitan and Kumo Xi tribes", {"Former Qin", "Later Yan", "Northern Yan", "Toba Wei", "Koguryo", "Ruanruan", "Rouran tribes"}),
+    ((320, 360, 383, 400, 420, 439), BUYEO, "Buyeo", {"Koguryo", "Former Yan", "Later Yan", "Former Qin"}),
+    ((320,), KOREA_S, "Samhan", ()), ((360,), KOREA_S, "Paekche", ()), ((320, 360), [(124.0, 37.3), *KOG_S_439[1:7], (125.9, 37.4)], "Koguryo", ()), ((320, 360), YALU_S, "Koguryo", ()),
+    ((320,), [(128.7, 35.4), (128.7, 36.3), (129.5, 36.4), (129.6, 35.4)], "Silla", ()),
+    ((320,), [(125.8, 36.5), (125.8, 37.9), (127.0, 37.95), (127.8, 37.7), (127.8, 37.0), (127.2, 36.6)], "Paekche", ()),
+    ((360,), SILLA_439, "Silla", ()), ((360,), PAEKCHE_439, "Paekche", ()), ((360,), GAYA, "Gaya", ()),
+    ((619, 630), LIAODONG_KOG, "Koguryo", ()),  # Goguryeo held Liaodong until 668
+    # 910-1000: the Cao family of Shazhou, the six Tibetan tribes of Liangzhou, and the Tibetans of the Huang and Tao valleys
+    *[((y,), SHAZHOU, "Guiyi Circuit", {"Kingdom of Qocho", "Tibet"}) for y in FIVE],
+    *[((y,), LIANGZHOU, "Tibet", ()) for y in FIVE], *[((y,), a, "Tibet", ()) for y in FIVE for a in (HEHUANG, TAO_MIN)],
+    ((910,), QINZHOU, "Qi (Fengxiang)", ()), ((938,), QINZHOU, "Later Jin", ()),  # Shu held Qinzhou in 915-925 and 947-955
+    *[((y,), WEST_UYGHUR, "Kingdom of Qocho", ()) for y in (900, *FIVE)],
+    *[((y,), TRANSOXIANA, "Samanid Empire", {"Karkhanids"}) for y in (910, 926, 938, 950, 958, 970)], ((1000,), TRANSOXIANA, "Karkhanids", ()),
+    # the Chu, the Talas and the Ili: Karluk, and Karakhanid once Balasaghun had been taken about 942
+    *[((y,), CHU_ILI, "Karluks" if y < 942 else "Karkhanids", {"Samanid Empire", "Kingdom of Qocho", "Kimek-Kipchak khaganate", "Karkhanids"}) for y in FIVE],
+    # the Himalayas: the Licchavi and Malla kingdoms of Nepal, never Tang, Tibetan or Yuan land; Kashmir; Ladakh (Maryul) from about 930
+    *[((y,), NEPAL, "Nepal", ()) for y in (500, 540, 560, 580, 589, 610, 619, 630, 669, 700, 742, 763, 800, 819, 851, 900, *FIVE, 1100, 1142, 1234, 1279, 1330)],
+    ((1279, 1330), BHUTAN, None, ()),
+    *[((y,), KASHMIR, "Kingdom of Kashmir", ()) for y in (763, 800, 819, 851, 900, *FIVE, 1100, 1142)],
+    *[((y,), LADAKH, "Ladakh", ()) for y in (938, 950, 958, 970, 1000, 1100, 1142)], ((910, 926), LADAKH, "Tibet", ()),
+    *[((y,), a, "Kamarupa", ()) for y in (669, 700, 742, 763, 800, 819, 851, 900, *FIVE, 1100, 1142) for a in (AS_KAMRUP, AS_GOALPARA, AS_MID)],
+    # the south-east
+    ((320,), [(107.0, 16.6), (107.6, 17.2), (108.6, 16.3), (109.5, 14.0), (108.8, 13.6), (108.0, 14.6)], "Linyi", ()),
+    ((360, 383, 400, 420, 439, 500), LINYI_360, "Linyi", ()),  # all of Rinan was overrun in 347
+    ((540, 560, 580, 589), CAMBODIA, "Funan", {"Linyi"}), ((610, 619, 630, 669, 700, 742), CAMBODIA, "Chen-La", {"Linyi", "Champa"}),
+    ((1500,), rect(103.2, 21.0, 104.4, 21.8), "Đại Việt", {"Lan Xang"}), ((1500, 1600), LAN_XANG, "Lan Xang", {"Đại Việt"}), ((1500,), LAN_NA, "Lan Na", ()),
+    ((1500, 1600, 1644, 1650, 1676, 1715), BATTAMBANG, "Cambodia", ()), ((1500, 1600, 1644, 1650, 1676, 1715), rect(103.0, 12.2, 105.0, 13.6), "Cambodia", ()), ((1500, 1600), rect(104.2, 14.6, 105.0, 15.2), "Lan Xang", ()),  # Siam took Battambang and Siem Reap in 1795
+    # 1500-1759
+    ((1500, 1600), NINGXIA, "Ming Chinese Empire", ()),  # the Ningxia garrison
+    ((1600,), [(97.5, 39.0), (97.9, 40.1), (99.0, 40.2), (100.4, 39.6), (101.0, 38.9), (100.8, 38.0), (99.4, 38.0), (98.2, 38.5)], "Ming Chinese Empire", ()),  # Suzhou, behind Jiayuguan
+    ((1500,), KUMUL, "Western Guards", ()), ((1500,), [*SHAZHOU[:2], (100.5, 42.0), (100.5, 38.6)], "Western Guards", {"Ming Chinese Empire", "Northern Yuan"}),  # Hami restored in 1498; Shazhou given up in 1516
+    ((1676,), BAIKAL_1676, "Tsardom of Muscovy", ()),
+    ((1500,), EZO, "Ainus", ()), ((1600, 1644, 1650, 1676, 1715, 1759), EZO, "Ainu", ()),
+]

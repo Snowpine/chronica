@@ -165,7 +165,7 @@ Polity names in `borders.json` are keys, not text in any language:
 
 To show a name, the page looks up `names[key]` in the locale, then the key without its `|tag`. If both are missing it shows the source's English name, so a missing translation never breaks anything.
 
-Ancient snapshots include many peoples and archaeological cultures (Celts, Urnfield cultures, …). These are not states, and the source often maps them in one snapshot and not the next. `PEOPLES` in `polities.py` lists them. The map draws them pale with italic labels, their spread is not counted as a territorial change, and compare mode leaves them out of gains and losses.
+Ancient snapshots include many peoples and archaeological cultures (Celts, Hallstatt culture, …). These are not states, and the source often maps them in one snapshot and not the next. `PEOPLES` in `polities.py` lists them. The map draws them pale with italic labels, their spread is not counted as a territorial change, and compare mode leaves them out of gains and losses.
 
 ### Fallbacks
 
