@@ -256,6 +256,7 @@ PEOPLES = {
 # year-dependent display names: NAME -> [(test(year), tag)], first match wins
 VARIANTS = {
     "Tsardom of Muscovy": [(lambda y: y < 1547, "early")],
+    "USSR": [(lambda y: y < 1922, "soviet-russia")],  # the Union was formed at the end of 1922
     "Austrian Empire": [(lambda y: y < 1804, "habsburg")],
     "United Kingdom": [(lambda y: y < 1801, "great-britain")],
     "Germany": [(lambda y: y <= 1914, "empire"), (lambda y: y <= 1930, "weimar"), (lambda y: y in (1938, 1942), "nazi")],

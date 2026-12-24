@@ -2,7 +2,7 @@
 
 [中文说明](README.zh.md)
 
-Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧陆古今), which covers Europe from 700 BC to AD 2000: 59 border snapshots, the territory that changed hands between each pair of them, 299 events and 17 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
+Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧陆古今), which covers Europe from 700 BC to AD 2000: 59 border snapshots, the territory that changed hands between each pair of them, 329 events and 23 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
 
 The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中华古今), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 78 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 369 events, 88 cities with their names through history, and 19 story chapters, all with full texts.
 
@@ -152,7 +152,7 @@ The page combines two files per language: `locales/<lang>.json`, which holds the
 - `art`: `{chapter id: [title, artist · date · collection]}`, the caption of each picture in `art.json`.
 - `short` (optional): shorter map labels used when a full name doesn't fit, e.g. `Polish–Lithuanian Commonwealth` → `Poland–Lithuania`. A trailing parenthesis such as "(France)" is dropped automatically and needs no entry.
 - `events`: `{event key: [title, description]}`.
-- `stories`: `{chapter id: {title, lede, steps: [[title, lead, full text?], …]}}`. The steps must match `stories.json` in number. The full text is optional and has the form `{"p": [paragraph, …], "facts": [[label, value], …]}`. A chapter that has full text on any step gets "Read in full" and the reading view. All 17 chapters of Europe have it: three paragraphs per step, about 280 words in English.
+- `stories`: `{chapter id: {title, lede, steps: [[title, lead, full text?], …]}}`. The steps must match `stories.json` in number. The full text is optional and has the form `{"p": [paragraph, …], "facts": [[label, value], …]}`. A chapter that has full text on any step gets "Read in full" and the reading view. All 23 chapters of Europe have it: three paragraphs per step, about 280 words in English.
 - `aliases` (optional): other names search should recognise, e.g. `HRE`, `WWII`, 神罗, 沙俄. There are four groups:
   - `names`, keyed by polity name key;
   - `lineages`, keyed by lineage id;

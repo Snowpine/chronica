@@ -895,6 +895,7 @@
   "Urartu": "Urartu",
   "USA": "United States",
   "USSR": "Soviet Union",
+  "USSR|soviet-russia": "Soviet Russia",
   "Uzbekistan": "Uzbekistan",
   "Vandals": "Vandals",
   "Vasconia": "Vasconia",
@@ -1293,6 +1294,10 @@
   "Mount Lebanon": "Mount Lebanon"
  },
  "events": {
+  "homer": [
+   "The poems of Homer take shape",
+   "The Iliad and the Odyssey take shape between the later 8th and the 7th century BC. Several cities claimed Homer as their own, among them the island of Chios."
+  ],
   "byzantium-founded": [
    "Byzantium founded",
    "Colonists from Megara found Byzantium on the Bosporus, the city that will become Constantinople."
@@ -1309,9 +1314,21 @@
    "Fall of Jerusalem",
    "Nebuchadnezzar II of Babylon takes Jerusalem, burns the Temple and carries the people of Judah into exile."
   ],
+  "thales": [
+   "Thales and the eclipse",
+   "Thales of Miletus is said to have foretold this year's eclipse. Greeks begin to explain nature by natural causes."
+  ],
   "cyrus": [
    "Cyrus founds the Persian Empire",
    "Cyrus II overthrows the Medes and founds the Achaemenid dynasty; within twenty years he takes Asia Minor and Babylon."
+  ],
+  "sardis-546": [
+   "Cyrus takes Sardis",
+   "King Cyrus of Persia destroys Lydia, and the Greek cities on the coast of Asia Minor come under Persian rule. The exact year is disputed."
+  ],
+  "alalia": [
+   "Battle of Alalia",
+   "Etruscans and Carthaginians together fight the Greeks of Phocaea off Corsica. The Greeks win at such a cost that they have to give up the island."
   ],
   "roman-republic": [
    "Roman Republic founded",
@@ -1361,9 +1378,17 @@
    "Battle of Aegospotami",
    "The Spartan Lysander destroys the Athenian fleet; Athens surrenders the next year, ending the Peloponnesian War."
   ],
+  "cunaxa": [
+   "Battle of Cunaxa",
+   "Cyrus the Younger dies fighting his brother for the Persian throne. His ten thousand and more Greek mercenaries are stranded in the heart of the empire and fight their way to the Black Sea."
+  ],
   "socrates": [
    "Death of Socrates",
    "An Athenian court sentences Socrates to death for impiety and corrupting the young."
+  ],
+  "veii": [
+   "Rome takes Veii",
+   "Rome captures the great Etruscan city of Veii and enlarges its territory by more than half."
   ],
   "gauls-sack-rome": [
    "Gauls sack Rome",
@@ -1373,9 +1398,25 @@
    "Plato's Academy",
    "Plato founds his Academy outside Athens; Aristotle later studies there for twenty years."
   ],
+  "kings-peace": [
+   "The King's Peace",
+   "The Persian king dictates terms to the Greeks: the cities of Asia Minor are his, all others, except three islands left to Athens, are to be independent, and Sparta is to enforce it."
+  ],
   "leuctra": [
    "Battle of Leuctra",
    "Epaminondas of Thebes defeats Sparta with his oblique order, ending Spartan supremacy."
+  ],
+  "mantinea-362": [
+   "Battle of Mantinea",
+   "The Thebans have the better of the fighting, but their general Epaminondas dies of his wounds. No Greek city is left that can lead the rest."
+  ],
+  "philip-king": [
+   "Philip II takes power",
+   "Philip II takes over a Macedon that has just been crushed in battle and rebuilds the army with long pikes and constant training."
+  ],
+  "olynthus": [
+   "Philip destroys Olynthus",
+   "Philip II takes Olynthus and sells its people as slaves. The last force sent from Athens does not arrive in time."
   ],
   "chaeronea": [
    "Battle of Chaeronea",
@@ -1737,6 +1778,10 @@
    "Battle of Manzikert",
    "The Seljuk Turks capture the Byzantine emperor, opening Anatolia to them."
   ],
+  "bari-1071": [
+   "The Normans take Bari",
+   "Robert Guiscard captures Bari and ends more than five centuries of Byzantine rule in Italy."
+  ],
   "canossa": [
    "Walk to Canossa",
    "Henry IV of Germany does penance in the snow before Pope Gregory VII, the emblem of the Investiture Controversy."
@@ -1889,6 +1934,10 @@
    "Battle of Kulikovo",
    "Grand Prince Dmitry of Moscow defeats an army of the Golden Horde."
   ],
+  "peasants-revolt": [
+   "The Peasants' Revolt",
+   "A poll tax sets off a rising in England. The rebels enter London and demand an end to serfdom; the king agrees and then goes back on his word."
+  ],
   "krewo": [
    "Union of Krewo",
    "Jogaila of Lithuania pledges to marry Queen Jadwiga of Poland; the wedding the next year unites the two crowns."
@@ -1897,9 +1946,17 @@
    "Battle of Kosovo",
    "The Ottomans and a Serbian-led coalition destroy each other's armies, and both sultan and prince are killed; drained of men, Serbia soon becomes an Ottoman vassal."
   ],
+  "nicopolis": [
+   "Battle of Nicopolis",
+   "A crusade of Hungarians, French and Burgundians is routed on the Danube by the Ottoman sultan Bayezid I."
+  ],
   "kalmar": [
    "Kalmar Union",
    "Denmark, Norway and Sweden share a single monarch."
+  ],
+  "ankara-1402": [
+   "Battle of Ankara",
+   "Timur captures the Ottoman sultan Bayezid I, and Constantinople is given another half century."
   ],
   "grunwald": [
    "Battle of Grunwald",
@@ -1916,6 +1973,14 @@
   "orleans": [
    "Siege of Orléans lifted",
    "Joan of Arc turns the tide of the Hundred Years' War."
+  ],
+  "ghent-altarpiece": [
+   "The Ghent Altarpiece",
+   "The van Eyck brothers' altarpiece is finished in Ghent. Oil paint has never before shown light and texture so finely."
+  ],
+  "florence-dome": [
+   "The dome of Florence",
+   "Brunelleschi closes the dome of Florence cathedral, more than forty metres wide, without scaffolding built up from the ground."
   ],
   "printing": [
    "Gutenberg's printing press",
@@ -2025,6 +2090,14 @@
    "Peace of Augsburg",
    "Whose realm, his religion: Lutheranism becomes legal in the Holy Roman Empire."
   ],
+  "cateau-cambresis": [
+   "Peace of Cateau-Cambrésis",
+   "Spain and France make peace after more than sixty years of war over Italy, and Spain has the upper hand there."
+  ],
+  "malta-1565": [
+   "Siege of Malta",
+   "The Knights Hospitaller and the islanders hold out for almost four months, and a large Ottoman army withdraws."
+  ],
   "lublin": [
    "Union of Lublin",
    "Poland and Lithuania merge into the Polish–Lithuanian Commonwealth."
@@ -2041,6 +2114,14 @@
    "Union of Utrecht",
    "The northern Netherlands unite against Spain, and the Dutch Republic is born."
   ],
+  "gregorian-calendar": [
+   "The Gregorian calendar",
+   "Pope Gregory XIII introduces a new calendar, and 4 October is followed by 15 October. It is the calendar in general use today."
+  ],
+  "antwerp-1585": [
+   "Fall of Antwerp",
+   "The Duke of Parma takes Antwerp after a siege of more than a year. About half its people leave, and trade moves to Amsterdam."
+  ],
   "armada": [
    "Defeat of the Spanish Armada",
    "The Armada scatters after the Battle of Gravelines."
@@ -2052,6 +2133,10 @@
   "union-of-crowns": [
    "Union of the Crowns",
    "James VI of Scotland inherits the English throne."
+  ],
+  "false-dmitry": [
+   "The false Dmitry in Moscow",
+   "A man claiming to be a son of Ivan IV becomes tsar with the backing of Polish nobles. He is killed within a year, and Russia sinks deeper into chaos."
   ],
   "galileo": [
    "Galileo's Starry Messenger",
@@ -2341,6 +2426,10 @@
    "Treaty of Trianon",
    "Hungary loses about two-thirds of its territory."
   ],
+  "warsaw-1920": [
+   "Battle of Warsaw",
+   "The Poles throw the Red Army back from the Vistula, saving their independence and halting the revolution's march to the west."
+  ],
   "march-on-rome": [
    "March on Rome",
    "Mussolini takes power and builds a Fascist regime."
@@ -2349,9 +2438,33 @@
    "Soviet Union founded",
    "The Union of Soviet Socialist Republics is established."
   ],
+  "smyrna-1922": [
+   "The fall and fire of Smyrna",
+   "Turkish troops enter Smyrna as the Greek army leaves Anatolia. Days later fire destroys the Greek and Armenian quarters."
+  ],
   "turkey-republic": [
    "Republic of Turkey founded",
    "Atatürk becomes president, with Ankara as the capital."
+  ],
+  "ruhr-1923": [
+   "Occupation of the Ruhr",
+   "French and Belgian troops occupy the Ruhr over unpaid reparations, and the German mark collapses."
+  ],
+  "lausanne": [
+   "Treaty of Lausanne",
+   "The new borders of Turkey are recognised. Greece and Turkey exchange populations by religion, and more than a million and a half people lose their homes."
+  ],
+  "locarno": [
+   "Locarno treaties",
+   "Germany accepts its western borders and joins the League of Nations the next year. It gives no such promise about the east."
+  ],
+  "creditanstalt": [
+   "Failure of the Creditanstalt",
+   "Austria's largest bank fails, and the depression that began in America becomes a European banking crisis."
+  ],
+  "soviet-famine": [
+   "Famine in the Soviet Union",
+   "Forced collectivisation and grain seizures bring the famine of 1932–1933. Millions starve in Ukraine, Kazakhstan and elsewhere; Ukraine calls it the Holodomor."
   ],
   "hitler": [
    "Hitler becomes chancellor",
@@ -2360,6 +2473,14 @@
   "spanish-civil-war": [
    "Spanish Civil War",
    "Generals including Mola and Franco launch a rebellion; the war lasts until 1939."
+  ],
+  "rhineland-1936": [
+   "German troops enter the Rhineland",
+   "Hitler breaks the treaties and sends troops into the demilitarised Rhineland. Britain and France do nothing."
+  ],
+  "guernica": [
+   "Bombing of Guernica",
+   "German and Italian aircraft destroy the Basque town of Guernica, the subject of Picasso's painting."
   ],
   "anschluss": [
    "Anschluss",
@@ -2491,6 +2612,162 @@
   ]
  },
  "stories": {
+  "poleis": {
+   "title": "The Dawn of the City-States",
+   "lede": "No single kingdom, no king of kings. With an alphabet, laws and ships, hundreds of small cities drew the Mediterranean together.",
+   "steps": [
+    [
+     "Letters and ships",
+     "Around 700 BC the eastern Mediterranean was coming out of centuries of quiet. The Greeks had learned the alphabet from Phoenician merchants and added vowels to it, and the poems of Homer were taking shape. Mountains and sea cut Greece into many small states, each with its own town, temple and militia. Assyria, on the map, was the greatest empire of the day; the Greeks were still minor figures at its edge.",
+     {
+      "p": [
+       "Around 1200 BC the palaces of the Mycenaean age had fallen one after another. For centuries afterwards the Greeks did not write, and there were far fewer of them. By the 8th century BC numbers were growing again, iron was in common use, and neighbouring villages joined to form the polis, the city-state: a fortified height, a market square, a temple for the guardian god, and the fields around. Most had only a few thousand people. At the height of the classical age there were about a thousand of them.",
+       "The Phoenicians had been at sea for longer. From Tyre and Sidon they set up trading posts in North Africa, southern Spain and Sardinia; by tradition Carthage was founded in 814 BC. The Greeks took over their alphabet, which wrote only consonants, and turned the letters they did not need into vowels, which made reading and writing far easier. A clay cup found on Ischia, in the Bay of Naples, carries three lines comparing it with the cup of Nestor. Made in the later 8th century BC, it is one of the oldest pieces of Greek writing we have.",
+       "Homer's two poems took shape between the later 8th and the 7th century BC. They told of heroes who had lived centuries earlier, and they became a schoolbook shared by every city. Around 700 BC Hesiod wrote Works and Days, complaining of nobles who took bribes and telling his brother how to farm. Shared temples and festivals tied the scattered states together. The games at Olympia, held every four years, began by tradition in 776 BC, and a sacred truce protected athletes and spectators on the road."
+      ],
+      "facts": [
+       [
+        "Carthage founded (tradition)",
+        "814 BC"
+       ],
+       [
+        "First Olympic Games (tradition)",
+        "776 BC"
+       ],
+       [
+        "Greek city-states",
+        "about 1,000 at their peak"
+       ]
+      ]
+     }
+    ],
+    [
+     "Frogs around a pond",
+     "When there was not enough land, the Greeks went to sea and founded new cities. In a little over two centuries these lined the shores from Spain to the eastern Black Sea. Plato later said that the Greeks lived around the sea like ants or frogs around a pond. About 600 BC settlers from Phocaea founded Massalia, today's Marseille, on the south coast of Gaul.",
+     {
+      "p": [
+       "A colony was usually the act of a mother city. It asked the oracle at Delphi, chose a leader, and sent the settlers off with fire from its own sacred hearth; the land was shared out on arrival. Most new cities were independent from the start, tied to the old one only by religion and friendship. By the traditional dates Corinthians founded Syracuse in 733 BC and Spartans Taras, now Taranto, in 706 BC. Southern Italy came to have so many Greek cities that it came to be called Great Greece.",
+       "The story of Cyrene is told in most detail. According to Herodotus the island of Thera, now Santorini, suffered years of drought, and lots were drawn so that one brother from each family should leave. After several false starts they founded a city on the coast of Libya around 631 BC, and later grew rich by exporting silphium, a medicinal plant. Most of the cities on the Black Sea were founded from Miletus and traded wine, oil and pottery with the Scythians for grain and slaves. Around 667 BC settlers from Megara founded Byzantium, which guarded the way out of the Black Sea.",
+       "These coasts were not all empty. Many of the people already living there were driven off or made into serfs, though many Greeks also married among them. In Gaul the Massaliots brought vines and olives, and wine and the vessels to serve it travelled north with traders along the Rhône. At Vix in Burgundy the grave of a Celtic noblewoman of about 500 BC held a Greek bronze wine-mixing vessel 1.64 metres high and weighing some 208 kilograms."
+      ],
+      "facts": [
+       [
+        "Syracuse founded (tradition)",
+        "733 BC"
+       ],
+       [
+        "Cyrene founded",
+        "c. 631 BC"
+       ],
+       [
+        "Massalia founded",
+        "c. 600 BC"
+       ]
+      ]
+     }
+    ],
+    [
+     "Shield, law and citizen",
+     "Farmers who could afford armour stood shoulder to shoulder in the phalanx, and they expected a say in the city they fought for. The rule of the nobles was challenged; some cities fell to tyrants, others wrote down their laws. In 594 BC the Athenians chose Solon to settle the quarrel between rich and poor. Sparta, in the Peloponnese, took another road and turned all its citizens into full-time soldiers.",
+     {
+      "p": [
+       "In Athens poor men in debt are said to have handed over a sixth of their harvest, and those who could not pay might be sold as slaves with their families. Around 621 BC Draco gave the city its first written laws, so harsh that people later said they were written in blood. As archon, Solon abolished slavery for debt and brought back some of those sold abroad. He ranked the citizens in four classes by their harvest and opened offices according to class; even the poorest could attend the assembly and the people's court. He refused to share out the land again. Neither side was satisfied, and he left Athens for ten years.",
+       "Sparta conquered Messenia, its western neighbour, in the later 8th century BC and put down a revolt there in the 7th. The Messenians became helots, who worked the land for the Spartans. Boys left home for training at seven and joined the army at twenty, and grown men ate together every day. Two kings, 28 elders, an assembly and five ephors elected each year held one another in check. The system was credited to Lycurgus, but even the ancients could not say for sure that he had lived.",
+       "In many cities power went to a tyrant. The word at first meant a man who had seized power by irregular means, not necessarily a cruel one. Cypselus of Corinth and his son Periander built up the city's shipping, and the stone trackway for hauling ships and cargo across the Isthmus is usually dated to Periander's time. Athens did not escape. After several attempts Peisistratus was firmly in control from about 546 BC; he lent money to small farmers and made the Panathenaic festival a splendid affair."
+      ],
+      "facts": [
+       [
+        "Laws of Draco",
+        "c. 621 BC"
+       ],
+       [
+        "Reforms of Solon",
+        "594 BC"
+       ],
+       [
+        "Ephors at Sparta",
+        "five, elected each year"
+       ]
+      ]
+     }
+    ],
+    [
+     "A new master in the east",
+     "In 612 BC Nineveh, the capital of Assyria, was taken, and Babylon and the Medes shared out the empire. Lydia in Asia Minor was famous for its gold and struck the first coins. Around 546 BC King Cyrus of Persia took Sardis, the Lydian capital, and the Greek cities of the coast changed masters too. The map moves to 500 BC: Persia now stretches from the Aegean far into the east.",
+     {
+      "p": [
+       "Nebuchadnezzar II of Babylon took Jerusalem in 587 BC and carried many of the people of Judah into exile. Around 550 BC Cyrus overthrew the Medes, and a few years later he was at war with King Croesus of Lydia. Herodotus tells how Croesus asked Delphi whether he should fight and was told that he would destroy a great empire. The empire he destroyed was his own. In 539 BC Cyrus entered Babylon, and afterwards he let the exiled Jews go home.",
+       "Coins appeared in Lydia in the later 7th century BC, struck from an alloy of gold and silver; by the time of Croesus gold and silver were coined separately. The Greek cities soon followed, each with its own badge: a turtle for Aegina, a winged horse for Corinth and later an owl for Athens. Coins made it easier to pay soldiers, collect taxes and do business, and also to pile up wealth and lend it.",
+       "Ionia, between east and west, saw more of the world than most. Thales of Miletus held that everything came from water and is said to have foretold the eclipse of 585 BC. Anaximander, who came after him, drew the first Greek map of the world. These men no longer explained nature by the moods of the gods; they gave reasons that others could discuss and reject. When the Persians came, the people of Phocaea took ship and left their city; more than half grew homesick and turned back, and the rest joined their kinsmen in the west. About 530 BC Pythagoras of Samos also moved, to southern Italy."
+      ],
+      "facts": [
+       [
+        "Fall of Nineveh",
+        "612 BC"
+       ],
+       [
+        "The eclipse of Thales",
+        "28 May 585 BC"
+       ],
+       [
+        "Fall of Sardis",
+        "c. 546 BC"
+       ]
+      ]
+     }
+    ],
+    [
+     "A republic on the Tiber",
+     "The richest people of central Italy were the Etruscans, who traded in iron and copper and covered the walls of their tombs with banquets and dances. Rome began as a few villages by a crossing of the Tiber, and by tradition some of its last kings were Etruscan. In 509 BC, the Romans said, they drove out their king and were ruled from then on by two consuls elected each year.",
+     {
+      "p": [
+       "The Etruscan language was unlike those of most of its neighbours. We can read the letters but understand only some of the words. The Etruscans mined iron on and around Elba and bought Greek pottery in quantity; many of the best-preserved Athenian vases come from their tombs. Around 540 BC they joined Carthage to fight the Phocaeans at sea off Alalia, on the east coast of Corsica. Herodotus says the Phocaeans won a victory much like a defeat: forty of their sixty ships were lost, and they had to leave the island.",
+       "The Romans dated their city to 753 BC. Excavations show huts and a wall on the Palatine hill in the 8th century BC, and in the later 7th the damp ground between the hills was filled, drained and paved as the Forum. The great temple of Jupiter on the Capitol stood on a base some sixty metres long and more than fifty wide, among the largest in Italy at the time. It was said to have been dedicated in the first year of the Republic.",
+       "In the legend a son of the last king, Tarquin the Proud, raped the noblewoman Lucretia, and Brutus led the rising. The story was written down centuries later, and its date is suspiciously close to the expulsion of the tyrants from Athens, a year before. Most historians accept that by about 500 BC Rome had no more kings. By tradition power now lay with two consuls who served for one year and could block each other, and nobles controlled the Senate. In 494 BC, it is said, the common people walked out of the city in protest, and from then on they had tribunes of their own."
+      ],
+      "facts": [
+       [
+        "Rome founded (tradition)",
+        "753 BC"
+       ],
+       [
+        "Battle of Alalia",
+        "c. 540 BC"
+       ],
+       [
+        "First tribunes (tradition)",
+        "494 BC"
+       ]
+      ]
+     }
+    ],
+    [
+     "The people decide",
+     "In 510 BC the Athenians drove out their tyrant with the help of a Spartan army. Cleisthenes, a nobleman who was losing the struggle for power that followed, turned to the common people, and from 508 BC he regrouped the citizens. He broke up the territories of the old clans, enrolled people by where they lived, and let ordinary men take turns on the council. The system came to be called democracy. Within ten years it would have to face Persia.",
+     {
+      "p": [
+       "When Peisistratus died his two sons took over. The younger, Hipparchus, was murdered in 514 BC. His killers, Harmodius and Aristogeiton, were later honoured as heroes, though their motive was probably a private grudge. Hippias, the elder, became suspicious and harsh. In 510 BC King Cleomenes I of Sparta besieged him on the Acropolis; he gave up the city and later took refuge with the Persians. Twenty years afterwards he would come back with a Persian fleet and guide it to Marathon.",
+       "Cleisthenes divided Attica into about 140 demes, villages and city wards where the citizens were registered. Groups of demes from the coast, the inland and the city were combined into ten new tribes, which broke up the great families' local power. Each tribe sent fifty men to a Council of Five Hundred, which prepared the business of the assembly. His rival Isagoras called in Spartan troops to dissolve the council. The Athenians besieged them on the Acropolis and on the third day let the Spartans go.",
+       "Ostracism is also credited to him, although it was first used in 487 BC. Citizens scratched the name of the man they wanted gone on a broken piece of pottery; if there were 6,000 votes, the man named most often left for ten years but kept his property. This democracy had clear limits. Women, resident foreigners and slaves had no part in it, and there were perhaps 30,000 adult male citizens. Herodotus remarked that under tyrants the Athenians were no better at war than their neighbours, but that once they were free and each man worked for himself, they became the best of all."
+      ],
+      "facts": [
+       [
+        "Demes",
+        "about 140"
+       ],
+       [
+        "Council of Five Hundred",
+        "50 men from each of ten tribes"
+       ],
+       [
+        "First ostracism",
+        "487 BC"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "athens": {
    "title": "The Century of Athens",
    "lede": "From defying Persia to surrendering to Sparta: Athens' most brilliant hundred years.",
@@ -2641,6 +2918,187 @@
        [
         "Ships Athens could keep",
         "12"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "hegemons": {
+   "title": "Who Will Lead Greece?",
+   "lede": "Sparta had beaten Athens but could not hold what it had won. Thebes took its place, and not for long either. In the end the leader came from the north: Macedon.",
+   "steps": [
+    [
+     "The march of the Ten Thousand",
+     "Three years after Athens surrendered, the Persian prince Cyrus the Younger set out to take his brother's throne and hired more than ten thousand Greek soldiers. In 401 BC, at Cunaxa near Babylon, they won on their own wing, but their employer was killed. Stranded in the middle of the empire, the army elected new generals and fought its way to the Black Sea. The Greeks learned from this that the Great King could be beaten.",
+     {
+      "p": [
+       "The Peloponnesian War had just ended, and many men knew no other trade than fighting. Cyrus, who had once paid for Sparta's victory over Athens, claimed that he was marching against hill tribes. He set out from Sardis and named his real goal only when they reached the Euphrates. At Cunaxa the Greeks drove back the troops facing them with hardly a loss. Cyrus rode straight for his brother, Artaxerxes II, was struck by a javelin and died on the field.",
+       "The Persian satrap Tissaphernes invited the Greek commanders to his camp for talks, seized five generals and had them put to death later. The soldiers chose new leaders, among them a young Athenian called Xenophon. They went north along the Tigris, fought their way through the mountains of the Carduchians and lost many men to the snows of Armenia. In 400 BC the vanguard climbed a mountain, and a shout ran back through the army: \"The sea! The sea!\" It was the Black Sea, and soon they reached the Greek city of Trapezus.",
+       "When they were counted on the way west along the coast, 8,600 were left. Many of them later joined the Spartan army and went on fighting Persia in Asia Minor. Xenophon was later banished from Athens, it is said for siding with Sparta, and wrote the story down as the Anabasis. Seventy years on, when Alexander marched into the same empire, the Greeks had long been reading it."
+      ],
+      "facts": [
+       [
+        "Greek mercenaries",
+        "more than 10,000"
+       ],
+       [
+        "Battle of Cunaxa",
+        "401 BC"
+       ],
+       [
+        "Counted on the Black Sea coast",
+        "8,600 men"
+       ]
+      ]
+     }
+    ],
+    [
+     "A cup of hemlock",
+     "After its defeat Athens was ruled for some months by thirty oligarchs, who put about 1,500 people to death. The restored democracy declared an amnesty, but the bitterness remained. In 399 BC Socrates, seventy years old, was accused of disrespect for the city's gods and of corrupting the young, and a court of about five hundred citizens condemned him to death. He could have escaped. He stayed and drank the hemlock.",
+     {
+      "p": [
+       "Socrates was said to be a stonemason's son. He had served as a hoplite, and he spent his days talking to people in the market, asking what courage was, or justice, until they had no answer left. He wrote no books. Among those who had kept his company were Alcibiades, who had gone over to the enemy, and Critias, the leader of the Thirty. The amnesty forbade raising old scores and the indictment did not mention them, but everyone in court knew.",
+       "According to Plato he would not beg for mercy and proposed instead that the city should feed him at public expense, as it did its Olympic victors. He remarked that if thirty votes had gone the other way he would have been acquitted, which suggests about 280 against 220. The city's sacred ship was away at Delos, and until it returned no one could be executed, so he waited about a month in prison. His friend Crito had arranged an escape. He answered that the laws of Athens had raised him all his life, and that he could not desert them when they went against him.",
+       "Plato, then about twenty-eight, later made his teacher the chief speaker in most of his dialogues. Around 387 BC he founded a school for mathematics and philosophy in the grove of Akademos outside Athens; the word \"academy\" comes from the place. In 367 BC a seventeen-year-old from northern Greece joined it and stayed for twenty years. His name was Aristotle."
+      ],
+      "facts": [
+       [
+        "Put to death by the Thirty",
+        "about 1,500 people"
+       ],
+       [
+        "Verdict",
+        "about 280 votes to 220"
+       ],
+       [
+        "Plato's Academy",
+        "founded c. 387 BC"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Gauls in Rome",
+     "By the early 4th century BC Celts had crossed the Alps and held the plain of the Po. In 390 BC a band of Gauls routed the Romans on the river Allia and marched into an almost undefended city; only the Capitol is said to have held out. That is the Roman date, and most historians prefer 387 BC. For almost eight hundred years afterwards no foreign enemy took Rome.",
+     {
+      "p": [
+       "A few years earlier Rome had won a great victory. In 396 BC it took Veii, a large Etruscan city only some fifteen kilometres to the north, and enlarged its territory by more than half. In the legend the siege lasted ten years and ended with a tunnel; Livy says that Rome began to pay its soldiers for this war. The Etruscans were pressed from both sides, and their cities in the Po plain fell to the Gauls one after another.",
+       "The Romans broke at the first clash on the Allia, and 18 July was a day of ill omen ever after. Many stories were told later: of old senators sitting at their doors to await death; of the sacred geese of Juno, whose cackling woke the garrison at night; of the Gallic chief Brennus, who threw his sword on the scales when the ransom was weighed and said \"Woe to the defeated\". The Gauls took the gold and left. Archaeologists have found no clear trace of a fire across the whole city, and the damage may have been less than the legend says.",
+       "With stone from the quarries of Veii the Romans built a wall some eleven kilometres long; a stretch still stands beside the main railway station. In the same years Syracuse in Sicily was ruled by Dionysius I. He is said to have gathered craftsmen who built the first catapults, and in 397 BC he took the Carthaginian base of Motya. Rome needed decades to bring its Latin allies back under control. When it had beaten them in 338 BC it gave them different degrees of citizenship, a method it later used across Italy."
+      ],
+      "facts": [
+       [
+        "Fall of Veii",
+        "396 BC"
+       ],
+       [
+        "Rome taken",
+        "390 BC (tradition), more probably 387 BC"
+       ],
+       [
+        "Stone wall",
+        "about 11 km"
+       ]
+      ]
+     }
+    ],
+    [
+     "The King's Peace",
+     "After beating Athens, Sparta set up oligarchies and garrisons in other cities, and its old allies Thebes and Corinth joined hands with Athens. Persia tipped the scales with money and ships. In 387 BC the Greeks accepted a peace dictated by the Persian king: the Greek cities of Asia Minor were his, all the others, except three islands left to Athens, were to be independent, and Sparta was to see that the terms were kept.",
+     {
+      "p": [
+       "At first Sparta posed as the liberator of the Greeks. King Agesilaus II crossed the sea in 396 BC to fight the Persians and won a battle near Sardis the next year. The Persians sent an agent to Greece with gold, and in 395 BC Thebes, Corinth, Argos and Athens went to war with Sparta in what is called the Corinthian War. Agesilaus was called home. He is said to have remarked that ten thousand archers had driven him out of Asia: Persian gold coins showed an archer.",
+       "In 394 BC a Persian fleet, with the Athenian Conon among its commanders, destroyed the Spartan navy off Cnidus. Conon went home with Persian money and helped Athens rebuild its Long Walls. A few years later light-armed hired javelin men under the Athenian Iphicrates cut up a force of about six hundred Spartan hoplites near Corinth, proof that the phalanx had its weak points. Fearing that Athens would grow too strong, Persia then turned back to Sparta. The Hellespont was blocked, grain no longer reached Athens, and it had to accept the peace.",
+       "The Greeks had fought for eight years, and a Persian king decided the outcome. The Greeks of Asia Minor stayed under Persian rule until Alexander came. In the name of independence Sparta broke up the Boeotian League led by Thebes, and in 382 BC, in time of peace, it seized the citadel of Thebes itself. Three years later a handful of exiles slipped back into the city, some of them dressed as women to get into a banquet, and killed the pro-Spartan leaders. Thebes was free again."
+      ],
+      "facts": [
+       [
+        "Corinthian War",
+        "395–387 BC"
+       ],
+       [
+        "Battle of Cnidus",
+        "394 BC"
+       ],
+       [
+        "Spartans in Thebes",
+        "382–379 BC"
+       ]
+      ]
+     }
+    ],
+    [
+     "The slanting line",
+     "In 371 BC a Spartan army marched into Boeotia. The Theban general Epaminondas did not put his best troops on the right, as custom required. He massed them fifty deep on the left and drove straight at the place where the Spartan king stood. The king was killed, and four hundred of the seven hundred Spartan citizens present fell with him. No one again thought Sparta invincible on land.",
+     {
+      "p": [
+       "Pelopidas led the charge with the Sacred Band of Thebes, three hundred picked men who, says Plutarch, were 150 pairs of lovers. The Spartan line was only twelve deep. When the news reached Sparta a festival was going on, and the ephors ordered the performance to continue. The next day the families of the dead walked about with bright faces, while those of the survivors hid themselves.",
+       "Worse was to come. In the winter of 370 BC Epaminondas invaded Laconia, and the women of Sparta saw the smoke of enemy camps for the first time. He freed Messenia and in 369 BC helped its people to build a new city, Messene, where long stretches of the wall still stand. Sparta lost much of its farmland and the helots who worked it. The Arcadians joined to found Megalopolis, the \"great city\", which blocked Sparta's road north.",
+       "Sparta's base had been shrinking for a long time. Citizens had to pay their share of the common meals to keep their status, and land was passing into fewer hands. In 480 BC there had been about 8,000 adult citizens; by the time of Leuctra there were little more than a thousand. Nor did Thebes last. In 362 BC the great states of Greece met in battle at Mantinea. The Thebans had the better of it, but Epaminondas died of his wounds. Xenophon ended his history there, remarking that Greece was in greater confusion after the battle than before."
+      ],
+      "facts": [
+       [
+        "Theban left wing",
+        "50 ranks deep"
+       ],
+       [
+        "Spartan citizens killed",
+        "400 of about 700"
+       ],
+       [
+        "Battle of Mantinea",
+        "362 BC"
+       ]
+      ]
+     }
+    ],
+    [
+     "Philip's pikes",
+     "While the Greek states wore each other out, Macedon in the north came under a new master. Philip II took charge in 359 BC, aged about twenty-three, just after the Illyrians had crushed the Macedonian army. He gave his infantry pikes four to six metres long, trained them all year round and got hold of gold mines. In 348 BC he razed Olynthus. The map moves to 336 BC: Macedon now reaches from Thessaly into Thrace.",
+     {
+      "p": [
+       "As a boy Philip had been a hostage in Thebes for some years and had seen its new way of fighting. His men held the long pike, the sarissa, in both hands, and the points of the first few ranks stood out together in front of the line. The Companion cavalry, drawn from the nobility, delivered the charge, and engineers with catapults went to work on city walls. In 356 BC he took the mining country on the edge of Thrace and renamed its town Philippi. Diodorus says that it yielded gold worth more than a thousand talents a year.",
+       "He fought, but he also bargained, paid and married: he had seven wives in all, most of them for the sake of an alliance. From 356 BC the Phocians held Delphi and used the treasures of its temple to hire soldiers, and central Greece was at war. Philip came south in the name of Apollo, ended the war in 346 BC and took over the two Phocian votes in the league that ran the sanctuary. The king of Macedon, whom many Greeks had thought a barbarian, was now a judge in Greek affairs.",
+       "Demosthenes of Athens is said to have had a stammer as a child and to have practised speaking with pebbles in his mouth. From 351 BC he warned the assembly again and again about Philip; a \"philippic\" is still the word for a fierce attack in a speech. Others took the opposite view. Isocrates, ninety years old, wrote asking Philip to lead the Greeks against Persia. When Olynthus fell, the last force sent from Athens was still on its way. Its people were sold as slaves, and the city never recovered."
+      ],
+      "facts": [
+       [
+        "Length of the sarissa",
+        "about 4–6 m"
+       ],
+       [
+        "Mines of Philippi",
+        "over 1,000 talents a year (Diodorus)"
+       ],
+       [
+        "Fall of Olynthus",
+        "348 BC"
+       ]
+      ]
+     }
+    ],
+    [
+     "Chaeronea",
+     "In August 338 BC Athens and Thebes at last stood together, to stop Philip at Chaeronea. Alexander, eighteen years old, fought on the Macedonian left, and the Sacred Band of Thebes was wiped out. The next year all the Greek states except Sparta formed a league at Corinth, took Philip as their commander and prepared for war with Persia. In 336 BC Philip was murdered, and the campaign was left to his son.",
+     {
+      "p": [
+       "Each side had about 30,000 men. According to later writers Philip, on the right, drew back on purpose to lure the Athenians out of position, and when gaps opened in the line Alexander broke in from the left. The Sacred Band would not retreat, and almost all of its men died. A stone lion, set up again in 1902, stands by the field. In the 19th century 254 skeletons laid out in rows were found at its foot, and most scholars believe that they are the men of the Sacred Band. Athens lost more than a thousand dead and about two thousand prisoners.",
+       "With Thebes Philip was severe: he put in a garrison and a new government. To Athens he was generous, returning the prisoners without ransom and sending Alexander to escort the ashes of the dead. The League of Corinth guaranteed the independence of its members and forbade them to make war on each other, to cancel debts or to share out land again. Sparta refused to join. In a story often told, Philip wrote threatening what he would do if he entered Laconia, and the Spartans sent back one word: \"If.\"",
+       "In the spring of 336 BC an advance force of about 10,000 men crossed into Asia. The same year, at his daughter's wedding in Aegae, Philip was stabbed by one of his own bodyguards as he entered the theatre; accounts of the motive differ. In 1977 and 1978 archaeologists at Vergina, on the site of Aegae, found royal tombs that had never been robbed. Many scholars think that one of them is Philip's, but the argument is not over. The Greek cities did not disappear. Their assemblies, courts and festivals went on, but peace and war were no longer theirs to decide."
+      ],
+      "facts": [
+       [
+        "Strength of each army",
+        "about 30,000 men"
+       ],
+       [
+        "Skeletons beneath the lion",
+        "254"
+       ],
+       [
+        "League of Corinth",
+        "founded 337 BC"
        ]
       ]
      }
@@ -3608,6 +4066,212 @@
     ]
    ]
   },
+  "millennium": {
+   "title": "Around the Year 1000",
+   "lede": "Charlemagne's empire was gone, and raiders came from three sides. Two centuries later Poland, Hungary and Rus' had baptised rulers, Normans held England, and Europe was beginning to look like itself.",
+   "steps": [
+    [
+     "Enemies on three sides",
+     "Charlemagne's descendants had divided his empire among themselves. Northmen from the sea, Magyars from the steppe and Muslim raiders from the Mediterranean plundered western Europe from three sides. The kings were too far away to help, and people turned to the nearest lord with a castle. In 911 the king of West Francia granted the lower Seine to the Viking chief Rollo, who was to keep other Vikings out. This was the beginning of Normandy.",
+     {
+      "p": [
+       "Viking longships drew so little water that they could cross the sea and then row up a river. From 845 they came to Paris several times, and in 885 they besieged it for almost a year. They did not only raid. Swedes went down the rivers of Rus' to sell furs and slaves in Constantinople and Baghdad. Norwegians settled Iceland, where the first general assembly met in 930. On the Swedish island of Gotland tens of thousands of Arab silver coins have been found.",
+       "The Magyars, skilled mounted archers, settled on the middle Danube around 895 and raided again and again, as far as Spain and southern Italy. At Fraxinetum, on the coast of Provence, a band from al-Andalus kept a base for some eighty years and came to hold passes over the Alps. Monasteries suffered first, and monks took to the roads with the bones of their saints. Most of what we know comes from their pens, and they had every reason to paint it black.",
+       "Rollo was baptised. A few generations later his descendants spoke French, fought on horseback and built churches of stone. Power on the ground had changed as well. Lords raised castles of earth and timber; knights swore loyalty to them in return for land; peasants gave part of their harvest and labour in return for protection. In 910 the Duke of Aquitaine founded the abbey of Cluny. It was to answer to no lord and stand under the pope's protection, and it had a large part in the later reform of the Church."
+      ],
+      "facts": [
+       [
+        "Siege of Paris",
+        "885–886"
+       ],
+       [
+        "Abbey of Cluny",
+        "910"
+       ],
+       [
+        "Normandy",
+        "911"
+       ]
+      ]
+     }
+    ],
+    [
+     "Four hundred thousand books in Córdoba",
+     "The largest city of western Europe was not a Christian one. In 929 Abd al-Rahman III of Córdoba took the title of caliph, as a rival to the caliphs of Baghdad and North Africa. His son al-Hakam II, who succeeded him in 961, is said to have owned 400,000 books. Even Hrotsvitha, a canoness in far-off Germany, had heard of the city and called it the ornament of the world. The map moves to the year 1000.",
+     {
+      "p": [
+       "Córdoba stood on the Guadalquivir; estimates of its population run from 100,000 to several times that. The Great Mosque was extended again and again, and its double arches of red and white seem to go on for ever. From 936 the caliph built a palace city, Madinat al-Zahra, on the slopes to the west, with gardens and halls for receiving ambassadors. Rice, sugar cane, citrus fruit and cotton spread through al-Andalus, watered by canals and water wheels.",
+       "Muslims, Christians and Jews lived there side by side. Christians and Jews paid a poll tax, were not supposed to hold authority over Muslims and could not build new churches or synagogues, but they kept their faith. Hasdai ibn Shaprut, a Jew, served the caliph as physician and diplomat. The Byzantine emperor sent a Greek book on medicines, and later a monk to help translate it. Hindu-Arabic numerals and knowledge of the astrolabe also passed north from here. Gerbert, a French monk who had studied in Catalonia, became Pope Sylvester II.",
+       "The great days did not last. Al-Hakam's son was a child when he succeeded, and power passed to his minister al-Mansur, who led more than fifty campaigns. In 997 he sacked Santiago and carried the church bells back to Córdoba. He died in 1002; a few years later there was civil war, and Madinat al-Zahra was wrecked. The caliphate broke up in 1031, and al-Andalus split into some two or three dozen small states, which the Christian kingdoms of the north began to charge for peace. In 1085 Toledo fell to Castile."
+      ],
+      "facts": [
+       [
+        "Caliphate of Córdoba",
+        "929–1031"
+       ],
+       [
+        "Library of al-Hakam II",
+        "said to hold 400,000 books"
+       ],
+       [
+        "Campaigns of al-Mansur",
+        "more than fifty"
+       ]
+      ]
+     }
+    ],
+    [
+     "The crown goes back to Rome",
+     "In August 955 King Otto I of East Francia crushed the Magyars by the river Lech near Augsburg, and their raids on the west came to an end. On 2 February 962 the pope crowned him emperor in Rome. His empire, made up chiefly of Germany and northern Italy, was later called the Holy Roman Empire and lasted until 1806.",
+     {
+      "p": [
+       "When the Magyars attacked Augsburg, Bishop Ulrich directed the defence on horseback and without armour. Otto brought perhaps seven or eight thousand horsemen. The battle lasted a whole day, and over the next two days the scattered Magyars were hunted down; several of their leaders were hanged at Regensburg. From then on the Magyars settled as farmers on the plain. The empire rebuilt its eastern marches, and out of them grew Austria.",
+       "Otto could not trust his own family: his brother, his son and his son-in-law had all had a hand in revolts. He leaned more on bishops and abbots. They could read and write, had no sons to inherit their office, and provided the king with troops, managed estates and lodged his travelling court. The price was that the king had to control who became a bishop. A hundred years later this would set emperor against pope.",
+       "On his first visit to Italy, in 951, he married Adelaide, the widowed queen. In 960 Pope John XII, threatened by the king of Italy, asked him to come again, and he marched the next year. Within two years of the coronation the two had fallen out. Otto had a council depose the pope and made the Romans promise to choose no pope without his consent. In 972 his son Otto II married the Byzantine noblewoman Theophanu in Rome, and with that the court in the east as good as admitted that the west had an emperor too."
+      ],
+      "facts": [
+       [
+        "Battle of Lechfeld",
+        "10 August 955"
+       ],
+       [
+        "Imperial coronation",
+        "2 February 962"
+       ],
+       [
+        "End of the empire",
+        "1806"
+       ]
+      ]
+     }
+    ],
+    [
+     "Rulers newly baptised",
+     "In less than fifty years Denmark, Poland, Kievan Rus', Norway, Hungary and Iceland accepted Christianity. Baptism brought clerics who could write, respectable marriages and equal standing with other rulers. Whether a country chose Rome or Constantinople decided which alphabet it would use from then on, and which rites it would follow.",
+     {
+      "p": [
+       "Mieszko I of Poland married a Bohemian princess and was baptised in 966; after that the Germans could no longer claim to be fighting a pagan. In 1000 the young emperor Otto III came to Gniezno, to the grave of Bishop Adalbert, who had been killed as a missionary in Prussia. He is said to have put his own crown on the head of Bolesław, and he recognised an archbishopric there. That Christmas or on the following New Year's Day Stephen I of Hungary was crowned king, by tradition with a crown sent by the pope.",
+       "The Primary Chronicle says that Vladimir of Kyiv sent men to examine the different religions, and that in a church in Constantinople, usually taken to be Hagia Sophia, they did not know whether they were in heaven or on earth. The immediate reason was political. The emperor Basil II badly needed troops against rebels and promised Vladimir his sister Anna if he would be baptised. Around 988 the people of Kyiv were ordered into the Dnieper for a mass baptism. Services were held in Slavonic, with books and letters from Bulgaria.",
+       "In the north, too, conversion began with the kings. At Jelling Harald Bluetooth of Denmark set up a great stone which says that he won all Denmark and Norway and made the Danes Christian. In Norway Olaf Tryggvason often used force. The Icelanders asked a pagan law-speaker to decide at their general assembly. He lay under his cloak for a day and a night, then declared that all should be Christian, while private sacrifice to the old gods would be let pass for the time being."
+      ],
+      "facts": [
+       [
+        "Baptism of Poland",
+        "966"
+       ],
+       [
+        "Baptism of Kievan Rus'",
+        "988"
+       ],
+       [
+        "Iceland's conversion",
+        "999 or 1000"
+       ]
+      ]
+     }
+    ],
+    [
+     "The emperor and the Bulgarians",
+     "The richest and best-run state in Europe was the Roman Empire of the east. Basil II reigned for almost fifty years, never married and spent most of his time with the army. In 1014 he crushed the Bulgarians at the pass of Kleidion. He is said to have blinded 14,000 prisoners, leaving one eye to one man in every hundred to lead the others home. By 1018 all Bulgaria was part of the empire, and its frontier was again on the Danube.",
+     {
+      "p": [
+       "The war had gone on for more than thirty years. Samuel of Bulgaria had rebuilt the state around what is now North Macedonia, and in 986 he ambushed Basil at the pass called the Gate of Trajan, from which the emperor barely escaped. Only with 6,000 warriors sent by Vladimir of Kyiv did Basil defeat two rebel generals in 988 and 989; these men stayed and became the Varangian Guard. From 1001 he pushed into Bulgaria castle by castle.",
+       "The chronicles say that Samuel collapsed when he saw the column of blind men and died two days later. The number is probably exaggerated, since the Bulgarians held out for another four years, and the name \"Bulgar-slayer\" became common only more than a century later. Basil treated the conquered land with moderation. People could go on paying their taxes in kind, Ohrid kept its archbishopric, and the old nobility was taken into the imperial service and the army.",
+       "Constantinople probably had more than 200,000 inhabitants and was the largest city in Christendom. The state controlled the silk workshops, and its gold coins, whose purity had hardly changed for centuries, were accepted all around the Mediterranean. According to Psellos the treasury held 200,000 pounds of gold when Basil died in 1025. He had no children. Most of those who followed him were no soldiers, and the farmer-soldiers with their military holdings gave way to mercenaries. Forty-six years later the army was beaten at Manzikert."
+      ],
+      "facts": [
+       [
+        "Reign of Basil II",
+        "976–1025"
+       ],
+       [
+        "Bulgaria annexed",
+        "1018"
+       ],
+       [
+        "Treasury at his death",
+        "said to be 200,000 pounds of gold"
+       ]
+      ]
+     }
+    ],
+    [
+     "Normans at both ends",
+     "On 14 October 1066 Duke William of Normandy defeated King Harold of England at Hastings, and at Christmas he was crowned in Westminster. Other Normans were taking towns from the Byzantines and Lombards in southern Italy and crossing the sea to attack Sicily. A century and a half after Rollo received his land, they were fighting at both ends of Europe. The map moves to 1095.",
+     {
+      "p": [
+       "England already belonged to the world of the North Sea. Cnut of Denmark won it in 1016 and later ruled Denmark and Norway as well. When Edward the Confessor died childless in January 1066, several men claimed the crown. King Harald Hardrada of Norway landed near York with some three hundred ships and was killed at Stamford Bridge on 25 September. Three days later William landed on the south coast, and Harold had to turn his tired army round and march south.",
+       "The battle of Hastings lasted all day. The English formed a wall of shields on a ridge; the Normans attacked in turn with archers, foot and horse, and pretended to flee to draw them down. Harold was killed towards evening. Within twenty years almost the whole nobility of England had been replaced by men who spoke French, and castles stood everywhere. After revolts, much of the north was burned. In 1086 Domesday Book recorded the land, ploughs and mills of England manor by manor. The Bayeux Tapestry, almost seventy metres long, told the story of the conquest in needlework.",
+       "In the south Robert of the Hauteville family began by robbing travellers in Calabria with a handful of men. He was nicknamed Guiscard, the cunning one. In 1059 the pope made him Duke of Apulia in return for his support. In 1071 he took Bari, and Byzantine rule in Italy was over. He and his brother Roger took Palermo in 1072, and by 1091 Roger held all Sicily, where he kept Arab and Greek officials and craftsmen in his service."
+      ],
+      "facts": [
+       [
+        "Battle of Hastings",
+        "14 October 1066"
+       ],
+       [
+        "Norman conquest of Sicily",
+        "1061–1091"
+       ],
+       [
+        "Domesday Book",
+        "1086"
+       ]
+      ]
+     }
+    ],
+    [
+     "A king in the snow",
+     "In January 1077 King Henry IV of Germany waited for three days outside the castle of Canossa, barefoot and in wool, as the pope himself reported, begging to be released from excommunication. The quarrel was over who had the right to appoint bishops. Rome and Constantinople had excommunicated each other some twenty years before. First the Church had split between east and west; now, in the west, it was fighting to be free of kings.",
+     {
+      "p": [
+       "In 1054 the papal legate Humbert laid a bull of excommunication on the altar of Hagia Sophia, and the patriarch, Michael I, excommunicated the legates in return. They argued over unleavened bread in the Eucharist and over whether the Holy Spirit proceeds from the Son as well. Underneath lay the question whether the pope's authority reached the east. Few people at the time thought the break was final. The real hatred came after 1204, when crusaders sacked Constantinople. The two sides did not lift the excommunications until 1965.",
+       "In the west reformers wanted to root out the buying of church offices and the marriage of priests. A decree of 1059 gave the election of popes to the cardinals. Gregory VII held that a pope could depose an emperor, and he forbade kings to invest bishops. In January 1076 Henry gathered his bishops at Worms and declared that the pope must step down. The pope excommunicated him and released his subjects from their oaths, and the princes saw their chance to elect another king.",
+       "Henry crossed the Alps in the depth of winter and met the pope half-way to Germany. A priest could not turn away a penitent, and so for the time being Henry kept his crown. Some years later he took Rome, set up a pope of his own and was crowned by him, and Gregory died in exile in Salerno. The dispute dragged on until the Concordat of Worms in 1122: the Church would give a bishop his ring and staff, the emperor his worldly rights. The idea that Church and king each had a power of their own had taken root in western Europe."
+      ],
+      "facts": [
+       [
+        "Mutual excommunication of Rome and Constantinople",
+        "July 1054"
+       ],
+       [
+        "Canossa",
+        "January 1077"
+       ],
+       [
+        "Concordat of Worms",
+        "1122"
+       ]
+      ]
+     }
+    ],
+    [
+     "Ploughs, mills and a university",
+     "The raids had mostly stopped, and the population began to grow. Peasants cleared forests and drained marshes, turned the heavy soils of the north with a heavy plough and built watermills along the rivers. Merchants were on the roads again, and markets sprang up outside town walls. By tradition the first university in Europe goes back to Bologna in 1088. Seven years later western Europe had strength to spare and would march east.",
+     {
+      "p": [
+       "Between 1000 and 1300 the population of Europe roughly doubled, by most estimates. The climate was mild. Under the three-field system only a third of the land lay fallow each year, and with a stiff collar horses could pull a plough faster than oxen. In 1086 about six thousand watermills were recorded in England. The Burgundian monk Raoul Glaber wrote that after the year 1000 the world seemed to shake off its old clothes and put on everywhere a white robe of churches.",
+       "The ports of Italy grew rich first. Venice traded timber, salt and slaves for the silks and spices of the east. The Byzantine emperor needed its fleet against the Normans and allowed it to trade in the empire free of tax. Pisa and Genoa together drove a Muslim fleet from Sardinia and in 1087 attacked Mahdia in North Africa. In the north the towns of Flanders wove wool into cloth that sold well at every fair.",
+       "Towns meant contracts and wills, and so a need for people who knew the law. In the later 11th century scholars in Italy were again reading Justinian's Digest, and Irnerius explained it line by line in Bologna. Students came from many countries and formed a guild of their own, which paid the teachers and also laid down rules for them. Salerno was famous for medicine, and Arabic medical books were being put into Latin. The universities of Paris and Oxford took shape only in the 12th and 13th centuries."
+      ],
+      "facts": [
+       [
+        "Population of Europe",
+        "about doubled, 1000–1300"
+       ],
+       [
+        "Watermills in England",
+        "about 6,000 in 1086"
+       ],
+       [
+        "University of Bologna",
+        "1088 (tradition)"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "crusades": {
    "title": "The Crusades",
    "lede": "For two centuries western Europeans set out for Jerusalem, and in the end they held not one city there.",
@@ -3895,6 +4559,212 @@
     ]
    ]
   },
+  "late-middle-ages": {
+   "title": "Twilight of the Middle Ages",
+   "lede": "England and France fought on and off for more than a hundred years, right through the Black Death. There were two popes at once, and the Ottomans stood firmly in the Balkans. One by one the old certainties gave way, and in the middle of it all Florence closed its dome.",
+   "steps": [
+    [
+     "Longbows and a crown",
+     "Edward III of England, whose mother was a French princess, claimed to be king of France as well, and from 1337 he was at war with it. At Crécy in 1346 English longbowmen shot down the French knights. At Poitiers in 1356 Edward the Black Prince captured King John II himself. Only a few years after the Black Death, France had lost its king.",
+     {
+      "p": [
+       "The direct male line of the Capetians had died out in 1328, and the French nobles chose Philip VI of the Valois branch. The English king held Gascony, rich in wine, and had to do homage for it to the king of France. The weavers of Flanders depended on English wool and leaned towards England. In 1340 the English destroyed the French fleet at Sluys, and most of the war after that was fought on French soil.",
+       "The longbow was made of yew and almost two metres long. A practised archer could shoot about ten arrows a minute, but he had to train from boyhood. The English dismounted and waited for the enemy to charge. The everyday war was crueller: columns of horsemen rode through the countryside burning villages and mills. In 1355 the Black Prince burned his way from Bordeaux to the walls of Narbonne near the Mediterranean. Calais surrendered in 1347 after a siege of eleven months and stayed English for more than two centuries.",
+       "With the king a prisoner, Étienne Marcel, the head of the Paris merchants, demanded that the Estates General should control the finances. In 1358 Paris rebelled, and in the countryside the rising of the Jacquerie was put down by the nobles within weeks, with great bloodshed. A treaty of 1360 set the ransom at three million gold écus and gave the English king a large part of south-western France. When a son who stood hostage for him escaped, John went back to London, and he died there in 1364. His son Charles V avoided pitched battles and won back most of the losses town by town."
+      ],
+      "facts": [
+       [
+        "Hundred Years' War",
+        "1337–1453"
+       ],
+       [
+        "Ransom of John II",
+        "three million gold écus"
+       ],
+       [
+        "Calais in English hands",
+        "1347–1558"
+       ]
+      ]
+     }
+    ],
+    [
+     "Seven electors and a league of merchants",
+     "In the same year the emperor Charles IV issued the Golden Bull. Seven prince-electors were to choose the king, and no part was left for the pope. The empire had no fixed capital and no standing army, yet under these rules it went on for more than four hundred years. In the north Lübeck, Hamburg and other towns formed the Hanseatic League, which traded in fish, grain and furs, and in 1370 it forced the king of Denmark to give way.",
+     {
+      "p": [
+       "The seven were the archbishops of Mainz, Cologne and Trier, the king of Bohemia, the Count Palatine of the Rhine, the Duke of Saxony and the Margrave of Brandenburg. They voted in Frankfurt and the king was crowned in Aachen; a majority was enough, and the lands of the lay electors could not be divided. Charles was king of Bohemia himself and rebuilt Prague. In 1348 he founded the first university in central Europe there, and he began a cathedral and a stone bridge over the Vltava.",
+       "The Hansa began as groups of merchants abroad and became a league of towns; over the years nearly two hundred belonged to it. It had no king and no army of its own, and its first general assembly met only in 1356. Its four great trading stations were in London, Bruges, Bergen and Novgorod. Salt from Lüneburg went to cure the herring of Scania, grain from Prussia and furs and wax from Rus' went west, and Flemish cloth went east.",
+       "In 1361 King Valdemar IV of Denmark attacked Visby on Gotland. The peasants killed outside the walls were buried in haste in great pits, many still in their armour. The towns of the Hansa struck back together and took Copenhagen in 1368. The Peace of Stralsund in 1370 put several castles in Scania in their hands for fifteen years. With Sweden and other allies, a league of trading towns had beaten a kingdom."
+      ],
+      "facts": [
+       [
+        "Electors",
+        "three archbishops, four lay princes"
+       ],
+       [
+        "University of Prague",
+        "founded 1348"
+       ],
+       [
+        "Peace of Stralsund",
+        "1370"
+       ]
+      ]
+     }
+    ],
+    [
+     "Two popes, then three",
+     "The popes had lived in Avignon for almost seventy years and returned to Rome only in 1377. The pope elected the next year had a violent temper. The cardinals declared the election void and chose another, and from then on the west had two popes, with each country following its allies. In 1409 an attempt to mend matters produced a third. The map moves to 1400.",
+     {
+      "p": [
+       "England, Hungary, Poland and most of Germany followed the pope in Rome; France, Scotland, Castile and Aragon followed the one in Avignon. The two excommunicated each other, and both collected money from the dioceses. In 1409 cardinals met at Pisa, deposed them both and elected a new pope, but neither of the old ones would go. The faithful did not know whom to obey, and the Church lost much of its authority.",
+       "The plague had carried off a third of the people or more. Labour was worth more, but lords used the law to hold wages down. In 1378 the wool-carders of Florence held the town hall for a time. In 1381 a poll tax set off a revolt in England, and Wat Tyler's men entered London. Richard II, fourteen years old, promised them face to face an end to serfdom. Tyler was killed while they were talking, and the promises were withdrawn. Even so, serfdom faded away in most of western Europe over the next hundred years.",
+       "The council that opened at Constance in 1414 sat for three and a half years, and in 1417 it elected Martin V, whom almost all sides accepted. Jan Hus, a teacher of theology in Prague, had attacked the greed of the Church and held that the Bible came first. He came to the council with a safe conduct from Sigismund, king of Germany, and was burned as a heretic all the same on 6 July 1415. The Bohemians took up arms. Behind rings of wagons fitted with guns they beat back one crusade after another."
+      ],
+      "facts": [
+       [
+        "Papal schism",
+        "1378–1417"
+       ],
+       [
+        "Wat Tyler's revolt",
+        "1381"
+       ],
+       [
+        "Jan Hus burned",
+        "6 July 1415"
+       ]
+      ]
+     }
+    ],
+    [
+     "The sultan meets Timur",
+     "The Ottomans gained a foothold at Gallipoli in 1354 and within fifty years controlled most of the Balkans. After the battle of Kosovo in 1389 Serbia could no longer resist, and in 1396 a crusade of western knights was routed at Nicopolis. Sultan Bayezid I was besieging Constantinople when Timur appeared in the east. In 1402 he was beaten at Ankara, and Byzantium lived on for another half century.",
+     {
+      "p": [
+       "The Ottomans began as one small principality in the north-western corner of Asia Minor, close to the Byzantine border, where it drew many who hoped to make their way by fighting. In 1354 an earthquake wrecked the walls of Gallipoli. They occupied it and had a base in Europe, and in the 1360s they won Adrianople, later their capital. From prisoners and from Christian families the sultans took boys, who were converted, trained and enrolled as paid infantry, the Janissaries.",
+       "On the field of Kosovo in June 1389 Sultan Murad I was stabbed by a Serbian nobleman, and Prince Lazar of Serbia was captured and executed. Who won has been argued about ever since, but the Ottomans had more men to call on and Serbia did not. In 1396 King Sigismund of Hungary laid siege to Nicopolis with knights from France and Burgundy. The French ignored advice and charged first. They broke through the front ranks, met the sultan's main force and were routed, and many of the prisoners were put to death.",
+       "Timur had risen in Samarkand, crushed the Golden Horde and sacked Delhi and Damascus. In July 1402 the armies met near Ankara. Many of Bayezid's men from Asia Minor changed sides on the field, while the Serbs fought on to the end. Bayezid was captured and died some months later. The story that he was kept in an iron cage is famous, and whether it is true is disputed. His sons fought each other for eleven years, and Constantinople could breathe again."
+      ],
+      "facts": [
+       [
+        "Battle of Kosovo",
+        "June 1389"
+       ],
+       [
+        "Battle of Nicopolis",
+        "25 September 1396"
+       ],
+       [
+        "Ottoman civil war",
+        "1402–1413"
+       ]
+      ]
+     }
+    ],
+    [
+     "Unions in the east and north",
+     "In 1386 Grand Duke Jogaila of Lithuania was baptised, married Queen Jadwiga of Poland and became King Władysław II. The last large pagan state in Europe had changed its faith. On 15 July 1410 the Poles and Lithuanians crushed the Teutonic Knights at Grunwald. From 1397 the three northern kingdoms shared one ruler. Farther east, Moscow had beaten an army of the Golden Horde in a great battle.",
+     {
+      "p": [
+       "As the Golden Horde weakened, Lithuania had taken wide lands of Rus' along the Dnieper, from near the Baltic towards the Black Sea; most of the people were Orthodox. Jadwiga had been crowned at ten, with the title of king rather than queen, and she married at twelve. At first the two countries kept their own laws and officials and shared only a ruler. The bond was drawn tighter over time, and in 1569 they became one commonwealth.",
+       "The Teutonic Knights had built their state in Prussia in order to fight pagans. Once Lithuania was baptised they had lost their reason, but they went on raiding and fought for Samogitia. Grunwald, which the Germans call Tannenberg, was one of the largest battles of the Middle Ages, with perhaps 30,000 to 40,000 men in all or even more. The Grand Master, Ulrich von Jungingen, and most of the high officers were killed. The allies failed to take Marienburg, and the Order kept most of its land, but it had to raise taxes to pay its debts, and its towns and gentry turned away from it.",
+       "In 1397 Margaret of Denmark had her sister's grandson Eric crowned king of all three kingdoms at Kalmar; she held the real power until her death in 1412. The Swedes rebelled again and again and left for good in 1523. In the east Grand Prince Dmitry of Moscow defeated Mamai, the strong man of the Golden Horde, at Kulikovo in 1380 and was later known as Dmitry of the Don. Two years afterwards Khan Tokhtamysh burned Moscow, and tribute was paid, on and off, for almost another hundred years."
+      ],
+      "facts": [
+       [
+        "Battle of Grunwald",
+        "15 July 1410"
+       ],
+       [
+        "Kalmar Union",
+        "1397–1523"
+       ],
+       [
+        "Moscow free of the Golden Horde",
+        "1480"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Maid of Orléans",
+     "At Agincourt in 1415 Henry V of England won against the odds, and five years later he made the mentally ill king of France accept him as heir. Northern France was in the hands of the English king and the Duke of Burgundy, and the dauphin held out south of the Loire. In 1429 Joan, a peasant girl of about seventeen who said that she heard the voices of saints, rode with the army that relieved Orléans and brought the dauphin to Reims to be crowned.",
+     {
+      "p": [
+       "Charles VI of France was often ill, and at times he believed that he was made of glass. The royal family split into the parties of Orléans and Burgundy, which murdered each other's leaders. In 1407 the Duke of Burgundy had the Duke of Orléans killed, and in 1419 the next blow fell on the Duke of Burgundy himself, cut down at a meeting with the dauphin. His son allied himself with England. By the Treaty of Troyes in 1420 Henry V was to marry a French princess and later inherit France. Two years afterwards both kings were dead, and both crowns passed to a baby.",
+       "Joan came from Domrémy on the edge of Lorraine and could not read. She met the dauphin at Chinon, was questioned by theologians and was given armour and a banner. At the end of April 1429 she entered Orléans, under siege for more than half a year, and nine days later the English withdrew. On 17 July Charles VII was crowned in Reims cathedral. The next year she was captured by Burgundians at Compiègne and sold to the English. A church court at Rouen found her guilty of heresy, with the wearing of men's clothes among the charges, and on 30 May 1431 she was burned.",
+       "It did the English no good. In 1435 the Duke of Burgundy made peace with Charles VII, and the next year the French took back Paris. The Church later reopened the case and in 1456 annulled the verdict; in 1920 she was made a saint. In a letter to the English army she had written that God had sent her to drive them out of all France. Generations of war had made the line between \"French\" and \"English\" sharper and sharper."
+      ],
+      "facts": [
+       [
+        "Battle of Agincourt",
+        "25 October 1415"
+       ],
+       [
+        "Siege of Orléans lifted",
+        "8 May 1429"
+       ],
+       [
+        "Joan put to death",
+        "30 May 1431"
+       ]
+      ]
+     }
+    ],
+    [
+     "The dome of Florence",
+     "In 1436 the dome of Florence cathedral was finished. It spanned more than forty metres and had been raised without scaffolding built up from the ground to carry it. Brunelleschi, its architect, had also worked out linear perspective. At about the same time Jan van Eyck in Flanders was using oil paint to show the nap of fur and the gleam on a brass lamp. North and south had each found a new way of seeing.",
+     {
+      "p": [
+       "The cathedral had been begun in 1296 and was left with an octagonal opening that no one knew how to cover. When plans were invited in 1418, Brunelleschi said only that it could be done and would not say how. He built two shells, one inside the other, with bricks locked in a herringbone pattern, so that each ring held itself up. He also built a hoist driven by oxen that could switch between raising and lowering without turning the animals round. The work lasted from 1420 to 1436 and took an estimated four million bricks or more.",
+       "The money came from wool and banking. Florence was a republic in name, but from 1434 Cosimo de' Medici ran it from behind the scenes. His family's bank had branches in many cities and looked after the pope's money. Scholars hunted for ancient books, and in 1417 Poggio found the poem of Lucretius in a German monastery. In 1439 the Byzantine emperor came to Florence in person to discuss joining the two Churches, and the scholar Plethon, who travelled with him, filled the Florentines with enthusiasm for Plato.",
+       "Donatello's bronze David was the first free-standing nude cast since antiquity. On a church wall Masaccio painted a chapel that one seems able to walk into. In the north the towns of Flanders under the dukes of Burgundy were rich and particular, and the van Eyck brothers' altarpiece for Ghent was finished in 1432. At about this time Gutenberg, a goldsmith from Mainz, began to experiment with printing from movable type."
+      ],
+      "facts": [
+       [
+        "Dome built",
+        "1420–1436"
+       ],
+       [
+        "Bricks used",
+        "an estimated four million or more"
+       ],
+       [
+        "Cosimo de' Medici in power",
+        "1434–1464"
+       ]
+      ]
+     }
+    ],
+    [
+     "The guns decide",
+     "On 17 July 1453 the veteran English commander Talbot charged the French camp outside Castillon. Some three hundred guns broke his attack, and he was killed. The king of England had nothing left in France but Calais, and a war that had lasted 116 years simply stopped, without a peace treaty. Seven weeks earlier the walls of Constantinople had fallen to guns as well.",
+     {
+      "p": [
+       "Charles VII had used a truce to put his army in order. From 1439 he turned the taille, a tax on commoners, step by step into one collected every year, and in 1445 he used the money to set up permanent companies of cavalry, paid and garrisoned in peacetime too. The Bureau brothers ran his artillery, and castles that had once held out for months now often gave up in days. Normandy was won back within a year, in 1449 and 1450. Gascony had belonged to the English kings for three hundred years, and Bordeaux was not glad at first; it even asked the English to come back.",
+       "In August King Henry VI lost his reason and for more than a year recognised no one. The nobles fought over who should govern, and in 1455 the houses of York and Lancaster went to war. Later ages called it the Wars of the Roses, after their badges. In 1485 Henry Tudor won at Bosworth and took the throne. Many of the veterans who had come back beaten from France served in the followings of the great lords.",
+       "Between France and the empire the dukes of Burgundy had joined Burgundy, Flanders, Brabant and Holland into a wealthy state that lacked only a crown. In 1477 Charles the Bold was killed outside Nancy. France took back the duchy of Burgundy, and his daughter Mary married Maximilian of Habsburg, which brought the Low Countries to his family. With that began a rivalry between France and the Habsburgs that would go on for two or three hundred years."
+      ],
+      "facts": [
+       [
+        "Battle of Castillon",
+        "17 July 1453"
+       ],
+       [
+        "Permanent French cavalry",
+        "set up in 1445"
+       ],
+       [
+        "Wars of the Roses",
+        "1455–1485"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "reformation": {
    "title": "Voyages and Reformation",
    "lede": "In a hundred years Europe's ships reached the far side of the world, and its church split in two.",
@@ -4045,6 +4915,212 @@
        [
         "Peace of Augsburg",
         "25 September 1555"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "wars-of-religion": {
+   "title": "Wars of Faith",
+   "lede": "Philip II of Spain had the silver of the Americas, the best infantry in Europe and a will to keep half the continent in the old Church. France fell into civil war, the Low Countries broke away and England held the Channel.",
+   "steps": [
+    [
+     "What Philip II inherited",
+     "Charles V gave up his crowns one by one in 1555 and 1556. The Empire went to his brother, who already ruled Austria; his son Philip II received Spain, the Low Countries, Milan, Naples and the Americas. In April 1559 Spain and France made peace at Cateau-Cambrésis, and more than sixty years of war over Italy came to an end. In the same year Elizabeth I restored a Protestant church in England. The wars over land had stopped, and the wars over faith were about to begin.",
+     {
+      "p": [
+       "Philip worked through heaps of papers every day and wanted to decide almost everything himself. In 1561 he settled the court in Madrid. Soon afterwards he began the Escorial in the hills some 45 km to the north-west, which held a palace, a monastery, a library and the tombs of his family in one great block of stone. Silver from Potosí and Zacatecas came to Seville by the shipload, and the king took between a tenth and a fifth of it. He spent it faster than it came, and several times in his reign he declared that he could not pay his debts.",
+       "At the festivities for the peace King Henry II of France rode in a joust in Paris. A splintered lance entered his eye, and he died in July, leaving young sons and a divided court. Philip married his daughter Elisabeth. He had been the husband of Mary I of England, and after her death in 1558 he had also proposed to her sister, Elizabeth I. She did not accept, and Parliament declared her Supreme Governor of the Church of England.",
+       "The camps of faith were taking shape. Calvin founded his academy in Geneva in 1559, and the ministers it trained went back in secret to France, the Low Countries and Scotland. The next year the Scottish parliament abolished the power of the pope. The Catholic Church was putting its house in order too. The Council of Trent, which closed in 1563, told bishops to live in their dioceses and set up seminaries, and the Jesuits opened schools in many countries. In the autumn of 1559 Philip attended a great ceremony of the Inquisition in Valladolid at which Protestants were sent to their deaths."
+      ],
+      "facts": [
+       [
+        "Reign of Philip II",
+        "1556–1598"
+       ],
+       [
+        "Peace of Cateau-Cambrésis",
+        "April 1559"
+       ],
+       [
+        "The king's share of silver",
+        "up to one fifth"
+       ]
+      ]
+     }
+    ],
+    [
+     "The tsar and the commonwealth",
+     "Ivan IV of Moscow was crowned tsar in 1547 and a few years later took Kazan on the Volga. In 1558 he turned west to win ports on the Baltic, and the war lasted twenty-five years. Lithuania could not hold out alone. At Lublin in 1569 it joined Poland in a single commonwealth, whose kings were elected by the nobility. Two opposite roads now ran through eastern Europe. The map moves to 1600.",
+     {
+      "p": [
+       "With Kazan and Astrakhan the whole Volga became a Russian waterway, and St Basil's Cathedral went up beside Red Square. In 1553 the Englishman Richard Chancellor sailed round the north of Norway to the White Sea, and Moscow had a sea route of its own; Arkhangelsk was built there in 1584. In the early 1580s the Cossack leader Yermak crossed the Urals and defeated the khan of Sibir.",
+       "Livonia was a weak country, still ruled by an order of knights in decline, but its ports were worth a great deal, and Poland-Lithuania, Sweden and Denmark all wanted a share. As the war went badly Ivan suspected his nobles of treason. In 1565 he set apart a domain under his own rule, whose black-clad guards, the oprichniki, could seize and kill as they liked; in 1570 they sacked Novgorod. The next year the Crimean Tatars burned Moscow. In 1581, in a rage, he killed his son and heir, Ivan. When the fighting stopped Russia had not gained a single port.",
+       "In the commonwealth nobles made up some six to eight per cent of the people, and in principle every one of them could vote for the king. In the Warsaw Confederation of 1573 they swore that people of different faiths would keep the peace and shed no blood over religion, at a time when the French were killing one another. Grain from the Vistula went through Gdańsk to Amsterdam. It made the nobles rich, and it bound the peasants ever more tightly to the land."
+      ],
+      "facts": [
+       [
+        "Livonian War",
+        "1558–1583"
+       ],
+       [
+        "Union of Lublin",
+        "1 July 1569"
+       ],
+       [
+        "Warsaw Confederation",
+        "1573"
+       ]
+      ]
+     }
+    ],
+    [
+     "The last great battle of the galleys",
+     "In 1565 a large Ottoman army besieged Malta for almost four months and failed. On 7 October 1571 the combined fleet of Spain, Venice and the pope met the Ottomans at Lepanto, off western Greece. There were more than four hundred galleys and other ships in all, and one afternoon decided the matter. The Ottomans lost most of their fleet, but they kept Cyprus, which they had just taken.",
+     {
+      "p": [
+       "Malta was held by the Knights Hospitaller, whom Suleiman I had driven from Rhodes in 1522 and who had been given the island some years later. Their Grand Master, La Valette, was nearly seventy; he had a few hundred knights and several thousand islanders. Fort St Elmo held out for a month before it fell and cost the attackers dear. In September a relief force from Sicily landed, and the Ottomans withdrew. The next year Suleiman died in his camp in Hungary.",
+       "In 1570 the Ottomans landed on Cyprus, which belonged to Venice. Famagusta held out for almost a year. After it surrendered in August 1571 the Venetian commander, Bragadin, was flayed alive. By then Pope Pius V had put together a league, whose fleet was led by Don John of Austria, Philip's half-brother, twenty-four years old. Six tall Venetian galleasses stood in front and broke up the Ottoman line with their guns. Cervantes was on board one of the ships and lost the use of his left hand.",
+       "Some 12,000 Christian galley slaves were freed, and church bells rang across Europe. The league soon fell apart. The Ottomans built a new fleet in one winter, and in 1573 Venice made peace on its own and gave up Cyprus. Around 1580 Spain and the Ottomans agreed on a truce and turned to other enemies. Lepanto was the last great battle between fleets of galleys in the Mediterranean; more and more, war at sea would be decided by sails and by guns along the ship's side."
+      ],
+      "facts": [
+       [
+        "Siege of Malta",
+        "May–September 1565"
+       ],
+       [
+        "Battle of Lepanto",
+        "7 October 1571"
+       ],
+       [
+        "Ships engaged",
+        "more than 400 in all"
+       ]
+      ]
+     }
+    ],
+    [
+     "A wedding in Paris",
+     "From 1562 France was torn, on and off, by thirty-six years of civil war between Catholic nobles and the Huguenots, who followed Calvin. In August 1572 both parties came to Paris for a wedding, and less than a week after it the St Bartholomew's Day massacre began. In 1598 Henry IV issued the Edict of Nantes, which allowed two faiths to live in one state.",
+     {
+      "p": [
+       "The Huguenots were about a tenth of the population but a much larger part of the nobility, and they held many towns in the south and west. Three young kings reigned one after another, while their mother, Catherine de' Medici, steered between the parties. She gave her daughter Margaret to the Protestant King Henry of Navarre, hoping to buy peace with the match. The wedding took place on 18 August. On the 22nd the Huguenot leader, Admiral Coligny, was shot and wounded in the street.",
+       "Fearing revenge, the court decided to strike first. In the early hours of the 24th Coligny was killed and thrown from a window. The killing got out of hand, townspeople joined in, and the Seine was full of bodies. Two or three thousand people died in Paris. Over the following weeks the slaughter spread to a dozen other towns; estimates for the whole country run from 5,000 to 30,000. Henry of Navarre saved his life by turning Catholic, escaped from court some years later and went back to the Protestants.",
+       "In 1589 King Henry III was assassinated without an heir. By blood the crown belonged to Henry of Navarre, but Paris would not have a Protestant king. In 1593 he changed his faith once more, and the next year he entered the city; the famous words \"Paris is worth a Mass\" were probably invented later. His edict let the Huguenots worship in named places, hold office and keep a number of fortified towns. In the midst of these wars the lawyer Jean Bodin wrote his Six Books of the Republic, arguing that only a sovereign power that could not be divided would end the chaos."
+      ],
+      "facts": [
+       [
+        "French Wars of Religion",
+        "1562–1598"
+       ],
+       [
+        "Huguenots",
+        "about a tenth of the people"
+       ],
+       [
+        "Henry IV murdered",
+        "14 May 1610"
+       ]
+      ]
+     }
+    ],
+    [
+     "A republic behind the dykes",
+     "The seventeen provinces of the Low Countries were the richest of Philip II's lands and the least obedient. Taxes, the persecution of heretics and foreign troops drove them to revolt. In 1579 provinces in the north formed the Union of Utrecht, and two years later they renounced their king. The south stayed Spanish. The border on the map of 1600 later became, roughly, the one between the Netherlands and Belgium.",
+     {
+      "p": [
+       "In the summer of 1566 Protestants broke into hundreds of churches and smashed the images. Philip sent the Duke of Alba with some 10,000 veterans. A special court had over a thousand people put to death, and even Count Egmont, who was loyal to the king, was beheaded. In April 1572 the Sea Beggars, exiles who lived by piracy, seized the port of Brielle. Town after town in Holland and Zeeland rose and took William of Orange as their leader.",
+       "In open battle the Spanish infantry had few equals, but among the canals it got stuck. When Leiden was besieged in 1574 and had eaten its last food, the rebels cut the dykes, and flat-bottomed boats brought supplies to the walls. The soldiers were often not paid. In 1576 mutinous Spanish troops sacked Antwerp and killed thousands, and for a time north and south stood together. In 1584 William, on whose head Philip had set a price, was shot dead in Delft. The next year Antwerp was taken. Within a few years it lost half its people, and many of its merchants and craftsmen went to Amsterdam.",
+       "The Act of Abjuration of 1581 said that a prince exists for the sake of his subjects, and that if he treats them as slaves they may forsake him. The north never found another king to suit it and so became a republic, governed by an assembly of deputies from the provinces. It grew rich on fishing, shipbuilding and the Baltic grain trade. In 1602 it founded the East India Company, whose shares were bought and sold in Amsterdam. In 1609 Spain agreed to a truce of twelve years, which as good as recognised that the republic existed."
+      ],
+      "facts": [
+       [
+        "Union of Utrecht",
+        "January 1579"
+       ],
+       [
+        "Act of Abjuration",
+        "26 July 1581"
+       ],
+       [
+        "Twelve Years' Truce",
+        "1609–1621"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Armada",
+     "Elizabeth sent troops to help the Dutch and let Drake rob Spanish treasure ships. In 1587 she had the Catholic Mary, Queen of Scots, put to death. Philip decided to invade. In the summer of 1588 some 130 ships with almost 30,000 men sailed into the Channel to cover the crossing of the army in Flanders. Dozens of them never came home.",
+     {
+      "p": [
+       "Philip was at the height of his power. In 1578 King Sebastian of Portugal had been killed in Morocco without an heir. Two years later Philip, whose mother was a Portuguese princess, claimed the throne and sent an army to take it. Two ocean empires now had one master, which is why all Iberia is under one ruler on the map. The plan looked simple: the fleet would hold the Channel while the Duke of Parma's veterans crossed in barges. How the two were to meet was never made clear.",
+       "The English ships were lower, turned more quickly and fired from a distance, and they did not let the enemy come close enough to board. The Armada anchored off Calais to wait. Late on 7 August eight burning ships drifted down on it with the wind, and the Spaniards cut their cables and scattered. After a hard fight off Gravelines the next day the wind drove them into the North Sea. They had to go home around Scotland and Ireland. Storms threw ships on the rocks, and many of the men who reached the shore were killed. The English lost no warship, but typhus killed thousands of their sailors.",
+       "A medal struck in the Netherlands said that God had blown and the enemy was scattered. Spain did not decline overnight. It rebuilt its navy within a few years, and peace came only in 1604. But it had failed to subdue England, and the Dutch had time to recover. In 1596 the Spanish crown stopped paying its debts yet again. Two years later Philip died in the Escorial and left behind a tired empire."
+      ],
+      "facts": [
+       [
+        "Ships that sailed",
+        "about 130"
+       ],
+       [
+        "Battle of Gravelines",
+        "8 August 1588 (new style)"
+       ],
+       [
+        "Peace between England and Spain",
+        "1604"
+       ]
+      ]
+     }
+    ],
+    [
+     "The tsar who was not Dmitry",
+     "In 1598 Fyodor I, the son of Ivan IV, died and with him the line of Rurik, and then came three years of famine. A young man who claimed to be Dmitry, Ivan's youngest son, marched into Russia with the private troops of Polish nobles. In June 1605 he took the throne in Moscow, and within a year he was dead. The Russians call the years from 1598 to 1613 the Time of Troubles. They ended when an assembly of the land elected a tsar from the Romanov family.",
+     {
+      "p": [
+       "The real Dmitry had died at Uglich in 1591, eight years old, with a wound in his throat. Whether it was an accident or murder has never been settled. Boris Godunov, the late tsar's brother-in-law, who took the throne, was shrewd and able, but he lived under that suspicion. From 1601 to 1603 there was frost even in summer and the harvests failed. In Moscow alone more than 120,000 people are said to have been buried. Some scholars see a link with the eruption of a volcano in Peru in 1600.",
+       "The false Dmitry ruled mildly, but he married a Polish woman and brought crowds of Poles with him, and Moscow soon turned against him. His ashes, it is said, were loaded into a cannon and fired in the direction of Poland. A second and a third false Dmitry followed. King Sigismund III of Poland then invaded openly and besieged Smolensk, and in 1610 Polish troops moved into the Kremlin. The Swedes took Novgorod.",
+       "In Nizhny Novgorod the merchant Kuzma Minin collected money and asked Prince Pozharsky to lead an army, which freed Moscow in the autumn of 1612. The next year nobles, clergy, townsmen and Cossacks from many parts of the country chose Michael Romanov, sixteen years old, whose dynasty would rule until 1917. The price was high: Smolensk went to Poland and the Baltic shore to Sweden. Only a century later did Peter the Great win the coast back."
+      ],
+      "facts": [
+       [
+        "Time of Troubles",
+        "1598–1613"
+       ],
+       [
+        "First false Dmitry on the throne",
+        "June 1605 – May 1606"
+       ],
+       [
+        "House of Romanov",
+        "1613–1917"
+       ]
+      ]
+     }
+    ],
+    [
+     "Telescopes and powder kegs",
+     "In March 1610 Galileo published a small book in Venice. Through a telescope, he wrote, one could see four moons around Jupiter and mountains on our own Moon. London was watching Shakespeare's plays, and the Spanish were reading Don Quixote. One war after another had been halted. But the princes of Germany had split into a Protestant Union and a Catholic League, and both were arming. Eight years later a quarrel in Prague would set all central Europe on fire.",
+     {
+      "p": [
+       "In 1582 Pope Gregory XIII reformed the calendar: 4 October was followed by 15 October, which removed an error of ten days. Catholic countries soon obeyed. Protestants would rather disagree with the sun than agree with the pope, and Britain waited until 1752; Russia changed only in 1918. In Prague Kepler used the observations left by Tycho Brahe to work out that the orbit of Mars is an ellipse, and he published the result in 1609.",
+       "Elizabeth died childless in 1603, and James VI of Scotland came south to succeed her. From then on the two kingdoms shared a ruler, and Shakespeare's company became the King's Men. Two years later a group of Catholics hid gunpowder beneath Parliament. The plot was discovered, and the English still light fireworks every 5 November. Cervantes, who was always short of money, published the first part of Don Quixote in 1605, and several editions were printed within the year.",
+       "Beneath the calm there was little peace. The climate had grown colder after 1550 and harvests often failed. Executions for witchcraft reached their height in these decades; in all some forty to fifty thousand people died in this way across Europe. The Protestant princes of Germany formed their Union in 1608, and the Catholics followed the next year. In May 1610 Henry IV was about to march to the lower Rhine in a dispute over an inheritance when he was stabbed to death in a Paris street, and the great war was put off. The truce between Spain and the Dutch would run out in 1621."
+      ],
+      "facts": [
+       [
+        "Gregorian calendar",
+        "October 1582"
+       ],
+       [
+        "Don Quixote, part one",
+        "1605"
+       ],
+       [
+        "Protestant Union and Catholic League",
+        "1608 and 1609"
        ]
       ]
      }
@@ -4931,6 +6007,212 @@
     ]
    ]
   },
+  "interwar": {
+   "title": "Between the Wars",
+   "lede": "Four empires had fallen, and a row of new states appeared on the map. People believed that they had seen the last great war. The peace lasted twenty years.",
+   "steps": [
+    [
+     "New states, old neighbours",
+     "The German, Austro-Hungarian, Russian and Ottoman empires had broken up, and a row of new states ran from Finland to Yugoslavia. Self-determination sounded simple, but it was hard to draw on a map, and between twenty and thirty million people became minorities in someone else's country. In the summer of 1920 the Red Army stood before Warsaw. The Poles drove it back from the Vistula, and the new borders were more or less settled.",
+     {
+      "p": [
+       "Poland came back after 123 years and had to join together the railways, currencies and laws of three empires. Czechoslovakia inherited most of the industry of Austria-Hungary, along with more than three million Germans. By the Treaty of Trianon Hungary lost about two-thirds of its territory and left more than three million Hungarians outside its borders. Almost every country thought that a neighbour held something of its own.",
+       "In May 1920 Polish and Ukrainian troops took Kyiv together. The Red Army struck back and in little more than a month was outside Warsaw. Lenin hoped to carry the revolution all the way to Germany. In mid-August Piłsudski attacked from the south into its flank; the Poles had also broken the Soviet radio codes. Within days the tide had turned, and they called it the Miracle on the Vistula. The Treaty of Riga in 1921 gave Poland the west of Belarus and Ukraine. Ukrainian independence was lost.",
+       "In January 1920 the League of Nations had come into being, with its seat later in Geneva. It was to bring quarrels between states to the conference table. The American Senate refused to ratify the peace treaty, so the country that had proposed the League stayed away, and Germany and Soviet Russia were left out at first. It did useful work: it settled refugees, governed the Saar and awarded the Åland Islands to Finland. But it had no army, and when a great power would not listen it could do nothing."
+      ],
+      "facts": [
+       [
+        "Poland independent again",
+        "11 November 1918"
+       ],
+       [
+        "Battle of Warsaw",
+        "August 1920"
+       ],
+       [
+        "League of Nations",
+        "10 January 1920"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Blackshirts march on Rome",
+     "Italy was one of the victors but felt cheated, and at home there were strikes and unemployment. Mussolini's Blackshirts beat up socialists and burned their meeting houses, and many landowners and manufacturers paid them to do it. On 28 October 1922 between twenty and thirty thousand of them gathered to march on Rome. The king refused to sign the order for martial law and asked Mussolini to form a government. Would-be strongmen in other countries took note.",
+     {
+      "p": [
+       "In 1919 and 1920 peasants had occupied land and workers had taken over factories in Turin and Milan, and people with property feared that Italy would go the way of Russia. Mussolini had edited the Socialist newspaper, turned nationalist during the war and founded his Fascist movement in Milan in 1919. The name comes from the badge of ancient Roman officials, a bundle of rods with an axe in it. In 1921 the Fascists entered parliament with only some thirty-five seats.",
+       "The march was more show than strength. The Blackshirts were poorly armed and stood waiting in the rain, and the regular army could have stopped them. Mussolini himself stayed in Milan until the king's telegram came, then took the night train to Rome and became prime minister at thirty-nine. In 1924 the socialist deputy Matteotti exposed fraud in the elections; days later he was kidnapped and murdered. The following January Mussolini told parliament that he took full responsibility, and then he banned the opposition parties and ended the freedom of the press.",
+       "He called himself the Duce, built motorways and drained the marshes south of Rome. By the Lateran Treaty of 1929 he ended a deadlock with the popes that had lasted nearly sixty years, and the Vatican became a tiny independent state. Parliaments were falling elsewhere too. A general ruled Spain from 1923, there were coups in Poland and Portugal in 1926, and in 1929 the king of Yugoslavia made himself dictator. By the late 1930s Czechoslovakia was almost the only democracy left in eastern and southern Europe."
+      ],
+      "facts": [
+       [
+        "March on Rome",
+        "28 October 1922"
+       ],
+       [
+        "Murder of Matteotti",
+        "10 June 1924"
+       ],
+       [
+        "Lateran Treaty",
+        "11 February 1929"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Turkish Republic",
+     "The victors meant to share out the Ottoman Empire, and in 1919 a Greek army landed at Smyrna and pushed deep into Anatolia. Mustafa Kemal set up a rival government in Ankara and in 1922 drove the Greeks into the sea. The Treaty of Lausanne the next year recognised the new Turkey. Greece and Turkey also agreed to exchange populations by religion, and more than a million and a half people had to leave places where their families had always lived. The map moves to 1930.",
+     {
+      "p": [
+       "The Treaty of Sèvres of 1920 would have put the Straits under international control, created an Armenia in the east and left room for Kurdish self-rule. Kemal, who had made his name at Gallipoli, did not accept it. In the late summer of 1921 the armies fought for twenty-two days on the Sakarya river west of Ankara, and the Greeks could not break through. A year later the Turks attacked, and on 9 September they entered Smyrna.",
+       "A few days later fire broke out in the Greek and Armenian quarters of the city. It burned for more than a week, while hundreds of thousands of refugees crowded the quay and waited for ships. Who lit it is still argued over; most foreign witnesses blamed Turkish soldiers. The agreement at Lausanne went by religion. About 1.2 million Orthodox Christians moved to Greece, many of whom spoke only Turkish, and some 400,000 Muslims moved to Turkey. Greece had only about five million people and suddenly had almost a quarter more.",
+       "The Republic was proclaimed on 29 October 1923, and the caliphate was abolished the next year. Over some fifteen years Kemal changed a great deal. A civil code modelled on the Swiss one replaced Islamic law, Latin letters replaced Arabic ones, the fez was banned, and in 1934 women won the vote in national elections. Parliament gave him the surname Atatürk, father of the Turks. The reforms were the work of a single party, and a Kurdish revolt in 1925 was crushed."
+      ],
+      "facts": [
+       [
+        "Greek landing at Smyrna",
+        "May 1919"
+       ],
+       [
+        "Treaty of Lausanne",
+        "24 July 1923"
+       ],
+       [
+        "Greek-Turkish exchange",
+        "about 1.6 million people"
+       ]
+      ]
+     }
+    ],
+    [
+     "Trillions of marks, and Locarno",
+     "In January 1923 French and Belgian troops marched into the Ruhr because Germany had fallen behind with reparations. Germany printed money to support the workers' strike, and by November it took 4.2 trillion marks to buy one dollar. A new currency and American loans steadied things. At Locarno in Switzerland in October 1925 Germany promised to leave its western borders as they were, and the next year it joined the League of Nations. People began to talk of the \"spirit of Locarno\".",
+     {
+      "p": [
+       "Reparations had been fixed at 132 billion gold marks, of which some 50 billion were really expected to be paid. The Ruhr produced most of Germany's coal and steel. The workers stopped, the government paid their wages, and the presses ran faster and faster. Men were paid twice a day and ran to buy bread; the savings of a lifetime would not buy a postage stamp. On the evening of 8 November Hitler tried to seize power in Munich. The police broke up his march the next day, and in prison he wrote Mein Kampf.",
+       "Gustav Stresemann, chancellor in the autumn of 1923 and foreign minister until 1929, called off the resistance. In return came the American-led Dawes Plan, which eased the yearly payments and lent Germany money. In 1926 he shared the Nobel Peace Prize with Aristide Briand of France, and in 1928 fifteen states signed a pact in Paris renouncing war as a way of settling disputes. But at Locarno Germany had given no such promise about its eastern borders, as Poland and Czechoslovakia noticed. And the prosperity rested on short-term loans from New York.",
+       "City life looked different after the war. In Germany, Britain and many other countries women had the vote, cut their hair short and went to work in offices. The Bauhaus, which moved to Dessau in 1925, designed chairs of steel tube and white houses with flat roofs. Radio, film and jazz reached ordinary homes. The Black American dancer Josephine Baker was the talk of Paris, and Berlin had a hundred newspapers and several hundred cinemas. In France and Italy women would have to wait another twenty years to vote."
+      ],
+      "facts": [
+       [
+        "Ruhr occupied",
+        "January 1923 – August 1925"
+       ],
+       [
+        "One dollar",
+        "4.2 trillion marks (November 1923)"
+       ],
+       [
+        "Locarno treaties",
+        "October 1925"
+       ]
+      ]
+     }
+    ],
+    [
+     "Five-year plan and famine",
+     "At the end of 1922 Russia, Ukraine, Belarus and Transcaucasia formed the Soviet Union. After Lenin's death Stalin gathered power into his own hands, and in 1928 he began the first five-year plan, to catch up with the west at top speed. The money and the grain came from the villages. Land and livestock went to collective farms, and the harvest was taken by force. In 1932 and 1933 famine struck Ukraine, the North Caucasus, the Volga region and Kazakhstan, and millions starved to death.",
+     {
+      "p": [
+       "After the civil war Lenin had loosened his grip and let peasants sell their surplus, and the economy had recovered. From 1929 Stalin drove the peasants into collective farms. Families labelled \"kulaks\" lost everything, and in two years 1.8 million people were deported to the north and Siberia. Many peasants slaughtered their animals rather than hand them over, and within a few years the country had lost almost half its horses and cattle.",
+       "The harvest of 1932 was poor, but the quotas stayed high, and a law of August that year punished the taking of a few ears of collective grain with long sentences or even death. At the start of 1933 the authorities closed the borders of Ukraine and the Kuban, so that the starving could not leave to look for food. Some 3.5 to 5 million people died in Ukraine and about 1.5 million in Kazakhstan, where the share was higher still. The state went on exporting grain and denied that there was a famine. Ukraine calls it the Holodomor. Many countries have recognised it as genocide, while scholars still argue about Stalin's intentions.",
+       "Towns and factories grew at breakneck speed. The blast furnaces of Magnitogorsk rose on the steppe at the southern end of the Urals, the Dnieper dam began to produce power in 1932, and millions of peasants moved to the cities and learned to read. To jobless people in the west the Soviet production figures looked enviable or frightening. In the Great Terror of 1937 and 1938 some 680,000 people were shot, among them many Party members, officers, priests and members of national minorities."
+      ],
+      "facts": [
+       [
+        "Soviet Union founded",
+        "30 December 1922"
+       ],
+       [
+        "Deaths in the famine",
+        "estimates from over 5 to 8 million"
+       ],
+       [
+        "Shot in the Great Terror",
+        "about 680,000 (1937–1938)"
+       ]
+      ]
+     }
+    ],
+    [
+     "Six million without work",
+     "The New York stock market crashed in 1929, and American banks called in their loans. In May 1931 the largest bank in Austria failed, and the crisis swept through central Europe. Early the next year more than six million people were registered as unemployed in Germany. The Nazi vote rose from under three per cent in 1928 to 37 per cent in July 1932. On 30 January 1933 Hitler was made chancellor, and within two months he had full power to make laws.",
+     {
+      "p": [
+       "Countries raised their tariffs, and within three years the value of world trade had shrunk by more than half. Britain left the gold standard in 1931; in some shipbuilding towns of the north most of the men had no work. In Sweden the Social Democrats, in office from 1932, came through with public works and welfare. The slump reached France later. In 1936 the Popular Front took office there, and workers won paid holidays and a forty-hour week.",
+       "German governments could find no majority in parliament and lived by the president's emergency decrees, and Chancellor Brüning kept cutting spending. Conservative politicians thought that they could use Hitler and persuaded President Hindenburg, eighty-five years old, to appoint him. On 27 February the Reichstag building burned. The next day civil rights were suspended, and thousands of Communists were arrested. In March the Reichstag, surrounded by storm troopers, passed the Enabling Act, with only the Social Democrats voting against it. By the summer all other parties had been banned or forced to dissolve.",
+       "The concentration camp at Dachau took its first prisoners in March. On 10 May students in Berlin burned more than 20,000 books. Germany's 500,000 or so Jews were first driven from public service, and in 1935 the Nuremberg Laws took away their citizenship. Einstein and many other scholars went into exile. Unemployment fell quickly, thanks to public works, conscription and more and more orders for arms, and many Germans felt that life was getting better."
+      ],
+      "facts": [
+       [
+        "Unemployed in Germany",
+        "over 6 million (early 1932)"
+       ],
+       [
+        "Nazi share of the vote",
+        "2.6% (1928) → 37.3% (July 1932)"
+       ],
+       [
+        "Hitler made chancellor",
+        "30 January 1933"
+       ]
+      ]
+     }
+    ],
+    [
+     "Without a shot",
+     "In October 1935 Italy invaded Ethiopia, and the League of Nations imposed sanctions that left out oil. On 7 March 1936 between 20,000 and 30,000 German soldiers marched into the Rhineland, where by treaty no troops could be stationed. France and Britain did no more than protest. That autumn Rome and Berlin formed their \"Axis\". Those who broke treaties had found that no one would stop them.",
+     {
+      "p": [
+       "Ethiopia was one of the few countries in Africa that had kept its independence, and it was a member of the League. The Italians used aircraft and mustard gas and in May 1936 took Addis Ababa. The exiled emperor, Haile Selassie, spoke in Geneva and is said to have remarked as he left the platform that what had struck his people today would strike others tomorrow. Britain and France, afraid of pushing Mussolini towards Hitler, did not close the Suez Canal to Italian ships. He went over to Hitler all the same.",
+       "Germany had brought back conscription in 1935 and was openly rebuilding its air force. Hitler's orders for the Rhineland were to withdraw if the French moved; he later called those the most nerve-racking forty-eight hours of his life. The French generals overrated their opponent, the government was busy with an election, and Britain gave no support. Many people in Britain felt that the Germans were only walking into their own back garden. France put its hopes in the Maginot Line on its eastern border.",
+       "In August 1936 Berlin held the Olympic Games. Signs against Jews were taken down for a while, and the Black American athlete Jesse Owens won four gold medals. In November Germany signed the Anti-Comintern Pact with Japan, and Italy joined the next year. Most ordinary people did not want another war. In 1935 more than ten million people in Britain had taken part in an unofficial ballot, and the great majority supported the League and disarmament. But from about this time military spending rose everywhere."
+      ],
+      "facts": [
+       [
+        "Italy invades Ethiopia",
+        "3 October 1935"
+       ],
+       [
+        "German troops in the Rhineland",
+        "7 March 1936"
+       ],
+       [
+        "Berlin Olympics",
+        "August 1936"
+       ]
+      ]
+     }
+    ],
+    [
+     "Guernica",
+     "In July 1936 Spanish generals rose against the Republic, and the civil war lasted nearly three years. Hitler and Mussolini helped Franco, the Soviet Union helped the Republic, and Britain and France declared that they would not intervene. On 26 April 1937 German and Italian aircraft destroyed the Basque town of Guernica. Picasso turned it into a huge painting in black, white and grey. Many people could already see that a greater war was coming.",
+     {
+      "p": [
+       "In 1931 the king had left and Spain had become a republic. It gave women the vote and set about sharing out land and cutting back the privileges of the Church, while both left and right grew more extreme. In February 1936 the Popular Front won the elections, and five months later the army mutinied. The coup succeeded in only about half the country. The best troops were stuck in Morocco and crossed the strait only with the help of German transport planes. The poet Lorca was shot near Granada.",
+       "There were massacres behind both lines. Franco's side killed more than 100,000 people; in the Republican zone about 50,000 were murdered, among them nearly 7,000 clergy. Some 35,000 volunteers from more than fifty countries joined the International Brigades and helped defend Madrid. The Republic was divided against itself. In May 1937 Communists and anarchists shot at each other in the streets of Barcelona, and George Orwell later wrote down what he had seen there.",
+       "It was market day in Guernica, and the bombing went on for more than three hours. Estimates of the dead run from over a hundred to more than 1,600. The painting was shown that summer at the World's Fair in Paris, where the German and Soviet pavilions faced each other across an avenue. In January 1939 Barcelona fell, and almost half a million people fled across the border into France. On 1 April Franco announced victory, and he ruled until 1975. In September 1939 German troops marched into Poland."
+      ],
+      "facts": [
+       [
+        "Spanish Civil War",
+        "July 1936 – April 1939"
+       ],
+       [
+        "International Brigades",
+        "about 35,000 people"
+       ],
+       [
+        "Deaths in the war",
+        "about 500,000"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "ww2": {
    "title": "The Second World War",
    "lede": "Six years of war killed some forty million Europeans, and Europe was no longer the centre of the world.",
@@ -5372,6 +6654,10 @@
    ],
    "Danes": [
     "Vikings"
+   ],
+   "USSR|soviet-russia": [
+    "RSFSR",
+    "Bolshevik Russia"
    ]
   },
   "lineages": {
@@ -5499,6 +6785,54 @@
     "German unification",
     "Nationalism",
     "Industrial age"
+   ],
+   "poleis": [
+    "Greek colonisation",
+    "Archaic Greece",
+    "Etruscans",
+    "Phoenicians"
+   ],
+   "hegemons": [
+    "Theban hegemony",
+    "Spartan hegemony",
+    "Ten Thousand",
+    "Anabasis",
+    "Corinthian War",
+    "Rise of Macedon"
+   ],
+   "millennium": [
+    "Vikings",
+    "Viking Age",
+    "Norman Conquest",
+    "High Middle Ages",
+    "Investiture Controversy",
+    "Al-Andalus"
+   ],
+   "late-middle-ages": [
+    "Hundred Years' War",
+    "Joan of Arc",
+    "Late Middle Ages",
+    "Hanseatic League",
+    "Renaissance"
+   ],
+   "wars-of-religion": [
+    "French Wars of Religion",
+    "Huguenots",
+    "Dutch Revolt",
+    "Eighty Years' War",
+    "Spanish Armada",
+    "Counter-Reformation",
+    "Elizabethan era"
+   ],
+   "interwar": [
+    "Interwar period",
+    "Great Depression",
+    "Weimar Republic",
+    "Roaring Twenties",
+    "Fascism",
+    "Spanish Civil War",
+    "Holodomor",
+    "Stalin"
    ]
   }
  },
@@ -5842,7 +7176,106 @@
   "warsaw-pact-from-gdr": "1968: Soviet northern column",
   "warsaw-pact-from-poland": "1968: columns from Poland",
   "warsaw-pact-from-hungary": "1968: columns from Hungary",
-  "east-germans-via-hungary": "East Germans escape west"
+  "east-germans-via-hungary": "East Germans escape west",
+  "phoenicians-west": "Phoenicians sail west",
+  "euboeans-west": "Euboeans to Ischia",
+  "phocaeans-massalia": "Phocaeans to Massalia",
+  "thera-cyrene": "Thera to Cyrene",
+  "miletus-black-sea": "Milesians into the Black Sea",
+  "wine-up-the-rhone": "Wine goes up the Rhône",
+  "exile-to-babylon": "Judah into exile (587 BC)",
+  "cyrus-to-sardis": "Cyrus marches on Lydia",
+  "etruscans-to-alalia": "The Etruscan fleet",
+  "carthage-to-alalia": "The Carthaginian fleet",
+  "phocaeans-leave-alalia": "Phocaeans leave Corsica",
+  "cleomenes-to-athens": "Cleomenes marches on Athens",
+  "hippias-to-persia": "Hippias goes into exile",
+  "cyrus-to-cunaxa": "Cyrus marches east",
+  "ten-thousand-home": "The Ten Thousand go north",
+  "ten-thousand-west": "West along the Black Sea",
+  "gauls-to-rome": "The Gauls march south",
+  "dionysius-to-motya": "Dionysius against Motya",
+  "agesilaus-to-asia": "Agesilaus crosses (396 BC)",
+  "agesilaus-home": "Agesilaus is called home",
+  "conon-to-piraeus": "Conon with the Persian fleet",
+  "epaminondas-south": "Epaminondas marches south",
+  "philip-to-thrace": "Philip takes the gold mines",
+  "philip-to-thermopylae": "Philip goes south to Delphi",
+  "athens-to-olynthus": "The last Athenian help comes too late",
+  "philip-to-chaeronea": "Philip marches to Chaeronea",
+  "allies-to-chaeronea": "Athens and Thebes together",
+  "advance-into-asia": "The advance force (336 BC)",
+  "danes-to-seine": "Vikings enter the Seine",
+  "varangians-to-greeks": "From the Varangians to the Greeks",
+  "magyar-raid-937": "The Magyar raid of 937",
+  "almanzor-to-santiago": "Al-Mansur to Santiago (997)",
+  "magyars-to-augsburg": "The Magyars ride west",
+  "otto-to-rome": "Otto goes to Rome (961–962)",
+  "basil-to-ohrid": "The campaigns of Basil II",
+  "hardrada-to-york": "Harald Hardrada crosses",
+  "harold-to-hastings": "Harold marches south",
+  "william-to-england": "William crosses the Channel",
+  "guiscard-to-palermo": "Normans into Sicily",
+  "henry-to-canossa": "Henry IV crosses the Alps in winter",
+  "venice-to-constantinople": "Venice trades with the east",
+  "flanders-to-italy": "Flemish cloth goes south",
+  "pisa-genoa-to-mahdia": "Pisa and Genoa attack Mahdia (1087)",
+  "edward-to-calais": "Edward III's march of 1346",
+  "black-prince-to-narbonne": "The Black Prince's raid of 1355",
+  "black-prince-to-poitiers": "The Black Prince in 1356",
+  "hansa-to-novgorod": "The Hansa sails to Novgorod",
+  "hansa-to-bruges": "Hamburg to Bruges and London",
+  "hansa-to-bergen": "Lübeck to Bergen",
+  "tyler-to-london": "The rebels enter London (1381)",
+  "hus-to-constance": "Hus goes to Constance (1414)",
+  "crusaders-to-nicopolis": "The crusaders go east (1396)",
+  "timur-to-ankara": "Timur comes west",
+  "bayezid-to-ankara": "Bayezid goes to meet him",
+  "poles-to-grunwald": "The Poles march north",
+  "lithuanians-to-grunwald": "The Lithuanians join them",
+  "dmitry-to-kulikovo": "Dmitry to Kulikovo (1380)",
+  "tokhtamysh-to-moscow": "Tokhtamysh burns Moscow (1382)",
+  "henry-v-to-calais": "Henry V's march of 1415",
+  "joan-of-arc": "Joan of Arc's road",
+  "florence-to-bruges": "Florence to Bruges",
+  "talbot-to-bordeaux": "Talbot lands (1452)",
+  "french-to-castillon": "The French go south",
+  "silver-to-seville": "American silver reaches Seville",
+  "philip-goes-home": "Philip goes home to Spain (1559)",
+  "spanish-road": "The Spanish Road (from 1567)",
+  "ivan-to-kazan": "Ivan IV takes Kazan (1552)",
+  "ivan-to-livonia": "Into Livonia (1558)",
+  "tatars-to-moscow": "The Crimean Tatars (1571)",
+  "vistula-grain": "Grain down the Vistula",
+  "ottomans-to-malta": "The Ottoman fleet to Malta (1565)",
+  "league-to-lepanto": "The fleet of the Holy League",
+  "ottomans-to-cyprus": "The Ottomans land on Cyprus (1570)",
+  "navarre-to-paris": "Henry IV's road to Paris (1589–94)",
+  "beggars-to-brielle": "The Sea Beggars take Brielle (1572)",
+  "parma-to-antwerp": "Parma advances on Antwerp",
+  "antwerp-to-amsterdam": "Antwerp's people go north",
+  "drake-to-cadiz": "Drake raids Cádiz (1587)",
+  "armada-out": "The Armada sails north",
+  "armada-home": "Home round Scotland and Ireland",
+  "dmitry-to-moscow": "The false Dmitry marches on Moscow",
+  "sigismund-to-smolensk": "The Polish king at Smolensk (1609)",
+  "minin-pozharsky": "Minin and Pozharsky (1612)",
+  "poles-to-kyiv": "The Poles take Kyiv (May)",
+  "red-army-to-warsaw": "The Red Army nears Warsaw (July–August)",
+  "pilsudski-attack": "Piłsudski strikes back",
+  "blackshirts-to-rome": "The Blackshirts gather around Rome",
+  "greeks-to-sakarya": "The Greek advance (1921)",
+  "turks-to-smyrna": "The Turkish offensive (1922)",
+  "christians-to-greece": "Orthodox Christians to Greece",
+  "muslims-to-turkey": "Muslims to Turkey",
+  "french-to-ruhr": "French and Belgians enter the Ruhr",
+  "deported-north": "“Kulaks” deported north",
+  "deported-urals": "To the Urals and Siberia",
+  "troops-to-cologne": "Into Cologne",
+  "troops-to-trier": "Into Trier",
+  "franco-to-madrid": "The Army of Africa goes north (1936)",
+  "italians-to-spain": "Italian troops",
+  "brigades-to-madrid": "The International Brigades"
  },
  "profiles": {
   "Assyria": [
@@ -6904,6 +8337,10 @@
   "USSR": [
    "1922–1991 · capital Moscow",
    "The Union of Soviet Socialist Republics, formed in 1922 after the Bolsheviks won the civil war. Stalin forced through industrialisation and collective farming; famine and the purges killed millions. The war against Germany in 1941–1945 cost some 27 million lives, and the USSR came out of it a superpower beside the United States. It broke up in 1991 into Russia and fourteen other states."
+  ],
+  "USSR|soviet-russia": [
+   "1917–1922 · capital Petrograd, from 1918 Moscow",
+   "The state set up by the Bolsheviks after the October Revolution. It left the First World War in 1918 and went on to win the civil war. In 1920 it was at war with Poland and was thrown back just outside Warsaw, and the next year it gave up the west of Belarus and Ukraine. The area shown includes Soviet Ukraine and the other Soviet republics allied with it, which joined it in the Soviet Union at the end of 1922."
   ],
   "Yugoslavia": [
    "1918–1992 · capital Belgrade",
@@ -8307,9 +9744,17 @@
   ]
  },
  "art": {
+  "poleis": [
+   "Hoplites meeting in battle (Chigi vase, detail)",
+   "Corinthian, c. 650–640 BC · National Etruscan Museum of Villa Giulia, Rome"
+  ],
   "athens": [
    "The Naval Battle of Salamis",
    "Wilhelm von Kaulbach · 1868 · Maximilianeum, Munich"
+  ],
+  "hegemons": [
+   "The Death of Socrates",
+   "Jacques-Louis David · 1787 · The Metropolitan Museum of Art, New York"
   ],
   "alexander": [
    "Alexander against Darius III (mosaic from Pompeii, detail)",
@@ -8335,6 +9780,10 @@
    "The Imperial Coronation of Charlemagne",
    "Friedrich Kaulbach · 1861 · Maximilianeum, Munich"
   ],
+  "millennium": [
+   "A lookout tells King Harold of Duke William's army (Bayeux Tapestry, detail)",
+   "Late 11th century · Bayeux Museum"
+  ],
   "crusades": [
    "Entry of the Crusaders into Constantinople",
    "Eugène Delacroix · 1840 · Louvre, Paris"
@@ -8343,9 +9792,17 @@
    "The Triumph of Death",
    "Pieter Bruegel the Elder · c. 1562 · Museo del Prado, Madrid"
   ],
+  "late-middle-ages": [
+   "The Siege of Orléans (from the Vigiles de Charles VII)",
+   "Unknown artist · c. 1484 · Bibliothèque nationale de France, Paris"
+  ],
   "reformation": [
    "Portuguese Carracks off a Rocky Coast",
    "Unknown artist · c. 1540 · National Maritime Museum, Greenwich"
+  ],
+  "wars-of-religion": [
+   "English Ships and the Spanish Armada, August 1588",
+   "Unknown artist · late 16th century · National Maritime Museum, Greenwich"
   ],
   "thirty-years": [
    "The Death of Gustavus Adolphus at Lützen",
@@ -8366,6 +9823,10 @@
   "ww1": [
    "Gassed (detail)",
    "John Singer Sargent · 1919 · Imperial War Museum, London"
+  ],
+  "interwar": [
+   "The Bolshevik",
+   "Boris Kustodiev · 1920 · Tretyakov Gallery, Moscow"
   ],
   "ww2": [
    "US troops landing on Omaha Beach, Normandy, 6 June 1944",
