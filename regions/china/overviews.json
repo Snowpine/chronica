@@ -123,6 +123,16 @@
   "Yuezhi",
   "Gojoseon"
  ],
+ "-119": [
+  "Han",
+  "Xiongnu",
+  "Wuhuan",
+  "Western Regions oasis states",
+  "Wusun",
+  "Nan-Yue",
+  "Min-Yue",
+  "Gojoseon"
+ ],
  "-100": [
   "Han",
   "Xiongnu",
@@ -565,6 +575,16 @@
   "korea",
   "japan"
  ],
+ "1644": [
+  "qing",
+  "Shun",
+  "Xi (Zhang Xianzhong)",
+  "Post-Ming Warlords",
+  "northern_yuan",
+  "oirats",
+  "Khoshut Khanate",
+  "korea"
+ ],
  "1650": [
   "qing",
   "Post-Ming Warlords",
@@ -611,6 +631,15 @@
   "vietnam",
   "Burma",
   "Nepal"
+ ],
+ "1860": [
+  "qing",
+  "Taiping Heavenly Kingdom",
+  "russia",
+  "British Raj",
+  "vietnam",
+  "korea",
+  "japan"
  ],
  "1895": [
   "qing",

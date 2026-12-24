@@ -333,10 +333,11 @@
     }
     return featCache.get(y);
   }
-  // greedy colouring so that neighbouring polities without a lineage colour never share a neutral;
+  // greedy colouring so that neighbouring polities without a lineage colour never share a neutral (p.c = 1: a member of a
+  // lineage that takes a neutral all the same, beside another member that is its rival);
   // each identity starts from its own preferred tone so colours stay stable from snapshot to snapshot
   function colorNeutrals(fs, nb) {
-    const order = fs.map((f, i) => i).filter(i => !fs[i].properties.l && !fs[i].properties.p && fs[i].properties.i !== "_none")
+    const order = fs.map((f, i) => i).filter(i => (!fs[i].properties.l || fs[i].properties.c === 1) && !fs[i].properties.p && fs[i].properties.i !== "_none")
       .sort((a, b) => fs[b].properties.a - fs[a].properties.a);
     for (const i of order) {
       const used = new Set(nb[i].map(j => fs[j].properties._n).filter(c => c != null));
@@ -502,7 +503,13 @@
     ground.theme({ cShallow: part("--g-shallow"), cDeep: part("--g-deep"), cLow: part("--g-low"), cHigh: part("--g-high"), cPeak: part("--g-peak"), cVoid: part("--g-void"), cLine: part("--g-line") }, dark);
   }
   darkMq.addEventListener("change", () => { readTheme(); repaint("now"); renderSide(true); });
-  const pigment = p => p.i === "_none" ? theme.low : p.p ? theme.people : p.l ? RC.lineages[p.l][theme.dark ? 1 : 0] : theme.n[p._n ?? hash(p.i) % 5];
+  // a feature's own colour (p.c, a name in region.json's "colours"), else its lineage's, else a neutral
+  const pigment = p => {
+    if (p.i === "_none") return theme.low;
+    if (p.p) return theme.people;
+    const own = RC.colours && RC.colours[p.c] || p.l && !p.c && RC.lineages[p.l];
+    return own ? own[theme.dark ? 1 : 0] : theme.n[p._n ?? hash(p.i) % 5];
+  };
   const fillOf = p => p.v ? blend(pigment(p), theme.low, .4) : pigment(p); // in lists and charts
 
   // a feature's outline, bounds and area in map px, worked out once per fit
@@ -523,7 +530,7 @@
       outline(ft);
       const p = ft.properties, c = pigment(p), on = !!f && f.hit(p), off = !f || on ? 0 : f.cls === "dim" ? .78 : .5;
       if (p.i === "_none") return { d: ft._d, b: ft._bounds, kind: "none", fill: low };
-      let fill = blend(c, low, on ? .16 : p.p ? .55 : p.v ? .64 : .42), edge = blend(c, low, p.p ? .3 : p.v ? .22 : 0);
+      let fill = blend(c, low, on ? p.v ? .44 : .16 : p.p ? .55 : p.v ? .64 : .42), edge = blend(c, low, p.p ? .3 : p.v ? .22 : 0);
       if (off) { fill = blend(fill, low, off); edge = blend(edge, low, off); }
       return { d: ft._d, b: ft._bounds, kind: p.p ? "people" : "state", fill, edge, vassal: !!p.v, on };
     });
@@ -744,11 +751,16 @@
     const vx1 = Math.min(V[2], d3.max(cs, c => c[0])), vy1 = Math.min(V[3], d3.max(cs, c => c[1]));
     const area = (vx1 - vx0) * (vy1 - vy0) * .5;
     if (vx1 <= vx0 || vy1 <= vy0 || area < 2500) return null;
-    for (const [fx, fy] of [[.5, .5], [.35, .5], [.65, .5], [.5, .35], [.5, .65], [.3, .3], [.7, .3], [.3, .7], [.7, .7]]) {
+    const on = (x, y) => inside(ft, ground.unproject(x, y));
+    let tight = null; // the first point inside, for a part too narrow to have one with some of the polity all round it
+    for (const [fx, fy] of [[.5, .5], [.35, .5], [.65, .5], [.5, .35], [.5, .65], [.3, .3], [.7, .3], [.3, .7], [.7, .7], [.5, .15], [.7, .15], [.3, .15], [.15, .5], [.85, .5], [.5, .85]]) {
       const x = vx0 + (vx1 - vx0) * fx, y = vy0 + (vy1 - vy0) * fy;
-      if (inside(ft, ground.unproject(x, y))) return [x, y, Math.min(ft._area * zt.k * zt.k, area)];
+      if (!on(x, y)) continue;
+      const spot = [x, y, Math.min(ft._area * zt.k * zt.k, area)];
+      if (on(x - 36, y) && on(x + 36, y) && on(x, y - 18) && on(x, y + 18)) return spot;
+      tight ||= spot;
     }
-    return null;
+    return tight;
   }
   const testCtx = document.createElement("canvas").getContext("2d");
   const inside = (f, [x, y]) => x >= f._bounds[0][0] && x <= f._bounds[1][0] && y >= f._bounds[0][1] && y <= f._bounds[1][1] && testCtx.isPointInPath(f._d, x, y);

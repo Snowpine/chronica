@@ -129,6 +129,10 @@ def check_region(rid, langs, types):
         errors.append(f"{where}/region.json periods: should run from the first to the last era boundary, using only era boundaries")
     if not y0 <= rc["start"] <= yn:
         errors.append(f"{where}/region.json start: {rc['start']} is outside {y0}..{yn}")
+    odd = sorted({g["properties"]["c"] for o in borders["topo"]["objects"].values() for g in o["geometries"]
+                  if isinstance(g["properties"].get("c"), str)} - set(rc.get("colours", {})))
+    if odd:
+        errors.append(f"{where}/region.json: colours has no {odd}, which borders.json (polities.py OWN_COLOUR) uses")
     if set(rc["lineages"]) != set(borders["lineages"]):
         errors.append(f"{where}: lineages differ between region.json {sorted(rc['lineages'])} "
                       f"and borders.json (polities.py) {sorted(borders['lineages'])}")

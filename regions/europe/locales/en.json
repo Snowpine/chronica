@@ -70,19 +70,26 @@
   "franks": "Frankish realm"
  },
  "notes": {
-  "-700": "In this snapshot the source maps most of Europe as archaeological cultures rather than states. The kingdom of Israel had fallen to Assyria in 722 BC, so the source's 'Kingdom of David and Solomon' is shown as the Kingdom of Judah; its extent is too large.",
-  "-500": "The source does not map the peoples and cultures of central and eastern Europe in this snapshot, so those areas show as unrecorded.",
-  "-323": "The source leaves most of central Europe unrecorded in this snapshot, so peoples such as the Celts and Scythians come and go between neighbouring snapshots.",
+  "-700": "In this snapshot the source maps most of Europe as archaeological cultures rather than states. The kingdom of Israel had fallen to Assyria in 722 BC, so the source's 'Kingdom of David and Solomon' is shown as the Kingdom of Judah; its extent is too large. The land north of Greece, which the source gives to the Greek city-states, is left unrecorded.",
+  "-500": "The source does not map the peoples and cultures of central and eastern Europe in this snapshot, so those areas show as unrecorded. Macedon, then a vassal of Persia, is added for this atlas. The Boii whom the source puts in northern Italy had not yet arrived, and their land is given to the Etruscans.",
+  "-431": "The source has no snapshot for this year; this one starts from the layer of 400 BC and is redrawn after the lists of allies in Thucydides. Most of Athens' allies were small coastal cities, drawn here as narrow strips along the shore. Places that stayed out or were divided are lumped together as 'Greek city-states': Argos, Achaea, Crete, Epirus, and Thessaly, which did send Athens some cavalry; so are Potidaea and the Olynthus area, which had revolted from Athens the year before. In southern Italy the Greeks held only the coast, and the interior is given to the Italic peoples.",
+  "-400": "The source gives Macedon, the coast of Thrace and southern Illyria to the Greek city-states; they are separated here, and Rome's southern limit is drawn back to about Anxur (Terracina) and its northern one to the Tiber: Veii, across the river, fell only in 396 BC. The interior of southern Italy is given to the Italic peoples, for the Greeks held only the coast.",
+  "-336": "The source has no snapshot for this year; this one starts from the layer of 400 BC and shows Alexander's accession. Macedon includes Paeonia, Thessaly and Thrace south of the Haemus; the League of Corinth, in a paler shade, followed its king as commander. Byzantium, Chios, Rhodes, Crete and others are drawn as independent cities, though how they stood towards Macedon or Persia is not clear. The Macedonian advance force already in Asia Minor is not shown. The interior of southern Italy is given to the Lucanians, Bruttians and other Italic peoples, and the Senones, Gauls on the Adriatic, are counted with the Celts.",
+  "-323": "The source leaves most of central Europe unrecorded in this snapshot, so peoples such as the Celts and Scythians come and go between neighbouring snapshots. Epirus, which Alexander did not rule, is drawn apart; Corsica is given to Carthage, and the coast of Liguria and Tuscany to the Etruscans.",
   "-300": "The source still gives Asia Minor and Syria to Antigonus. They are redrawn here as divided after the battle of Ipsus (301 BC); the lines are approximate.",
+  "117": "The source has no snapshot for this year; this one starts from the layer of 100 and shows the position before Trajan's death. Dacia (with Wallachia), Arabia, Armenia and Mesopotamia are drawn as Roman provinces, and southern Mesopotamia as a kingdom dependent on Rome. By then Mesopotamia was in revolt and Rome's hold was far from firm. Whether the province of Assyria that some sources name was ever set up, and where, is still disputed; Hatra, inside the Roman line here, withstood Trajan's siege. The land between the upper Rhine and Danube, Colchis and the Marcomanni in Bohemia are redrawn for this atlas.",
+  "200": "The source's outline of Dacia is well off and it leaves out the south of the province of Arabia; both are redrawn after standard historical atlases. The land between the upper Rhine and Danube and Colchis are given to Rome, and Bohemia to the Marcomanni.",
   "300": "The source splits the empire of the Tetrarchy into four parts, shown here as one Roman Empire; the Parthians had been replaced by the Sasanians in 224, so they are shown as Sasanian.",
   "400": "The empire was divided in 395, so in this snapshot's changes the Eastern Roman Empire 'gains' the eastern half. That was a division, not a conquest. The line between Rome and Persia in Armenia is redrawn after the partition of 387, with Erzurum on the Roman side.",
-  "500": "The source labels the Britons around Wales 'Western Roman Empire'; they are shown here as the Brittonic kingdoms. The line between Rome and Persia in Armenia is redrawn after the partition of 387.",
+  "476": "The source has no snapshot for this year; this one starts from the layer of 500 and shows the position after Romulus was deposed. The borders between Soissons, the Franks, the Burgundians, the Alamans and the Gepids are hardly recorded and are guesses. Provence passed to the Visigoths at about this time, and Sicily, all but its western tip (not shown), from the Vandals to Odoacer. The Rugii, north of the Danube in today's Lower Austria, are not shown either. Pannonia was split among several small peoples and is left unrecorded; the Goths on the lower Danube, allies of the East in name, are not drawn apart.",
+  "500": "The source labels the Britons around Wales 'Western Roman Empire'; they are shown here as the Brittonic kingdoms. The line between Rome and Persia in Armenia is redrawn after the partition of 387. The Visigoths' northern border is moved up to the Loire, and the Gepids are added in the eastern Carpathian Basin.",
   "555": "The source has no snapshot for this year; this one starts from the 500 layer and is redrawn as things stood after Justinian's reconquest. Northern Italy was not yet fully subdued: the Franks still held part of Venetia, and Verona and Brescia became Roman only in the early 560s, though the map already counts them as imperial. The Lombards, Gepids and Lazica, and the line in southern Spain, are only roughly placed.",
   "600": "The source gives Septimania to the Franks, and Friuli and Spoleto to the Eastern Romans; here they go to the Visigoths and the Lombard duchies.",
   "700": "The source still shows Iran as the Sasanian Empire, which fell in 651; here it is part of the Umayyad Caliphate. The source also gives most of Spain to the Arabs eleven years too early; it is shown as Visigothic. The source gives Septimania to the Franks, and Friuli and Spoleto to the Eastern Romans; here they go to the Visigoths and the Lombard duchies.",
   "900": "The middle part that the source still labels the Carolingian Empire is shown as Middle Francia, following the Treaty of Verdun (843). The Tulunids of Egypt and Syria and the Emirate of Crete are added here.",
   "1100": "The source leaves out the crusader states and still gives inner Anatolia to Byzantium. Both are redrawn here after historical atlases, with approximate borders.",
-  "1200": "The source labels Egypt and Syria with the vanished Fatimids and gives inner Anatolia and southern Italy to Byzantium; these are corrected here. The crusader states and those south of the Caucasus are added, with approximate borders.",
+  "1187": "The source has no snapshot for this year; this one starts from the layer of 1200 and shows the position before the battle of Hattin (4 July). The Kingdom of Jerusalem includes its lands beyond the Jordan. The Zengids of Mosul, who had submitted to Saladin, are drawn apart. The Bulgarians had risen in 1185 and are given only the land between the Haemus and the Danube; of the Seljuk Empire only western Iran was left. Merv and Tus in the far east are drawn as Khwarazmian but were held by Sultan Shah, the shah's brother and rival; southern Tunisia and Tripoli were in revolt against the Almohads. All the borders are approximate.",
+  "1200": "The source labels Egypt and Syria with the vanished Fatimids and gives inner Anatolia and southern Italy to Byzantium; these are corrected here. The crusader states and those south of the Caucasus are added, with approximate borders. The Balearic Islands are given to the last of the Almoravids, and Khwarazm itself to the Khwarazmian Empire. Cumbria, the coast of south Wales and the Limousin are given to the Angevin Empire, Abruzzo to Sicily, and La Rioja and Soria to Castile.",
   "1279": "The last crusader towns on the coast, Cilician Armenia and the Latin states of Greece are missing from the source and added here, with approximate borders.",
   "1530": "The source still draws Hungary as one kingdom. It is divided here between the two rival kings after the battle of Mohács (1526); the line is approximate.",
   "1600": "Hungary was divided between the Habsburgs, the Ottomans and Transylvania. The source does not separate them; approximate lines are added here.",
@@ -109,9 +116,17 @@
    "The Persian Empire of Darius",
    "The Achaemenid Empire under Darius I stretches from the Aegean and Egypt to the Indus, and the Greek cities on the coast of Asia Minor are its subjects. Next year they will rise in revolt, and the Persian Wars will begin. Athens became a democracy eight years ago. Carthage dominates the western Mediterranean. In central Italy live Etruscans and Samnites; Rome, by tradition, drove out its last king nine years ago and is still a small city."
   ],
+  "-431": [
+   "Athens and Sparta go to war",
+   "This spring Thebans attack Plataea by night; in early summer a Spartan army invades Attica, and the Peloponnesian War has begun. Athens and its allies hold the islands and shores of the Aegean, Sparta and its allies most of the Peloponnese and Boeotia, and some cities stand aside. In the north the Odrysian Kingdom makes an alliance with Athens this year. Across the sea the Achaemenid Empire looks on, though in the end its money will help decide the war."
+  ],
   "-400": [
    "After the Peloponnesian War",
    "The Peloponnesian War ended four years ago with the surrender of Athens, and Sparta now dominates the Greek city-states; next year Athens will condemn Socrates to death. The Achaemenid Empire put down the revolt of Cyrus the Younger last year, and his ten thousand Greek mercenaries are marching home. In Sicily, Syracuse faces Carthage. One Celtic people, the Boii, has crossed the Alps into the Po valley, and in little more than a decade Gauls will sack Rome."
+  ],
+  "-336": [
+   "Alexander becomes king",
+   "Philip II has made Macedon master of Thrace and Thessaly and drawn the Greek states into the League of Corinth; Sparta alone refuses. This year his advance force crosses into Asia Minor, but he himself is murdered at his daughter's wedding, and Alexander becomes king at twenty. The Achaemenid Empire reconquered Egypt only a few years ago, and Darius III comes to its throne this year. In the west the Roman Republic dissolved the Latin League two years ago and absorbed Latium."
   ],
   "-323": [
    "The death of Alexander",
@@ -137,6 +152,10 @@
    "Trajan's first years",
    "Trajan, a native of Roman Spain, has been emperor for two years. The Roman Empire is bounded in the north by the Rhine and the Danube, and most of Britain has been conquered. Across the Danube, Dacia is a dangerous enemy; Trajan will attack it next year and make it a province in 106, the year he also annexes the Nabataean Kingdom. In the east Rome faces the Parthian Empire, with Armenia between them. Three years ago the Han envoy Gan Ying set out for Rome and turned back at the Persian Gulf."
   ],
+  "117": [
+   "The empire at its widest",
+   "Trajan has reigned for nineteen years. He made provinces of Dacia and Arabia, and from 114 attacked the Parthian Empire, set up provinces in Armenia and Mesopotamia, took Ctesiphon, reached the head of the Persian Gulf and crowned a dependent king downriver. The Roman Empire is as large as it will ever be. But Mesopotamia has rebelled, and Jews have risen in several provinces. In August Trajan dies on the way home, and his successor Hadrian gives up the new lands in the East."
+  ],
   "200": [
    "The Severan empire",
    "Septimius Severus reigns. In 193 five men claimed the throne, and this general from North Africa beat all his rivals. He then invaded the Parthian Empire, sacked its capital Ctesiphon and created the province of Mesopotamia. Before him Marcus Aurelius had fought the Marcomanni on the Danube for more than a decade. The Roman Empire is still close to its greatest extent. In twenty-four years the Parthians will be replaced by the Sasanian dynasty."
@@ -148,6 +167,10 @@
   "400": [
    "An empire in two halves",
    "When Theodosius I died in 395 his two sons divided the empire. Arcadius rules the Eastern Roman Empire; in the Western Roman Empire the young Honorius reigns, but power lies with Stilicho. About thirty years ago the Huns reached the steppe north of the Black Sea and subdued the Ostrogoths and Alans. The Visigoths fled across the Danube; led by Alaric, they now hold part of the western Balkans, and in ten years they will sack Rome."
+  ],
+  "476": [
+   "No more emperors in the West",
+   "In September the Germanic general Odoacer deposes the boy emperor Romulus at Ravenna and rules Italy himself. The rest of the West has long been shared out: the Vandals hold North Africa, the Visigoths south-western Gaul and most of Spain, the Burgundians the Rhône valley and the Franks the far north of Gaul, next to the Domain of Soissons under a Roman general. All that the map still calls the Western Roman Empire is Dalmatia, where the exiled emperor Nepos holds on until 480. The Eastern Roman Empire is intact."
   ],
   "500": [
    "The Germanic kingdoms",
@@ -180,6 +203,10 @@
   "1100": [
    "After the First Crusade",
    "Last year the First Crusade took Jerusalem from the Fatimid Caliphate and founded several Latin states, led by the Kingdom of Jerusalem. The Seljuk Empire crushed a Byzantine army at Manzikert in 1071; Turks then poured into Anatolia and founded the Sultanate of Rum, and the Byzantine Empire has won back only the coasts. Most of Muslim Spain has passed to the Almoravid dynasty of Morocco. England is in Norman hands."
+  ],
+  "1187": [
+   "On the eve of Hattin",
+   "Saladin's Ayyubid Sultanate has united Egypt and Syria, and last year Mosul submitted to him too, so that the Kingdom of Jerusalem is hemmed in on three sides. The map shows the position before the battle: on 4 July he destroys the kingdom's main army at Hattin, and on 2 October he enters Jerusalem. The Byzantine Empire lost to the Sultanate of Rum in 1176, and in the Balkans the Bulgarians have broken away. The Angevin Empire of Henry II of England holds the western half of France. Frederick I rules the Holy Roman Empire; in two years he will lead an army east."
   ],
   "1200": [
    "Before the Fourth Crusade",
@@ -295,10 +322,12 @@
   ]
  },
  "presets": {
-  "-500--323": "Alexander's conquests",
+  "-336--323": "Alexander's conquests",
   "-200--1": "Rome conquers the Mediterranean",
+  "100-117": "Trajan's conquests",
   "400-500": "Fall of the Western Empire",
   "700-800": "Arab conquests and Charlemagne",
+  "1100-1187": "The rise of Saladin",
   "1400-1500": "Ottoman rise; Moscow gathers the Rus' lands",
   "1600-1650": "Before and after the Thirty Years' War",
   "1783-1815": "Revolution and the Napoleonic Wars",
@@ -372,7 +401,7 @@
   "Beylik of Aydin": "Beylik of Aydin",
   "Bithynia": "Bithynia",
   "Blue Horde": "Blue Horde",
-  "Boihaenum": "Marcomannic kingdom",
+  "Boihaenum": "Marcomanni and Quadi",
   "Boii": "Boii",
   "Bokhara Khanate": "Bukhara Khanate",
   "Bosnia": "Bosnia",
@@ -880,7 +909,22 @@
   "Axis-held Egypt": "Axis-held Egypt",
   "Transnistria": "Transnistria",
   "East Karelia": "East Karelia",
-  "Croatia|axis": "Independent State of Croatia"
+  "Croatia|axis": "Independent State of Croatia",
+  "Athens and allies": "Athens and its allies",
+  "Sparta and allies": "Sparta and its allies",
+  "Sparta": "Sparta",
+  "Epirus": "Epirus",
+  "Macedon": "Macedon",
+  "Kingdom of Macedon": "Macedon (Persian vassal)",
+  "League of Corinth": "League of Corinth",
+  "Parthamaspates": "Parthia (Roman client)",
+  "Kingdom of Odoacer": "Kingdom of Odoacer",
+  "Domain of Soissons": "Domain of Soissons",
+  "Western Roman Empire|nepos": "Western Roman Empire (Dalmatia)",
+  "Armenian Kingdom of Cilicia|barony": "Cilician Armenia",
+  "Italic peoples": "Italic peoples",
+  "Saltukids": "Saltukids",
+  "Mengujekids": "Mengujekids"
  },
  "short": {
   "Abbasid Caliphate": "Abbasids",
@@ -983,7 +1027,15 @@
   "Wattasid Caliphate": "Wattasids",
   "Western Gokturk Khaganate": "Western Turks",
   "Western Roman Empire": "West Rome",
-  "Zayyanid Caliphate": "Zayyanids"
+  "Zayyanid Caliphate": "Zayyanids",
+  "Athens and allies": "Athens",
+  "Sparta and allies": "Sparta",
+  "Kingdom of Macedon": "Macedon",
+  "League of Corinth": "Corinth League",
+  "Parthamaspates": "Client Parthia",
+  "Kingdom of Odoacer": "Odoacer",
+  "Domain of Soissons": "Soissons",
+  "Western Roman Empire|nepos": "West Rome"
  },
  "cities": {
   "constantinople": "Constantinople",
@@ -1629,7 +1681,7 @@
   ],
   "hattin": [
    "Battle of Hattin",
-   "Saladin routs the crusaders and soon retakes Jerusalem."
+   "Saladin routs the crusaders and soon takes Jerusalem."
   ],
   "constantinople-1204": [
    "Fourth Crusade sacks Constantinople",
@@ -2455,7 +2507,7 @@
     ],
     [
      "The Peloponnesian War",
-     "Athenian power alarmed Sparta and Corinth, and in 431 BC war broke out. Each year Sparta invaded Attica while the Athenians sheltered behind their walls; in the second year plague swept the crowded city and killed Pericles. In 415 BC Athens staked everything on an expedition against Syracuse in Sicily, and two years later lost it all.",
+     "Athenian power alarmed Sparta and Corinth, and in 431 BC war broke out. In the first years Sparta invaded Attica again and again while the Athenians sheltered behind their walls. In the second year plague broke out in the crowded city, and the year after it killed Pericles. In 415 BC Athens staked everything on an expedition against Syracuse in Sicily, and two years later lost it all. The two colours on the map are the two camps when the war began.",
      {
       "p": [
        "Athens meddled in Corinth's quarrel with Corcyra, besieged its rebellious ally Potidaea and barred the Megarians from the harbours of its empire, and Corinth urged Sparta to fight. Thucydides held that the real cause was Sparta's fear of Athens' growing power. At the outbreak Athens had 300 warships and 6,000 talents of silver on the Acropolis. Pericles' plan was to abandon the countryside, bring everyone inside Athens and Piraeus, joined by the Long Walls, live on grain shipped in by sea and avoid battle on land.",
@@ -2480,7 +2532,7 @@
     ],
     [
      "Athens surrenders",
-     "Sparta built a fleet with Persian money. In 405 BC Lysander caught the Athenian fleet on the beach at Aegospotami in the Hellespont and destroyed it. The next year Athens surrendered and pulled down the Long Walls to its port. Its political supremacy was over, but its philosophy was only beginning: five years later Socrates stood trial in the city.",
+     "Sparta built a fleet with Persian money. In 405 BC Lysander caught the Athenian fleet on the beach at Aegospotami in the Hellespont and destroyed it. The next year Athens surrendered and pulled down the Long Walls to its port. Its political supremacy was over, but its philosophy was only beginning: five years later Socrates stood trial in the city. The map still shows the camps of 431 BC; by now nearly all of Athens' allies had left it.",
      {
       "p": [
        "Athens held out for nine more years after Sicily. From 407 BC the Persian prince Cyrus the Younger funded Sparta, so that its fleet could offer higher pay and lure rowers away from Athens. Athens still won at sea, at Cyzicus in 410 BC and at the Arginusae Islands in 406 BC. But after that battle a storm prevented the rescue of men in the water, and the Assembly condemned the victorious generals together; six were executed.",
@@ -2511,7 +2563,7 @@
    "steps": [
     [
      "The rise of Macedon",
-     "To the Greek cities, Macedon in the north was a half-civilised borderland. Philip II rebuilt its army around the long-pike phalanx and heavy cavalry, and in 338 BC beat Athens and Thebes at Chaeronea to become master of Greece. Two years later he was assassinated, and his twenty-year-old son Alexander, once a pupil of Aristotle, became king.",
+     "To the Greek cities, Macedon in the north was a half-civilised borderland. Philip II rebuilt its army around the long-pike phalanx and heavy cavalry, and in 338 BC beat Athens and Thebes at Chaeronea to become master of Greece. Two years later he was assassinated, and his twenty-year-old son Alexander, once a pupil of Aristotle, became king. The paler League of Corinth on the map is the Greek states that followed Macedon's king as their commander.",
      {
       "p": [
        "Macedon's royal house claimed descent from Argos in Greece, but the cities of the south looked down on this land of kings and nobles. When Philip II came to the throne in 359 BC, Macedon had just been beaten by the Illyrians and its king killed. As a youth Philip had been a hostage in Thebes, where he studied the best army in Greece. He armed his infantry with the sarissa, a pike about 5.5 metres long, and drew them up 16 ranks deep, while the noble Companion cavalry delivered the decisive blow. The gold mines of Mount Pangaion paid for a standing army and for bribes.",
@@ -2536,7 +2588,7 @@
     ],
     [
      "Across the sea",
-     "In the spring of 334 BC Alexander crossed the Hellespont with nearly 40,000 men. At the river Granicus he led the cavalry across himself and routed the army of the Persian satraps; the Greek cities of the Asia Minor coast went over to him one after another.",
+     "In the spring of 334 BC Alexander crossed the Hellespont with nearly 40,000 men. At the river Granicus he led the cavalry across himself and routed the army of the Persian satraps; most of the Greek cities of the Asia Minor coast went over to him one after another. The map stays at the borders of his accession until the step for 323 BC.",
      {
       "p": [
        "Alexander left Macedon in the hands of the veteran Antipater, with about 12,000 infantry and 1,500 cavalry to hold Greece. He took about 32,000 infantry and 5,000 cavalry: the Macedonian phalanx and the Companions, Greek allies and light troops. According to Plutarch the treasury held only 70 talents when he set out, against debts of 200. On the way he visited Troy and sacrificed at the tomb of Achilles, casting the expedition as a new Trojan War.",
@@ -2561,7 +2613,7 @@
     ],
     [
      "Issus",
-     "In 333 BC Darius III met him at Issus with a great army. Alexander's cavalry drove straight for the Great King in the centre, and Darius fled, leaving his mother, wife and daughters as captives. Rather than pursue him, Alexander marched down the coast and spent seven months taking Tyre, the base of the Persian fleet.",
+     "In 333 BC Darius III met him at Issus with a great army. Alexander's cavalry drove straight for the Great King in the centre, and Darius fled, leaving his mother, wife and daughters as captives. Alexander chased him until dark, but instead of following him inland he marched down the coast and spent seven months taking Tyre, the base of the Persian fleet.",
      {
       "p": [
        "In the spring of 333 BC Alexander reached Gordium in Phrygia, where legend said that whoever undid the tangled knot there would rule Asia; he reportedly cut it with his sword. That year Memnon, leading a Persian counter-attack in the Aegean, died of illness, easing the pressure on Alexander. Darius III gathered a great army at Babylon. Ancient writers put it at 600,000; most modern scholars estimate fewer than 100,000. Alexander was delayed by illness at Tarsus, and Darius later slipped round behind him, cutting his line of retreat.",
@@ -2873,7 +2925,7 @@
     ],
     [
      "The empire at its widest",
-     "Trajan was the first emperor from a family settled in the provinces. He invaded Dacia twice and made it a province in 106; from 114 he attacked Parthia and marched all the way to the Persian Gulf. Around 116 the empire reached its greatest extent. The map shows the borders of 100, when Dacia, Armenia and Mesopotamia were not yet Roman.",
+     "Trajan was the first emperor from a family settled in the provinces. He invaded Dacia twice and made it a province in 106; from 114 he attacked Parthia and marched all the way to the Persian Gulf. Around 116 the empire reached its greatest extent. On the map Dacia, Armenia and Mesopotamia all lie inside the empire; the paler patch farthest downriver belongs to a dependent king he set up.",
      {
       "p": [
        "Most emperors of the first century kept to the frontiers Augustus had left. The great exception was Britain: in 43 Claudius sent four legions across the sea, and over the next forty years the army pushed on into what is now Scotland. Trajan, emperor from 98, was a soldier born at Italica in Spain. He looked first across the Danube, where the Dacian king Decebalus had defeated Domitian's armies and drew a yearly subsidy from Rome.",
@@ -2898,7 +2950,7 @@
     ],
     [
      "Walls, roads and plague",
-     "Hadrian stopped expanding, and in 122 began a long wall across northern Britain. Inside the frontiers, roads and sea lanes joined the provinces into one great market: Egyptian grain went to Rome and Baltic amber to Italy. From 165 a plague, said to have come home with an army from the East, spread through the provinces by the same routes.",
+     "Hadrian gave up the new lands beyond the Euphrates and stopped expanding, and in 122 began a long wall across northern Britain. Inside the frontiers, roads and sea lanes joined the provinces into one great market: Egyptian grain went to Rome, and amber came to Italy even from the Baltic, beyond the frontier. From 165 a plague, said to have come home with an army from the East, spread through the provinces by the same routes. The map still shows the borders of 117.",
      {
       "p": [
        "Hadrian reigned for 21 years and spent more than half of them touring the provinces. In 122 he came to Britain and ordered the wall. It ran from coast to coast for about 117 km, with forts, milecastles and turrets along it. His successor, Antoninus Pius, built a second wall of turf further north, given up about twenty years later. Between the upper Rhine and the Danube, too, the Romans joined palisades, ditches and watchtowers into a frontier some 550 km long.",
@@ -3079,7 +3131,7 @@
     ],
     [
      "476",
-     "By now the western emperors were puppets of their generals. In 476 the Germanic general Odoacer deposed the boy emperor Romulus Augustulus and sent the imperial regalia to Constantinople, declaring that the West needed no emperor of its own. Contemporaries may not have seen it as the end of an era, but later historians made this year the end of the Western Empire and the start of the Middle Ages.",
+     "By now the western emperors were puppets of their generals. In 476 the Germanic general Odoacer deposed the boy emperor Romulus Augustulus and sent the imperial regalia to Constantinople, declaring that the West needed no emperor of its own. Contemporaries may not have seen it as the end of an era, but later historians made this year the end of the Western Empire and the start of the Middle Ages. On the map Italy is Odoacer's; Dalmatia, between him and the East, is held by the exiled emperor Nepos and is the last piece of the Western Roman Empire.",
      {
       "p": [
        "In 455 Valentinian III was murdered by former followers of Aetius, and the male line of Theodosius came to an end. That same year the Vandals came by sea and sacked Rome for two weeks. Between 455 and 476 the West had nine emperors, while real power lay with Ricimer, a general of Suevic descent who made and unmade several of them. In 468 East and West together sent a fleet said to number over a thousand ships against North Africa; off Cape Bon the Vandals destroyed it with fireships, and with it the last hope of recovering Carthage.",
@@ -3522,7 +3574,7 @@
     ],
     [
      "Saladin",
-     "Edessa fell in 1144, and the Second Crusade achieved nothing. Saladin united Egypt and Syria, destroyed the main army of the kingdom of Jerusalem at Hattin in 1187 and took Jerusalem three months later. Richard I of England, Philip II of France and the emperor Frederick I came east in answer. They won back Acre and other ports, but not the holy city. The map shows the borders of 1100, when Egypt was still Fatimid.",
+     "Edessa fell in 1144, and the Second Crusade achieved nothing. Saladin united Egypt and Syria, destroyed the main army of the kingdom of Jerusalem at Hattin in 1187 and took Jerusalem three months later. The emperor Frederick I, Richard I of England and Philip II of France set out in answer. Frederick drowned on the way; the others won back Acre and other ports, but not the holy city. The map shows the position before Hattin, with Saladin's Ayyubid Sultanate on three sides of the kingdom.",
      {
       "p": [
        "The crusaders had been able to settle because their opponents were divided. Zengi, ruler of Mosul, took Edessa in 1144, and his son Nur al-Din united Syria. In 1147 Louis VII of France and Conrad III of Germany set out in person; the next year they besieged Damascus and gave up within days. Saladin, a Kurdish officer of Nur al-Din, took charge of Egypt, ended the Fatimid caliphate in 1171, and after Nur al-Din's death gained Damascus and Aleppo, leaving the kingdom of Jerusalem hemmed in on both sides.",
@@ -5364,7 +5416,7 @@
   {
    "h": "Maps",
    "p": [
-    "Borders come from 48 snapshots of aourednik/historical-basemaps (GPL-3.0); errors found in that data are corrected here. Wrong names are changed, borders that were outdated or missing are redrawn after standard historical atlases, and islands left out in some years are filled in from neighbouring ones. Redrawn lines show only the approximate position, and years with large changes carry a note. Rivers, lakes and mountains are from Natural Earth (public domain) and are today's. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
+    "Borders come from 53 snapshots of aourednik/historical-basemaps (GPL-3.0); errors found in that data are corrected here. Wrong names are changed, borders that were outdated or missing are redrawn after standard historical atlases, and islands left out in some years are filled in from neighbouring ones. Redrawn lines show only the approximate position, and years with large changes carry a note. Rivers, lakes and mountains are from Natural Earth (public domain) and are today's. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
    ],
    "items": [
     [
@@ -5529,7 +5581,7 @@
   "first-crusade": "Across Anatolia to Antioch",
   "crusaders-to-jerusalem": "South to Jerusalem, 1099",
   "baldwin-to-edessa": "Baldwin takes Edessa",
-  "saladin-to-jerusalem": "Saladin retakes Jerusalem",
+  "saladin-to-jerusalem": "Saladin takes Jerusalem",
   "barbarossa-overland": "Barbarossa goes by land",
   "richard-by-sea": "Richard goes by sea",
   "fleet-to-constantinople": "The Venetian fleet heads east",
@@ -5856,8 +5908,8 @@
    "The kingdom of the Dacians around the Carpathians, a land of gold and silver mines. Burebista first united its tribes in the 1st century BC, but the state broke up when he died. Decebalus reunited it in the late 1st century AD and fought Rome repeatedly. Trajan conquered it in 106 and made it a province, which Rome gave up in the 270s."
   ],
   "Boihaenum": [
-   "c. 9 BC–4th century AD · today's Czech lands",
-   "The kingdom of the Marcomanni, a Germanic people, in Boiohaemum, 'home of the Boii', the later Bohemia. King Maroboduus led them there around 9 BC and built a powerful tribal league, but Arminius defeated him in AD 17. From 166 to 180 the Marcomanni crossed the Danube and fought a long war with Marcus Aurelius."
+   "c. 9 BC–4th century AD · today's Czech lands and western Slovakia",
+   "Two neighbouring Germanic peoples: the Marcomanni in Boiohaemum, 'home of the Boii', the later Bohemia, and the Quadi east of them in Moravia. King Maroboduus led the Marcomanni there around 9 BC and built a powerful tribal league, but Arminius defeated him in AD 17. From 166 to 180 both peoples crossed the Danube and fought a long war with Marcus Aurelius."
   ],
   "Bosporian Kingdom": [
    "c. 480 BC–4th century AD · capital Panticapaeum (Kerch)",
@@ -7838,6 +7890,66 @@
   "Croatia|axis": [
    "1941–1945 · capital Zagreb",
    "A state that Germany and Italy set up when they carved up Yugoslavia in April 1941. It included today's Bosnia and Herzegovina and was ruled by Ante Pavelić, leader of the fascist Ustaše. It murdered Serbs, Jews and Roma in great numbers, 80,000 to 100,000 of them in the camp of Jasenovac alone. Tito's partisans grew stronger in the mountains, and in May 1945 it went down with Germany."
+  ],
+  "Athens and allies": [
+   "478–404 BC · led by Athens, known as the Delian League",
+   "In 478 BC the cities of the Aegean joined to carry on the war with Persia, keeping their funds on Delos. Athens turned the allies into tribute-paying subjects, moved the treasury to its own Acropolis about 454 BC and put down by force those that tried to leave early on. The map includes its allies in the west, such as Corcyra and Naupactus. The league was dissolved when Athens surrendered in 404 BC."
+  ],
+  "Sparta and allies": [
+   "c. 6th century–360s BC · led by Sparta, now called the Peloponnesian League",
+   "Corinth, Elis and the cities of Arcadia were each allied with Sparta. They sent troops in war but paid no tribute in peace; Argos and most of Achaea stayed out. When war came in 431 BC Megara, Boeotia, Phocis and Locris, beyond the Peloponnese, were on Sparta's side too. The league fell apart after Thebes beat Sparta at Leuctra in 371 BC."
+  ],
+  "Sparta": [
+   "Laconia · absorbed by the Achaean League in 192 BC",
+   "A city famous for its strict military training, with two kings at a time and fields worked by hereditary serfs, the helots. It was beaten by Thebes in 371 BC, soon lost Messenia as well and was never a great power again. When Philip II gathered the Greek states into a league, Sparta alone refused to join. About 331 BC it rose against Macedon and lost, and its king Agis III was killed."
+  ],
+  "Epirus": [
+   "4th century–167 BC · under the Molossian kings, from about 233 BC a league",
+   "The hill country of north-western Greece, home of the Molossians, Chaonians and other tribes. Alexander's mother Olympias came from the Molossian royal house, and it was at his daughter's wedding to the king of Epirus that Philip II was murdered in 336 BC. Early in the 3rd century BC King Pyrrhus crossed the sea to fight Rome and won at ruinous cost: hence a 'Pyrrhic victory'. In 167 BC a Roman army plundered the country and, we are told, sold 150,000 people as slaves."
+  ],
+  "Macedon": [
+   "c. 7th century–168 BC · capital Aegae, from the early 4th century Pella",
+   "The kingdom north of Greece. Its royal house claimed descent from Heracles, though the southern cities often treated Macedonians as foreigners. In the 5th century BC it was weak and changed sides more than once between Athens and Sparta. Philip II, who took power in 359 BC, rebuilt the army, conquered Thrace, controlled Thessaly and in 338 BC beat Athens and Thebes at Chaeronea. Alexander the Great was his son."
+  ],
+  "Kingdom of Macedon": [
+   "c. 510–479 BC · subject to Persia",
+   "A small kingdom north of Greece. About 510 BC King Amyntas I gave envoys of Darius I the 'earth and water' that meant submission, and when a Persian army came again in 492 BC the hold was tightened. In 480 BC King Alexander I marched south with Xerxes; Herodotus says that he also passed word to the Greeks in secret. After the Persian defeat the next year Macedon was independent again."
+  ],
+  "League of Corinth": [
+   "337–322 BC · met at Corinth",
+   "After his victory at Chaeronea Philip II brought the states of mainland Greece, all but Sparta, into a league at Corinth. In name they governed themselves; they swore not to fight each other and chose the king of Macedon to lead a war on Persia. Alexander took over the command in 336 BC, and when Thebes revolted the next year he razed it. After his death Athens and others rose, were beaten in 322 BC, and the league was at an end."
+  ],
+  "Parthamaspates": [
+   "116–117 · crowned at Ctesiphon",
+   "Trajan took Ctesiphon in 116, but with revolts breaking out on all sides he crowned a Parthian prince, Parthamaspates, as a king dependent on Rome. The map gives him southern Mesopotamia, together with Characene, the little kingdom at the head of the Gulf that had already submitted. Trajan died in 117 and the Parthians soon drove his king out; Hadrian made him king of Osroene instead."
+  ],
+  "Kingdom of Odoacer": [
+   "476–493 · capital Ravenna",
+   "Odoacer was a Germanic general in the western army, whose soldiers made him king in 476; he then deposed Romulus. He set up no new emperor but governed Italy in the name of the emperor in the East, keeping the Senate and the old offices. He got back most of Sicily from the Vandals and took Dalmatia after 480. The East sent Theodoric and his Ostrogoths against him, and in 493 Theodoric killed him with his own hand at a banquet."
+  ],
+  "Domain of Soissons": [
+   "c. 461–486 · centred on Soissons",
+   "The last part of Gaul under a Roman general. When the emperor Majorian was killed in 461, Aegidius, commander of the army in Gaul, refused to recognise his successor and held the north on his own. Gregory of Tours calls his son Syagrius 'king of the Romans'. Clovis beat Syagrius at Soissons in 486 and added the land to the Frankish kingdom. Its extent is hardly recorded, and the borders on the map are a guess."
+  ],
+  "Western Roman Empire|nepos": [
+   "475–480 · Julius Nepos in Dalmatia",
+   "Nepos became emperor of the West in 474 with eastern support. The next year the general Orestes drove him out of Italy and he withdrew to Dalmatia. After Romulus was deposed in 476 Constantinople still recognised Nepos as the lawful emperor, but he never returned to Italy. In 480 he was murdered at his villa near Salona, and Odoacer then took Dalmatia. Some historians end the Western Empire in that year."
+  ],
+  "Armenian Kingdom of Cilicia|barony": [
+   "c. 1080–1198 · lands of the Rubenid family",
+   "After the Seljuks took the Armenian highlands the Rubenids settled with their followers in the Taurus mountains. Bit by bit they won the cities of the Cilician plain, manoeuvring between Byzantium, the Sultanate of Rum and the crusader states. Leo II succeeded in 1187 and grew powerful; about 1198 he was crowned, and the land became a kingdom."
+  ],
+  "Italic peoples": [
+   "1st millennium BC · the interior of southern Italy",
+   "Peoples of southern Italy speaking Oscan, Messapic and other languages, drawn here together. The Lucanians and Bruttians of the hills pressed on the Greek cities of the coast from the late 5th century BC and took Poseidonia (Paestum); Apulia was home to the Daunians, Peucetians and Messapians. Rome conquered them one after another in the first half of the 3rd century BC."
+  ],
+  "Saltukids": [
+   "c. 1071–1202 · capital Erzurum",
+   "A Turkish dynasty founded in eastern Anatolia by the Seljuk commander Saltuk after the battle of Manzikert. It held the trade road to the Caucasus and Iran and often fought the Georgians. The Sultanate of Rum absorbed it about 1202."
+  ],
+  "Mengujekids": [
+   "Late 11th–later 13th century · Erzincan and Divriği",
+   "A small Turkish dynasty on the upper Euphrates in eastern Anatolia, later split between Erzincan and Divriği. The first branch passed to the Sultanate of Rum in 1228; the second lasted into the later 13th century. The Great Mosque of Divriği, finished about 1229 and famous for its carved stone portals, is a World Heritage Site."
   ]
  },
  "art": {

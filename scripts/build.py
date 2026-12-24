@@ -26,6 +26,7 @@ IDENTITY_OF = {n: k for k, ns in P.IDENTITY_GROUPS.items() for n in ns}
 MIN_CHANGE_KM2 = 6000
 MERGE_SCRAPS = getattr(P, "MERGE_SCRAPS", 0)
 MISSING_LAND = getattr(P, "MISSING_LAND", [])
+OWN_COLOUR = getattr(P, "OWN_COLOUR", {})
 os.makedirs(out_dir, exist_ok=True)
 
 
@@ -164,9 +165,11 @@ for y in YEARS:
         geom = make_valid(shape(f["geometry"]))
         if not name:
             name = next((n for ys, pt, n in UNNAMED if y in ys and geom.contains(Point(*pt))), None)
-        for ry, rname, to, from_y in REASSIGN:
+        for ry, rname, to, from_y, *area in REASSIGN:
             if ry == y and rname == name:
                 region = outline(to, from_y)
+                if area:  # only the part of the outline inside this ring
+                    region = region.intersection(Polygon(area[0]))
                 groups[to].extend(polys(geom.intersection(region)))
                 meta.setdefault(to, None)
                 geom = geom.difference(region)
@@ -247,6 +250,9 @@ for y in YEARS:
         }
         if name in PEOPLES:
             feat["p"] = 1
+        own = OWN_COLOUR[name](y) if name in OWN_COLOUR else False
+        if own:
+            feat["c"] = 1 if own is True else own
         feats.append(feat)
     snap[y] = feats
 

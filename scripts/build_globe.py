@@ -110,7 +110,9 @@ def region(rid):
                 continue
             if p.get("p"):
                 c = -1
-            elif p["l"]:
+            elif isinstance(p.get("c"), str):
+                c = p["c"]
+            elif p["l"] and not p.get("c"):
                 c = p["l"]
             else:
                 taken = {color.get(o) for o in near[k]}
@@ -130,7 +132,7 @@ def region(rid):
         states[y] = rows
         labels[y] = named[:LABELS]
     return {"years": years, "eras": rc["eras"], "end": rc["end"], "window": rc["window"], "circa": rc.get("circa"),
-            "colors": {k: v[0] for k, v in rc["lineages"].items()}, "arcs": arcs, "states": states, "labels": labels}
+            "colors": {k: v[0] for k, v in {**rc["lineages"], **rc.get("colours", {})}.items()}, "arcs": arcs, "states": states, "labels": labels}
 
 
 def texts(atlas, code):

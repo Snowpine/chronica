@@ -82,7 +82,8 @@
   "-260": "The source has no snapshot for this year; this one starts from the 300 BC layer, with the borders drawn for this atlas: Qin holds Hedong, Nanyang and Ying; Zhao holds Shangdang; Song and Zhongshan are gone. The northern Hu peoples, the Donghu, the Yuezhi, Gojoseon, Dian and the Baiyue are added; the Ordos was not Qin's.",
   "-221": "The source has no snapshot for this year; this one uses its 200 BC layer, with the Han lands given to Qin. Before Modu the Xiongnu held only the Yin mountains and the Ordos; the Donghu, Yuezhi, Gojoseon, Dian, Yelang and Âu Lạc are added for this atlas. The far south was not yet Qin's.",
   "-200": "Nanyue holds Guangdong and Guangxi; Âu Lạc, Dong'ou, Dian, Yelang and Gojoseon are added for this atlas, and the Ordos is the Xiongnu's. The source runs the Xiongnu to the Songhua; here they end at the Greater Khingan.",
-  "-100": "The four Hexi commanderies, the four Korean commanderies, Yizhou in Yunnan and the far south of Vietnam are added for this atlas, as are the Wusun, Wuhuan and Buyeo.",
+  "-119": "The source has no snapshot for this year; this one starts from the layer of 100 BC and shows the position after the campaign beyond the Gobi. The Ordos and Hexi were now Han, though the four commanderies of Hexi were probably not all in place until years later. The steppe south of the Gobi is left blank, but Xiongnu who had submitted to the Han and other tribes still lived there. Nanyue, Minyue, Dian, Yelang, Gojoseon and Dayuan are added for this atlas and the Yuezhi end at the Hindu Kush; all with approximate borders.",
+  "-100": "The four Hexi commanderies, the four Korean commanderies, Yizhou in Yunnan and Rinan in central Vietnam are added for this atlas, as are the Wusun, Wuhuan and Buyeo. Zangke and Yulin (Guizhou and western Guangxi) and Dayuan are added too. The Yuezhi end at the Hindu Kush, and the land south of it goes to the Indo-Greek kingdoms.",
   "-1": "The Protectorate of the Western Regions and Lelang are added for this atlas; Goguryeo was then a small state on the Hun and middle Yalu, and the south of Korea is shown as the Samhan.",
   "100": "The source puts the Southern Xiongnu in the Alxa desert; here they are in the Ordos. The Xianbei hold the steppe; the Protectorate of the Western Regions and southern Lelang are added for this atlas. Southern Korea is the Samhan; Silla was still Saro, around Gyeongju.",
   "111": "The source has no snapshot for this year; this one starts from the 100 layer. The Xianling Qiang and the Northern Xiongnu are rough outlines after the histories; of the four commanderies moved, Longxi's seat went only as far as Xiangwu. The oasis states paid tribute to the Northern Xiongnu and are drawn in the paler shade.",
@@ -131,11 +132,13 @@
   "1449": "The source has no snapshot for this year; this one starts from the 1400 layer. The eastern Mongols and their khan, Toghtoa Bukha, were under Esen's sway and are in the Oirats' paler shade. Hami was by now controlled by the Oirats; some of the guards around Shazhou had already moved inside the frontier, which the map does not show. The Kaiping guard on the steppe was withdrawn to Dushi in 1430; the northern border is only roughly placed.",
   "1500": "The source puts pieces of Moghulistan in Siberia and around Chifeng; these are corrected. The Ordos is the Northern Yuan's, Hainan the Ming's, and Ryukyu is added. Nepal, Ladakh, Kashmir, Assam and Manipur are redrawn. Taiwan itself is indigenous land outside the Ming.",
   "1600": "The source carries the Ming beyond the Great Wall and the Oirats into Transbaikalia; here the land beyond the Wall is the Northern Yuan's (the Mongol tribes), the Oirats are in Dzungaria, and Russia ends at the Tara–Narym line. Nepal, Ladakh, Assam and Manipur are redrawn. Taiwan itself (the Ming's Dongfan) is still indigenous land outside the Ming's prefectures; from the late 16th century the Ming garrisoned Penghu by season (it is too small to draw).",
+  "1644": "The source has no snapshot for this year; this one starts from the 1650 layer and shows the end of 1644, with all the lines between the four regimes approximate. The Qing and the Southern Ming are divided by the Yellow River of the time, which ran past Xuzhou and Huai'an to the sea; the map has only today's course, so the border does not seem to follow a river. Much of Henan was really in the hands of local forces that nobody controlled. The Middag Kingdom in central Taiwan submitted to the Dutch only in the next year.",
   "1650": "The Dzungars are moved to Dzungaria and Kokonor is the Khoshut Khanate's; southern Sichuan and north-west Yunnan are still with the Southern Ming. Nepal, Ladakh, Assam and Manipur are redrawn.",
   "1676": "The source has no snapshot for this year. This one starts from the 1650 layer and redraws the south as it stood in the summer of 1676, when the Revolt of the Three Feudatories was at its widest: Wu Sangui holds Yunnan, Guizhou, Guangxi, Sichuan, Hanzhong and Hunan; Geng Jingzhong northern Fujian and Wenzhou; Shang Zhixin Guangdong; Zheng Jing the coast of southern Fujian and eastern Guangdong and the western plain of Taiwan. The lines between them are approximate, and the rest of Taiwan is indigenous land. The Dzungars, the Khalkha and the Khoshuts are drawn as in 1650.",
   "1715": "The source runs the Dzungars to Hami, Hexi and western Khalkha, which were Qing; Kokonor is the Khoshut Khanate (a Qing vassal). Taiwan, a prefecture of Fujian from 1684, is drawn whole as Qing, although the mountains and the east coast were still indigenous land with no Qing officials. Hami is the Kumul Khanate, a Qing vassal; Nepal, Ladakh, Assam and Manipur are redrawn.",
   "1759": "The source has no snapshot for this year; this one starts from the 1783 layer and shows the end of the year. The former Dzungar lands reach to just east of Lake Balkhash, and south to Kashgar. Tibet, with Qing ambans since the 1720s, is drawn inside the Qing as on the 1800 map. India, Burma and Siam are set back to this year: Ayutthaya fell to the Burmese only in 1767, and Bengal was still under its nawab in name.",
   "1800": "Kashgar is Qing from 1759, and all of Taiwan is drawn as the Qing's Taiwan Prefecture (the east coast got Qing officials only in 1875). Ladakh and Assam are still independent (Burma invaded Assam only in 1817), and Kashmir is still Afghan (the Sikhs took it in 1819).",
+  "1860": "The source has no snapshot for this year; this one starts from the 1900 layer and shows the end of 1860, after the Treaty of Peking with Russia. In the north-west the line of 1800 is used, since that land was ceded only in 1864, but Semirechye, where Russia already had forts, is drawn as Russian. The land round Issyk-Kul was really in the hands of Kokand. The Taiping are given what they roughly held: central and southern Anhui, southern Jiangsu and the Jiaxing area of Zhejiang; most of Zhejiang fell to them only in 1861. Sakhalin, held jointly by Russia and Japan, is left blank. British India includes the princely states; the Khanate of Kalat in Baluchistan, British only from 1876, is drawn apart, and Herat is given to Afghanistan, which took it in 1863. Hong Kong and Saigon are too small to draw.",
   "1895": "The source has no snapshot for this year; this one starts from the 1900 layer and shows the situation after the Treaty of Shimonoseki and the return of Liaodong. The foreign leases date from 1898 and later and are not drawn; nor is Hong Kong, then only the island and Kowloon and too small to show. Tawang was still Tibetan.",
   "1900": "The foreign leases are added: Port Arthur and Dalny (Russia), Kiautschou (Germany), Weihaiwei (Britain) and Kwangchowan (France). Tawang was still Tibetan. In Central Asia, Fergana, Merv and the eastern Pamirs are given to Russia; Battambang, Siem Reap and the Mekong bank opposite Luang Prabang to Siam, which ceded them to France only in 1904 and 1907."
  },
@@ -200,8 +203,12 @@
    "The early Han and the Xiongnu",
    "Qin fell under its second emperor, and after the war between Chu and Han, Liu Bang founded the Han in 202 BC. This year he marches against the Xiongnu and is trapped for seven days at Baideng by the chanyu Modu; afterwards the Han buys peace with marriage alliances. Modu has beaten the Donghu, driven back the Yuezhi and united the steppe. In the south Zhao Tuo holds Lingnan as king of Nanyue."
   ],
+  "-119": [
+   "Beyond the Gobi",
+   "Emperor Wu has been striking back at the Xiongnu for more than ten years. Wei Qing regained the Ordos in 127 BC and Huo Qubing won the Hexi corridor in 121 BC; this year each leads 50,000 horsemen across the Gobi and beats the Xiongnu, whose court is no longer seen south of the desert. The Han settles the Wuhuan outside its frontier to keep watch. Nanyue, Minyue, Gojoseon and, in the south-west, Dian and Yelang are not yet part of the empire, and the Xiongnu still control the oasis states of the Western Regions. About now Zhang Qian sets out west again, to win over the Wusun."
+  ],
   "-100": [
-   "Emperor Wu's empire",
+   "The Han expands",
    "Emperor Wu has reigned for forty years. Wei Qing and Huo Qubing have driven the Xiongnu north of the Gobi, the Han holds the Hexi corridor with four commanderies, and Zhang Qian's missions have opened the road to Central Asia. Nanyue, Minyue, Korea and the south-western peoples are now commanderies. Li Guangli's expedition to Dayuan succeeded in 101 BC, but the endless wars have drained the treasury."
   ],
   "-1": [
@@ -209,19 +216,19 @@
    "The Xiongnu split in the mid-first century BC; the chanyu Huhanye submitted to the Han, Wang Zhaojun went north as his bride in 33 BC, and the frontier has been quiet for decades. Since 60 BC a Protector-General has overseen the oasis states on both sides of the Tianshan. This year Emperor Ai dies and Wang Mang returns to power; nine years on he will take the throne and found the Xin dynasty."
   ],
   "100": [
-   "The Eastern Han at its height",
+   "Eastern Han at its height",
    "Liu Xiu, Emperor Guangwu, restored the Han in AD 25 with his capital at Luoyang. Under Emperor He, Ban Chao has spent nearly thirty years in the Western Regions, where he re-established the Protectorate and three years ago sent Gan Ying towards Rome as far as the Persian Gulf. Dou Xian broke the Northern Xiongnu in 89–91, and the Xianbei have taken over the Mongolian steppe. The Southern Xiongnu live along the frontier as Han dependants."
   ],
   "111": [
-   "The Han and the Qiang rising",
+   "The Qiang rising",
    "Four years ago the Han gave up its Protectorate, and what is left of the Northern Xiongnu controls the Western Regions again. The Qiang have been in revolt since 107; Dianling, who called himself Son of Heaven at Beidi, holds the land east of the Long mountains. This year the court moves the seats of four frontier commanderies inland. Empress Dowager Deng governs through floods, droughts and an empty treasury, and Xianbei and Southern Xiongnu raid the north."
   ],
   "127": [
-   "Ban Yong reopens the west",
+   "Ban Yong goes west",
    "Ban Yong, Ban Chao's son and Chief Clerk of the Western Regions, has won back the oases south of the Tianshan in a few years. Karashahr submits this year, and he is jailed for arriving late. Two years ago nineteen eunuchs put Emperor Shun on the throne by a coup. The Qiang rising ended nine years ago, and the last three displaced commanderies will go home in 129. In Central Asia the Kushans reach their height under Kanishka, as far as the middle Ganges."
   ],
   "177": [
-   "Tanshihuai unites the Xianbei",
+   "Tanshihuai's Xianbei",
    "Tanshihuai has joined the Xianbei tribes from Liaodong to the Wusun and holds the old lands of the Xiongnu. In the eighth month Emperor Ling sends three columns of cavalry against him; seven or eight men in ten do not come back. At court the eunuchs are in charge and their critics are barred from office, while the classics are being carved in stone outside the Academy. Epidemics keep returning, and Zhang Jue's Way of Great Peace is spreading; in seven years it will rise."
   ],
   "200": [
@@ -289,11 +296,11 @@
    "In Emperor Yang's sixth year the Sui reaches its greatest extent. Last year he toured the west as far as Zhangye, routed the Tuyuhun and set up four commanderies around Qinghai and Lop Nor (Xihai, Heyuan, Shanshan and Qiemo); this year Yiwu, today's Hami, becomes a commandery too. With the last canal under way, boats will soon run all the way from Yuhang (Hangzhou) to Zhuojun (Beijing). The Eastern Turks still acknowledge the Sui. But years of forced labour have worn the people out, and the emperor is preparing to march on Goguryeo."
   ],
   "619": [
-   "The warlords after the Sui",
+   "Warlords after the Sui",
    "The Sui is gone and the country is in pieces. Last year Emperor Yang was killed at Jiangdu and Li Yuan proclaimed the Tang at Chang'an; this year Wang Shichong deposes the last Sui prince at Luoyang and calls himself emperor of Zheng. The Tang hold Guanzhong, the lands to the north-west and Sichuan; Dou Jiande holds Hebei, Xiao Xian the middle Yangtze and western Lingnan, and Liu Wuzhou has come south from Mayi and taken Taiyuan. Most of the northern warlords lean on the powerful Eastern Turks. In five years the Tang will have reunited nearly all of it."
   ],
   "630": [
-   "The Tang destroy the Eastern Turks",
+   "The Eastern Turks fall",
    "Early this year Li Jing and Li Shiji destroy the Eastern Turks; Illig Qaghan is captured, and the chiefs of the north-west hail Emperor Taizong as 'Heavenly Qaghan'. The Turks who submit are settled along the Great Wall, with the Dingxiang and Yunzhong commands south of the Gobi; the north goes to the Xueyantuo. Yiwu (Hami) submits this year; Gaochang, the Tuyuhun and the oasis states are still independent, and the Western Turks are at war among themselves. Songtsen Gampo has lately become king, and Tibet is rising on the plateau."
   ],
   "669": [
@@ -309,7 +316,7 @@
    "The Kaiyuan era of Emperor Xuanzong was the Tang's golden age; this year the reign title changes to Tianbao. Tang power reaches the Pamirs, and Chang'an is one of the largest cities in the world. To the north the Turkic khaganate will fall to the Uyghurs in two years; in the south-west Tibet contests the Western Regions, and Nanzhao has just united the Erhai basin. The An Lushan rebellion is 13 years away."
   ],
   "763": [
-   "The rebellion ends",
+   "The revolt ends",
    "In the first month Shi Chaoyi killed himself, and the An Lushan rebellion was over after more than seven years. The court left four surrendered rebel generals in Hebei, each with a province. With the north-western armies long since called away, Tibet took Longyou and in the tenth month entered Chang'an, which it held for fifteen days. Hexi, Anxi and Beiting are still Tang but cut off from China. The Uyghurs rule the steppe, and Nanzhao has gone over to Tibet."
   ],
   "800": [
@@ -321,11 +328,11 @@
    "Two years ago Li Su took Caizhou on a snowy night and ended the war in Huaixi. In the second month of this year Li Shidao of Ziqing was killed by his own officer, and Chengde and Lulong have submitted: for the first time since An Lushan every province answers to the court. In the first month Emperor Xianzong had the Buddha's finger bone brought to Chang'an; Han Yu objected and was sent to Chaozhou. Next year Xianzong will die suddenly, and by 822 Hebei will be lost again."
   ],
   "851": [
-   "After the Uyghurs and Tibet",
+   "After two empires fell",
    "The Kyrgyz destroyed the Uyghur Khaganate in 840, and the Tibetan empire has been breaking up since 842. Zhang Yichao has driven the Tibetan commander from Shazhou, and this year the maps and registers of eleven prefectures reach Chang'an; the court creates the Guiyi army with him as governor. The Tang has also taken back Qinzhou, Yuanzhou and other places in the west. Emperor Xuanzong is reopening the monasteries that Wuzong pulled down six years ago. The three garrisons of Hebei still go their own way."
   ],
   "900": [
-   "The last years of Tang",
+   "Last years of Tang",
    "After Huang Chao's rebellion (875–884) the Tang court controls little beyond Chang'an, while Zhu Wen, Li Keyong and other governors fight each other; in seven years Zhu Wen will end the dynasty. The neighbouring empires have fallen apart too: the Kyrgyz destroyed the Uyghur khaganate in 840, its remnants moving west to Ganzhou and Qocho, and the Tibetan empire broke up after 842. In the north-east the Khitan leader Abaoji is on the rise."
   ],
   "910": [
@@ -396,6 +403,10 @@
    "The Wanli years",
    "The Wanli emperor has reigned for nearly thirty years. From 1592 to 1598 Ming armies helped Korea beat off Toyotomi Hideyoshi's invasion, at great cost. In Liaodong the Jurchen chief Nurhaci has united the Jianzhou tribes and is now absorbing the Haixi Jurchens; in sixteen years he will found the Later Jin. The Mongol tribes are divided, and the heirs of Altan Khan trade peacefully with the Ming. Next year Matteo Ricci reaches Beijing with Western astronomy and maps."
   ],
+  "1644": [
+   "1644: four regimes",
+   "The map shows the end of the year. In April Li Zicheng's Shun army broke into Beijing and the Chongzhen emperor hanged himself. At the end of May Wu Sangui and the Qing beat Li at the Shanhai Pass; the Qing entered Beijing, where the Shunzhi emperor was enthroned at the end of October. Li has fallen back on Shaanxi and still holds western Henan and the Xiangyang–Jingzhou part of Hubei. Zhang Xianzhong has taken Chengdu and founded the Xi. The Prince of Fu reigns at Nanjing: this is the beginning of the Southern Ming, which in name still rules most of the country south of the Yellow River, outside the lands of the Shun and the Xi."
+  ],
   "1650": [
    "From Ming to Qing",
    "In 1644 Li Zicheng took Beijing, the Chongzhen emperor hanged himself, and Wu Sangui let the Qing army through the Wall; the Qing made Beijing its capital. It now holds most of China. The regent Dorgon dies at the end of this year, and the Shunzhi emperor then begins to rule in person. The Southern Ming court of the Yongli emperor has fallen back to the south-west, Zheng Chenggong holds Xiamen and Jinmen, and the Dutch have a base in south-west Taiwan. In the west two Oirat peoples, the Dzungars and the Khoshuts, have khanates of their own."
@@ -415,6 +426,10 @@
   "1800": [
    "The Qing past its peak",
    "In the 1750s the Qianlong emperor destroyed the Dzungars and subdued the Muslim south of Xinjiang, taking the Qing to its greatest extent: west to Lake Balkhash and the Pamirs, north to the Stanovoy range. He died last year, and the Jiaqing emperor at once put the favourite Heshen to death. The population has passed three hundred million, and the White Lotus rebellion is spreading through Sichuan and Hubei. In 1793 the British envoy Macartney asked for wider trade and was refused."
+  ],
+  "1860": [
+   "Attacked from within and without",
+   "In October British and French troops enter Beijing and burn the Old Summer Palace; the Xianfeng emperor has fled to Rehe. The Russian Empire forced the Treaty of Aigun on the Qing two years ago, and in November the Treaty of Peking gives it the land east of the Ussuri as well. A great stretch of the north-west will be ceded to Russia in 1864. On the lower Yangtze the Taiping Heavenly Kingdom breaks the siege of its capital this year and takes Suzhou. Britain rules India and Lower Burma, and France has just gained a foothold at Saigon in Vietnam."
   ],
   "1895": [
    "The Treaty of Shimonoseki",
@@ -1253,6 +1268,34 @@
   "Guiyi Circuit": [
    "851–early 11th century · seat at Shazhou (Dunhuang)",
    "The Tang command created in 851 after Zhang Yichao drove out the Tibetans. At its height it held most of Hexi; from the 890s only Guazhou and Shazhou were left. Power passed from the Zhang to the Cao family about 914, and they lived by marriage alliances with the Ganzhou Uyghurs and Khotan until the Western Xia took over around 1036. Both families paid for many of Dunhuang's murals."
+  ],
+  "Dayuan": [
+   "c. 2nd century BC–5th century AD · the Ferghana valley, capital Guishan",
+   "A farming country in the Ferghana valley of Central Asia. The Shiji gives it more than seventy walled towns and praises its grape wine and 'blood-sweating' horses. Zhang Qian came here about 128 BC and was sent on with guides to Kangju and the Yuezhi. When a later Han envoy who asked for horses was refused and killed, Emperor Wu twice sent Li Guangli against it. In 102 BC its nobles killed King Wugua, gave up horses and made peace; the army was home the next year."
+  ],
+  "Shun": [
+   "1644–1645 · capital Xi'an",
+   "The state of Li Zicheng, a former courier from Mizhi in Shaanxi who joined the rebels about 1630. He took Xi'an in 1643, founded the Shun there the next February and in April broke into Beijing, which he held for only about forty days. Beaten at the Shanhai Pass, he hastily declared himself emperor and withdrew to Shaanxi. Early in 1645 the Qing took Tong Pass and Xi'an. He fled south and died near Mount Jiugong in Hubei; his remaining troops later joined the Southern Ming against the Qing."
+  ],
+  "Xi (Zhang Xianzhong)": [
+   "1644–1647 · capital Chengdu",
+   "The state of Zhang Xianzhong, a rebel from Shaanxi who fought for years across the central plains and the middle Yangtze. He invaded Sichuan in 1644 and at the end of the year declared himself emperor at Chengdu. In the decades of war, massacre, famine and plague that followed, Sichuan lost a very large part of its people; how much of this was his doing is still argued over. Early in January 1647 he was killed in a Qing surprise attack at Xichong. Sun Kewang and Li Dingguo led his army into Guizhou and Yunnan, where it became the main force of the Southern Ming."
+  ],
+  "Taiping Heavenly Kingdom": [
+   "1851–1864 · capital Tianjing (Nanjing)",
+   "Hong Xiuquan's God Worshippers rose at Jintian in Guangxi in 1851 and in 1853 took Nanjing, which became their capital. In 1856 the leaders turned on one another, a blow from which they never quite recovered. In 1860 Li Xiucheng and others broke the Qing siege camp outside Nanjing and took Suzhou, and at the end of 1861 Hangzhou. The Xiang Army captured Anqing in 1861 and Nanjing in 1864. The map shows roughly what they held at the end of 1860."
+  ],
+  "Vietnam|nguyen": [
+   "1804–1885 · capital Huế",
+   "The Nguyễn dynasty united the country in 1802. The Qing invested its ruler in 1804, when it took the name Việt Nam; from 1839 it called itself Đại Nam. France, claiming to protect missionaries, attacked Da Nang in 1858 and took Saigon the next year, and in 1862 Vietnam ceded three southern provinces. The Treaty of Huế of 1884 made Vietnam a French protectorate, and in 1885, at the end of the Sino-French War, the Qing recognised it and gave up its claims."
+  ],
+  "Indo-Greek kingdoms": [
+   "c. 180 BC–AD 10 · today's eastern Afghanistan and Pakistan",
+   "Kingdoms founded in the Kabul valley, Gandhara and the Punjab after the Greek kings of Bactria crossed the Hindu Kush, and often at war with one another. The most famous king, Menander I, is the Milinda of the Buddhist 'Questions of King Milinda'. The Sakas and others replaced them one by one."
+  ],
+  "Khanate of Kalat": [
+   "1666–1955 · capital Kalat",
+   "A Brahui khanate in Baluchistan, in name the overlord of the tribes there. By a treaty of 1876 it became a dependency of British India; it joined Pakistan in 1948 and was abolished in 1955."
   ]
  },
  "presets": {
@@ -1261,21 +1304,24 @@
   "-600--500": "From hegemons to Wu and Yue",
   "-500--453": "The partition of Jin",
   "-300--221": "Qin unites China",
+  "-200--119": "Emperor Wu strikes back",
+  "100-111": "The west given up",
+  "127-177": "The Xianbei unite",
   "200-229": "From Han to the Three Kingdoms",
   "500-589": "The Sui reunite north and south",
+  "589-610": "The Sui expands",
+  "742-763": "Before and after An Lushan",
+  "819-851": "The fall of the Uyghurs and Tibet",
+  "900-910": "From governors to kingdoms",
   "950-1000": "From the Five Dynasties to the Song",
   "1100-1142": "The Jin take the north",
   "1142-1279": "The Mongol conquest",
-  "1600-1650": "From Ming to Qing",
-  "1800-1900": "The Qing in the 19th century",
-  "589-610": "The Sui expands",
   "1400-1420": "The Yongle expansion",
+  "1600-1650": "From Ming to Qing",
+  "1644-1650": "The Qing move south",
   "1715-1759": "The end of the Dzungars",
-  "100-111": "The west given up",
-  "127-177": "The Xianbei unite",
-  "742-763": "Before and after An Lushan",
-  "819-851": "The fall of the Uyghurs and Tibet",
-  "900-910": "From governors to kingdoms"
+  "1800-1900": "The Qing in the 19th century",
+  "1800-1860": "Outer Manchuria lost"
  },
  "names": {
   "_none": "Unclaimed or unrecorded",
@@ -1809,7 +1855,14 @@
   "Xichuan": "Xichuan (Wang Jian)",
   "Fengxiang": "Fengxiang (Li Maozhen)",
   "Other governors": "Other governors",
-  "Western Uyghurs": "Western Uyghurs"
+  "Western Uyghurs": "Western Uyghurs",
+  "Dayuan": "Dayuan (Ferghana)",
+  "Shun": "Shun (Li Zicheng)",
+  "Xi (Zhang Xianzhong)": "Xi (Zhang Xianzhong)",
+  "Taiping Heavenly Kingdom": "Taiping Heavenly Kingdom",
+  "Vietnam|nguyen": "Vietnam",
+  "Indo-Greek kingdoms": "Indo-Greek kingdoms",
+  "Khanate of Kalat": "Khanate of Kalat"
  },
  "short": {
   "China": "China",
@@ -1848,7 +1901,11 @@
   "Jiangxi": "Jiangxi",
   "Hunan": "Hunan",
   "Xichuan": "Xichuan",
-  "Fengxiang": "Fengxiang"
+  "Fengxiang": "Fengxiang",
+  "Dayuan": "Dayuan",
+  "Shun": "Shun",
+  "Xi (Zhang Xianzhong)": "Xi",
+  "Taiping Heavenly Kingdom": "Taiping"
  },
  "cities": {
   "changan": "Chang'an",
@@ -4210,7 +4267,7 @@
     ],
     [
      "Wei Qing, Huo Qubing and Mobei",
-     "After a failed ambush at Mayi in 133 BC ended the heqin peace, Wei Qing led seven campaigns against the Xiongnu and retook the Ordos, and Huo Qubing twice swept through the Hexi corridor, opening the way west. In 119 BC each led 50,000 horsemen across the Gobi. Wei Qing routed the chanyu, Huo Qubing crushed the Wise King of the Left, and the Xiongnu court withdrew far to the north.",
+     "After a failed ambush at Mayi in 133 BC ended the heqin peace, Wei Qing led seven campaigns against the Xiongnu and retook the Ordos, and Huo Qubing twice swept through the Hexi corridor, opening the way west. In 119 BC each led 50,000 horsemen across the Gobi. Wei Qing routed the chanyu, Huo Qubing crushed the Wise King of the Left, and the Xiongnu court withdrew far to the north. The map shows the position afterwards, with the Ordos and the Hexi corridor in Han hands.",
      {
       "p": [
        "In 133 BC Han hid more than 300,000 men near Mayi and had a local magnate lure the chanyu south with the promise of the town. On the way the chanyu saw herds with no herdsmen, grew suspicious, captured a Han officer and learned the truth; from then on the two sides were at war. In 129 BC Wei Qing, once a horseman in the household of the emperor's sister, led his first campaign and struck Longcheng, where the Xiongnu gathered to sacrifice. In 127 BC he retook the Ordos, where Han set up two commanderies, and in 124 BC he surprised the Wise King of the Right by night, taking 15,000 captives. He was made Grand General.",
@@ -4238,7 +4295,7 @@
      "Han organised the Hexi corridor into four commanderies, Wuwei, Zhangye, Jiuquan and Dunhuang, and built walls and watchtowers out to the Jade Gate. To get the 'heavenly horses' of Dayuan, Emperor Wu twice sent Li Guangli to the Ferghana valley; his army returned in 101 BC. Envoys and caravans now used the road that would much later be called the Silk Road.",
      {
       "p": [
-       "With King Hunye's surrender the Hexi corridor passed to Han. The annals of the History of the Han say Wuwei and Jiuquan were founded in 121 BC and Zhangye and Dunhuang carved out of them in 111 BC, but the same book's treatise on geography gives other dates, and historians still argue over them. Han extended its wall and beacon towers west from Lingju, today's Yongdeng in Gansu, all the way past Dunhuang to the Jade Gate and Yang passes, and moved settlers and soldier-farmers into the corridor. The map is still the layer of 200 BC, with the Yuezhi in the corridor.",
+       "With King Hunye's surrender the Hexi corridor passed to Han. The annals of the History of the Han say Wuwei and Jiuquan were founded in 121 BC and Zhangye and Dunhuang carved out of them in 111 BC, but the same book's treatise on geography gives other dates, and historians still argue over them. Han extended its wall and beacon towers west from Lingju, today's Yongdeng in Gansu, all the way past Dunhuang to the Jade Gate and Yang passes, and moved settlers and soldier-farmers into the corridor. The map is that of 119 BC, when the corridor had just become Han and at most some of the four commanderies existed.",
        "Zhang Qian had reported that Dayuan bred fine horses that sweated blood, which Emperor Wu came to call heavenly horses. Around 104 BC a Han envoy offered a thousand pieces of gold and a golden horse for the stallions of Ershi; Dayuan refused and had the envoys killed on their way home. The emperor made Li Guangli, brother of his favourite Lady Li, General of Ershi and sent him west with 6,000 cavalry and tens of thousands of young toughs. The oasis states shut their gates, and only a few thousand starving men reached Yucheng, where they were beaten. After two years only one or two in ten came back to Dunhuang, and the furious emperor barred the Jade Gate against them.",
        "In 102 BC Li Guangli set out again with 60,000 men, 100,000 oxen and over 30,000 horses, while 180,000 troops guarded the frontier behind him. He besieged the Dayuan capital for more than forty days and cut off its water, until the nobles killed their king and let the Han army choose: a few dozen of the best horses and over 3,000 others. Only about 10,000 men and 1,000 horses came back through the Jade Gate in 101 BC, lost less in battle than to their officers' greed. The western states now sent envoys, grapes and alfalfa were planted near the capital, and silk went west. The name 'Silk Road' was popularised only in 1877, by the German geographer Ferdinand von Richthofen; a few earlier uses are known."
       ],
@@ -6282,7 +6339,7 @@
     ],
     [
      "1644",
-     "On 25 April 1644 Li Zicheng's Shun army broke into Beijing and the Chongzhen emperor hanged himself on Coal Hill, ending Ming rule in the north. Wu Sangui, who held the Shanhai Pass, refused to submit and turned to the Qing. On 27 May the Qing and Wu routed Li at the pass, and on 6 June the Qing entered Beijing. The map still shows the Ming of 1600; by now the Qing held Liaodong and Inner Mongolia.",
+     "On 25 April 1644 Li Zicheng's Shun army broke into Beijing and the Chongzhen emperor hanged himself on Coal Hill, ending Ming rule in the north. Wu Sangui, who held the Shanhai Pass, refused to submit and turned to the Qing. On 27 May the Qing and Wu routed Li at the pass, and on 6 June the Qing entered Beijing. The map shows the end of the year: the Qing hold Zhili, Shandong and Shanxi, Li has fallen back on Shaanxi, Zhang Xianzhong has founded the Xi in Sichuan, and the south is under the Prince of Fu at Nanjing, the first of the Southern Ming.",
      {
       "p": [
        "The late Ming crisis began with weather and money. The Little Ice Age brought drought and locusts, and from about 1628 the starving of northern Shaanxi rose. To save money the court cut the postal relays, and Li Zicheng, a courier at Mizhi, lost his job and joined the rebels. To pay for its wars the court piled three surcharges on the land tax, together over ten million taels a year. Li took the title 'Dashing King' after Gao Yingxiang was executed in 1636, and promised land and no taxes. A famous rhyme welcoming him is credited to his adviser Li Yan, whose very existence some historians doubt.",
@@ -6644,7 +6701,7 @@
     ],
     [
      "Outer Manchuria lost",
-     "During the Second Opium War Russia exploited the Qing's troubles. The Treaty of Aigun of 1858 gave it about 600,000 km² north of the Amur; in 1860, after British and French troops took Beijing and burned the Old Summer Palace, the Treaty of Peking added about 400,000 km² east of the Ussuri. The map still draws these lands inside the Qing; on the 1895 snapshot of the next step they are Russian.",
+     "During the Second Opium War Russia exploited the Qing's troubles. The Treaty of Aigun of 1858 gave it about 600,000 km² north of the Amur; in 1860, after British and French troops took Beijing and burned the Old Summer Palace, the Treaty of Peking added about 400,000 km² east of the Ussuri. The map shows the end of 1860, when both were Russian.",
      {
       "p": [
        "In October 1856 Chinese officers boarded the Arrow, a ship once registered in Hong Kong, and arrested its Chinese crew. Britain used the incident as a pretext to attack Guangzhou; France joined in over the execution of a missionary, Auguste Chapdelaine. The allies took Guangzhou at the end of 1857, captured the governor-general Ye Mingchen, and seized the Dagu forts. In June 1858 the Treaties of Tianjin with Russia, the United States, Britain and France opened ten more ports, including Hankou and Nanjing, admitted foreign envoys to Beijing and let foreigners travel and preach inland; opium was soon legalised as 'foreign medicine'.",
@@ -7237,7 +7294,7 @@
   {
    "h": "Maps",
    "p": [
-    "Borders start from the historical base maps of aourednik/historical-basemaps (GPL-3.0). That data is coarse for China, and all 71 snapshots are revised for this atlas: the extent of the Xia, Shang and Western Zhou, and the borders between the states of the Spring and Autumn and Warring States, the Northern and Southern dynasties, the Five Dynasties and other periods of division, are rough outlines after the standard historical atlases (chiefly the picture given by Tan Qixiang's Historical Atlas of China), not traced from them. Read them as sketches. In November 2026 an AI assistant also checked every snapshot against the histories, polity by polity, and corrected those the source puts in the wrong place, under the wrong name or far beyond their real extent (Nanzhao drawn in Burma, for one); the corrections too are rough outlines.",
+    "Borders start from the historical base maps of aourednik/historical-basemaps (GPL-3.0). That data is coarse for China, and all 74 snapshots are revised for this atlas: the extent of the Xia, Shang and Western Zhou, and the borders between the states of the Spring and Autumn and Warring States, the Northern and Southern dynasties, the Five Dynasties and other periods of division, are rough outlines after the standard historical atlases (chiefly the picture given by Tan Qixiang's Historical Atlas of China), not traced from them. Read them as sketches. In November 2026 an AI assistant also checked every snapshot against the histories, polity by polity, and corrected those the source puts in the wrong place, under the wrong name or far beyond their real extent (Nanzhao drawn in Burma, for one); the corrections too are rough outlines.",
     "Where the histories put a border on the Huai, the Yangtze or the Yellow River between Shanxi and Shaanxi, it follows the river as drawn by Natural Earth (public domain). Rivers and coastlines are today's; their changes over time are not shown. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
    ],
    "items": [

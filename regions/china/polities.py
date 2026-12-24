@@ -15,21 +15,22 @@ from shapely.ops import substring
 # the snapshots used; negative years are BC (-500 = 500 BC, file world_bc500.geojson).
 # Redrawn: -1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, 111, 127, 177, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580, 589, 610, 619, 630, 669, 742, 763, 819, 851, 910, 926, 938,
 # 950, 958, 970, 1142, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1600, 1650, 1676, 1759, 1895 (and 1949).
+# 119 BC, 1644 and 1860 are drawn at the end of this file, from the layers of 100 BC, 1650 and 1900.
 # Left out: 1200 (Liao still stands, no Jin;
 # 1142 replaces it), 1300 (= 1279), 1530 (= 1600), 1700 (keeps the Southern Ming, which ended in 1662), 1880 (= 1900).
-YEARS = [-1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, -200, -100, -1, 100, 111, 127, 177, 200, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580,
+YEARS = [-1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, -200, -119, -100, -1, 100, 111, 127, 177, 200, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580,
          589, 610, 619, 630, 669, 700, 742, 763, 800, 819, 851, 900, 910,
-         926, 938, 950, 958, 970, 1000, 1100, 1142, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1600, 1650, 1676, 1715, 1759, 1800, 1895, 1900, 1914, 1920, 1930, 1938, 1945, 1949, 1960,
+         926, 938, 950, 958, 970, 1000, 1100, 1142, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1600, 1644, 1650, 1676, 1715, 1759, 1800, 1860, 1895, 1900, 1914, 1920, 1930, 1938, 1945, 1949, 1960,
          2000]
 # For now the timeline ends with the Qing (region.json "end"); the later snapshots stay listed above for when it is
 # extended, and 2000 gives the "today's borders" layer.
 YEARS = [y for y in YEARS if y < 1912]
 MODERN = 2000
 # snapshots built from another year's historical-basemaps file: year -> source year
-BASE = {-1750: -1000, -1500: -1000, -1250: -1000, -800: -1000, -650: -500, -600: -500, -453: -400, -350: -400, -260: -300, -221: -200, 111: 100, 127: 100, 177: 100, 229: 200, 262: 200, 280: 300, 320: 300, 360: 300, 383: 400, 420: 400, 439: 500, 540: 600, 560: 600, 580: 600,
+BASE = {-1750: -1000, -1500: -1000, -1250: -1000, -800: -1000, -650: -500, -600: -500, -453: -400, -350: -400, -260: -300, -221: -200, -119: -100, 111: 100, 127: 100, 177: 100, 229: 200, 262: 200, 280: 300, 320: 300, 360: 300, 383: 400, 420: 400, 439: 500, 540: 600, 560: 600, 580: 600,
         589: 600, 610: 600, 619: 600, 630: 600,
         669: 700, 742: 700, 763: 800, 819: 800, 851: 800, 910: 1000, 926: 1000, 938: 1000, 950: 1000, 958: 1000, 970: 1000,
-        1142: 1200, 1234: 1279, 1330: 1279, 1420: 1400, 1449: 1400, 1676: 1650, 1759: 1783, 1895: 1900, 1949: 1960}
+        1142: 1200, 1234: 1279, 1330: 1279, 1420: 1400, 1449: 1400, 1644: 1650, 1676: 1650, 1759: 1783, 1860: 1900, 1895: 1900, 1949: 1960}
 
 
 # Lineage = a colour family that persists across renamings (and drives the timeline lanes). Dependencies whose overlord
@@ -138,7 +139,7 @@ RENAMES = {
     "Shogun Japan (Kamakura)": [(lambda y: y > 1336, "Japan (Muromachi)")],
     "Pagan": [(lambda y: y == 1330, "Burmese kingdoms"), (lambda y: y > 1300, "Ava")],  # Pinya and Sagaing until Ava, 1365
     "central Asian khanates": [(lambda y: y == 1600, "Oirat Confederation"),
-                               (lambda y: y in (1650, 1676, 1715), "Dzungar Khanate")],
+                               (lambda y: y in (1644, 1650, 1676, 1715), "Dzungar Khanate")],
     # the Southern Ming of the 1650 layer was gone by 1662: in 1676 its lands are Qing, less what the Three Feudatories hold (CUT)
     "Post-Ming Warlords": [(lambda y: y == 1676, "Qing Empire")],
     "Taiwan": [(lambda y: y < 1624, "Taiwanese Tribes"), (lambda y: 1683 < y < 1895, "Qing Empire"),
@@ -178,7 +179,7 @@ OVERLORD_FIXES = {
     "Northern Yuan": [(lambda y: True, "")],
     "White Horde": [(lambda y: True, "")],
     "Moghulistan": [(lambda y: True, "")],
-    "Middag Kingdom": [(lambda y: y == 1650, "Netherlands")],
+    "Middag Kingdom": [(lambda y: y == 1644, ""), (lambda y: y == 1650, "Netherlands")],  # it submitted to the Dutch in 1645
     "Bactria": [(lambda y: True, "")],
 }
 
@@ -200,6 +201,7 @@ VARIANTS = {
     "Jin": [(lambda y: y < 317, "western"), (always, "eastern")],
     "Song Empire": [(lambda y: y > 1127, "southern")],
     "Korea": [(lambda y: 1897 <= y < 1910, "empire")],
+    "Vietnam": [(lambda y: y < 1887, "nguyen")],
     "Tibet": [(lambda y: y < 1279, "fragments")],  # after the empire broke up, before Yuan rule
 }
 
@@ -1281,7 +1283,7 @@ ASSIGN += [
 ]
 
 # Snapshots that repeat the corrections of another year built from the same (or a like) layer, and then add their own below
-LIKE = {610: 589, 619: 589, 630: 589, 1420: 1400, 1449: 1400, 1759: 1800}
+LIKE = {-119: -100, 1644: 1650, 610: 589, 619: 589, 630: 589, 1420: 1400, 1449: 1400, 1759: 1800}
 like = lambda rows: [((*ys, *(n for n, m in LIKE.items() if m in ys)), *rest) for ys, *rest in rows]
 CUT, SPLIT, ASSIGN = like(CUT), like(SPLIT), like(ASSIGN)
 REASSIGN += [(y, "Northern Yuan", "Ming Chinese Empire", 1500) for y in (1420, 1449)]
@@ -1549,6 +1551,8 @@ GOVERNORS_900 = [
 CUT += [((900,), "Tang Empire", a, n) for n, a in GOVERNORS_900]
 # what the lines above leave between two provinces: Xing, Ming and Ci, which Zhu Wen had taken in 898, and strips along the edges
 CUT += [((900,), "Tang Empire", rect(113.0, 35.3, 116.0, 37.9), "Xuanwu"), ((900,), "Tang Empire", rect(106.8, 31.4, 108.7, 32.7), "Other governors"), ((900,), "Tang Empire", rect(101.0, 32.0, 106.5, 37.0), "Fengxiang"),
+        ((900,), "Tang Empire", rect(106.0, 31.6, 107.2, 32.3), "Fengxiang"), ((900,), "Tang Empire", rect(113.6, 38.8, 114.2, 39.5), "Hedong"),
+        ((900,), "Tang Empire", rect(113.5, 35.1, 113.9, 35.45), "Xuanwu"),
         ((763, 800, 851, 900), "Tang Empire", rect(114.9, 40.0, 121.5, 42.6), "Lulong")]
 for n in ("Weibo", "Xiangwei", "Chengde", "Lulong", "Ziqing", "Huaixi", "Hedong", "Xuanwu", "Huainan", "Zhenhai", "Fujian", "Jiangxi", "Hunan", "Xichuan", "Fengxiang", "Other governors"):
     OVERLORD_FIXES[n] = [(always, "Tang Empire")]
@@ -1557,3 +1561,98 @@ IDENTITY_GROUPS.update({"Jin (Hedong)": ["Jin (Hedong)", "Hedong"], "Yan (Youzho
                         "Wu (Yang)": ["Wu (Yang)", "Huainan"], "Wuyue": ["Wuyue", "Zhenhai"], "Min": ["Min", "Fujian"], "Ma Chu": ["Ma Chu", "Hunan"],
                         "Former Shu": ["Former Shu", "Xichuan"]})
 OVERLORD_FIXES["Jingnan"] = OVERLORD_FIXES["Dingnan"] = [(lambda y: y == 900, "Tang Empire")]
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# 119 BC: after Wei Qing and Huo Qubing crossed the Gobi. The Hexi corridor and the Ordos were Han; the south and Korea not yet.
+NORTH_GOBI = [(91.5, 43.9), (94.5, 43.2), (98.0, 42.7), (101.0, 42.6), (104.0, 43.0), (107.5, 43.6), (111.0, 44.4), (114.0, 45.2), (117.0, 46.2), (121.0, 47.6)]
+SOUTH_OF_GOBI = [*NORTH_GOBI, (123.0, 47.0), (123.0, 41.0), (104.0, 37.0), (96.0, 39.5), (92.0, 42.8)]  # "no royal court south of the desert"
+ZANGKE_YULIN = [(104.4, 28.3), (108.5, 28.2), (110.6, 27.0), (111.7, 25.0), (111.7, 22.2), (108.0, 22.2), (104.4, 22.4)]
+DAYUAN = [(69.7, 40.0), (70.2, 41.2), (71.5, 41.7), (73.3, 41.2), (73.6, 40.2), (72.2, 39.6), (70.6, 39.5)]  # Ferghana
+CUT += [
+    ((-119,), "Xiongnu", SOUTH_OF_GOBI, None),
+    ((-100,), None, ZANGKE_YULIN, "Han"),  # the commanderies set up in 111 BC on the land of Yelang and of western Nanyue
+]
+ASSIGN += [
+    ((-119,), [(123.9, 36.5), (123.9, 40.2), (126.0, 43.0), (131.0, 43.5), (131.0, 36.5)], None, {"Buyeo"}),
+    ((-119,), GOJOSEON, "Gojoseon", {"Han"}),
+    ((-119,), [(99.0, 22.0), (99.5, 27.6), (102.1, 28.9), (103.6, 28.95), (104.6, 28.2), (108.5, 28.2), (109.9, 26.4), (108.0, 22.0)], None, ()),
+    ((-119,), LINGNAN, "Nan-Yue", ()), ((-119,), AU_LAC, "Nan-Yue", ()),
+    ((-119,), [(104.6, 19.8), (106.0, 20.4), (106.6, 19.6), (107.3, 17.6), (108.4, 16.2), (107.8, 15.9), (106.6, 17.0), (105.6, 18.4), (104.8, 19.2)], "Nan-Yue", ()),
+    ((-119,), HAINAN_ISLAND, "Hainan", ()),
+    ((-119,), DIAN, "Dian", ()), ((-119,), YELANG, "Yelang", ()),
+    ((-119,), TARIM, "Western Regions oasis states", {"Han", "Wusun"}),
+    *[((y,), DAYUAN, "Dayuan", ()) for y in (-119, -100)],
+    # Lingju and the crossing of the Yellow River, which joined the corridor to the rest of the empire
+    ((-119, -100), [(102.6, 36.3), (103.2, 37.6), (103.7, 38.6), (104.9, 38.3), (106.0, 37.6), (105.4, 36.0), (104.2, 35.4), (103.0, 35.5)], "Han", ()),
+]
+OVERLORD_FIXES["Western Regions oasis states"] = [(lambda y: y == -119, "Xiongnu")]  # until the last years of the century
+RENAMES["Nan-Yue"].insert(0, (lambda y: y == -119, "Nan-Yue"))
+RENAMES["Min-Yue"].insert(0, (lambda y: y == -119, "Min-Yue"))
+
+# 1644: the end of the year. The Qing in Beijing; Li Zicheng (Shun) driven back to Shaanxi; Zhang Xianzhong (Xi) in Sichuan; the
+# court of the Prince of Fu at Nanjing behind the Yellow River, which then ran past Xuzhou to the sea south of its present delta
+OLD_YELLOW = [(113.6, 34.95), (114.35, 34.92), (115.0, 34.85), (115.7, 34.65), (116.4, 34.6), (117.2, 34.35), (118.0, 34.1), (118.4, 33.9), (119.0, 33.7), (119.6, 34.0),
+              (120.4, 34.25), (123.0, 34.5)]
+SHUN_SE = [(113.4, 34.2), (113.2, 33.4), (113.8, 32.7), (114.0, 31.9), (113.95, 31.0), (113.4, 30.3), (112.4, 30.0), (111.3, 30.1), (110.6, 30.8)]
+SHUN_W = [(110.9, 31.6), (111.0, 32.4), (111.1, 32.95), (110.6, 33.2), (109.9, 33.05), (109.4, 32.5)]  # Yunyang held out for the Ming
+DABA = [(110.2, 31.6), (109.6, 32.3), (108.2, 32.4), (106.6, 32.6), (105.5, 32.9), (104.4, 33.0), (103.3, 33.6)]
+SHUN_1644 = [(113.6, 34.95), *SHUN_SE, *SHUN_W, *DABA[2:], (101.0, 33.8), (96.5, 38.6), (97.3, 40.3), (98.6, 40.2), (100.5, 39.6), (101.8, 39.0), (103.2, 38.9), (104.3, 37.8),
+             (105.4, 38.4), (105.8, 39.2), (106.6, 39.3), (107.0, 38.4), (107.7, 37.7), (109.0, 38.3), (110.0, 38.9), *along(YELLOW, (111.1, 39.4), (110.3, 34.65)),
+             (111.2, 34.8), (112.0, 34.85), (112.4, 34.86)]  # the Qing had all of Shanxi by December
+XI_1644 = [(101.6, 29.4), (102.2, 31.0), (103.3, 32.4), *DABA[-2::-1], (110.1, 31.0), (109.5, 30.6), (108.4, 30.1), (107.3, 29.3), (106.0, 28.9), (104.6, 28.4), (103.2, 28.5),
+           (102.2, 28.9)]
+SOUTH_1644 = [*OLD_YELLOW, (123.0, 15.0), (100.0, 15.0), (100.0, 33.75), (103.3, 33.6), *DABA[-2:1:-1], *SHUN_W[::-1], *SHUN_SE[::-1]]
+CUT += [((1644,), "Qing Empire", SHUN_1644, "Shun"), ((1644,), "Qing Empire", SOUTH_1644, "Post-Ming Warlords")]
+ASSIGN += [((1644,), XI_1644, "Xi (Zhang Xianzhong)", {"Tibet", "Khoshut Khanate"}),
+           ((1644,), JIUQUAN, "Shun", {"Khoshut Khanate"})]
+
+# 1860: after the Convention of Peking (14 November), with the Taiping in Suzhou but not yet in Zhejiang. From the layer of 1900, whose
+# line on the Amur and Ussuri is that of 1860; the north-west up to Lake Balkhash was ceded in 1864 and comes back from the layer of 1800
+UPPER_BURMA = [(94.3, 19.3), (93.6, 21.2), (93.3, 22.5), (94.1, 23.9), (94.6, 25.2), (95.1, 26.3), (96.1, 27.2), (97.3, 27.7), (97.5, 28.8), (99.5, 28.8), (102.0, 24.0), (102.0, 19.3)]
+UNNAMED += [((1860,), (121.0, 23.8), "Qing Empire")]
+RENAMES["Imperial Japan"] = [(lambda y: y == 1860, "Japan")]
+REASSIGN += [
+    (1860, "Russian Empire", "Qing Empire", 1800, rect(60, 35, 100, 57)),
+    (1860, "Russian Empire", "central Asian khanates", 1800), (1860, "British Raj", "Burma", 1800, UPPER_BURMA),
+    (1860, "French Indochina", "Rattanakosin Kingdom", 1800), (1860, "French Indochina", "Cambodia", 1800),
+]
+KAZAKH_STEPPE = [(60.0, 45.2), (63.0, 45.0), (66.0, 44.4), (68.0, 44.2), (70.0, 43.6), (72.0, 43.3), (75.2, 43.0), (75.2, 45.4), (79.5, 46.4), (81.6, 46.4), (86.0, 48.2), (90.0, 49.0), (90.0, 57.0), (60.0, 57.0)]
+SEMIRECHYE = [(73.4, 47.2), (80.5, 47.2), (80.2, 45.6), (79.2, 44.4), (78.2, 43.3), (76.9, 42.95), (75.0, 43.0), (73.4, 42.9)]  # Kopal 1847, Verny 1854
+TAIPING_1860 = [(116.6, 30.3), (116.4, 30.9), (116.7, 31.6), (117.0, 32.1), (118.0, 32.45), (118.9, 32.45), (119.2, 32.12), (119.6, 32.0), (120.2, 32.05), (120.8, 31.9), (121.3, 31.6),
+                (121.15, 31.2), (120.95, 30.75), (120.6, 30.6), (120.4, 30.9), (119.9, 31.1), (119.6, 30.7), (118.9, 30.4), (118.6, 29.7), (118.1, 29.6), (117.8, 30.1), (117.3, 30.25)]
+CUT += [
+    ((1860,), "central Asian khanates", [(73.9, 40.2), (73.9, 43.0), (77.0, 43.0), (76.5, 40.0)], "Qing Empire"),  # the western limit of 1800
+    ((1860,), "Russian Empire", rect(60.0, 35.0, 75.2, 42.0), "central Asian khanates"),  # Bukhara, down to the Amu Darya
+    ((1860,), "central Asian khanates", KAZAKH_STEPPE, "Russian Empire"), ((1860,), "Qing Empire", SEMIRECHYE, "Russian Empire"),
+    ((1860,), "French Indochina", SAYABOURY, "Rattanakosin Kingdom"), ((1860,), "French Indochina", BATTAMBANG, "Rattanakosin Kingdom"),
+    ((1860,), "French Indochina", WORLD, "Vietnam"),  # the French had only just come back to Saigon
+    ((1860,), "Rattanakosin Kingdom", rect(97, 21, 101.5, 24.5), "Burma"),
+    ((1860,), "British Raj", ARUNACHAL, "Qing Empire"), ((1860,), "India", WORLD, "Persia"), ((1860,), "Hong Kong", WORLD, "Qing Empire"),
+    ((1860,), "Russian Empire", rect(141.6, 45.7, 145.5, 54.6), None),  # Sakhalin, held in common with Japan from 1855 to 1875
+    ((1860,), "Qing Empire", TAIPING_1860, "Taiping Heavenly Kingdom"),
+]
+ASSIGN += [((1860,), RYUKYU, "Ryukyu Kingdom", ()), ((1860,), rect(128.4, 30.1, 131.3, 33.4), "Japan", ()), ((1860,), TAIWAN, "Qing Empire", ())]
+
+# after an independent check of the three maps
+MINYUE = [(116.2, 24.9), (116.0, 25.9), (116.5, 26.5), (116.7, 27.0), (117.1, 27.5), (117.6, 27.9), (118.4, 28.2), (118.8, 27.9), (119.3, 27.5), (120.0, 27.25), (120.9, 27.1), (120.9, 25.0),
+          (118.6, 23.9), (117.4, 23.6), (117.0, 24.2)]  # Fujian: the Wuyi range in the west, Dongye (Fuzhou) on the coast
+HINDU_KUSH = [(66.0, 34.4), (67.5, 34.7), (68.8, 35.3), (70.0, 35.7), (71.3, 36.2), (72.5, 36.8), (73.8, 36.9), (75.0, 37.0)]
+SHAN_S = [(97.0, 18.6), (97.6, 18.6), (97.8, 19.6), (98.2, 19.75), (98.9, 19.75), (99.1, 20.1), (99.5, 20.35), (100.1, 20.4), (100.1, 21.2), (97.0, 21.2)]  # Burma's side of the Thai border
+CUT += [
+    ((-119,), "Min-Yue", WORLD, "Han"), ((-200,), "Min-Yue", rect(112, 24.8, 116.0, 29), "Han"),
+    # the Yuezhi were north of the Hindu Kush; Kabul, Gandhara and the Punjab were the Indo-Greeks'
+    ((-119, -100), "Yuezhi", [*HINDU_KUSH, (75.2, 34.5), (76.0, 33.0), (76.6, 31.5), (75.5, 30.3), (73.5, 29.5), (71.5, 29.0), (70.2, 30.5), (69.5, 32.0), (67.5, 32.8), (66.0, 33.5)],
+     "Indo-Greek kingdoms"),
+    ((-119, -100), "Yuezhi", [(60.0, 34.4), *HINDU_KUSH, (80.0, 37.0), (80.0, 15.0), (60.0, 15.0)], None),
+    # the Mughals had annexed Ahmadnagar in 1636, Bijapur Bidar in 1619
+    ((1644, 1650, 1676), "Ahmadnagar", WORLD, "Mughal Empire"), ((1644, 1650, 1676), "Bidar", WORLD, "Bijapur"),
+    # Siam held Battambang and Siem Reap from 1795, and by 1860 the north bank up to Stung Treng
+    ((1800, 1860), "Cambodia", BATTAMBANG, "Rattanakosin Kingdom"),
+    ((1860,), "Cambodia", [(103.5, 13.6), (105.0, 13.5), (106.9, 13.4), (107.8, 14.0), (107.8, 15.0), (103.5, 15.0)], "Rattanakosin Kingdom"),
+    ((1800, 1860), "Rattanakosin Kingdom", SHAN_S, "Burma"), ((1895, 1900), "Rattanakosin Kingdom", SHAN_S, "British Raj"),
+    ((1860,), "Vietnam", rect(105.5, 13.8, 106.95, 14.65), "Rattanakosin Kingdom"),
+    # Baluchistan: the Khanate of Kalat came under Britain in 1876
+    ((1860,), "British Raj", [(60.0, 24.0), (66.7, 24.8), (67.0, 26.2), (67.6, 27.5), (68.3, 28.4), (69.4, 28.7), (69.3, 29.6), (68.0, 30.5), (66.6, 30.7), (66.3, 29.9), (62.5, 29.5), (60.0, 29.6)],
+     "Khanate of Kalat"),
+]
+ASSIGN += [((-119,), MINYUE, "Min-Yue", {"Nan-Yue"})]

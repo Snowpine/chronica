@@ -2,7 +2,7 @@
 
 [中文说明](README.zh.md)
 
-Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧陆古今), which covers Europe from 700 BC to AD 2000: 48 border snapshots, the territory that changed hands between each pair of them, 299 events and 17 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
+Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧陆古今), which covers Europe from 700 BC to AD 2000: 53 border snapshots, the territory that changed hands between each pair of them, 299 events and 17 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
 
 The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中华古今), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 71 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 369 events, 88 cities with their names through history, and 19 story chapters, all with full texts. The title at the top left switches between regions.
 
@@ -107,6 +107,7 @@ Years are integers throughout, negative for BC (`-500` is 500 BC); there is no y
 | `circa` | Optional. Dates before this year are approximate and shown as "c. 1600 BC" / "约前1600" (China: 841 BC, the first year of the Gonghe regency, where the exact chronology begins). |
 | `denseFrom` | Optional. Before this year, "recent events" reach back 100 years instead of 25, and the timeline counts events per half-century instead of per decade. |
 | `lineages` | `{id: [light colour, dark colour]}` for each lineage in `polities.py`, in the order of the timeline lanes. |
+| `colours` | Optional. `{name: [light colour, dark colour]}`: colours for states that `OWN_COLOUR` in `polities.py` takes out of their lineage's colour. |
 | `seas` | Optional `[[name key, longitude, latitude, rank], …]`: names of seas. Rank 1 shows at every zoom, 2 and 3 from closer in; a name moves a little to stay on open water, or is left out. |
 | `presets` | Optional `[[left year, right year], …]` shortcuts in compare mode; the locales label them. |
 
@@ -192,7 +193,7 @@ Ancient snapshots include many peoples and archaeological cultures (Celts, Urnfi
      - `OVERLORD_LINEAGES`: overlord spellings that differ from a lineage member's name;
      - `IDENTITY_GROUPS`: names that count as the same state, so a rename is not a territorial change;
      - corrections to source labels: `RENAMES`, `GROUP_RENAMES`, `OVERLORD_RENAMES`, `OVERLORD_FIXES` (an overlord the source gets wrong in some years, or one for a polity drawn with `CUT` or `SPLIT`), `NOT_POLITIES`;
-     - `PEOPLES`, `VARIANTS`;
+     - `PEOPLES`, `VARIANTS`, and optionally `OWN_COLOUR`: members of a lineage drawn in a colour of their own, such as Athens and Sparta at war;
      - geometry fixes: `UNNAMED`, `REASSIGN`, `CUT`, `SPLIT`, `ASSIGN`, and optionally `MISSING_LAND` and `MERGE_SCRAPS`;
      - `BASE`: snapshots built from another year's source file (see [Redrawing a snapshot](#redrawing-a-snapshot));
      - `MODERN`: for a region whose timeline ends before today, the source year of the "today's borders" layer (`None`: the last snapshot).

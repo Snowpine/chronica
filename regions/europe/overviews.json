@@ -15,6 +15,15 @@
   "Etrurians",
   "Samnites"
  ],
+ "-431": [
+  "Athens and allies",
+  "sparta",
+  "macedon",
+  "Odrysian Kingdom",
+  "Achaemenid Empire",
+  "carthage",
+  "rome"
+ ],
  "-400": [
   "greeks",
   "Achaemenid Empire",
@@ -22,6 +31,15 @@
   "rome",
   "Boii",
   "Celts"
+ ],
+ "-336": [
+  "macedon",
+  "League of Corinth",
+  "sparta",
+  "Achaemenid Empire",
+  "Epirus",
+  "rome",
+  "carthage"
  ],
  "-323": [
   "macedon",
@@ -68,6 +86,13 @@
   "Nabatean Kingdom",
   "Armenia"
  ],
+ "117": [
+  "rome",
+  "persia",
+  "Parthamaspates",
+  "bosporus",
+  "Boihaenum"
+ ],
  "200": [
   "rome",
   "persia",
@@ -88,6 +113,16 @@
   "visigoths",
   "Ostrogoths",
   "Caucasian Alans"
+ ],
+ "476": [
+  "Kingdom of Odoacer",
+  "rome",
+  "byzantine",
+  "visigoths",
+  "Vandals",
+  "franks",
+  "Burgundians",
+  "Domain of Soissons"
  ],
  "500": [
   "byzantine",
@@ -159,6 +194,16 @@
   "Fatimid Caliphate",
   "Almoravid dynasty",
   "britain"
+ ],
+ "1187": [
+  "Ayyubid Sultanate",
+  "Kingdom of Jerusalem",
+  "Seljuk Caliphate",
+  "byzantine",
+  "hre",
+  "britain",
+  "france",
+  "Almohad Caliphate"
  ],
  "1200": [
   "britain",
