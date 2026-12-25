@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>404 · 寰宇古今 · Chronica</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/read.css">
+</head>
+<body>
+<main class="lost">
+<section lang="zh-CN" data-lang="zh">
+<h1>这一页不在地图上</h1>
+<p>地址可能写错了，或者这一页已经搬走。可以从下面接着走。</p>
+<p><a class="open" href="/?lang=zh">打开地图</a> <a href="/read/zh/">全部故事</a></p>
+</section>
+<section lang="en" data-lang="en">
+<h1>This page is not on the map</h1>
+<p>The address may be mistyped, or the page may have moved. You can go on from here.</p>
+<p><a class="open" href="/?lang=en">Open the map</a> <a href="/read/en/">All stories</a></p>
+</section>
+</main>
+<script>{ const mine = navigator.languages.map(l => document.querySelector(`[data-lang="${l.split("-")[0]}"]`)).find(Boolean); if (mine) mine.parentNode.prepend(mine); }</script>
+</body>
+</html>

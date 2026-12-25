@@ -1,8 +1,9 @@
 # Files Cloudflare does not serve (same syntax as .gitignore). Everything at the top level is left out except the
-# page, its styles, fonts and scripts, icons, manifest and preview image, the interface locales, the opening globe's data,
+# page (and 404.html), its styles, fonts and scripts, icons, manifest and preview image, the interface locales, the opening globe's data,
 # the regions' data, and the stories as plain pages with the site map; the build tables stay out.
 /*
 !/index.html
+!/404.html
 !/favicon.svg
 !/apple-touch-icon.png
 !/icon-512.png

@@ -188,6 +188,15 @@
   "Anglo-Saxons",
   "persia"
  ],
+ "540": [
+  "byzantine",
+  "Ostrogoths",
+  "franks",
+  "visigoths",
+  "persia",
+  "Gepids",
+  "Suebi"
+ ],
  "555": [
   "byzantine",
   "franks",
@@ -206,6 +215,16 @@
   "visigoths",
   "kent",
   "Hejaz"
+ ],
+ "641": [
+  "Umayyad Caliphate",
+  "byzantine",
+  "persia",
+  "franks",
+  "visigoths",
+  "lombards",
+  "Avars",
+  "Samo's realm"
  ],
  "700": [
   "Umayyad Caliphate",
@@ -449,6 +468,16 @@
   "sweden",
   "denmark"
  ],
+ "1861": [
+  "italy",
+  "france",
+  "austria",
+  "prussia",
+  "russia",
+  "ottoman",
+  "britain",
+  "Papal States"
+ ],
  "1871": [
   "germany",
   "italy",
@@ -550,6 +579,15 @@
   "italy",
   "yugoslavia",
   "algeria"
+ ],
+ "1991": [
+  "russia",
+  "Ukraine",
+  "belarus",
+  "Kazakhstan",
+  "germany",
+  "yugoslavia",
+  "Czechoslovakia"
  ],
  "1994": [
   "russia",

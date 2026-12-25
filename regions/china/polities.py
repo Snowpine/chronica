@@ -16,19 +16,19 @@ from shapely.ops import substring
 # Redrawn: -1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, 111, 127, 177, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580, 589, 610, 619, 630, 669, 742, 763, 819, 851, 910, 926, 938,
 # 950, 958, 970, 1142, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1600, 1650, 1676, 1759, 1895 (and 1949).
 # 119 BC, 1644 and 1860 are drawn at the end of this file, from the layers of 100 BC, 1650 and 1900; and 1046 BC, 89, 1206 and 1550 in
-# its last section, from those of 1000 BC, 100, 1200 and 1600.
+# its last section, from those of 1000 BC, 100, 1200 and 1600; and 1044 at the very end, from that of 1000.
 # Left out: 1200 (Liao still stands, no Jin;
 # 1142 replaces it), 1300 (= 1279), 1530 (= 1600), 1700 (keeps the Southern Ming, which ended in 1662), 1880 (= 1900).
 YEARS = [-1750, -1500, -1250, -1046, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, -200, -119, -100, -1, 89, 100, 111, 127, 177, 200, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580,
          589, 610, 619, 630, 669, 700, 742, 763, 800, 819, 851, 900, 910,
-         926, 938, 950, 958, 970, 1000, 1100, 1142, 1206, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1550, 1600, 1644, 1650, 1676, 1715, 1759, 1800, 1860, 1895, 1900, 1914, 1920, 1930, 1938, 1945, 1949, 1960,
+         926, 938, 950, 958, 970, 1000, 1044, 1100, 1142, 1206, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1550, 1600, 1644, 1650, 1676, 1715, 1759, 1800, 1860, 1895, 1900, 1914, 1920, 1930, 1938, 1945, 1949, 1960,
          2000]
 # For now the timeline ends with the Qing (region.json "end"); the later snapshots stay listed above for when it is
 # extended, and 2000 gives the "today's borders" layer.
 YEARS = [y for y in YEARS if y < 1912]
 MODERN = 2000
 # snapshots built from another year's historical-basemaps file: year -> source year
-BASE = {-1750: -1000, -1500: -1000, -1250: -1000, -1046: -1000, -800: -1000, -650: -500, -600: -500, -453: -400, -350: -400, -260: -300, -221: -200, -119: -100, 89: 100, 111: 100, 127: 100, 177: 100, 229: 200, 262: 200, 280: 300, 320: 300, 360: 300, 383: 400, 420: 400, 439: 500, 540: 600, 560: 600, 580: 600,
+BASE = {1044: 1000, -1750: -1000, -1500: -1000, -1250: -1000, -1046: -1000, -800: -1000, -650: -500, -600: -500, -453: -400, -350: -400, -260: -300, -221: -200, -119: -100, 89: 100, 111: 100, 127: 100, 177: 100, 229: 200, 262: 200, 280: 300, 320: 300, 360: 300, 383: 400, 420: 400, 439: 500, 540: 600, 560: 600, 580: 600,
         589: 600, 610: 600, 619: 600, 630: 600,
         669: 700, 742: 700, 763: 800, 819: 800, 851: 800, 910: 1000, 926: 1000, 938: 1000, 950: 1000, 958: 1000, 970: 1000,
         1142: 1200, 1206: 1200, 1234: 1279, 1330: 1279, 1420: 1400, 1449: 1400, 1550: 1600, 1644: 1650, 1676: 1650, 1759: 1783, 1860: 1900, 1895: 1900, 1949: 1960}
@@ -1781,7 +1781,7 @@ ASSIGN += [
 # ---------------------------------------------------------------------------------------------------------------------------
 # 1046 BC, 89, 1206 and 1550: four more years for which the source has no layer, so that a story that begins with the year is told on
 # the borders of that year. Each takes over the corrections of the snapshot named with it, and then its own.
-for year, base in ((-1046, -1250), (89, 100), (1206, 1142), (1550, 1600)):
+for year, base in ((-1046, -1250), (89, 100), (1206, 1142), (1550, 1600), (1044, 1000)):
     for table in (RENAMES, OVERLORD_FIXES):
         for name, tests in table.items():
             table[name] = [(lambda y, test=test, year=year, base=base: test(base if y == year else y), to) for test, to in tests]
@@ -1927,7 +1927,7 @@ ASSIGN += [
     *[(ys, JUYAN, n, ()) for ys, n in (((-100, -1, 89, 100, 111, 127, 177, 200), "Han"), ((229, 262), "Cao Wei"), ((280,), "Jin"), ((320, 360), "Former Liang (Zhang)"))],
     ((-119, -100, -1, 89, 100, 111, 127, 177, 200, 229, 262, 280), KANGJU, "Kangju", {"Wusun", "Yuezhi", "Dayuan"}), ((-1, 89, 100, 111, 127, 177, 200, 229, 262, 280), DAYUAN, "Dayuan", {"Wusun"}),
     ((89, 100, 111, 127, 177), KABUL_PUNJAB, "Kushan Empire", ()), ((200, 229), KUSHAN_200, "Kushan Empire", {"Kangju", "Dayuan", "Western Regions oasis states"}),
-    ((910, 926, 938, 950, 958, 970, 1000, 1100, 1142, 1206, 1234), W_SICHUAN, "Tibet", {"Dali", "Dachanghe", "Tsongkha", "Western Xia", "Mongol Empire"}),
+    ((910, 926, 938, 950, 958, 970, 1000, 1044, 1100, 1142, 1206, 1234), W_SICHUAN, "Tibet", {"Dali", "Dachanghe", "Tsongkha", "Western Xia", "Mongol Empire"}),
     ((1100, 1142, 1206), rect(79.6, 5.5, 82.2, 9.95), "Sinhalese kingdom", ()),  # Polonnaruwa, free of the Cholas since 1070
     ((1206,), JAND, "Khwarazmian dynasty", ()), ((1206,), NAIMANS_1206, "Naimans", {"Kingdom of Qocho", "Cuman Khanates"}),
 ]
@@ -1987,3 +1987,36 @@ CUT += [
     ((900,), "Tibet", [(78.2, 29.9), (80.0, 28.9), (82.0, 27.9), (84.0, 27.3), (85.0, 27.0), (85.0, 24.0), (79.0, 25.5), (77.0, 28.0)], "Gurjara Pratihara"),
     ((900,), "Tibet", [(85.0, 27.0), (88.6, 26.7), (88.6, 24.5), (85.0, 24.5)], "Palas"),
 ]
+
+# --- 1044: the peace between the Song and the Xia. Li Yuanhao's grandfather and father had taken Lingzhou (1002) and Ganzhou (1028), he
+# himself Guazhou, Shazhou and Suzhou (1036); Gusiluo held the Huangshui from Qingtang (Xining). The Song kept Huan, Qing, Yan, Lin and Fu.
+# In the west the Seljuks had Khorasan since 1040, the Karakhanids Khotan since 1006 and the Ghaznavids the Punjab
+XIA_1044 = [(93.2, 39.2), (93.2, 41.4), (96.0, 41.8), (99.6, 41.9), (99.8, 42.5), (102.4, 42.5), (104.5, 42.5), (106.6, 42.5), (108.6, 41.7), (109.8, 41.0), (110.5, 40.4), (110.6, 39.9), (110.3, 39.3),
+            (110.05, 38.8), (110.15, 38.3), (110.55, 37.95), (110.6, 37.5), (110.1, 37.25), (109.4, 37.2), (108.8, 37.05), (108.0, 36.95), (107.3, 36.85), (106.6, 36.65), (106.0, 36.5), (105.3, 36.25),
+            (104.6, 35.95), (104.0, 35.8), (103.4, 35.95), (102.9, 36.55), (102.3, 37.2), (101.3, 37.8), (100.2, 38.3), (98.8, 38.9), (97.2, 39.3), (95.0, 39.1)]
+QINGTANG_1044 = [(99.6, 36.4), (100.2, 37.3), (101.3, 37.8), (102.3, 37.2), (102.9, 36.55), (103.4, 35.95), (104.0, 35.8), (104.5, 35.4), (104.5, 34.8), (103.9, 34.4), (102.8, 34.6), (101.6, 35.2), (100.2, 35.8)]
+KHOTAN_1044 = [(76.0, 36.6), (77.0, 38.6), (80.0, 38.8), (83.6, 38.2), (84.4, 36.9), (83.0, 36.3), (80.5, 35.9), (78.0, 36.1)]
+_gone = {"Dingnan", "Ganzhou Uyghurs", "Guiyi Circuit", "Khotan"}
+ASSIGN[:] = [(tuple(y for y in r[0] if y != 1044), *r[1:]) if r[2] in _gone else r for r in ASSIGN]
+CUT += [
+    *[((1044,), n, WORLD, "Xixia") for n in ("Dingnan", "Ganzhou Uyghurs", "Guiyi Circuit")],
+    ((1044,), "Khotan", WORLD, "Karkhanids"),
+    ((1044,), "Ghaznavid Emirate", SOUTH_OF_OXUS, "Seljuk Empire"),
+    ((1044,), "Dvaravati", WORLD, "Khmer Empire"),  # Lavo, by inscriptions of 1022-1025
+    ((1000, 1044), "Pagan", rect(93.5, 8.0, 99.6, 18.6), "Mon state"),  # Thaton and Pegu, until 1057
+]
+ASSIGN += [
+    ((1044,), XIA_1044, "Xixia", {"Kingdom of Qocho", "Liao"}), ((1044,), QINGTANG_1044, "Tsongkha", {"Xixia"}), ((1044,), KHOTAN_1044, "Karkhanids", {"Ladakh"}),
+    ((1044,), GHAZNAVID_PUNJAB, "Ghaznavid Emirate", {"Kingdom of Kashmir"}),
+]
+
+# --- The Khitan border of 938-1125, from the source's 39.6 N to where it ran. The west: Shuo, Huan, Ying and Yu with its counties
+# Lingqiu and Feihu, down to the Yanmen pass, Liao from 938. The east: Ying (Hejian) and Mo were Khitan until 959, Yi in 946-959 and
+# again from 989; the peace of 1005 left the Juma and the marshes east of it as the border
+YANMEN_N = [(111.2, 39.66), (111.6, 39.55), (112.0, 39.3), (112.3, 39.15), (112.7, 39.2), (113.0, 39.25), (113.4, 39.3), (113.9, 39.25), (114.4, 39.15), (114.9, 39.15), (115.05, 39.35), (115.25, 39.6), (115.3, 40.0), (111.2, 40.0)]
+YING_MO = [(115.6, 39.8), (115.62, 39.55), (115.8, 39.25), (115.78, 38.95), (115.85, 38.6), (115.85, 38.25), (116.3, 38.2), (116.5, 38.45), (116.75, 38.65), (117.3, 38.7), (117.8, 38.8), (117.8, 39.8)]
+YIZHOU = [(115.1, 39.8), (115.1, 39.2), (115.45, 39.15), (115.75, 39.12), (116.05, 39.15), (116.05, 39.8)]
+JUMA_N = [(115.1, 39.8), (115.1, 39.25), (115.45, 39.18), (115.75, 39.14), (116.0, 39.12), (116.2, 39.17), (116.45, 39.22), (116.75, 39.15), (117.05, 39.1), (117.8, 38.95), (117.8, 39.8)]
+_south = {938: ["Later Jin"], 950: ["Later Han"], 958: ["Later Zhou", "Northern Han"], 970: ["Song Empire", "Northern Han"], 1000: ["Song Empire"], 1044: ["Song Empire"], 1100: ["Song Empire"]}
+CUT += [((y,), n, area, "Liao") for y, names in _south.items() for n in names
+        for area in (YANMEN_N, *([YING_MO] if y < 959 else []), *([YIZHOU] if y in (950, 958) else []), *([JUMA_N] if y > 989 else []))]

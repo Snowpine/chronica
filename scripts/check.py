@@ -55,6 +55,8 @@ def check_deploy(regions, unpublished):
     for d in ("css", "fonts", "js", "globe", "read"):
         if f"!/{d}/" not in lines:
             errors.append(f".assetsignore: add !/{d}/ (the page needs it)")
+    if "!/404.html" not in lines:
+        errors.append(".assetsignore: add !/404.html (what an unknown address shows, see wrangler.jsonc)")
     for rid in sorted(set(unpublished) - set(regions)):
         errors.append(f"index.html UNPUBLISHED: {rid!r} is not in REGIONS")
     for rid in sorted(set(unpublished) - skipped):
@@ -344,6 +346,19 @@ def check_region(rid, langs, types):
                 bad = sorted(set(table) - known[kind])
                 if bad:
                     errors.append(f"{tag} aliases.{kind}: unknown keys {bad}")
+        text = "\n".join(texts_of([sec(k) for k in ("events", "stories", "profiles", "overviews")]))
+        for other, own in sec("spellings").items():
+            if own and own not in text:
+                warnings.append(f"{tag} spellings: {other!r} leads to {own!r}, which no text contains")
+
+
+def texts_of(v):
+    """Every string in nested lists and objects."""
+    if isinstance(v, str):
+        yield v
+    else:
+        for x in v.values() if isinstance(v, dict) else v:
+            yield from texts_of(x)
 
 
 def main():

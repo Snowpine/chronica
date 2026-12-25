@@ -8,6 +8,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                       ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
                       ".json": "application/json; charset=utf-8"}
 
+    def send_error(self, code, message=None, explain=None):
+        """an unknown address shows 404.html, as on the live site"""
+        page = pathlib.Path(self.directory, "404.html")
+        if code != 404 or not page.is_file():
+            return super().send_error(code, message, explain)
+        body = page.read_bytes()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 root = sys.argv[2] if len(sys.argv) > 2 else str(pathlib.Path(__file__).resolve().parent.parent)
 try:

@@ -4,13 +4,17 @@
     python3 scripts/build_pages.py cards    the pictures of the cards too (needs Pillow)
 
 read/<lang>/                       every chapter of every published region
-read/<lang>/<region>/<chapter>/    one chapter in full, each step with a link to its map
+read/<lang>/<region>/<chapter>/    one chapter in full, each step with a small map and a link to the large one
+read/maps/<region>/<chapter>-<step>.svg   the small maps (scripts/step_maps.py)
+404.html                           what an unknown address shows, in every language (wrangler.jsonc, "not_found_handling")
 regions/<region>/art/<chapter>-card.jpg   its cover at 1200 x 630, the size link cards are shown at
 
 The atlas shares a step as read/<lang>/<region>/<chapter>/?map=<step>: whoever makes a card reads the page's head, and a
 browser goes straight on to that step in the atlas. Run it after changing stories, art or the texts it uses; check.py
 says when the pages are out of date."""
 import json, os, re, sys
+
+import step_maps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARD = (1200, 630)
@@ -43,10 +47,18 @@ class Text:
         loc = load(f"regions/{region}/locales/{lang}.json") if region else {}
         self.ui, self.regions = {**base["ui"], **loc.get("ui", {})}, base["regions"]
         self.stories, self.art = loc.get("stories", {}), loc.get("art", {})
+        self.names, self.short, self.events = loc.get("names", {}), loc.get("short", {}), loc.get("events", {})
         self.circa = load(f"regions/{region}/region.json").get("circa", -10**6) if region else -10**6
 
     def tr(self, key, **params):
         return re.sub(r"\{(\w+)\}", lambda m: str(params.get(m.group(1), "")), self.ui[key])
+
+    def forms(self, key):
+        """the forms a state's name can take on a map, the fullest first (index.html, labelNames)"""
+        src = key.split("|")[0]
+        full = self.names.get(key) or self.names.get(src) or src
+        found = [full, self.short.get(key) or self.short.get(src), re.sub(r"\s*[（(][^（）()]*[）)]$", "", full)]
+        return list(dict.fromkeys(f for f in found if f))
 
     def bare(self, y):
         return self.tr("bc", y=-y) if y < 0 else str(y)
@@ -104,7 +116,7 @@ def page(url, langs, lang, path, up, title, about, image, main, *, bar, extra=""
 """
 
 
-def chapter_page(url, langs, lang, region, chapters, i, art, years):
+def chapter_page(url, langs, lang, region, chapters, i, art, years, maps):
     t, up = Text(lang, region), "../../../../"
     c = chapters[i]
     tx, pic = t.stories[c["id"]], art.get(c["id"])
@@ -116,15 +128,22 @@ def chapter_page(url, langs, lang, region, chapters, i, art, years):
     for n, (s, (title, lead, *more)) in enumerate(zip(c["steps"], tx["steps"]), 1):
         more = more[0] if more else {}
         shown = max((y for y in years if y <= s["y"]), default=years[0])
-        of = "" if shown == when(s) else f" <small>{esc(t.tr('story.map', y=t.fy(shown)))}</small>"
+        of = f" <small>{esc(t.tr('story.map', y=t.fy(shown)))}</small>"
+        file, svg = maps[c["id"], n]
+        names = "".join(f'<span class="{kind}" style="left:{x}%;top:{y}%">{esc(name)}</span>'
+                        for name, kind, x, y in step_maps.place(svg, t.forms, {k: v[0] for k, v in t.events.items()}))
+        see = f"""<div class="map">
+<a href="{at(n)}" aria-label="{esc(t.tr("page.map"))}"><img src="{up}{file}" width="{step_maps.W}" height="{step_maps.H}" alt="" loading="lazy">{names}</a>
+<p><a href="{at(n)}">{esc(t.tr("page.map"))}</a>{of}</p>
+</div>"""
         facts = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in more.get("facts", []))
         toc.append(f'<li><a href="#{n}"><span>{t.fy(when(s))}</span>{esc(title)}</a></li>')
         steps.append(f"""<section id="{n}">
 <p class="when">{t.fy(when(s))}</p>
 <h2>{esc(title)}</h2>
 <p class="lead">{esc(lead)}</p>
-{"".join(f"<p>{esc(p)}</p>" + chr(10) for p in more.get("p", []))}{f'<dl aria-label="{esc(t.tr("read.facts"))}">{facts}</dl>' + chr(10) if facts else ""}<p class="see"><a href="{at(n)}">{esc(t.tr("page.map"))}</a>{of}</p>
-</section>""")
+{see}
+{"".join(f"<p>{esc(p)}</p>" + chr(10) for p in more.get("p", []))}{f'<dl aria-label="{esc(t.tr("read.facts"))}">{facts}</dl>' + chr(10) if facts else ""}</section>""")
     figure = ""
     if pic:
         cap, by = t.art.get(c["id"], ["", ""])
@@ -178,6 +197,34 @@ def index_page(url, langs, lang, regions):
     return page(url, langs, lang, "read/{lang}/", up, title, t.tr("page.about"), ("og.png", *CARD), main, bar=bar, kind="website")
 
 
+def lost_page(langs):
+    """served at any depth, so its links start from the root; the reader's own language comes first"""
+    parts = []
+    for code, (name, tag) in langs.items():
+        t = Text(code)
+        parts.append(f'<section lang="{tag}" data-lang="{code}">\n<h1>{esc(t.tr("page.lost"))}</h1>\n<p>{esc(t.tr("page.lostText"))}</p>\n'
+                     f'<p><a class="open" href="/?lang={code}">{esc(t.tr("page.open"))}</a> <a href="/read/{code}/">{esc(t.tr("page.all"))}</a></p>\n</section>')
+    return f"""<!doctype html>
+<html lang="{next(iter(langs.values()))[1]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>404 · {esc(" · ".join(Text(code).tr("site") for code in langs))}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/read.css">
+</head>
+<body>
+<main class="lost">
+{chr(10).join(parts)}
+</main>
+<script>{{ const mine = navigator.languages.map(l => document.querySelector(`[data-lang="${{l.split("-")[0]}}"]`)).find(Boolean); if (mine) mine.parentNode.prepend(mine); }}</script>
+</body>
+</html>
+"""
+
+
 def build():
     """every file and what it should hold: {path: text}"""
     url, langs, ids = site()
@@ -187,14 +234,18 @@ def build():
     for lang in langs:
         out[f"read/{lang}/index.html"] = index_page(url, langs, lang, regions)
     for r, chapters, art, years in regions:
+        drawer = step_maps.Region(r)
+        maps = {(c["id"], n): drawer.step(c["id"], n, s) for c in chapters for n, s in enumerate(c["steps"], 1)}
+        out.update(maps.values())
         for i, c in enumerate(chapters):
             pages.append(f"read/{{lang}}/{r}/{c['id']}/")
             for lang in langs:
-                out[f"read/{lang}/{r}/{c['id']}/index.html"] = chapter_page(url, langs, lang, r, chapters, i, art, years)
+                out[f"read/{lang}/{r}/{c['id']}/index.html"] = chapter_page(url, langs, lang, r, chapters, i, art, years, maps)
     alts = lambda p: "".join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{url}{p.format(lang=code)}"/>' for code in langs)
     rows = [f"<url><loc>{url}</loc></url>"] + [f"<url><loc>{url}{p.format(lang=lang)}</loc>{alts(p)}</url>" for p in pages for lang in langs]
     out["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
+    out["404.html"] = lost_page(langs)
     out["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {url}sitemap.xml\n"
     return out
 

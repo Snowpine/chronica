@@ -3,6 +3,6 @@
 {
   "name": "chronica",
   "compatibility_date": "2026-10-31",
-  "assets": { "directory": "." },
+  "assets": { "directory": ".", "not_found_handling": "404-page" }, // an unknown address gets 404.html
   "routes": [{ "pattern": "c.ilewen.com", "custom_domain": true }]
 }

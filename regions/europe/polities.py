@@ -6,9 +6,9 @@ Lineage ids must match the "lineages" in region.json, which gives each one its c
 """
 
 # the historical-basemaps snapshots used; negative years are BC (-500 = 500 BC, file world_bc500.geojson)
-YEARS = [-700, -600, -500, -431, -400, -336, -323, -300, -218, -200, -146, -100, -1, 70, 100, 117, 200, 271, 300, 378, 400, 451, 476, 500, 555, 600, 700, 751, 800,
+YEARS = [-700, -600, -500, -431, -400, -336, -323, -300, -218, -200, -146, -100, -1, 70, 100, 117, 200, 271, 300, 378, 400, 451, 476, 500, 540, 555, 600, 641, 700, 751, 800,
          843, 900, 1000, 1095, 1100, 1187, 1200, 1212, 1279, 1300, 1347, 1400, 1453, 1492, 1500, 1530, 1600, 1650, 1700, 1715, 1783, 1800, 1812, 1815,
-         1871, 1878, 1880, 1900, 1914, 1920, 1930, 1938, 1942, 1945, 1960, 1994, 2000]
+         1861, 1871, 1878, 1880, 1900, 1914, 1920, 1930, 1938, 1942, 1945, 1960, 1991, 1994, 2000]
 
 
 # Lineage = a colour family that persists across renamings (and drives the timeline lanes). Dependencies whose overlord
@@ -275,7 +275,7 @@ VARIANTS = {
 
 # geometry fixes, applied by scripts/build.py:
 # unnamed source polygons that are really a known state: (years, a point inside it, NAME)
-UNNAMED = [((1994, 2000), (7.45, 46.95), "Switzerland")]  # the source draws Switzerland as a sliver in these years
+UNNAMED = [((1991, 1994, 2000), (7.45, 46.95), "Switzerland")]  # the source draws Switzerland as a sliver in these years
 # polygons that swallow a neighbour: (year, NAME, neighbour NAME, a year whose outline of the neighbour is used);
 # the part inside that outline goes back to the neighbour
 REASSIGN = [
@@ -719,7 +719,7 @@ BLANK_COASTS = [
 # Finland): (area, the snapshot that has it, [(first year, last year, holder or None)])
 ROMAN = [(-100, -100, "Roman Republic"), (-1, 300, "Roman Empire"), (400, 700, "Eastern Roman Empire")]
 DANISH = [(-700, 555, None), (1100, 1200, "Denmark"), (1492, 1492, "Denmark-Norway"), (1800, 1800, "Denmark-Norway"), (1945, 2000, "Denmark")]
-IONIAN = [(1800, 1800, "Septinsular Republic"), (1815, 1815, "Ionian Islands"), (1871, 2000, "Greece")]
+IONIAN = [(1800, 1800, "Septinsular Republic"), (1815, 1861, "Ionian Islands"), (1871, 2000, "Greece")]
 AEGEAN_ISLES = [(-700, -700, "Greek city-states"), (-500, -500, "Achaemenid Empire"), (-400, -400, "Greek city-states"),
                 (-323, -323, "Empire of Alexander"), (-300, -300, "Kingdom of Lysimachus"), *ROMAN, (800, 1300, "Byzantine Empire"),
                 (1400, 1400, "Genoa")]
@@ -812,7 +812,7 @@ ASSIGN = [
     ((1900,), EASTERN_RUMELIA, "Bulgaria", []),  # united in 1885
 ]
 # snapshots built from another year's historical-basemaps file: year -> source year
-BASE = {-600: -700, -146: -100, 70: 100, 271: 300, 451: 500, 843: 800, 1212: 1200, -431: -400, -336: -400, -218: -200, 117: 100, 378: 300, 476: 500, 555: 500, 751: 700, 1095: 1100, 1187: 1200, 1347: 1400, 1453: 1492, 1812: 1815, 1871: 1878, 1942: 1938}
+BASE = {540: 500, 641: 700, 1861: 1878, 1991: 1994, -600: -700, -146: -100, 70: 100, 271: 300, 451: 500, 843: 800, 1212: 1200, -431: -400, -336: -400, -218: -200, 117: 100, 378: 300, 476: 500, 555: 500, 751: 700, 1095: 1100, 1187: 1200, 1347: 1400, 1453: 1492, 1812: 1815, 1871: 1878, 1942: 1938}
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -2192,3 +2192,92 @@ ASSIGN += [
     ((1212,), [(41.6, 41.5), (42.2, 40.5), (42.9, 40.1), (43.6, 40.0), (44.6, 39.75), (45.4, 39.5), (46.0, 40.0), (46.4, 40.6), (46.8, 41.2), (45.6, 41.5), (43.0, 41.9)], "Georgia", []),  # Kars, Ani, Dvin
     ((1212,), [(23.95, 56.65), (23.9, 57.2), (24.3, 57.9), (25.3, 57.9), (26.4, 57.6), (27.2, 57.2), (27.3, 56.6), (26.5, 56.0), (25.2, 56.4)], "Crusader Livonia", []),
 ]
+
+# --- 540, 641, 1861 and 1991: four years in which a story turns, each from the layer in BASE
+# --- 540: Belisarius in Ravenna. The Goths kept Pavia and Verona; the Romans had no foothold in Spain yet
+like(540, 555, ("Lombards",))
+CUT[:] = [(tuple(y for y in ys if y != 540), old, area, to) if area is SPANIA or (old == "Ostrogoths" and area is EVERYWHERE) else (ys, old, area, to) for ys, old, area, to in CUT]
+SOUTH_OF_PO = [(6.0, 45.05), (8.9, 45.08), (10.7, 45.0), (11.6, 44.97), (11.75, 45.55), (12.1, 46.0), (12.3, 47.0), (20.5, 47.0), (20.5, 36.0), (6.0, 36.0)]
+CUT += [
+    ((540,), "Ostrogoths", [(15.3, 46.6), (16.6, 46.3), (17.2, 45.95), (18.2, 45.8), (18.9, 45.55), (19.2, 45.3), (19.6, 50.0), (15.3, 50.0)], "Lombards"),  # over the Danube since 526-527
+    ((540,), "Ostrogoths", [(13.6, 46.75), (15.3, 46.6), (15.3, 50.0), (13.3, 50.0)], None),  # Noricum
+    ((540,), "Ostrogoths", SOUTH_OF_PO, "Eastern Roman Empire"),
+]
+
+# --- 641: the Arabs in Syria, Iraq and, by the end of the year, Egypt; Yazdegerd III still in Iran; Slavs in the Balkans
+like(641, 700)
+called(641, {"Umayyad Caliphate": "Rashidun Caliphate", "Barghawata": "Berbers", "Danube Bulgars": "Slavs"})
+rename(641, {"Hejaz": "Rashidun Caliphate"}), rename(700, {"Barghawata": "Berbers"})  # the Barghawata made a state of their own about 744
+IDENTITY_GROUPS["Umayyad Caliphate"] = ["Rashidun Caliphate", "Umayyad Caliphate"]
+ARABIA = [(35.2, 26.0), (34.9, 28.0), (35.1, 29.6), (36.2, 31.2), (38.6, 34.0), (41.0, 33.2), (45.2, 30.9), (47.4, 29.6), (48.6, 28.6), (50.3, 26.8), (50.3, 26.0)]
+# behind the Zagros: Jalula and Hulwan had fallen in 637-640, most of Khuzistan by 641; Nahavand followed in 642
+IRAN_641 = [(45.2, 41.2), (44.4, 39.6), (44.2, 38.4), (44.6, 37.2), (45.3, 36.0), (45.9, 35.0), (46.3, 34.3), (47.3, 33.4), (48.5, 32.7), (49.6, 31.9), (50.1, 30.7), (50.2, 29.9), (51.0, 28.4), (54.0, 25.5),
+            (64.0, 25.0), (64.0, 41.5), (49.5, 40.6)]
+AFRICA_641 = [(4.0, 38.0), (4.0, 33.0), (10.0, 30.0), (20.0, 28.5), (25.1, 28.5), (25.1, 33.5), (12.0, 34.0), (12.0, 38.0)]
+LIGURIA = [(7.45, 43.6), (7.6, 44.1), (8.2, 44.45), (8.9, 44.62), (9.5, 44.5), (9.9, 44.25), (10.2, 43.95), (9.6, 43.7), (8.0, 43.5)]  # Lombard from 643
+SAMO = [(12.2, 50.2), (12.6, 50.9), (14.3, 51.3), (15.9, 50.8), (17.2, 50.1), (18.4, 49.6), (18.4, 48.5), (17.4, 47.9), (16.4, 48.0), (15.2, 48.2), (14.0, 48.5), (13.0, 49.2)]
+CUT += [
+    ((641,), "Rashidun Caliphate", IRAN_641, "Sasanian Empire"),
+    ((641,), "Rashidun Caliphate", AFRICA_641, "Eastern Roman Empire"),
+    ((641,), "Rashidun Caliphate", rect(-7.0, 34.6, -4.6, 36.2), "Berbers"),
+    ((641,), "Magyars", EVERYWHERE, None), *[((641,), n, EVERYWHERE, "Samo's realm") for n in ("Czechs", "Moravians")],
+]
+ASSIGN += [
+    ((641,), ARABIA, "Rashidun Caliphate", []), ((700,), ARABIA, "Umayyad Caliphate", []), ((751,), ARABIA, "Abbasid Caliphate", []),
+    ((641,), [(-6.2, 35.5), (-6.1, 35.97), (-5.0, 35.97), (-5.1, 35.5)], "Eastern Roman Empire", []),  # Ceuta
+    ((600, 641), LIGURIA, "Eastern Roman Empire", ["Frankish Kingdom"]),
+    ((641,), SAMO, "Samo's realm", []),
+    ((641,), [(41.4, 38.35), (41.6, 39.3), (42.6, 40.4), (43.4, 41.1), (44.6, 41.0), (45.6, 40.2), (46.5, 39.3), (45.4, 38.9), (44.6, 38.6), (44.3, 37.9), (43.6, 37.7), (42.6, 38.0)],
+     "Armenia", ["Georgian Kingdom", "Caucasian Albania"]),  # with Vaspurakan
+]
+
+# --- 1861: 17 March, the kingdom of Italy, without Venice and Rome. The German states and Venetia are those of 1815
+like(1861, 1871, ("Germany",))
+GERMAN_STATES = ["Hanover", "Schleswig", "Holstein", "Oldenburg", "Brunswick", "Mecklenburg-Schwerin", "Mecklenburg-Strelitz", "Saxony", "Thuringia", "Anhalt", "Electoral Hesse", "Grand Duchy of Hesse",
+                 "Nassau", "Waldeck", "Lippe-Detmold", "Palatinate", "Bavaria", "Württemberg", "Baden"]  # Hohenzollern had been Prussian since 1850
+REASSIGN += [(1861, "Germany", n, 1815) for n in GERMAN_STATES] + [(1861, "Italy", "Venetia", 1815)]
+called(1861, {"Austria Hungary": "Austrian Empire"})
+subject(1861, "Austrian Empire", ["Venetia"])
+subject(1861, "Denmark", ["Schleswig", "Holstein"]), subject(1815, "Denmark", ["Schleswig", "Holstein"])
+LAZIO = [(11.55, 42.25), (11.62, 42.45), (11.8, 42.72), (12.1, 42.68), (12.4, 42.45), (12.62, 42.25), (12.95, 42.12), (13.3, 41.95), (13.6, 41.72), (13.5, 41.5), (13.3, 41.38), (13.25, 41.1), (12.0, 41.3)]
+CUT += [((1861,), "Germany", EVERYWHERE, "Prussia"), ((1861,), "Greece", rect(19.3, 37.6, 20.95, 39.9), "Ionian Islands")]
+ASSIGN += [((1861,), LAZIO, "Papal States", []),
+           ((1861,), [(10.68, 45.42), (10.72, 45.2), (10.55, 45.08), (10.9, 44.95), (11.3, 44.95), (11.4, 45.2), (11.0, 45.45)], "Venetia", [])]  # Mantua
+
+# --- 1991: the end of December. The Soviet Union dissolved, Slovenia, Croatia and Macedonia out of Yugoslavia, Bosnia still in it
+like(1991, 1994)
+rename(1991, {"Czech Republic": "Czechoslovakia", "Slovakia": "Czechoslovakia", "Bosnia and Herzegovina": "Yugoslavia"})
+
+# --- Corrections found when the maps of 641 and 1861 were checked; the neighbouring years shared most of the faults
+# the Lombards on the Venetian mainland: Vicenza, Treviso and Ceneda from 568-569, Padua and Monselice from 601-602, Oderzo about 640
+VENETO_600 = [(11.15, 45.35), (11.45, 45.4), (11.75, 45.5), (12.0, 45.55), (12.2, 45.6), (12.35, 45.75), (12.4, 45.85), (12.45, 45.97), (12.3, 46.7), (11.2, 46.7)]
+VENETO_641 = [(11.15, 45.35), (11.25, 45.1), (11.6, 45.12), (11.95, 45.15), (12.05, 45.3), (12.15, 45.5), (12.35, 45.57), (12.6, 45.72), (12.95, 45.85), (13.3, 45.92),
+              (13.2, 46.1), (12.3, 46.7), (11.2, 46.7)]
+BOLOGNA = [(11.15, 44.05), (11.1, 44.5), (11.15, 44.75), (11.7, 44.9), (12.0, 44.6), (11.8, 44.0)]  # Roman until 727
+UPPER_DRAVA = [(12.35, 46.55), (12.4, 47.2), (13.75, 47.2), (13.75, 46.5), (12.7, 46.55)]  # Slavic from the 590s
+# Amida, Martyropolis and Samosata, taken with the rest of Upper Mesopotamia in 639-640
+JAZIRA_N = [(37.7, 36.6), (37.7, 37.35), (38.2, 37.75), (38.8, 38.0), (39.5, 38.3), (40.5, 38.45), (41.4, 38.4), (41.6, 38.6), (41.9, 38.2), (41.9, 36.6)]
+IBERIA = [(43.0, 41.0), (44.5, 41.1), (45.2, 41.25), (46.1, 41.1), (46.5, 41.45), (46.3, 41.9), (45.7, 42.3), (44.8, 42.8), (43.0, 42.8)]  # Mtskheta, Tbilisi and Kakheti
+INNER_THRACE = [(23.5, 41.3), (23.9, 41.8), (24.2, 42.2), (24.7, 42.48), (25.5, 42.6), (26.5, 42.7), (27.4, 42.8), (28.2, 42.8), (28.2, 41.5)]  # Philippopolis and Beroe, held behind the Haemus
+# the Polesine, with Rovigo and Adria: Venetian from 1484, then Austrian until 1866
+POLESINE = [(11.22, 45.3), (11.25, 44.97), (11.6, 44.92), (12.0, 44.97), (12.3, 44.9), (12.7, 44.85), (12.7, 45.3)]
+VINSCHGAU = [(10.42, 46.53), (10.62, 46.5), (10.8, 46.55), (10.8, 47.0), (10.3, 47.0), (10.42, 46.75)]  # the upper Adige, with the county of Tyrol
+LAUENBURG = [(10.33, 53.42), (10.55, 53.36), (10.72, 53.4), (10.9, 53.5), (10.97, 53.65), (10.88, 53.83), (10.62, 53.8), (10.4, 53.62)]  # the king of Denmark's, 1815-1864
+WEST_BANK = [(35.0, 32.3), (35.05, 32.5), (35.2, 32.55), (35.42, 32.52), (35.55, 32.42), (35.9, 32.35), (35.9, 31.5), (35.45, 31.47), (35.2, 31.35), (34.95, 31.35), (34.9, 31.6), (35.2, 31.77), (35.0, 31.85), (34.98, 32.05)]
+GAZA = [(34.1, 31.35), (34.25, 31.2), (34.37, 31.3), (34.57, 31.54), (34.4, 31.7)]
+CUT += [
+    ((600,), "Eastern Roman Empire", VENETO_600, "Lombard principalities"), ((641, 700), "Eastern Roman Empire", VENETO_641, "Lombard principalities"),
+    ((600, 641, 700), "Lombard principalities", BOLOGNA, "Eastern Roman Empire"), ((600, 641, 700), "Eastern Roman Empire", UPPER_DRAVA, "Slavs"),
+    ((641,), "Eastern Roman Empire", JAZIRA_N, "Rashidun Caliphate"), ((700,), "Eastern Roman Empire", JAZIRA_N, "Umayyad Caliphate"),
+    ((641, 700), "Caucasian Albania", IBERIA, "Georgian Kingdom"),
+    ((641, 700), "Slavs", INNER_THRACE, "Eastern Roman Empire"), ((751,), "Slavs", INNER_THRACE, "Byzantine Empire"),
+    *[((1492, 1500, 1530, 1600, 1650, 1700, 1715, 1783), n, POLESINE, "Venice") for n in ("Ferrara and Modena", "Papal States")],
+    ((1815,), "Papal States", POLESINE, "Venetia"), *[((1861,), "Italy", area, "Venetia") for area in (POLESINE, [(12.0, 45.1), (12.0, 45.6), (13.3, 45.85), (13.8, 45.5), (12.6, 45.0)])],  # with the lagoon coast
+   
+    ((1815,), "Lombardy", VINSCHGAU, "Austrian Empire"), ((1861,), "Italy", VINSCHGAU, "Austrian Empire"), ((1871, 1878, 1880, 1900), "Italy", VINSCHGAU, "Austria Hungary"),
+    ((1914,), "Kingdom of Italy", VINSCHGAU, "Austro-Hungarian Empire"), ((1715, 1783), "Venice", VINSCHGAU, "Austrian Empire"),
+    *[((1453, 1492, 1500, 1530, 1600, 1650, 1700), n, VINSCHGAU, "Holy Roman Empire") for n in ("Venice", "Swiss Confederation")],
+    ((1861,), "Prussia", rect(9.55, 53.5, 10.1, 53.8), "Holstein"),  # Altona
+    ((1960,), "Israel", WEST_BANK, "Jordan"), ((1960,), "Israel", GAZA, "Egypt"),  # as they were from 1948 to 1967
+]
+ASSIGN += [((1815, 1861), LAUENBURG, "Holstein", ["Mecklenburg-Schwerin", "Mecklenburg-Strelitz"])]

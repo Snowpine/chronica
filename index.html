@@ -83,6 +83,7 @@ window.BOOT = (() => {
 <link rel="stylesheet" href="css/atlas.css">
 </head>
 <body>
+<p class="sr" id="say" role="status"></p>
 <div class="app">
   <div class="mapwrap" id="mapwrap">
     <canvas id="ground" aria-hidden="true"></canvas>
@@ -184,7 +185,7 @@ window.BOOT = (() => {
   // A locale is the interface text with the region's content laid over it, section by section (the region's "ui"
   // adds its title). A region not yet translated into the language shows its English content.
   // sections a region may leave out: a missing name falls back to the source's English name, a missing text to its key
-  const SECTIONS = ["types", "regions", "lanes", "lineages", "notes", "overviews", "profiles", "presets", "names", "short", "cities", "rivers", "ranges", "events", "stories", "routes", "art", "seas", "aliases"];
+  const SECTIONS = ["types", "regions", "lanes", "lineages", "notes", "overviews", "profiles", "presets", "names", "short", "cities", "rivers", "ranges", "events", "stories", "routes", "art", "seas", "aliases", "spellings"];
   const complete = loc => {
     for (const k of SECTIONS) loc[k] = loc[k] || {};
     for (const k of ["eras", "erasShort", "periods"]) loc[k] = loc[k] || [];
@@ -920,6 +921,21 @@ window.BOOT = (() => {
         const b = [x - w / 2 - 2, y - fs * .65, x + w / 2 + 2, y + fs * .65];
         return labelBoxes.some(q => q[0] < b[2] && b[0] < q[2] && q[1] < b[3] && b[1] < q[3]) ? null : { x, y, b };
       };
+      const home = (x, y) => inside(c.ft, ground.unproject(x, y));
+      // the free place on the polity's own land that is nearest to (x0, y0)
+      const onLand = (x0, y0) => {
+        const cs = [0, 1, 2, 3].map(i => ground.project(c.ft._bounds[i & 1][0], c.ft._bounds[i >> 1][1]));
+        const bx0 = Math.max(V[0], d3.min(cs, q => q[0])), by0 = Math.max(V[1], d3.min(cs, q => q[1]));
+        const bw = Math.min(V[2], d3.max(cs, q => q[0])) - bx0, bh = Math.min(V[3], d3.max(cs, q => q[1])) - by0, pts = [];
+        for (let i = 1; i < 12; i++) for (let j = 1; j < 12; j++) pts.push([bx0 + bw * i / 12, by0 + bh * j / 12]);
+        pts.sort((a, b) => Math.hypot(a[0] - x0, a[1] - y0) - Math.hypot(b[0] - x0, b[1] - y0));
+        for (const [x, y] of pts) {
+          if (side && !side(x)) continue;
+          const q = at(x, y);
+          if (q && [0, -.4, .4].every(t => home(q.x + w * t, q.y))) return q;
+        }
+        return null;
+      };
       // when the usual spot is taken or near the edge, try the middle of the part that is in view
       // (a corner of a large polity: in a smaller size too, but not on top of a neighbour)
       let spot = c.moved ? null : at(c.x, c.y);
@@ -933,7 +949,16 @@ window.BOOT = (() => {
         for (const f of [fs0, 17, 14]) {
           if (f > fs0) continue;
           size(f);
-          for (const v of pts) if (spot ||= at(...beside(v), true)) break;
+          for (const v of pts) {
+            const [x, y] = beside(v);
+            spot = at(x, y, true);
+            // the buttons may push it off its land: then elsewhere on the land, or where it still touches it, or nowhere
+            if (x !== v[0]) {
+              const on = spot ? [-.5, -.25, 0, .25, .5].filter(t => home(spot.x + w * t, spot.y)).length : 0;
+              if (on < 3) spot = onLand(...v) || (on ? spot : null);
+            }
+            if (spot) break;
+          }
           if (spot) break;
         }
       }
@@ -1704,7 +1729,15 @@ window.BOOT = (() => {
   const evRow = (e, cls = "") => {
     const on = !!state.sel && state.sel.kind === "event" && state.sel.id === e.id;
     return `<button class="row ${cls}${on ? " on" : ""}" data-act="ev" data-id="${e.id}" aria-pressed="${on}"><span class="yr">${fy(e.year)}</span>${typeMark(e.type)}
-      <span><b>${esc(e.title)}</b>${on ? `<small>${esc(typeName(e.type))} · ${esc(e.note)}</small>` : ""}</span></button>`;
+      <span><b>${esc(e.title)}</b>${on ? `<small>${esc(typeName(e.type))} · ${esc(e.note)}</small>` : ""}</span></button>${on ? storyLink(e) : ""}`;
+  };
+  // the way from an event to the story step that tells it, unless that chapter is the one open
+  const stepOf = new Map();
+  STORIES.forEach((c, i) => c.steps.forEach((st, s) => st.evIds.forEach(id => { if (!stepOf.has(id)) stepOf.set(id, { i, s }); })));
+  const storyLink = e => {
+    const at = stepOf.get(e.id);
+    return !at || state.story && state.story.ch === at.i ? "" :
+      `<button class="link ev-go" data-act="ov-story" data-i="${at.i}" data-s="${at.s}">${esc(tr("overview.story", { t: STORIES[at.i].title }))}&nbsp;→</button>`;
   };
   const recentRange = Y => { const a = Math.max(Y0, Y - windowAt(Y) + 1); return fyr(a || 1, Y); };
   function upcomingEvents() { return EVENTS.filter(e => e.year > state.year).slice(0, 2); }
@@ -1790,7 +1823,7 @@ window.BOOT = (() => {
     if (s.kind === "event") {
       const e = EVENTS[s.id];
       if (body.includes(`data-act="ev" data-id="${e.id}"`)) return "";
-      return `<div class="card sel">${top(`${typeName(e.type)} · ${fy(e.year)}`)}<h4>${esc(e.title)}</h4><p>${esc(e.note)}</p></div>`;
+      return `<div class="card sel">${top(`${typeName(e.type)} · ${fy(e.year)}`)}<h4>${esc(e.title)}</h4><p>${esc(e.note)}</p>${storyLink(e)}</div>`;
     }
     if (body.includes('class="card sel"')) return "";
     // compare mode describes both snapshots, left year first
@@ -2168,11 +2201,26 @@ window.BOOT = (() => {
   side.addEventListener("pointerleave", () => setHot(null));
 
   // ---------- state changes ----------
+  // For screen readers: once the year has come to rest, what the map now shows, or the story step that is open. Not while
+  // the map plays, and not in the reader, where the text itself is read.
+  let saying = 0;
+  function say() {
+    clearTimeout(saying);
+    if (state.year === null) return; // the page has just opened
+    saying = setTimeout(() => {
+      if (state.playing || state.reading) return;
+      const st = curStep(), y = YEARS[state.snap], ov = LOC.overviews[y];
+      $("#say").textContent = (comparing() ? [tr("compareTitle", { a: fy(YEARS[state.snapA]), b: fy(y) })]
+        : st ? [tr("yearAria", { y: fy(st.when) }), tr("story.stepLabel", { n: state.story.step + 1, t: st.t })]
+        : [tr("yearAria", { y: fy(state.year) }), y === state.year ? "" : tr("story.map", { y: fy(y) }), ov && ov[0]]).filter(Boolean).join(tr("say.sep"));
+    }, 900);
+  }
   function setYear(y, fromPlay) {
     y = Math.max(Y0, Math.min(YN, Math.round(y)));
     if (y === 0) y = state.year > 0 ? -1 : 1; // 1 BC is followed by AD 1
     if (!fromPlay) state.t = tf(y);
     if (y === state.year) return;
+    say();
     state.year = y;
     const i = snapIndexFor(y), newMap = i !== state.snap;
     // Exploring, a selection that the new year no longer shows is let go, or its card would stay over a map that has
@@ -2246,6 +2294,7 @@ window.BOOT = (() => {
   function stopPlay() {
     if (!state.playing) return;
     state.playing = false;
+    say();
     $("#playicon").innerHTML = '<path d="M7 4.5v15l12-7.5z"/>';
     $("#play").setAttribute("aria-label", tr("play"));
     drawTimeline();
@@ -2340,6 +2389,7 @@ window.BOOT = (() => {
       if (state.snap === 0) setYear(YEARS[1]);
       state.yearA = YEARS[state.snap - 1];
       state.snapA = state.snap - 1;
+      say();
     }
     if (m === "compare" || was === "compare") {
       ground.split = -1;
@@ -2385,6 +2435,7 @@ window.BOOT = (() => {
     stopPlay();
     state.sel = null;
     setYear(st.y);
+    say(); // two steps can share a year
     zoomToBox(stepBox());
     refreshStory();
     if (!fromScroll) scrollToStep(state.story.step); // outside the reader: up to the top, of the panel or (on phones) the page
@@ -2476,6 +2527,7 @@ window.BOOT = (() => {
     y = Math.max(Y0, Math.min(YN, Math.round(y)));
     if (y === 0) y = state.yearA > 0 ? -1 : 1;
     if (y === state.yearA) return;
+    say();
     state.yearA = y;
     const i = snapIndexFor(y), changed = i !== state.snapA;
     state.snapA = i;
@@ -2612,15 +2664,21 @@ window.BOOT = (() => {
   }
   SEARCH = buildSearch();
 
+  // what was typed, and the same with the atlas's own spelling where a name has several (locale "spellings": 凯撒 → 恺撒)
+  function queries(q, loc = LOC) {
+    const nq = norm(q), out = nq ? [nq] : [];
+    for (const [other, own] of Object.entries(loc.spellings || {})) if (nq.includes(norm(other))) out.push(nq.replace(norm(other), norm(own)));
+    return out.filter(Boolean);
+  }
   function findMatches(q) {
-    const nq = norm(q);
-    if (!nq) return [];
+    const nqs = queries(q);
+    if (!nqs.length) return [];
     const res = [];
     for (const r of SEARCH) {
       let best = -1, via = null;
       for (const n of [r.name, ...(r.alt || [])]) {
         const nn = norm(n);
-        const sc = nn === nq ? 3 : nn.startsWith(nq) ? 2 : nn.includes(nq) ? 1 : 0;
+        const sc = Math.max(...nqs.map(nq => nn === nq ? 3 : nn.startsWith(nq) ? 2 : nn.includes(nq) ? 1 : 0));
         if (sc > best) { best = sc; via = n === r.name ? null : n; }
       }
       if (best > 0) res.push({ r, sc: best, via });
@@ -2632,6 +2690,49 @@ window.BOOT = (() => {
     return res.slice(0, 8).map(x => x.via && x.via !== x.r.sid && !x.r.sub.includes(x.via) && !norm(x.r.name).includes(norm(x.via)) ? { ...x.r, via: x.via } : x.r);
   }
 
+  // Then the texts (js/search.js): this region's, and where they hold next to nothing, the other regions', whose texts
+  // are fetched for it. A step already found by its name isn't listed twice.
+  let texts = null, textDocs = null, far = null, farTimer = 0;
+  const loadTexts = () => texts = texts || import("./js/search.js").then(m => m.textSearch(norm)).then(t => { texts = t; if (document.activeElement === qIn && qIn.value.trim()) renderResults(); return t; }).catch(() => texts = null);
+  const latin = q => !/[\u3400-\u9fff]/.test(q);
+  function ownDocs(q) {
+    const alt = latin(q) && ALT; // the English texts, for a name typed in English
+    if (!textDocs || textDocs.loc !== LOC || (alt && !textDocs.alt)) {
+      const profile = (l, key) => (l && (l.profiles[key] ?? l.profiles[srcName(key)]) || [])[1];
+      textDocs = { loc: LOC, alt, docs: texts.docs({
+        locs: [LOC, alt], stories: STORIES.map(c => ({ id: c.id, steps: c.steps.map(st => ({ year: st.when })) })), events: EVENTS, maps: YEARS,
+        states: SEARCH.filter(r => r.kind === "ident").map(r => ({ id: r.id, name: r.name, idx: r.idx, year: YEARS[r.idx[0]], texts: [profile(LOC, r.key), profile(alt, r.key)] })),
+      }) };
+    }
+    return textDocs.docs;
+  }
+  async function loadFar() {
+    const code = LOC.meta.code;
+    if (far && far.code === code) return;
+    const all = far = { code, regions: [] };
+    await Promise.all(OPEN.filter(id => id !== RID).map(async id => {
+      const [loc, stories, events] = await Promise.all([`locales/${code}`, "stories", "events"].map(f => getJSON(`regions/${id}/${f}.json`)));
+      all.regions.push({ id, loc: complete(loc), docs: texts.docs({
+        locs: [loc], stories: stories.map(c => ({ id: c.id, steps: c.steps.map(st => ({ year: st.when ?? st.y })) })),
+        events: events.map(e => ({ key: e[0], year: e[1] })), aliases: key => loc.aliases.events && loc.aliases.events[key] || [],
+      }) });
+    }).map(p => p.catch(() => {})));
+    if (all === far && document.activeElement === qIn && qIn.value.trim()) renderResults();
+  }
+  const MOST = 8;
+  function findAll(q) {
+    const named = findMatches(q);
+    if (!texts || texts.then) return named;
+    const seen = new Set(named.map(r => r.kind === "event" ? "event" + r.e.key : r.kind + r.id));
+    const told = texts.find(ownDocs(q), queries(q), MOST, d => seen.has(d.kind + d.id)).map(d => d.kind === "event" ? { ...d, e: EVENTS.find(e => e.key === d.id) } : d);
+    const some = named.slice(0, Math.max(6, MOST - told.length)), out = [...some, ...told.slice(0, MOST - some.length)];
+    clearTimeout(farTimer);
+    if (out.length > 2 || OPEN.length < 2) return out;
+    if (!far || far.code !== LOC.meta.code) farTimer = setTimeout(loadFar, 300); // once the typing rests
+    else for (const r of far.regions) out.push(...texts.find(r.docs, queries(q, r.loc), 4).map(d => ({ ...d, far: r.id })));
+    return out;
+  }
+
   const qIn = $("#q"), qList = $("#qlist");
   let qRes = [], qSel = 0;
   const markHit = (name, q) => {
@@ -2641,10 +2742,13 @@ window.BOOT = (() => {
   function renderResults() {
     const q = qIn.value;
     if (!q.trim()) return closeResults();
-    qRes = findMatches(q);
+    qRes = findAll(q);
     qSel = Math.min(qSel, Math.max(0, qRes.length - 1));
-    qList.innerHTML = qRes.length ? qRes.map((r, i) => `<li role="option" id="qo-${i}" data-i="${i}" aria-selected="${i === qSel}">
-        <span class="q-name">${markHit(r.name, q)}</span><span class="q-type">${esc(tr("kind." + r.kind))}</span><span class="q-sub">${r.via ? markHit(r.via, q) + " · " : ""}${esc(r.sub)}</span></li>`).join("")
+    const sub = r => r.snip ? `<span class="q-sub q-text">${esc(fy(r.year))} · ${esc(r.snip[0])}<mark>${esc(r.snip[1])}</mark>${esc(r.snip[2])}</span>`
+      : `<span class="q-sub">${r.via ? markHit(r.via, q) + " · " : ""}${esc(r.sub ?? fy(r.year))}</span>`;
+    const group = (r, i) => r.far && (!i || qRes[i - 1].far !== r.far) ? `<li class="q-group" role="presentation">${esc(tr("search.far", { r: (LOC.regions[r.far] || [r.far])[0] }))}</li>` : "";
+    qList.innerHTML = qRes.length ? qRes.map((r, i) => `${group(r, i)}<li role="option" id="qo-${i}" data-i="${i}" aria-selected="${i === qSel}">
+        <span class="q-name">${markHit(r.name, q)}</span><span class="q-type">${esc(tr("kind." + r.kind))}</span>${sub(r)}</li>`).join("")
       : `<li class="q-empty" role="option" aria-disabled="true">${tr("search.none", { q: esc(q.trim()) })}</li>`;
     qList.hidden = false;
     qIn.setAttribute("aria-expanded", "true");
@@ -2658,14 +2762,25 @@ window.BOOT = (() => {
   function moveSel(d) {
     if (!qRes.length) return;
     qSel = (qSel + d + qRes.length) % qRes.length;
-    qList.querySelectorAll("li").forEach((li, i) => li.setAttribute("aria-selected", i === qSel));
+    qList.querySelectorAll("li[data-i]").forEach((li, i) => li.setAttribute("aria-selected", i === qSel));
     qIn.setAttribute("aria-activedescendant", `qo-${qSel}`);
     qList.querySelector(`#qo-${qSel}`).scrollIntoView({ block: "nearest" });
   }
   function choose(r) {
     closeResults();
     qIn.blur();
+    if (r.far) { // in another region's map
+      const to = new URLSearchParams(params);
+      to.set("region", r.far);
+      location.href = `?${to}#${r.kind === "step" ? `${r.id}/${r.step + 1}` : `${hy(r.year)}/event:${r.id}`}`;
+      return;
+    }
     if (r.kind === "story") return openStory(r.i);
+    if (r.kind === "step") {
+      openStory(STORIES.findIndex(c => c.id === r.id), r.step);
+      if (r.long !== state.reading) setReading(r.long); // the words are in the full text: open it there
+      return;
+    }
     if (state.mode === "story") setMode("explore");
     stopPlay();
     const nearest = idx => idx.includes(snapIndexFor(state.year)) ? null
@@ -2688,6 +2803,9 @@ window.BOOT = (() => {
       select(null);
       zoomToPoint(r.c.lon, r.c.lat);
       ping(r.c.lon, r.c.lat);
+    } else if (r.kind === "map") {
+      setYear(r.year);
+      select(null);
     } else if (r.kind === "event") {
       setYear(r.e.year);
       select({ kind: "event", id: r.e.id });
@@ -2703,8 +2821,8 @@ window.BOOT = (() => {
     }, 960);
   }
 
-  qIn.addEventListener("input", () => { qSel = 0; renderResults(); });
-  qIn.addEventListener("focus", () => { loadAlt(); qIn.select(); if (qIn.value.trim()) renderResults(); });
+  qIn.addEventListener("input", () => { qSel = 0; loadTexts(); renderResults(); });
+  qIn.addEventListener("focus", () => { loadAlt(); loadTexts(); qIn.select(); if (qIn.value.trim()) renderResults(); });
   qIn.addEventListener("blur", closeResults);
   qIn.addEventListener("keydown", e => {
     if (e.key === "ArrowDown") { e.preventDefault(); moveSel(1); }

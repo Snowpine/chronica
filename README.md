@@ -2,9 +2,9 @@
 
 [中文说明](README.zh.md)
 
-Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧陆古今), which covers Europe from 700 BC to AD 2000: 66 border snapshots, the territory that changed hands between each pair of them, 329 events and 23 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
+Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧陆古今), which covers Europe from 700 BC to AD 2000: 70 border snapshots, the territory that changed hands between each pair of them, 333 events and 23 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
 
-The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中华古今), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 78 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 369 events, 88 cities with their names through history, and 19 story chapters, all with full texts.
+The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中华古今), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 79 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 369 events, 88 cities with their names through history, and 19 story chapters, all with full texts.
 
 The site opens on a 3D globe that shows both regions in the same year on one time axis. The maps are drawn on shaded terrain, which can be tilted into relief.
 
@@ -13,10 +13,10 @@ The site opens on a 3D globe that shows both regions in the same year on one tim
 ## What it does
 
 - **Opening**: a globe with the states of China and Europe through time, on two era strips over one axis. Play it or drag the year, turn the globe, and enter either map at the year shown. The Silk Road is drawn between 120 BC and AD 1450.
-- **Explore**: choose an era, then one of its maps by name, at the foot of the page; or press play to watch borders change. The full timeline opens with the button beside play, and by itself while the map plays and in Compare. Hatched areas mark this snapshot's territorial changes. Click a state to see its name history and an area chart. Click a coloured lane (the "Powers" button left of the full timeline opens them) to follow a lineage such as France or Russia across renamings.
+- **Explore**: choose an era, then one of its maps by name, at the foot of the page; or press play to watch borders change. The full timeline opens with the button beside play, and by itself while the map plays and in Compare. Hatched areas mark this snapshot's territorial changes. Click a state to see its name history and an area chart. Click an event to read about it; most lead on to the story that tells it. Click a coloured lane (the "Powers" button left of the full timeline opens them) to follow a lineage such as France or Russia across renamings.
 - **Story**: chapters such as *The Century of Athens* or *The Age of Napoleon*, each a sequence of steps that moves the map. Campaigns, voyages, migrations and trade routes draw themselves on it, and each chapter opens with a historical picture. "Read in full" opens the reading view: the chapter on the right, the map on the left following the section you are reading.
 - **Compare**: two years side by side with a draggable divider, the largest gains and losses, and the events in between.
-- **Search** (`/`): states, lineages, cities (also under their former names), events and stories, including common nicknames such as *HRE*, *WWII*, 神罗, 一战.
+- **Search** (`/`): states, lineages, cities (also under their former names), events and stories, including common nicknames such as *HRE*, *WWII*, 神罗, 一战. It also reads the texts themselves, so a person or thing that has no entry of its own (*Nightingale*, 秦始皇) leads to the story step or event that tells of it, in this region or in another.
 - **Regions**: the title at the top left opens an index map with a frame round every region, and a card for each that says what is happening there in the year on screen. Choosing one keeps the year.
 - **Links**: the address always reflects the view, so any view can be shared (see [Links](#links)).
 
@@ -54,9 +54,11 @@ chronica/
   index.html                 the page and most of its code; neither region- nor language-specific
   css/atlas.css              all styles
   css/read.css               the styles of the plain story pages
+  404.html                   what an unknown address shows                                  — built
   js/ground.js               the map's ground: terrain, painted states, dissolves, tilt (WebGL 2)
   js/opening.js              the opening globe
   js/regions.js              the region picker under the title
+  js/search.js               the search in the texts of stories, events and descriptions
   js/vendor/                 d3 and TopoJSON client, unchanged
   fonts/                     the fonts, cut to the characters in use (see Fonts)            — built
   globe/                     what the opening globe draws, from all regions                 — built
@@ -92,7 +94,8 @@ chronica/
     topopack.py              the compact form in which borders.json stores its lines
     build_fonts.py           cuts the fonts to the characters the atlas uses
     build_globe.py           gathers the regions' borders and texts for the opening globe
-    build_pages.py           writes the stories as plain pages, the sitemap and the sharing pictures
+    build_pages.py           writes the stories as plain pages, the sitemap, the 404 page and the sharing pictures
+    step_maps.py             draws the small map of each story step for those pages
     check.py                 checks regions and locales for gaps
     serve.py                 local preview server
   wrangler.jsonc             Cloudflare deployment (see Deploying)
@@ -164,6 +167,7 @@ The page combines two files per language: `locales/<lang>.json`, which holds the
   - `stories`, keyed by chapter id.
 
   Each entry is a list of strings. English aliases also work in other languages. A result found through an alias shows the alias under its name, so a theme word such as "Industrial Revolution" can be attached to a representative event.
+- `spellings` (optional): other spellings of names in the texts, for search: `{what a reader may type: what the texts write}`, e.g. `{"凯撒": "恺撒"}`.
 - `about` (optional): the "Sources and notes" dialog, opened from the side panel's footer: `[{"h": heading, "p": [paragraph, …], "items": [[text, url?], …]}, …]`. Say there where the borders, dates and texts come from and how far to trust them.
 
 ### Name keys
@@ -329,15 +333,15 @@ Titles, years and names on the map have fonts of their own, served with the site
 
 ### Story pages: `read/`
 
-The atlas is one page that draws itself in the browser, so a search engine or a link preview sees little of it. `python3 scripts/build_pages.py` therefore writes every story chapter as a plain page of its own, `read/<language>/<region>/<chapter>/`, with the full texts, the chapter's title, summary and picture, and links into the atlas at each step. It also writes a list of all chapters per language, `sitemap.xml` and `robots.txt`. The pages use `css/read.css` and can be read without scripts. The share button on a story card hands out the address of the chapter's page with the step added (`?map=3`): the link preview comes from the page, and a browser goes straight on to that step in the atlas.
+The atlas is one page that draws itself in the browser, so a search engine or a link preview sees little of it. `python3 scripts/build_pages.py` therefore writes every story chapter as a plain page of its own, `read/<language>/<region>/<chapter>/`, with the full texts, the chapter's title, summary and picture, and at each step a small map that links into the atlas. The maps are SVG files without words, `read/maps/<region>/<chapter>-<step>.svg`, drawn by `scripts/step_maps.py` from the region's borders in the atlas's own colours and shared by all languages; the page lays the names over them. Only those whose borders or step have changed are drawn again. The script also writes a list of all chapters per language, `404.html`, `sitemap.xml` and `robots.txt`. The pages use `css/read.css` and can be read without scripts. The share button on a story card hands out the address of the chapter's page with the step added (`?map=3`): the link preview comes from the page, and a browser goes straight on to that step in the atlas.
 
-Run it after changing a region's stories or texts; `check.py` reports when the pages are out of date. `python3 scripts/build_pages.py cards` (needs Pillow) makes the 1200×630 picture a shared link shows, `regions/<id>/art/<chapter>-card.jpg`, from the chapter's cover. Run it after adding or changing a cover.
+Run it after changing a region's stories, texts or borders; `check.py` reports when the pages are out of date. `python3 scripts/build_pages.py cards` (needs Pillow) makes the 1200×630 picture a shared link shows, `regions/<id>/art/<chapter>-card.jpg`, from the chapter's cover. Run it after adding or changing a cover.
 
 ## Deploying
 
 The site is plain static files, so any static host will do. The live site runs on Cloudflare as a Worker that only serves static files:
-- `wrangler.jsonc` names the Worker and its custom domain;
-- `.assetsignore` leaves everything out of the upload except the page, its styles, fonts and scripts, its icon and preview image, the globe's data, the stories' plain pages, the sitemap, and the locale and region data. Scripts, Python tables, the regions' own source snapshots and READMEs are not uploaded;
+- `wrangler.jsonc` names the Worker and its custom domain, and has unknown addresses answered with `404.html`;
+- `.assetsignore` leaves everything out of the upload except the page and `404.html`, its styles, fonts and scripts, its icon and preview image, the globe's data, the stories' plain pages, the sitemap, and the locale and region data. Scripts, Python tables, the regions' own source snapshots and READMEs are not uploaded;
 - regions listed in `UNPUBLISHED` in `index.html` stay out as well, each with a `/regions/<id>/` line;
 - `_headers` lets browsers keep fonts and libraries for a year, since their names change with their content, and pictures and terrain for a day. Everything else is checked for changes on each visit. When updating a library, give its file a new version number.
 

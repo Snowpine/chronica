@@ -240,6 +240,9 @@ html.opening .app { visibility: hidden; }
 #qlist mark { background: none; color: var(--accent); }
 #qlist .q-type { align-self: center; font-size: 11px; color: var(--muted); letter-spacing: .06em; }
 #qlist .q-sub { grid-column: 1 / -1; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#qlist .q-text { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.55; }
+#qlist .q-group { padding: 9px 11px 4px; margin-top: 4px; border-top: 1px solid var(--rule); border-radius: 0; font-size: 12px; color: var(--muted); cursor: default; }
+#qlist .q-group:first-child { border-top: 0; margin-top: 0; }
 #qlist .q-empty { display: block; color: var(--muted); cursor: default; font-size: 13px; }
 @media (hover: none) { .q-key { display: none; } }
 .lang { flex: none; white-space: nowrap; height: 38px; padding: 0 10px; border: 0; background: none; cursor: pointer; font-weight: 500; font-size: 14px; border-radius: 9px; }
@@ -402,6 +405,8 @@ h2 + .row, h3 + .row { border-top: 0; }
 .evs .row.on { width: auto; padding: 8px 10px 10px; }
 .evs .row small { margin-top: 3px; font-size: 13px; line-height: 1.7; }
 .evs .yr { min-width: 2.4em; }
+.link.ev-go { margin: 2px 0 12px; padding: 5px 13px; font-size: 13px; text-align: left; }
+.evs .ev-go { grid-column: 3 / -1; justify-self: start; }
 .ev-mark { width: 11px; height: 11px; margin-top: 6px; overflow: visible; }
 .ev-mark path { fill: var(--faint); }
 .row.on .ev-mark path { fill: var(--accent); }
@@ -443,6 +448,7 @@ h2 + .row, h3 + .row { border-top: 0; }
 .spark-now { stroke: var(--accent); stroke-width: 1.2; }
 .spark-now.a { stroke: var(--faint); stroke-dasharray: 3 2; }
 .spark-t { font: 11px var(--f-body); fill: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .link { margin-top: 12px; border: 1px solid var(--rule); background: none; border-radius: 10px; padding: 7px 14px; cursor: pointer; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px; }
 .link:hover { border-color: var(--ink); }
 .link i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -649,6 +655,7 @@ h2 + .row, h3 + .row { border-top: 0; }
   .modes button { padding: 0 14px; }
   :root:not([lang|="zh"]) .modes button { padding: 0 12px; }
   .search { order: 3; flex: 1 1 88px; margin: 0; }
+  :has(> .search input:focus) > .modes { display: none; } /* the whole row for what is being typed */
   .search input { padding-right: 12px; }
   .q-key { display: none; }
   #qlist { width: calc(100vw - 32px); }
