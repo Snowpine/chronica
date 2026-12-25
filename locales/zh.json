@@ -94,6 +94,8 @@
   "keys": "<kbd>←</kbd><kbd>→</kbd> 上/下一次边界更新 · <kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> 前后 10 年 · <kbd>空格</kbd> 播放 · <kbd>Esc</kbd> 取消选择 · <kbd>/</kbd> 搜索",
   "stories": "故事",
   "stories.count": "{n} 章",
+  "stories.time": "按时代",
+  "stories.theme": "专题",
   "story.steps": "{n} 步",
   "story.back": "回到这一步（{y} 年）",
   "story.map": "地图：{y} 年",
@@ -186,6 +188,7 @@
   "politics": "政治",
   "faith": "宗教",
   "culture": "文化科技",
+  "trade": "贸易",
   "plague": "灾疫"
  }
 }

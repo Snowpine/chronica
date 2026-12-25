@@ -94,6 +94,8 @@
   "keys": "<kbd>←</kbd><kbd>→</kbd> previous/next border update · <kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> ±10 years · <kbd>Space</kbd> play · <kbd>Esc</kbd> clear selection · <kbd>/</kbd> search",
   "stories": "Stories",
   "stories.count": "{n} chapters",
+  "stories.time": "By period",
+  "stories.theme": "Themes",
   "story.steps": "{n} steps",
   "story.back": "Back to this step ({y})",
   "story.map": "Map of {y}",
@@ -186,6 +188,7 @@
   "politics": "Politics",
   "faith": "Religion",
   "culture": "Culture & science",
+  "trade": "Trade",
   "plague": "Disaster"
  }
 }

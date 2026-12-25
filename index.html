@@ -282,6 +282,8 @@ window.BOOT = (() => {
   const TYPES = {
     war: { sym: d3.symbolDiamond }, treaty: { sym: d3.symbolSquare }, politics: { sym: d3.symbolCircle },
     faith: { sym: d3.symbolTriangle }, culture: { sym: d3.symbolStar }, plague: { sym: d3.symbolCross },
+    // a coin with a square hole
+    trade: { sym: { draw(c, size) { const r = Math.sqrt(size / 2.4), q = r * .4; c.arc(0, 0, r, 0, 2 * Math.PI); c.moveTo(-q, -q); c.lineTo(-q, q); c.lineTo(q, q); c.lineTo(q, -q); c.closePath(); } } },
   };
   // years are integers, negative for BC (-500 is 500 BC); there is no year 0. The timeline may start before the first
   // snapshot (region.json eras), which then stands for the years before it
@@ -337,9 +339,9 @@ window.BOOT = (() => {
   // lanes: the timeline's per-power lanes are open; chgAll: the side panel lists all of this snapshot's changes, not just the largest;
   // wide: the side panel is put away; tilt: which modes show the terrain in relief, tilted;
   // reading: a story is open in the reading layout (its full text beside the map); open: the side panel's folded sections
-  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, yearA: null, snapA: -1, side: "a", lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, open: { chg: false, note: false, stat: false, pre: false }, tilt: { explore: false, story: true, compare: false } };
+  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, themes: false, yearA: null, snapA: -1, side: "a", lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, open: { chg: false, note: false, stat: false, pre: false }, tilt: { explore: false, story: true, compare: false } };
   const STORIES = storyRows.map(ch => ({
-    id: ch.id, span: ch.span, chart: ch.chart, title: ch.id, lede: "",
+    id: ch.id, span: ch.span, chart: ch.chart, theme: !!ch.theme, title: ch.id, lede: "",
     // a step's year y sets the map; "when" is the year it tells of, where the map that shows it is of another year
     steps: ch.steps.map(st => ({ ...st, when: st.when ?? st.y, t: "", b: "", evIds: (st.ev || []).map(k => EVENTS.findIndex(e => e.key === k)).filter(i => i >= 0) })),
   }));
@@ -355,6 +357,10 @@ window.BOOT = (() => {
     }
   }
   localizeContent();
+  // Chapters run in order of time; the ones on a theme (the Silk Road, science), which cross many periods, follow as a
+  // group of their own: they have their own list and row, and a year is never answered with one of them.
+  const THEMES = STORIES.findIndex(c => c.theme), baseOf = ch => STORIES[ch].theme ? THEMES : 0;
+  const nextOf = ch => STORIES[ch + 1] && STORIES[ch + 1].theme === STORIES[ch].theme ? STORIES[ch + 1] : null;
   const curStep = () => state.story ? STORIES[state.story.ch].steps[state.story.step] : null;
   const hasLong = c => c.steps.some(st => st.long);
 
@@ -1413,9 +1419,9 @@ window.BOOT = (() => {
   let pkKeys = ["", "", ""]; // what the two rows hold, and what is marked in them
   function drawPicker(w) {
     const ch = state.story && STORIES[state.story.ch], code = LOC.meta.code;
-    const top = [!!ch, code, w].join("|"), row = [ch ? ch.id : "", code].join("|");
+    const top = [ch ? baseOf(state.story.ch) : "", code, w].join("|"), row = [ch ? ch.id : "", code].join("|");
     if (top !== pkKeys[0]) {
-      const items = ch ? STORIES.map(c => ({ n: c.title, y: c.span }))
+      const items = ch ? STORIES.filter(c => c.theme === ch.theme).map(c => ({ n: c.title, y: c.span }))
         : ERAS.map((y, i) => ({ n: LOC.eras[i], s: LOC.erasShort[i], y }));
       const fill = short => {
         pkTop.innerHTML = items.map((o, i) => `<button data-i="${i}" title="${esc(`${o.n} · ${fyr(...o.y)}`)}">${esc(short && o.s || o.n)}</button>`).join("");
@@ -1434,7 +1440,7 @@ window.BOOT = (() => {
     markPicker();
   }
   function markPicker() {
-    const st = state.story, group = st ? st.ch : eraIndex(yearHere()), at = st ? st.step : snapHere();
+    const st = state.story, group = st ? st.ch - baseOf(st.ch) : eraIndex(yearHere()), at = st ? st.step : snapHere();
     // the other side's map and era, when comparing
     const cmp = comparing(), far = cmp ? onA() ? [eraIndex(state.year), state.snap] : [eraIndex(state.yearA), state.snapA] : [-1, -1];
     const key = [group, at, cmp && state.side, ...far].join("|");
@@ -1485,7 +1491,7 @@ window.BOOT = (() => {
     const b = ev.target.closest("button"), i = b && +b.dataset.i;
     if (!b) return;
     letGo(b, ev);
-    if (state.story) return openStory(i);
+    if (state.story) return openStory(i + baseOf(state.story.ch));
     stopPlay();
     setHere(eraMap(...ERAS[i]));
   };
@@ -1524,7 +1530,7 @@ window.BOOT = (() => {
     if (state.story) {
       const { ch, step } = state.story, st = STORIES[ch].steps[step + dir];
       if (st) return { text: `${fy(st.when)} ${st.t}`, i: step + dir };
-      return dir > 0 && STORIES[ch + 1] ? { text: STORIES[ch + 1].title, top: ch + 1 } : { text: tr("story.all").replace(/^‹\s*/, "") };
+      return dir > 0 && nextOf(ch) ? { text: nextOf(ch).title, top: ch + 1 - baseOf(ch) } : { text: tr("story.all").replace(/^‹\s*/, "") };
     }
     const y = snapStep(yearHere(), dir), i = YEARS.indexOf(y);
     return y === yearHere() ? {} : { text: `${fy(y)} ${i < 0 ? "" : mapTitle(y)}`.trim(), i, top: eraIndex(y) };
@@ -1852,7 +1858,7 @@ window.BOOT = (() => {
   // wins a tie, so a year where two meet opens the one that starts there); failing that, a step within 25 years.
   function storyFor(y) {
     let best = null;
-    STORIES.forEach((c, i) => c.steps.forEach((st, s) => {
+    STORIES.forEach((c, i) => !c.theme && c.steps.forEach((st, s) => {
       const d = Math.abs(st.y - y), covers = y >= c.span[0] && y <= c.span[1];
       if ((covers || d <= 25) && (!best || covers > best.covers || (covers === best.covers && d <= best.d))) best = { i, s, d, covers, title: c.title };
     }));
@@ -1998,12 +2004,15 @@ window.BOOT = (() => {
   function storySec() {
     if (state.mode !== "story") return "";
     if (!state.story) {
-      return `<section class="stories"><h2>${esc(tr("stories"))} <span>${esc(tr("stories.count", { n: STORIES.length }))}</span></h2>${STORIES.map((c, i) =>
+      const tab = (on, key) => `<button data-act="st-tab" data-k="${on ? "theme" : "time"}" aria-pressed="${state.themes === on}">${esc(tr(key))}<span>${STORIES.filter(c => c.theme === on).length}</span></button>`;
+      const head = THEMES < 0 ? `<h2>${esc(tr("stories"))} <span>${esc(tr("stories.count", { n: STORIES.length }))}</span></h2>`
+        : `<h2 class="sr">${esc(tr("stories"))}</h2><div class="st-tabs" role="group" aria-label="${esc(tr("stories"))}">${tab(false, "stories.time")}${tab(true, "stories.theme")}</div>`;
+      return `<section class="stories">${head}${STORIES.map((c, i) => c.theme !== state.themes ? "" :
         `<button class="chapter" data-act="chapter" data-i="${i}">${artImg(c, "art")}<span class="ch-tx"><span class="ch-yr">${fyr(...c.span)}<span class="ch-n">${esc(tr("story.steps", { n: c.steps.length }))}${hasLong(c) ? ` · ${esc(tr("story.full"))}` : ""}</span></span><b>${esc(c.title)}</b>
           <small>${esc(c.lede)}</small></span></button>`).join("")}</section>`;
     }
     const c = STORIES[state.story.ch], i = state.story.step, st = c.steps[i], last = i === c.steps.length - 1;
-    const nextCh = STORIES[state.story.ch + 1];
+    const nextCh = nextOf(state.story.ch);
     const away = state.year !== st.y ? `<button class="link" data-act="sback">${esc(tr("story.back", { y: fy(st.when) }))}</button>` : "";
     const nextLabel = last ? (nextCh ? tr("story.nextChapter", { t: nextCh.title }) : tr("story.done")) : tr("story.next");
     return `<div class="story">
@@ -2096,7 +2105,7 @@ window.BOOT = (() => {
   // The reading layout: the whole chapter as one long column beside the map. Scrolling a step's section past the
   // reading line moves the map to that step; choosing a step (contents, arrow keys, a link) scrolls to its section.
   function readSec() {
-    const c = STORIES[state.story.ch], nextCh = STORIES[state.story.ch + 1];
+    const c = STORIES[state.story.ch], nextCh = nextOf(state.story.ch);
     const facts = f => f && f.length ? `<dl class="facts"><dt>${esc(tr("read.facts"))}</dt>${f.map(([k, v]) =>
       `<dd><span>${esc(k)}</span><b>${esc(v)}</b></dd>`).join("")}</dl>` : "";
     const yw = Math.max(...c.steps.map(st => textW(fy(st.when), 1))); // one width for the TOC's years, so the titles line up
@@ -2227,6 +2236,11 @@ window.BOOT = (() => {
       if (pool) revealFeature({ type: "FeatureCollection", features: pool });
     }
     else if (act === "chapter") openStory(+b.dataset.i);
+    else if (act === "st-tab") {
+      state.themes = b.dataset.k === "theme";
+      renderSide(true);
+      showChapter();
+    }
     else if (act === "chapters") closeStory();
     else if (act === "sprev") state.story.step ? goStep(state.story.step - 1) : closeStory();
     else if (act === "snext") nextStep();
@@ -2469,8 +2483,9 @@ window.BOOT = (() => {
   }
   // the list of chapters opens at the one about the year on the map, the end of the one before it showing above
   function showChapter() {
-    const ch = !oneColumn.matches && storyFor(state.year), el = ch && side.querySelector(`.chapter[data-i="${ch.i}"]`);
-    if (el) side.scrollTop = ch.i ? el.offsetTop - 44 : 0;
+    if (state.themes && !oneColumn.matches) side.scrollTop = 0;
+    const ch = !oneColumn.matches && !state.themes && storyFor(state.year), el = ch && side.querySelector(`.chapter[data-i="${ch.i}"]`);
+    if (el) side.scrollTop = ch.i ? el.offsetTop - (THEMES < 0 ? 44 : 84) : 0; // clear of the two tabs
   }
   function refreshStory() {
     setRoutes();
@@ -2481,6 +2496,7 @@ window.BOOT = (() => {
   }
   function openStory(ch, step = 0) {
     state.story = { ch, step: 0 };
+    state.themes = STORIES[ch].theme; // the list to go back to
     if (state.reading && !hasLong(STORIES[ch])) setReading(false);
     if (state.mode !== "story") setMode("story");
     goStep(step);
@@ -2507,7 +2523,7 @@ window.BOOT = (() => {
   function nextStep() {
     const c = STORIES[state.story.ch];
     if (state.story.step < c.steps.length - 1) return goStep(state.story.step + 1);
-    if (state.story.ch + 1 < STORIES.length) return openStory(state.story.ch + 1);
+    if (nextOf(state.story.ch)) return openStory(state.story.ch + 1);
     closeStory();
   }
   // ---------- compare ----------

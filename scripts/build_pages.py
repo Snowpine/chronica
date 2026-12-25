@@ -183,14 +183,15 @@ def index_page(url, langs, lang, regions):
     parts = []
     for r, chapters, art, _ in regions:
         rt = Text(lang, r)
-        cards = []
+        cards, themes = [], []
         for c in chapters:
             tx, pic = rt.stories[c["id"]], art.get(c["id"])
             pos = f' style="object-position: {pic["pos"]}"' if pic and pic.get("pos") else ""
             img = f'<img src="{up}regions/{r}/art/{pic["file"][:-5]}-s.webp" alt="" loading="lazy" width="640" height="336"{pos}>' if pic else ""
-            cards.append(f'<li><a href="{r}/{c["id"]}/">{img}<span>{rt.fyr(*c["span"])}</span><b>{esc(tx["title"])}</b><small>{esc(tx["lede"])}</small></a></li>')
+            (themes if c.get("theme") else cards).append(f'<li><a href="{r}/{c["id"]}/">{img}<span>{rt.fyr(*c["span"])}</span><b>{esc(tx["title"])}</b><small>{esc(tx["lede"])}</small></a></li>')
         name, sub = t.regions[r]
-        parts.append(f'<section id="{r}">\n<h2>{esc(name)}</h2>\n<p>{esc(sub)} · <a href="{up}?region={r}&amp;lang={lang}">{esc(t.tr("page.open"))}</a></p>\n<ul>{chr(10).join(cards)}</ul>\n</section>')
+        more = f'\n<h3>{esc(t.tr("stories.theme"))}</h3>\n<ul>{chr(10).join(themes)}</ul>' if themes else ""
+        parts.append(f'<section id="{r}">\n<h2>{esc(name)}</h2>\n<p>{esc(sub)} · <a href="{up}?region={r}&amp;lang={lang}">{esc(t.tr("page.open"))}</a></p>\n<ul>{chr(10).join(cards)}</ul>{more}\n</section>')
     title = f'{t.tr("page.all")} · {t.tr("site")}'
     main = f'<main class="all">\n<h1>{esc(t.tr("page.all"))}</h1>\n<p>{esc(t.tr("page.about"))}</p>\n{chr(10).join(parts)}\n</main>'
     bar = f'<a class="home" href="{up}?lang={lang}">{esc(t.tr("site"))}</a>'

@@ -17,5 +17,9 @@
  "ming": {"file": "ming.webp", "w": 1280, "h": 685, "pos": "48% 45%", "source": "https://www.metmuseum.org/art/collection/search/41478", "via": "The Met"},
  "ming-qing": {"file": "ming-qing.webp", "w": 1280, "h": 728, "source": "https://commons.wikimedia.org/wiki/File:ChousenSyupei.jpg"},
  "high-qing": {"file": "high-qing.webp", "w": 1280, "h": 663, "pos": "40% 55%", "source": "https://www.metmuseum.org/art/collection/search/41493", "via": "The Met"},
- "late-qing": {"file": "late-qing.webp", "w": 1040, "h": 681, "pos": "50% 70%", "source": "https://commons.wikimedia.org/wiki/File:Destroying_Chinese_war_junks,_by_E._Duncan_(1843).jpg"}
+ "late-qing": {"file": "late-qing.webp", "w": 1040, "h": 681, "pos": "50% 70%", "source": "https://commons.wikimedia.org/wiki/File:Destroying_Chinese_war_junks,_by_E._Duncan_(1843).jpg"},
+ "silk-road": {"file": "silk-road.webp", "w": 1280, "h": 563, "pos": "40% 45%", "source": "https://commons.wikimedia.org/wiki/File:Caravane_Marco_Polo.jpg"},
+ "sea-trade": {"file": "sea-trade.webp", "w": 1280, "h": 713, "pos": "50% 62%", "source": "https://commons.wikimedia.org/wiki/File:William_Daniell_-_The_European_Factories,_Canton_-_Google_Art_Project.jpg"},
+ "inventions": {"file": "inventions.webp", "w": 878, "h": 775, "pos": "50% 26%", "source": "https://commons.wikimedia.org/wiki/File:Diamond_Sutra_of_868_AD_-_The_Diamond_Sutra_(868),_frontispiece_and_text_-_BL_Or._8210-P.2.jpg"},
+ "letters": {"file": "letters.webp", "w": 1280, "h": 720, "pos": "50% 45%", "source": "https://commons.wikimedia.org/wiki/File:Sun_Wen_Red_Chamber_Daguanyuan.jpg"}
 }

@@ -205,6 +205,9 @@ def check_region(rid, langs, types):
         errors.append(f"{where}/events.json: duplicate keys {sorted(dupes)}")
     idents, lineages = set(borders["idents"]), set(borders["lineages"])
     chart_names = set()
+    themes = [bool(ch.get("theme")) for ch in stories]
+    if themes != sorted(themes):
+        errors.append(f"{where}/stories.json: the chapters on a theme belong at the end, after the ones in order of time")
     for ch in stories:
         for r in ch.get("chart", []):
             if len(r) == 4 and isinstance(r[0], str) and all(isinstance(v, int) for v in r[1:]) and r[1] <= r[2] and r[3] >= 0:

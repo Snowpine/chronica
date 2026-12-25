@@ -21,5 +21,8 @@
  "ww1": {"file": "ww1.webp", "w": 1280, "h": 666, "source": "https://commons.wikimedia.org/wiki/File:Sargent,_John_Singer_(RA)_-_Gassed_-_Google_Art_Project.jpg"},
  "interwar": {"file": "interwar.webp", "w": 1280, "h": 908, "pos": "50% 0%", "source": "https://commons.wikimedia.org/wiki/File:Kustodiev_The_Bolshevik.jpg"},
  "ww2": {"file": "ww2.webp", "w": 1280, "h": 1030, "pos": "50% 53%", "source": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg"},
- "iron-curtain": {"file": "iron-curtain.webp", "w": 766, "h": 438, "source": "https://commons.wikimedia.org/wiki/File:C-54_landing_at_Tempelhof.jpg"}
+ "iron-curtain": {"file": "iron-curtain.webp", "w": 766, "h": 438, "source": "https://commons.wikimedia.org/wiki/File:C-54_landing_at_Tempelhof.jpg"},
+ "renaissance": {"file": "renaissance.webp", "w": 1280, "h": 629, "pos": "50% 72%", "source": "https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg"},
+ "ocean": {"file": "ocean.webp", "w": 1280, "h": 962, "pos": "50% 66%", "source": "https://commons.wikimedia.org/wiki/File:Slave-ship.jpg"},
+ "science": {"file": "science.webp", "w": 1280, "h": 851, "pos": "50% 48%", "source": "https://commons.wikimedia.org/wiki/File:An_Experiment_on_a_Bird_in_an_Air_Pump_by_Joseph_Wright_of_Derby,_1768.jpg"}
 }

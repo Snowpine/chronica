@@ -2,9 +2,9 @@
 
 [中文说明](README.zh.md)
 
-Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧洲历史地图), which covers Europe from 700 BC to AD 2000: 73 border snapshots, the territory that changed hands between each pair of them, 333 events and 23 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
+Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧洲历史地图), which covers Europe from 700 BC to AD 2000: 73 border snapshots, the territory that changed hands between each pair of them, 406 events and 26 story chapters, three of them on themes (the Renaissance, the ocean and the slave trade, science). Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
 
-The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中国历史地图), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 80 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 369 events, 88 cities with their names through history, and 19 story chapters, all with full texts.
+The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中国历史地图), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 80 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 417 events, 88 cities with their names through history, and 23 story chapters, all with full texts; four are on themes (the Silk Road, the sea trade, inventions and science, literature).
 
 The site opens on a 3D globe that shows both regions in the same year on one time axis. The maps are drawn on shaded terrain, which can be tilted into relief.
 
@@ -14,7 +14,7 @@ The site opens on a 3D globe that shows both regions in the same year on one tim
 
 - **Opening**: a globe with the states of China and Europe through time, on two era strips over one axis. Play it or drag the year, turn the globe, and enter either map at the year shown. The Silk Road is drawn between 120 BC and AD 1450.
 - **Explore**: choose an era, then one of its maps by name, at the foot of the page; or press play to watch borders change. The full timeline opens with the button beside play, and by itself while the map plays. Hatched areas mark this snapshot's territorial changes. Click a state to see its name history and an area chart. Click an event to read about it; most lead on to the story that tells it. Click a coloured lane (the "Powers" button left of the full timeline opens them) to follow a lineage such as France or Russia across renamings.
-- **Story**: chapters such as *The Century of Athens* or *The Age of Napoleon*, each a sequence of steps that moves the map. Campaigns, voyages, migrations and trade routes draw themselves on it, and each chapter opens with a historical picture. "Read in full" opens the reading view: the chapter on the right, the map on the left following the section you are reading.
+- **Story**: chapters such as *The Century of Athens* or *The Age of Napoleon*, each a sequence of steps that moves the map. The list has two tabs: "By period" follows the course of time, "Themes" holds chapters that cross many periods, such as *The Silk Road*. Campaigns, voyages, migrations and trade routes draw themselves on it, and each chapter opens with a historical picture. "Read in full" opens the reading view: the chapter on the right, the map on the left following the section you are reading.
 - **Compare**: two maps side by side with a draggable divider. Click the left or the right card at the foot of the page, then choose that side's era and map as in Explore. The panel lists the largest states of both maps next to each other, the states that grew or shrank most, and the events in between.
 - **Search** (`/`): states, lineages, cities (also under their former names), events and stories, including common nicknames such as *HRE*, *WWII*, 神罗, 一战. It also reads the texts themselves, so a person or thing that has no entry of its own (*Nightingale*, 秦始皇) leads to the story step or event that tells of it, in this region or in another.
 - **Regions**: the title at the top left opens a picture for each region; click one to go there. The year stays the same.
@@ -140,7 +140,7 @@ The page combines two files per language: `locales/<lang>.json`, which holds the
   - Keep placeholders such as `{y}` and `{name}`.
   - A few entries (`keys`, `credit`, `changeRow`) contain HTML or have HTML inserted; keep their structure.
   - `bc` is how BC years are written, e.g. `{y} BC`, `前{y}`.
-- `types`: names of the event types `war`, `treaty`, `politics`, `faith`, `culture` and `plague`. A new type also needs a map symbol in `TYPES` in `index.html`.
+- `types`: names of the event types `war`, `treaty`, `politics`, `faith`, `culture` (which includes science), `trade` and `plague`. A new type also needs a map symbol in `TYPES` in `index.html`.
 
 **Region file** (`regions/<id>/locales/<lang>.json`):
 
@@ -159,7 +159,7 @@ The page combines two files per language: `locales/<lang>.json`, which holds the
 - `art`: `{chapter id: [title, artist · date · collection]}`, the caption of each picture in `art.json`.
 - `short` (optional): shorter map labels used when a full name doesn't fit, e.g. `Polish–Lithuanian Commonwealth` → `Poland–Lithuania`. A trailing parenthesis such as "(France)" is dropped automatically and needs no entry.
 - `events`: `{event key: [title, description]}`.
-- `stories`: `{chapter id: {title, lede, steps: [[title, lead, full text?], …]}}`. The steps must match `stories.json` in number. The full text is optional and has the form `{"p": [paragraph, …], "facts": [[label, value], …]}`. A chapter that has full text on any step gets "Read in full" and the reading view. All 23 chapters of Europe have it: three paragraphs per step, about 280 words in English.
+- `stories`: `{chapter id: {title, lede, steps: [[title, lead, full text?], …]}}`. The steps must match `stories.json` in number. The full text is optional and has the form `{"p": [paragraph, …], "facts": [[label, value], …]}`. A chapter that has full text on any step gets "Read in full" and the reading view. All chapters have it: three paragraphs per step, about 280 words in English.
 - `aliases` (optional): other names search should recognise, e.g. `HRE`, `WWII`, 神罗, 沙俄. There are four groups:
   - `names`, keyed by polity name key;
   - `lineages`, keyed by lineage id;
@@ -223,6 +223,7 @@ Ancient snapshots include many peoples and archaeological cultures (Celts, Halls
    The build prints the largest changes in each snapshot. Implausible ones usually mean a source label needs a correction in `polities.py`.
 4. **Write the content.** Add `events.json`, `stories.json` and `cities.json` (each may start as `[]`) and `overviews.json` (which may start as `{}`), then `locales/en.json` with at least `ui`, `eras`, `lanes` and `lineages`. Add other languages when ready.
    A chapter of a period with many states side by side can carry a `chart`: one bar per state, `[name key, from, to, lane]`. States that follow one another share a lane, so each lane reads as a line of succession (`regions/china/stories.json`, chapter `five-dynasties`). The chart shows below the step's buttons and at the head of the reading view, in the states' map colours, with the step's year marked.
+   A chapter that crosses many periods, such as the Silk Road, gets `"theme": true` and stands at the end of the file, after the ones in order of time. It is listed under "Themes", and Explore never offers it as the story of a year.
    Two optional files enrich the chapters:
    - `routes.json`: `{chapter id: {step, from 1: [{"id", "kind", "tone"?, "path": [[longitude, latitude], …]}]}}`. `kind` is `army`, `voyage`, `trade`, `migration` or `plague`; `"tone": "b"` marks the other side. The path is smoothed, and drawn in the order of the points.
    - `art.json`: `{chapter id: {"file", "w", "h", "pos"?, "source", "via"?}}`, with the file in `art/`, next to a copy 640 px wide named `<name>-s.webp` for the cards. `pos` is the CSS `object-position` of the crop `source` the page the picture comes from, and `via` that site's name when it is not Wikimedia Commons.
