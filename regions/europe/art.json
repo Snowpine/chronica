@@ -160,5 +160,19 @@
  "science/5": {"file": "science-5.webp", "w": 750, "h": 1000, "source": "https://commons.wikimedia.org/wiki/File:David_-_Portrait_of_Monsieur_Lavoisier_and_His_Wife.jpg"},
  "science/6": {"file": "science-6.webp", "w": 915, "h": 600, "source": "https://commons.wikimedia.org/wiki/File:Faraday_Michael_Christmas_lecture_detail.jpg"},
  "science/7": {"file": "science-7.webp", "w": 1100, "h": 780, "source": "https://commons.wikimedia.org/wiki/File:1911_Solvay_conference.jpg"},
- "science/8": {"file": "science-8.webp", "w": 671, "h": 1000, "source": "https://commons.wikimedia.org/wiki/File:%22Every_Minute_Lost_on_this_Job_may_Mean..%22_-_NARA_-_514228_(edited).jpg"}
+ "science/8": {"file": "science-8.webp", "w": 671, "h": 1000, "source": "https://commons.wikimedia.org/wiki/File:%22Every_Minute_Lost_on_this_Job_may_Mean..%22_-_NARA_-_514228_(edited).jpg"},
+ "high-middle-ages": {"file": "high-middle-ages.webp", "w": 1127, "h": 757, "pos": "50% 45%", "source": "https://commons.wikimedia.org/wiki/File:Palais_de_la_Cite.jpg"},
+ "high-middle-ages/1": {"file": "high-middle-ages-1.webp", "w": 1021, "h": 1000, "source": "https://commons.wikimedia.org/wiki/File:J%C3%B6rg_Breu_d._%C3%84._002.jpg"},
+ "high-middle-ages/2": {"file": "high-middle-ages-2.webp", "w": 917, "h": 1000, "source": "https://commons.wikimedia.org/wiki/File:Vitraux_Saint-Denis_190110_19.jpg"},
+ "high-middle-ages/3": {"file": "high-middle-ages-3.webp", "w": 719, "h": 1000, "source": "https://commons.wikimedia.org/wiki/File:English_-_Carrow_Psalter_-_Walters_W34_-_Reverse_Detail.jpg"},
+ "high-middle-ages/4": {"file": "high-middle-ages-4.webp", "w": 1100, "h": 748, "source": "https://commons.wikimedia.org/wiki/File:Il_carroccio_(La_battaglia_di_Legnano)_Massimo_Tapparelli_d%27Azeglio.jpg"},
+ "high-middle-ages/5": {"file": "high-middle-ages-5.webp", "w": 635, "h": 1000, "source": "https://commons.wikimedia.org/wiki/File:Meeting_of_doctors_at_the_university_of_Paris.jpg"},
+ "high-middle-ages/6": {"file": "high-middle-ages-6.webp", "w": 500, "h": 591, "source": "https://commons.wikimedia.org/wiki/File:Giotto_-_Legend_of_St_Francis_-_-07-_-_Confirmation_of_the_Rule.jpg"},
+ "high-middle-ages/7": {"file": "high-middle-ages-7.webp", "w": 1100, "h": 733, "source": "https://commons.wikimedia.org/wiki/File:Magna_Carta_(British_Library_Cotton_MS_Augustus_II.106).jpg"},
+ "union": {"file": "union.webp", "w": 1280, "h": 877, "pos": "50% 45%", "source": "https://commons.wikimedia.org/wiki/File:50_Eurobanknoten_in_der_Hand_aufgefaechert.JPG"},
+ "union/1": {"file": "union-1.webp", "w": 692, "h": 1000, "source": "https://commons.wikimedia.org/wiki/File:Oprichtingsverdrag_EGKS_NL-HaNA_2.02.20_10123.jpg"},
+ "union/3": {"file": "union-3.webp", "w": 960, "h": 747, "source": "https://commons.wikimedia.org/wiki/File:President_Kennedy_and_President_De_Gaulle_at_the_conclusion_of_their_talks_at_Elysee_Palace,_Paris,_France.jpg"},
+ "union/4": {"file": "union-4.webp", "w": 960, "h": 720, "source": "https://commons.wikimedia.org/wiki/File:Ponteminho4.jpg"},
+ "union/5": {"file": "union-5.webp", "w": 1100, "h": 485, "source": "https://commons.wikimedia.org/wiki/File:Maastricht_Signature_Germany.jpg"},
+ "union/6": {"file": "union-6.webp", "w": 1100, "h": 733, "source": "https://commons.wikimedia.org/wiki/File:Signing_the_Dayton_Agreement_Milosevic_Tudjman_Izetbegovic.jpg"}
 }

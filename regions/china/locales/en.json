@@ -83,9 +83,11 @@
   "-260": "The source has no snapshot for this year; this one starts from the 300 BC layer, with the borders drawn for this atlas: Qin holds Hedong, Nanyang and Ying; Zhao holds Shangdang; Song and Zhongshan are gone. The northern Hu peoples, the Donghu, the Yuezhi, Gojoseon, Dian and the Baiyue are added; the Ordos was not Qin's. The Indus and Kabul, which Seleucus ceded about 303 BC, belong to the Mauryan Empire here.",
   "-221": "The source has no snapshot for this year; this one uses its 200 BC layer, with the Han lands given to Qin. Before Modu the Xiongnu held only the Yin mountains and the Ordos; the Donghu, Yuezhi, Gojoseon, Dian, Yelang and Âu Lạc are added for this atlas. The far south was not yet Qin's. Qin holds the old Yan land as far as the Liao plain. The source's 'Thai', 'Dingling' and 'Tungus' do not fit this date: Yunnan and Guizhou are shown as the Southwestern Yi, the Songhua and the Amur as the Sushen, and southern Korea apart.",
   "-200": "Nanyue holds Guangdong and Guangxi; Âu Lạc, Dong'ou, Dian, Yelang and Gojoseon are added for this atlas, and the Ordos is the Xiongnu's. The source runs the Xiongnu to the Songhua; here they end at the Greater Khingan. Yunnan and Guizhou, the source's 'Thai', are shown as the Southwestern Yi, and its 'Tungus' on the Songhua and the Amur as the Sushen; the Liao plain is Han.",
+  "-154": "The source has no snapshot for this year; this one starts from the map of 119 BC and goes back thirty-five years. The kingdoms are drawn in outline after studies such as Zhou Zhenhe's historical geography of the Western Han, and their borders are only a sketch. Donghai of Chu and Changshan of Zhao had just been taken from them and are drawn as the court's. The kingdoms that did not rise share one colour. In the north-west the frontier follows roughly the old wall of King Zhao of Qin. The Yuezhi are in the Ili valley, Bactria is on the Oxus, and the Wuhuan are subject to the Xiongnu.",
   "-119": "The source has no snapshot for this year; this one starts from the layer of 100 BC and shows the position after the campaign beyond the Gobi. The Ordos and Hexi were now Han, though the four commanderies of Hexi were probably not all in place until years later. The steppe south of the Gobi is left blank, but Xiongnu who had submitted to the Han and other tribes still lived there. Nanyue, Minyue, Dian, Yelang, Gojoseon and Dayuan are added for this atlas and the Yuezhi end at the Hindu Kush; all with approximate borders. The other Southwestern Yi, the Qiang around Xining and the Samhan of southern Korea are also added, and the Ningxia plain is Han. Kangju, on the middle Syr Darya, is added.",
   "-100": "The four Hexi commanderies, the four Korean commanderies, Yizhou in Yunnan and Rinan in central Vietnam are added for this atlas, as are the Wusun, Wuhuan and Buyeo. Zangke and Yulin (Guizhou and western Guangxi) and Dayuan are added too. The Yuezhi end at the Hindu Kush, and the land south of it goes to the Indo-Greek kingdoms. The Ningxia plain is Han; the Qiang around Xining, the Samhan of southern Korea and the Tarim oasis states are added. Western Yunnan (Dali and Baoshan) was Han land, later the commandery of Yongchang; the forts of Juyan are added. Kangju, on the middle Syr Darya, is added.",
   "-1": "The Protectorate of the Western Regions and Lelang are added for this atlas; Goguryeo was then a small state on the Hun and middle Yalu, and the south of Korea is shown as the Samhan. Dunhuang and Rinan in central Vietnam are added too, and the Han River basin in Korea belongs to the Samhan. Western Yunnan (Dali and Baoshan) was Han land, later the commandery of Yongchang; the forts of Juyan are added. Kangju, on the middle Syr Darya, is added. The northern Deccan, with Paithan and Nashik, is given to the Satavahanas.",
+  "25": "The source has no snapshot for this year; this one starts from the map of 1 BC and shows what each side held at the end of the year, after the annals and biographies of the Book of the Later Han. All the lines are approximate. The Gengshi emperor Liu Xuan had surrendered to the Red Eyebrows in the tenth month and is not shown. Commanderies that followed no one in particular are drawn together as 'local commanders'. Lu Fang was still in northern Anding and came to Jiuyuan some years later. The Western Regions were again under the Xiongnu, except Yarkand, which refused.",
   "89": "The source has no snapshot for this year; this one starts from the layer of 100 and shows the position before the summer campaign. The line between the Northern Xiongnu and the Xianbei in the steppe is a guess. The office of Protector of the Western Regions was given up in 76 and restored only in 91, so the oasis states are drawn on their own. Jushi (Turpan) was still under the Northern Xiongnu; Kashgar, Khotan and Yarkand had gone over to Ban Chao while Kucha and Karashahr still depended on the Xiongnu, which the map does not show. The Southern Xiongnu, long since submitted, lived along the frontier and are in a paler shade. Yongchang commandery, in western Yunnan, had been set up in 69, and the forts of Juyan were still Han. The Kushans already held Kabul and the Punjab; Sogdiana belonged to Kangju. Paithan, the Satavahana capital, is given to the Satavahanas; Nashik was then held by the Saka.",
   "100": "The source puts the Southern Xiongnu in the Alxa desert; here they are in the Ordos. The Xianbei hold the steppe; the Protectorate of the Western Regions and southern Lelang are added for this atlas. Southern Korea is the Samhan; Silla was still Saro, around Gyeongju. Dunhuang and Rinan in central Vietnam are added too. Western Yunnan (Dali and Baoshan) was Han land, later the commandery of Yongchang; the forts of Juyan are added. The Kushans hold Kabul and the Punjab; Sogdiana belongs to Kangju. Paithan, the Satavahana capital, is given to the Satavahanas; Nashik was then held by the Saka.",
   "111": "The source has no snapshot for this year; this one starts from the 100 layer. The Xianling Qiang and the Northern Xiongnu are rough outlines after the histories; of the four commanderies moved, Longxi's seat went only as far as Xiangwu. The oasis states paid tribute to the Northern Xiongnu and are drawn in the paler shade. Western Yunnan (Dali and Baoshan) was Han land, later the commandery of Yongchang; the forts of Juyan are added. The Kushans hold Kabul and the Punjab; Sogdiana belongs to Kangju. Paithan, the Satavahana capital, is given to the Satavahanas; Nashik was then held by the Saka.",
@@ -131,6 +133,7 @@
   "1234": "The source has no snapshot for this year; this one starts from the 1279 layer and shows the situation after the Jin fell early in the year and before the Song marched north that summer. The chronicles say that the two sides divided the land at Chen and Cai, with the north-west going to the Mongols, but no line was laid down. The one here roughly follows the prefectures the Song then held (Tang, Deng, Shou, Si, Pi and Hai), and in the west the old border with the Jin. Gongchang and Huizhou in eastern Gansu were still held by former Jin commanders, until 1235–1236; the map does not show this. Goryeo was at war with the Mongols; the Uyghurs had submitted to them in 1209. Sukhothai broke away from the Khmer only in 1238 and is still drawn as Khmer. Kashmir and Ladakh are drawn apart, and Nepal is added. The plateau of western Sichuan, beyond Songpan and Kangding, belongs to the Tibetans.",
   "1279": "Goryeo is a Yuan vassal, with Dongnyeong around Pyongyang and Ssangseong in the north-east under direct Yuan rule; the Uyghur lands are Yuan's too. Tibet is drawn as Yuan too: it submitted to the Mongols in the mid-13th century, and Kublai set up a bureau at court to govern it (renamed the Bureau of Buddhist and Tibetan Affairs, Xuanzheng Yuan, in 1288), with censuses, post stations and Sakya lamas in charge on the spot. Nepal and Bhutan were not Yuan and are taken out of it; Kashmir and Ladakh are drawn apart.",
   "1330": "The source has no snapshot for this year; this one is redrawn from the 1279 layer. The Turfan basin, Beshbalik and the eastern Tarim go to the Chagatai khanate, following the Yuan's own Jingshi dadian of 1331, which lists Qocho (Turfan) and Beshbalik under it. Dongnyeong, around Pyongyang, went back to Goryeo in 1290; Ssangseong was still Yuan. Pagan had broken up into Burmese kingdoms, Pegu and the Shan states, with Lan Na in northern Thailand, and the Delhi sultanate then held the Deccan and most of south India. The Khovd region of western Mongolia is Yuan; Nepal and Bhutan were not, and are taken out of it. Uiju is Goryeo.",
+  "1363": "The source has no snapshot for this year; this one starts from the 1400 layer and shows the autumn, about the time of the battle, after the annals and biographies of the History of Ming and the History of Yuan. All the lines are approximate. Zhu Yuanzhang still used the reign title of Han Lin'er, the 'Lesser King of Light'. Kökö Temür, Bolad Temür and the generals of Shaanxi were Yuan commanders and have a paler shade of its colour. Yuan officials still held Fujian, Guangdong, Guangxi, Yunnan and southern Hunan; the Yuan officers round Xiangyang and Anlu (Zhongxiang) are drawn as Kökö's. Tibet, Yuan in name but ruled by the Phagmodrupa, is pale too. Goryeo had taken back Ssangseong in 1356. The Chagatai khanate had been divided in two since 1347 and Timur had not yet risen; the Delhi sultanate still had Gujarat, Malwa and the middle Ganges.",
   "1400": "The source still draws the Yuan in 1400; here the Ming of the 1500 layer stands in for the Ming of 1400, and the rest of the Yuan lands go to the Northern Yuan. Lan Xang, Lan Na and Hồ-dynasty Vietnam (Đại Ngu) are redrawn. The source's Northern Yuan strip over the eastern Tarim and the Qaidam goes to Moghulistan and Mongol tribes, and western Mongolia to the Oirats; the Ahom kingdom in Assam, Manipur and Nepal are added. Taiwan itself lay outside the Ming and was indigenous land; the Yuan had kept a police post (xunjiansi) on Penghu, which the early Ming closed, moving the islanders away (Penghu is too small to draw). The Indian states are roughly redrawn as they stood after Timur sacked Delhi in 1398. Kashmir was a sultanate by now and is drawn apart from Ladakh. The land from the Khingan east to the Nen belonged to Mongol tribes, the Uriankhai or Three Guards, and is Northern Yuan. Chūzan and Nanzan on Okinawa are added. Korea reaches the Yalu, and the Tumen basin is Jurchen; Kaiyuan, the northern end of Liaodong, is Ming.",
   "1420": "The source has no snapshot for this year; this one starts from the 1400 layer. The guards under the Nurgan commission, whose own heads were sent from Liaodong, and those west of Jiayuguan were led by local chiefs with Ming titles; the Ming sent envoys and gifts but did not govern them as it did the provinces, so they are in its paler shade. Jiaozhi was a Ming province from 1407 to 1427. The heads of the Tibetan schools also took Ming titles, and a commission for Ü-Tsang existed in name, filled by local chiefs, but there were no Ming garrisons or officials there, and Tibet is drawn apart. The Indian states are roughly redrawn as they stood in the early 15th century. Kashmir was a sultanate by now and is drawn apart from Ladakh. On Okinawa Chūzan had taken Hokuzan in 1416 (some say 1422); Nanzan lasted until 1429. Korea reaches the Yalu; Kaiyuan, the northern end of Liaodong, and Tengchong in Yunnan are Ming.",
   "1449": "The source has no snapshot for this year; this one starts from the 1400 layer. The eastern Mongols and their khan, Toghtoa Bukha, were under Esen's sway and are in the Oirats' paler shade. Hami was by now controlled by the Oirats; some of the guards around Shazhou had already moved inside the frontier, which the map does not show. The Kaiping guard on the steppe was withdrawn to Dushi in 1430; the northern border is only roughly placed. Kashmir was a sultanate by now and is drawn apart from Ladakh. The land from the Khingan east to the Nen belonged to Mongol tribes, the Uriankhai or Three Guards, and is Northern Yuan. Ryukyu, united in 1429, is added. Korea ends at the Yalu and the Tumen; Kaiyuan, the northern end of Liaodong, and Tengchong in Yunnan are Ming.",
@@ -145,8 +148,7 @@
   "1800": "Kashgar is Qing from 1759, and all of Taiwan is drawn as the Qing's Taiwan Prefecture (the east coast got Qing officials only in 1875). Ladakh and Assam are still independent (Burma invaded Assam only in 1817), and Kashmir is still Afghan (the Sikhs took it in 1819). The coast of Sri Lanka had been British since 1796. Malabar, Kanara, the Northern Circars and Madras belong to the East India Company; Travancore and Cochin were allies under its protection. What the source still calls Dutch is corrected.",
   "1860": "The source has no snapshot for this year; this one starts from the 1900 layer and shows the end of 1860, after the Treaty of Peking with Russia. In the north-west the line of 1800 is used, since that land was ceded only in 1864, but Semirechye, where Russia already had forts, is drawn as Russian. The land round Issyk-Kul was really in the hands of Kokand. The Taiping are given what they roughly held: central and southern Anhui, southern Jiangsu and the Jiaxing area of Zhejiang; most of Zhejiang fell to them only in 1861. Sakhalin, held jointly by Russia and Japan, is left blank. British India includes the princely states; the Khanate of Kalat in Baluchistan, British only from 1876, is drawn apart, and Herat is given to Afghanistan, which took it in 1863. Hong Kong and Saigon are too small to draw.",
   "1895": "The source has no snapshot for this year; this one starts from the 1900 layer and shows the situation after the Treaty of Shimonoseki and the return of Liaodong. The foreign leases date from 1898 and later and are not drawn; nor is Hong Kong, then only the island and Kowloon and too small to show. Tawang was still Tibetan.",
-  "1900": "The foreign leases are added: Port Arthur and Dalny (Russia), Kiautschou (Germany), Weihaiwei (Britain) and Kwangchowan (France). Tawang was still Tibetan. In Central Asia, Fergana, Merv and the eastern Pamirs are given to Russia; Battambang, Siem Reap and the Mekong bank opposite Luang Prabang to Siam, which ceded them to France only in 1904 and 1907.",
-  "1363": "The source has no snapshot for this year; this one starts from the 1400 layer and shows the autumn, about the time of the battle, after the annals and biographies of the History of Ming and the History of Yuan. All the lines are approximate. Zhu Yuanzhang still used the reign title of Han Lin'er, the 'Lesser King of Light'. Kökö Temür, Bolad Temür and the generals of Shaanxi were Yuan commanders and have a paler shade of its colour. Yuan officials still held Fujian, Guangdong, Guangxi, Yunnan and southern Hunan; the Yuan officers round Xiangyang and Anlu (Zhongxiang) are drawn as Kökö's. Tibet, Yuan in name but ruled by the Phagmodrupa, is pale too. Goryeo had taken back Ssangseong in 1356. The Chagatai khanate had been divided in two since 1347 and Timur had not yet risen; the Delhi sultanate still had Gujarat, Malwa and the middle Ganges."
+  "1900": "The foreign leases are added: Port Arthur and Dalny (Russia), Kiautschou (Germany), Weihaiwei (Britain) and Kwangchowan (France). Tawang was still Tibetan. In Central Asia, Fergana, Merv and the eastern Pamirs are given to Russia; Battambang, Siem Reap and the Mekong bank opposite Luang Prabang to Siam, which ceded them to France only in 1904 and 1907."
  },
  "overviews": {
   "-1750": [
@@ -213,6 +215,10 @@
    "The early Han and the Xiongnu",
    "Qin fell under its second emperor, and after the war between Chu and Han, Liu Bang founded the Han in 202 BC. This year he marches against the Xiongnu and is trapped for seven days at Baideng by the chanyu Modu; afterwards the Han buys peace with marriage alliances. Modu has beaten the Donghu, driven back the Yuezhi and united the steppe. In the south Zhao Tuo holds Lingnan as king of Nanyue."
   ],
+  "-154": [
+   "The seven kingdoms",
+   "Almost fifty years after its founding, most of the east of the Han empire is still governed by kings of the Liu family. Emperor Jing, on Chao Cuo's advice, has begun to cut their lands, and Liu Pi of Wu rises with Chu, Zhao, Jiaoxi and three more. The king of Liang holds Suiyang, Zhou Yafu cuts the rebels' supplies, and in three months it is over. In the north the Xiongnu hold the Ordos, the Hexi corridor and the Western Regions; the Yuezhi, whom they drove out, live in the Ili valley. Nanyue, Minyue and Dong'ou are vassals in name only."
+  ],
   "-119": [
    "Beyond the Gobi",
    "Emperor Wu has been striking back at the Xiongnu for more than ten years. Wei Qing regained the Ordos in 127 BC and Huo Qubing won the Hexi corridor in 121 BC; this year each leads 50,000 horsemen across the Gobi and beats the Xiongnu, whose court is no longer seen south of the desert. The Han settles the Wuhuan outside its frontier to keep watch. Nanyue, Minyue, Gojoseon and, in the south-west, Dian and Yelang are not yet part of the empire, and the Xiongnu still control the oasis states of the Western Regions. About now Zhang Qian sets out west again, to win over the Wusun."
@@ -224,6 +230,10 @@
   "-1": [
    "The last years of Western Han",
    "The Xiongnu split in the mid-first century BC; the chanyu Huhanye submitted to the Han, Wang Zhaojun went north as his bride in 33 BC, and the frontier has been quiet for decades. Since 60 BC a Protector-General has overseen the oasis states on both sides of the Tianshan. This year Emperor Ai dies and Wang Mang returns to power; nine years on he will take the throne and found the Xin dynasty."
+  ],
+  "25": [
+   "Four emperors",
+   "Wang Mang's Xin dynasty fell two years ago and China is in pieces. This year Liu Xiu is proclaimed emperor in Hebei under the old name of Han and in the winter makes Luoyang his capital; the Red Eyebrows enthrone a cowherd and take Chang'an; Gongsun Shu in Chengdu and Liu Yong in Suiyang call themselves emperor too. Wei Xiao holds Long, Dou Rong the Hexi corridor, Zhang Bu Shandong, and many commanderies keep their gates shut. The Xiongnu have grown strong again and control the Western Regions. It will take Liu Xiu until 36 to unite the country."
   ],
   "89": [
    "Dou Xian beats the Northern Xiongnu",
@@ -405,6 +415,10 @@
    "The ten provinces of the Yuan",
    "Kublai's descendants rule from Mongolia to the South China Sea. The Central Secretariat governs the land around Dadu directly, and the rest is divided into ten branch secretariats: Lingbei, Liaoyang, Henan-Jiangbei, Shaanxi, Sichuan, Gansu, Yunnan, Jiangzhe, Jiangxi and Huguang, the ancestors of China's provinces. Tibet answers to its own bureau, Xuanzheng Yuan. The other khanates made peace around 1304 and honour the Yuan as their nominal overlord. In 21 years the Red Turbans will rise."
   ],
+  "1363": [
+   "The battle of Lake Poyang",
+   "Twelve years after the Red Turbans rose, the south has new masters. This year the fleets of Zhu Yuanzhang and Chen Youliang fight on Lake Poyang for thirty-six days. Chen is killed by an arrow, and his state of Han surrenders the next year. Zhang Shicheng holds the rich country from Suzhou to Xuzhou and in autumn calls himself King of Wu; Ming Yuzhen has founded a state of Xia in Sichuan. The north is still the Yuan's in name, but Kökö Temür, Bolad Temür and the generals of Shaanxi are at war with one another."
+  ],
   "1400": [
    "The Jingnan war",
    "Zhu Yuanzhang founded the Ming in 1368 and drove the last Yuan emperor back to the steppe, where the Northern Yuan still confronts the Ming. After his death the Jianwen emperor moved against the princes, and the Prince of Yan, Zhu Di, has now been in revolt for a year. In two years he will take Nanjing and reign as the Yongle emperor, later moving the capital to Beijing and sending Zheng He's fleets overseas. In Korea the Joseon dynasty replaced Goryeo in 1392."
@@ -464,10 +478,6 @@
   "1900": [
    "The Boxer year",
    "After two Opium Wars, the Taiping war and defeat by Japan, the Qing has lost Hong Kong, Outer Manchuria and Taiwan, and the powers have carved leases and spheres of influence along the coast. This year the Boxers enter Beijing, the Eight-Nation Alliance takes the capital, and the Empress Dowager Cixi flees to Xi'an with the Guangxu emperor, while Russia occupies Manchuria. The Boxer Protocol follows next year; eleven years from now the 1911 Revolution breaks out and the dynasty falls."
-  ],
-  "1363": [
-   "The battle of Lake Poyang",
-   "Twelve years after the Red Turbans rose, the south has new masters. This year the fleets of Zhu Yuanzhang and Chen Youliang fight on Lake Poyang for thirty-six days. Chen is killed by an arrow, and his state of Han surrenders the next year. Zhang Shicheng holds the rich country from Suzhou to Xuzhou and in autumn calls himself King of Wu; Ming Yuzhen has founded a state of Xia in Sichuan. The north is still the Yuan's in name, but Kökö Temür, Bolad Temür and the generals of Shaanxi are at war with one another."
   ]
  },
  "profiles": {
@@ -2534,6 +2544,94 @@
   "Shaanxi generals": [
    "c. 1358–1369 · the Wei valley and eastern Gansu",
    "Li Siqi, Zhang Liangbi and other Yuan generals who divided today's Shaanxi and eastern Gansu among themselves and often fought one another. Li had raised his troops against the Red Turbans together with Chaghan Temür, but would not take orders from Chaghan's heir Kökö. From 1366 the generals joined forces and fought Kökö around Chang'an for nearly two years, and the court could do nothing. When the Ming army came in 1369 they surrendered or fled."
+  ],
+  "Wu (Han kingdom)": [
+   "195–154 BC · capital Guangling (Yangzhou)",
+   "Liu Bang gave his nephew Liu Pi three commanderies on the lower Yangtze, with over fifty towns. They had copper hills and sea salt, and Liu Pi cast his own coin, boiled salt and took no poll tax: he was the richest of the kings. In 154 BC he led the revolt of the seven kingdoms, was beaten, fled to Dantu and was killed there by men of Eastern Yue. The kingdom was abolished."
+  ],
+  "Chu (Han kingdom)": [
+   "201 BC – AD 9 · capital Pengcheng (Xuzhou)",
+   "Liu Bang made his younger brother Liu Jiao king of Chu. He was a man of books. The third king, Liu Wu, was not: when Donghai commandery was taken from him he joined Wu in revolt, was beaten and killed himself. The court kept the kingdom and gave it to a son of Liu Jiao. The great rock-cut tombs around Xuzhou are those of the kings of Chu."
+  ],
+  "Zhao (Han kingdom)": [
+   "203 BC – AD 9 · capital Handan",
+   "A kingdom of the early Han that went through several royal lines. In 154 BC its king Liu Sui, who had lost Changshan commandery, rose with Wu and Chu and sent to the Xiongnu for help. Han troops besieged Handan for months and at last broke the wall by turning water on it; Liu Sui killed himself. In 152 BC Emperor Jing gave Zhao to his son Liu Pengzu."
+  ],
+  "Jinan (Han kingdom)": [
+   "164–154 BC · capital Dongpingling (near Jinan)",
+   "In 164 BC Emperor Wen divided Qi among the sons of Liu Bang's eldest son, and Jinan was one of the parts. Its king Liu Piguang joined the revolt of 154 BC and besieged Linzi with the kings of Jiaoxi, Jiaodong and Zichuan. He was beaten and put to death, and Jinan became a commandery."
+  ],
+  "Zichuan": [
+   "from 164 BC · capital Ju (south of Shouguang)",
+   "A small kingdom made when Emperor Wen divided Qi. Its king Liu Xian joined the revolt of 154 BC, was beaten and put to death. The court moved Liu Zhi, king of Jibei, who had not really taken part, to Zichuan, and his line lasted to the end of the Western Han."
+  ],
+  "Jiaoxi": [
+   "164–108 BC · capital about Gaomi",
+   "One of the kingdoms made out of Qi in 164 BC. Its warlike king Liu Ang had lost six counties, and he was the first that Liu Pi of Wu approached. He led the three months' siege of Linzi. When it failed he sat barefoot on a straw mat to ask for pardon, and in the end killed himself. Emperor Jing gave Jiaoxi to a son of his own, with whom it ended."
+  ],
+  "Jiaodong": [
+   "from 164 BC · capital Jimo (near Pingdu)",
+   "Made out of Qi in 164 BC, it held most of the Shandong peninsula. Its king Liu Xiongqu joined the revolt of 154 BC and was put to death. Emperor Jing then gave it to his son Liu Che, four years old, who at seven became crown prince and later Emperor Wu; a younger brother, Liu Ji, had it after him."
+  ],
+  "Liang (Han kingdom)": [
+   "168 BC – AD 9 · capital Suiyang (Shangqiu)",
+   "Liu Wu, king of Liang, was Emperor Jing's full brother and had more than forty great towns. When Wu and Chu marched west he held Suiyang against them and killed as many of them as the imperial army did. He thought he had earned the succession, was refused, and had the ministers who opposed him murdered. He kept a brilliant court: Sima Xiangru and Mei Cheng wrote in his garden."
+  ],
+  "Other Han kingdoms": [
+   "2nd century BC · kingdoms of the Han",
+   "The kingdoms that did not join the revolt, drawn together here: Qi, Jibei, Chengyang, Huainan, Hengshan, Lujiang, Hejian, Guangchuan, Dai, Yan, Runan, Huaiyang, Linjiang and Changsha. Their kings were all of the Liu family and had their own officials and revenue. The king of Qi had promised to rise, thought better of it and held Linzi; the king of Huainan wished to, but his chancellor kept hold of the troops. From 145 BC the kings no longer governed."
+  ],
+  "Red Eyebrows": [
+   "18–27 · in Chang'an from the 9th month of 25",
+   "Rebels from famine-stricken Shandong under Fan Chong, who painted their eyebrows red to know each other. At their height they were several hundred thousand. In 25 they made a cowherd, Liu Penzi, emperor by drawing lots, and then took Chang'an. The food ran out, they stripped the city and left, were caught by heavy snow in the west, and on their way home in 27 found Liu Xiu's army across the road at Yiyang and surrendered."
+  ],
+  "Wei Xiao": [
+   "23–34 · seat Jixian (Gangu, Gansu)",
+   "Of a great family of Tianshui, he was chosen leader when the Xin fell apart and held the commanderies of Long. He was courteous to men of learning, and many came to him from the Wei valley, Ban Biao and Ma Yuan among them. In name he had joined Liu Xiu, but he wished to stay his own master. He broke with him in 30, took a title from Gongsun Shu, and died sick and hungry in 33. His son surrendered the next year."
+  ],
+  "Liu Yong": [
+   "23–27 · capital Suiyang (Shangqiu)",
+   "A descendant of the Han kings of Liang, given their title by the Gengshi emperor. When that government fell apart he raised his own army, and in 25 called himself emperor over twenty-eight towns in eastern Henan and northern Jiangsu and Anhui, with Dong Xian and Zhang Bu as allies. Suiyang fell in 27 and one of his own officers killed him. His son held out for two more years."
+  ],
+  "Zhang Bu": [
+   "c. 23–29 · seat Ju (south of Shouguang)",
+   "A man of Langye who raised troops when the Xin collapsed and held twelve commanderies in eastern Shandong. Liu Xiu and Liu Yong both courted him. He killed Liu Xiu's envoy Fu Long and took the title of king of Qi from Liu Yong. In 29 Geng Yan captured Lixia and Linzi, and he surrendered. Later he tried to escape by sea and was killed."
+  ],
+  "Lu Fang": [
+   "c. 23–42 · from Sanshui in Anding (near Tongxin, Ningxia)",
+   "A man of Anding who passed himself off as a great-grandson of Emperor Wu and was backed by the Qiang and other tribes there. The Xiongnu fetched him and set him up as 'emperor of Han'. From 29 he lived at Jiuyuan, held five commanderies along the northern bend of the Yellow River and raided with the Xiongnu. He submitted to Liu Xiu in 40, was made king of Dai, fled back two years later and died among the Xiongnu."
+  ],
+  "Dou Rong": [
+   "c. 24–36 · seat in Zhangye, later governor of Liang",
+   "Seeing trouble ahead in the centre, he asked for a post in the Hexi corridor, and its five commanderies chose him as their general. He kept the troops ready and got on with the Qiang, and the corridor was peaceful and prosperous, a refuge for many. In 29 he joined Liu Xiu and helped him against Wei Xiao. His family moved to Luoyang and became one of the greatest of the Eastern Han. Dou Xian, who climbed Mount Yanran in 89, was his great-grandson."
+  ],
+  "Chengjia": [
+   "25–36 · capital Chengdu",
+   "Gongsun Shu, a governor of the Xin, held Sichuan when the empire fell apart and in the fourth month of 25 called himself emperor; the name of his state comes from Chengdu. The land was rich in salt, iron and brocade, with the Qinling to the north and the gorges to the east. He cast iron coins, built palaces and meant to sit tight. Long fell in 34, and in 36 Wu Han stood before Chengdu. Gongsun Shu rode out, was wounded and died."
+  ],
+  "Qin Feng": [
+   "c. 21–29 · at Liqiu (Yicheng, Hubei)",
+   "A man of Nan commandery who rose at the end of the Xin, held Liqiu and some ten counties around it, and called himself king of Chuli. From 27 Liu Xiu's generals besieged him. Liqiu held out for almost two years. In 29 the food ran out, he surrendered, and was executed in Luoyang."
+  ],
+  "Tian Rong": [
+   "23–36 · at Yiling (Yichang, Hubei)",
+   "He came from Runan, took Yiling with Chen Yi and called himself 'general who sweeps the land'. He was Qin Feng's son-in-law. Once he meant to surrender to Liu Xiu, but was betrayed by his wife's brother and gave it up. Beaten by Cen Peng in 29, he joined Gongsun Shu and held the gorges for him. They were forced in 35; he fell back to Jiangzhou (Chongqing) and was captured there in 36."
+  ],
+  "Dong Xian": [
+   "c. 21–30 · seat Tan (Tancheng, Shandong)",
+   "A man of Donghai who gathered followers to avenge his murdered father, and by the end of the Xin held the whole commandery. He was an ally of Liu Yong, who made him king of Haixi in 27. In 30 Liu Xiu's generals took his last stronghold, Qu (Lianyungang), and he was killed in flight."
+  ],
+  "Li Xian": [
+   "23–30 · seat Shu (Lujiang, Anhui)",
+   "A man of Yingchuan who held a military post in Lujiang under the Xin. He seized the commandery, called himself king of Huainan and in 27 emperor, with a full court over nine towns and more than 100,000 men. Shu fell in 30 and he was killed by one of his own men as he fled."
+  ],
+  "Wang Diao": [
+   "25–30 · in Lelang (Pyongyang)",
+   "A local man who killed the governor Liu Xian while China was in chaos, called himself grand general and governor, and held Lelang for six years. In 30 Liu Xiu sent Wang Zun with troops. When they reached Liaodong, Wang Hong and other officials of the commandery killed Wang Diao and welcomed them. The Han then gave up seven counties east of the mountains and left them to local chiefs."
+  ],
+  "Local commanders": [
+   "25 · commanderies that followed no one",
+   "When Wang Mang had fallen, the governors, commandants and great families of many commanderies shut their gates and looked after themselves. They claimed no throne and really obeyed nobody, and they are drawn together here: Kuaiji, Yuzhang and Changsha in the south, Jiaozhi beyond them, Yizhou in the south-west, Wuyuan and Yunzhong in the north. In 29 Deng Rang, governor of Jiaozhi, and others sent envoys to Liu Xiu, and the south was his."
   ]
  },
  "presets": {
@@ -2562,7 +2660,8 @@
   "1800-1860": "Outer Manchuria lost",
   "1000-1044": "The rise of Western Xia",
   "177-200": "The Han breaks up",
-  "1330-1363": "The Yuan breaks up"
+  "1330-1363": "The Yuan breaks up",
+  "-1-25": "The Xin falls apart"
  },
  "names": {
   "_none": "Unclaimed or unrecorded",
@@ -3134,7 +3233,29 @@
   "Zuo Junbi": "Zuo Junbi",
   "Kökö Temür": "Kökö Temür",
   "Bolad Temür": "Bolad Temür",
-  "Shaanxi generals": "Shaanxi generals"
+  "Shaanxi generals": "Shaanxi generals",
+  "Wu (Han kingdom)": "Wu (Han kingdom)",
+  "Chu (Han kingdom)": "Chu (Han kingdom)",
+  "Zhao (Han kingdom)": "Zhao (Han kingdom)",
+  "Jinan (Han kingdom)": "Jinan (Han kingdom)",
+  "Zichuan": "Zichuan",
+  "Jiaoxi": "Jiaoxi",
+  "Jiaodong": "Jiaodong",
+  "Liang (Han kingdom)": "Liang (Han kingdom)",
+  "Other Han kingdoms": "Other Han kingdoms",
+  "Red Eyebrows": "Red Eyebrows",
+  "Wei Xiao": "Wei Xiao",
+  "Liu Yong": "Liu Yong",
+  "Zhang Bu": "Zhang Bu",
+  "Lu Fang": "Lu Fang",
+  "Dou Rong": "Dou Rong",
+  "Chengjia": "Chengjia (Gongsun Shu)",
+  "Qin Feng": "Qin Feng",
+  "Tian Rong": "Tian Rong",
+  "Dong Xian": "Dong Xian",
+  "Li Xian": "Li Xian",
+  "Wang Diao": "Wang Diao (Lelang)",
+  "Local commanders": "Local commanders"
  },
  "short": {
   "China": "China",
@@ -5073,6 +5194,106 @@
   "library-cave": [
    "The library cave at Dunhuang",
    "Clearing sand from the Mogao caves, the Daoist Wang Yuanlu finds a sealed room behind a wall. It is packed with some fifty thousand manuscripts, paintings on silk and printed sheets from the fourth to the early eleventh century, when it was closed. Aurel Stein in 1907 and Paul Pelliot in 1908 carried off much of the best for very little money, the Diamond Sutra printed in 868 included. The hoard is now spread over London, Paris, Beijing and elsewhere."
+  ],
+  "shuihudi": [
+   "The Shuihudi slips",
+   "Xi, a minor official of Anlu, dies, and his family puts over a thousand bamboo slips into his coffin: laws of Qin, model case records, and a chronicle that runs from 306 BC to this year. Archaeologists found them at Shuihudi in Yunmeng, Hubei, in 1975. The laws of Qin had long been lost, and these were the first Qin slips ever found in quantity."
+  ],
+  "han-founded": [
+   "Liu Bang becomes emperor",
+   "Near Dingtao Liu Bang takes the throne as emperor of the Han. He wants Luoyang for his capital, but a conscript, Lou Jing, argues that the land within the passes is safer, Zhang Liang agrees, and he sets out the same day. Xiao He builds Chang'an south of the Wei. The Han lasted, with one break, for four hundred years, and the Chinese majority still calls itself by its name."
+  ],
+  "flogging-law": [
+   "Tiying pleads for her father",
+   "Chunyu Yi, keeper of the granary of Qi, is sentenced to mutilation and taken to Chang'an. His youngest daughter goes with him and writes to the throne that cut limbs cannot be joined again and leave a man no way to mend his life; she will be a slave in his place. Emperor Wen abolishes tattooing and the cutting off of noses and feet in favour of labour and flogging. Chunyu Yi was a doctor, and Sima Qian later copied over twenty of his case records."
+  ],
+  "seven-kingdoms": [
+   "Revolt of the Seven Kingdoms",
+   "Emperor Jing takes Chao Cuo's advice and begins to cut down the kingdoms. Liu Pi of Wu rises with Chu, Zhao, Jiaoxi and three others. The emperor has Chao Cuo killed to appease them, in vain. The king of Liang holds Suiyang, Zhou Yafu waits at Changyi and has light horse cut the rebels' supplies, and it is over in three months. Kings no longer governed after that, and the whole empire was at last run by the court's officials."
+  ],
+  "salt-iron": [
+   "State salt and iron",
+   "War with the Xiongnu has emptied the treasury. Emperor Wu employs the salt boiler Dongguo Xianyang and the ironmaster Kong Jin and makes salt and iron state monopolies, with offices all over the country; private makers are put in leg irons and lose their tools. In the same year merchants are taxed on their wealth. Sang Hongyang later had the state trade in other goods as well. The salt monopoly, with breaks, lasted for two thousand years."
+  ],
+  "salt-iron-debate": [
+   "The salt and iron debate",
+   "Emperor Zhao calls more than sixty scholars from the provinces to the capital to ask what troubles the people. End the monopolies of salt, iron and liquor, they say; a government should not compete with its people. The minister Sang Hongyang answers that without that income the frontier cannot be held. Only the liquor monopoly is dropped. Huan Kuan later made a book of the record, the Discourses on Salt and Iron, an early and full argument about how much a state should do."
+  ],
+  "census-2": [
+   "The first surviving census",
+   "The government counts 12,233,062 households and 59,594,978 people in a hundred and three commanderies and kingdoms. The Book of Han preserves the figures, place by place, the oldest national count that survives in China. They show that most people lived on the lower Yellow River and that the land south of the Yangtze was still thinly settled."
+  ],
+  "kunyang": [
+   "Battle of Kunyang",
+   "Wang Mang sends Wang Xun and Wang Yi with 420,000 men against Kunyang, where the rebels have eight or nine thousand. Liu Xiu breaks out by night with twelve horsemen, returns with help, leads three thousand men straight at the enemy's centre and kills Wang Xun, while the garrison comes out behind. In a thunderstorm the river rises, the great army runs, and countless men drown. A few months later Chang'an fell and the Xin dynasty was over."
+  ],
+  "red-eyebrows": [
+   "The Red Eyebrows take Chang'an",
+   "The Red Eyebrows, starving peasants from Shandong, march west in two columns. On the way they draw lots for an emperor among the Lius in their ranks, and it falls on Liu Penzi, a cowherd of fifteen. In the ninth month they enter Chang'an; the Gengshi emperor surrenders and is strangled soon after. When the food was gone they looted and burned the palaces and left, and later opened the imperial tombs. In 27 they surrendered to Liu Xiu at Yiyang."
+  ],
+  "chengdu-36": [
+   "The conquest of Shu",
+   "For twelve years Gongsun Shu has been emperor in Chengdu, master of Sichuan. In 35 Cen Peng's fleet broke up through the gorges, but an assassin killed him, and Wu Han went on. In the eleventh month Gongsun Shu rides out to a last battle and dies of his wounds. The city surrenders, and Wu Han lets his men burn and kill. Only Lu Fang, propped up by the Xiongnu in the far north, was left, and Liu Xiu had in effect reunited the empire."
+  ],
+  "land-survey-39": [
+   "The land survey",
+   "Emperor Guangwu orders fields and households all over the empire to be checked. Officials do not dare to look into the estates of the great and make it up on ordinary farmers, measuring even their houses and lanes. Ouyang Xi, a chief minister, and more than ten governors die in prison for fraud. Great families in the east and north rose in arms, and the court calmed them by playing one against another."
+  ],
+  "palace-exam": [
+   "The palace examination",
+   "Failed candidates accuse the examiner Li Fang of favour. Emperor Taizu holds the test again himself in the Hall of Military Affairs, passes over a hundred and demotes Li Fang. From now on the last stage of the examinations was held by the emperor, and so it remained until 1904. The old bond between examiner and candidate was broken: all who passed were pupils of the Son of Heaven."
+  ],
+  "qingli-reforms": [
+   "The Qingli reforms",
+   "War with Xi Xia has emptied the treasury, and Emperor Renzong turns to Fan Zhongyan, Fu Bi and others. Their ten points are mostly about officials: strict assessment, fewer posts for the sons of the great, inspectors in every circuit. Their opponents called them a faction, and after little more than a year the reforms were stopped. The new schools were among the few things that stayed."
+  ],
+  "yuanyou-stele": [
+   "The Yuanyou stele",
+   "Under Cai Jing Emperor Huizong lists over a hundred opponents of the New Policies, Sima Guang, Wen Yanbo and Su Shi among them, as a 'wicked party' and has their names cut on a stone at the palace gate. Their sons may not serve in the capital, and Su Shi's works are banned. In 1104 the list grew to 309 names, to be set up in every prefecture. In 1106 a comet appeared and the stones were broken up."
+  ],
+  "fang-la": [
+   "Fang La's rising",
+   "Fang La, owner of a lacquer-tree garden at Muzhou, gathers followers through a secret sect, by tradition Manichaean, and rises to punish Zhu Mian, who robs the people of rocks and plants for the emperor's garden. Within months he holds Hangzhou and five other prefectures. Huizong stops the rock convoys and sends Tong Guan with 150,000 men, who caught Fang La in a cave the next spring. The south-east was laid waste, and the army meant for the war on the Liao was delayed."
+  ],
+  "linan-capital": [
+   "Hangzhou becomes the capital",
+   "After years of flight, to Yangzhou, Yuezhou and Jiankang and even out to sea, Emperor Gaozong settles on Lin'an, today's Hangzhou. It has the canal and a harbour and lies well back from the front; critics say it shows no will to win back the north. In name it was only the emperor's 'temporary residence', xingzai, and Marco Polo's Quinsai comes from that word."
+  ],
+  "bailudong": [
+   "The White Deer Grotto Academy",
+   "As prefect of Nankang Zhu Xi rebuilds the ruined academy at the foot of Mount Lu, collects books and land for it, teaches there himself and writes its rules: one studies to understand principle and to improve oneself, not to win fame with essays. The next year he invited Lu Jiuyuan, his opponent, to lecture, and had the lecture cut in stone. Academies all over China later took over his rules."
+  ],
+  "qingyuan-ban": [
+   "The ban on 'false learning'",
+   "Having brought down the chief minister Zhao Ruyu, Han Tuozhou turns on Zhu Xi and his school, who had supported him. Their teaching is called false, their books are banned, and candidates must declare that they do not belong to it. A list of fifty-nine names followed at the end of 1197. Zhu Xi died under the ban in 1200. It was eased in 1202, and a few decades later his school was official doctrine."
+  ],
+  "kaixi-war": [
+   "The Kaixi war",
+   "Hoping to secure his power by winning back the north, Han Tuozhou turns on the Jin. In the fourth month the Song take Sizhou, and in the fifth war is formally declared. They are then badly beaten at Suzhou in Anhui and elsewhere, and Wu Xi in Sichuan goes over to the enemy. The Jin pushed to the Yangtze. At the end of 1207 Han was murdered. In the peace of 1208 the Song paid more each year and sent his head."
+  ],
+  "public-fields": [
+   "The public fields law",
+   "With the Mongols pressing and the army short of grain, the chief minister Jia Sidao has the state buy a third of the land that great owners in six prefectures of western Zhejiang hold above a limit; the rents will feed the troops. He pays mostly in shrinking paper money and certificates of office, and smaller owners were soon assessed as well. The state gained over 3.5 million mu and lost the loyalty of the south's landowners. The law was repealed in 1275."
+  ],
+  "dadu": [
+   "The building of Dadu",
+   "North-east of the old Jin capital Kublai begins a new city, planned by Liu Bingzhong. In 1272 it was named Dadu, 'great capital'; the Mongols called it Khanbaliq, the khan's city. The palaces stood around a lake, the streets ran in a grid, and Guo Shoujing later brought in water so that canal boats could come right into the city. Ming and Qing Beijing was built on its foundations."
+  ],
+  "sea-grain": [
+   "Grain by sea",
+   "Grain from the south reaches the capital by a long and silted canal. Bayan proposes the sea, and Zhu Qing and Zhang Xuan, once pirates, set out from the mouth of the Yangtze in flat-bottomed ships with 46,000 piculs. They arrived at Zhigu, today's Tianjin, the next spring. The route later moved offshore and took ten days or so; in the best years 3.5 million piculs came, and Dadu lived on grain from the sea."
+  ],
+  "ahmad-killed": [
+   "The murder of Ahmad",
+   "Ahmad has run the finances for twenty years, raising taxes and his own fortune. While Kublai is at Shangdu, the officer Wang Zhu gives out that the crown prince has returned, calls Ahmad to the palace gate at night and kills him with a bronze mace. Wang Zhu was executed; the people of Dadu bought wine to celebrate. When Kublai learned how much Ahmad had stolen he had his coffin opened. Marco Polo's book tells the story too."
+  ],
+  "xuanzheng-yuan": [
+   "The Xuanzheng Yuan",
+   "Kublai renames the office he set up in 1264 for Buddhism and Tibet. Under the Imperial Preceptor, with a minister of the court at its head, it runs Buddhist affairs throughout the empire and the civil and military affairs of Tibet. The Yuan counted households there, set up myriarchies, post stations and garrisons, and governed through the Sakya administrator. From this time Tibet was ruled from the capital."
+  ],
+  "zhizheng-notes": [
+   "The Zhizheng notes",
+   "The treasury is empty, and the chancellor Toqto'a issues new notes, one string to count as a thousand copper coins or two strings of the older notes, with no gold or silver behind them. The next year rebellion broke out and the army needed money. Notes were printed day and night, prices rose tenfold within a few years, and people went back to copper and barter. So the first paper money to serve a whole empire lost its credit."
   ]
  },
  "stories": {
@@ -5624,6 +5845,31 @@
      }
     ],
     [
+     "The Qin on Bamboo",
+     "In 217 BC a minor official named Xi died in Anlu county, and his family laid over a thousand bamboo slips in his coffin, most of them laws he had copied. With finds from other places they show a Qin the histories leave out: penalties for a thin ox or a leaking granary, and soldiers writing home from the front for money and clothes.",
+     {
+      "p": [
+       "Xi was born in 262 BC. He served as a clerk, a judicial officer and a soldier. In 1975 archaeologists opened his tomb at Shuihudi in Yunmeng, Hubei, and found the slips heaped around his body. The statutes he copied go down to oxen, granaries, labour service and the care of tools. Oxen were judged each season and poor keepers punished. A man three to five days late for labour service was scolded; six to ten days cost him the price of a shield. Models for investigations describe how to examine a scene and question a suspect, and rank getting the truth without a beating as the best result.",
+       "In a tomb near by lay two wooden tablets, the oldest family letters known from China. In 223 BC the brothers Heifu and Jing were with the Qin army attacking Chu and wrote home to Zhong. Heifu asks his mother for summer clothes, or for cash if cloth is dear in Anlu, so that he can buy it at the front. Jing says that without money he may not live. They greet their mother, their aunt and a new wife, and ask whether the certificate of rank has come. Qin soldiers earned ranks for service in battle, and ranks brought land and a house.",
+       "In 2002 an old well at Liye in the hills of western Hunan gave up more than thirty thousand slips, the files of Qianling county. It had only one or two hundred registered households, yet it reported its people, grain, convicts and tools month by month, and noted the day each letter came and who carried it. For the first time one set of forms and laws reached every county. The Han took it over. What people could not bear was that the same machinery called them out for labour without end."
+      ],
+      "facts": [
+       [
+        "Shuihudi slips",
+        "found 1975, 1,155 slips"
+       ],
+       [
+        "Heifu's letter",
+        "223 BC"
+       ],
+       [
+        "Liye slips",
+        "found 2002, over 30,000"
+       ]
+      ]
+     }
+    ],
+    [
      "Walls in the north, conquests in the south",
      "In 215 BC Meng Tian led 300,000 men against the Xiongnu and took the Ordos. The next year Qin set up 34 (some texts say 44) counties and joined the old walls of Qin, Zhao and Yan into one line from Lintao to Liaodong. In the south, Qin armies crossed the Nanling mountains, dug the Lingqu canal to carry grain and in 214 BC set up three commanderies. The map is still that of 221 BC, with the Ordos in Xiongnu hands and the south still Yue land: both became Qin's in the years after.",
      {
@@ -5669,6 +5915,212 @@
        [
         "Dynasty",
         "221–206 BC, 15 years"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "han-rule": {
+   "title": "The Han from Within",
+   "lede": "From Liu Bang's choice of Chang'an to the restoration under Emperor Guangwu: how a court brought its kings to heel and ran the empire's money and grain, lost the throne to Wang Mang, and won it back.",
+   "steps": [
+    [
+     "The Commoner Emperor",
+     "In 202 BC Liu Bang defeated Xiang Yu and became emperor, known as Gaozu. A commoner, he had once been a village constable. Lou Jing and Zhang Liang persuaded him to make his capital at Chang'an, within the passes. After years of war the emperor could not find four horses of one colour, and some ministers rode in ox carts. The court itself governed only fifteen commanderies in the west; most of the east went to kings.",
+     {
+      "p": [
+       "Liu Bang took the throne in the second month of 202 BC on the north bank of the Fan river near Dingtao. His followers, mostly men of the east, wanted Luoyang. A conscript named Lou Jing asked to be heard and argued that the land within the passes could be defended on every side; Zhang Liang agreed, and Liu Bang set out the same day. Xiao He built the palaces. Too grand, said the emperor. The Son of Heaven, Xiao He answered, needs a palace that shows his majesty. The scholar Shusun Tong drew up court ceremony, and the generals stopped brawling in the hall.",
+       "In the towns only two or three households in ten were left. Liu Bang sent his soldiers home with years of freedom from labour service, freed those who had sold themselves in the famine, and cut the land tax to a fifteenth. Xiao He made the law of the Han out of the law of Qin, and the offices too were mostly those of Qin. The Han had brought the Qin down, and it inherited its commanderies, its paperwork and its statutes.",
+       "To win over the generals against Xiang Yu he had made seven of them kings, Han Xin, Peng Yue and Ying Bu among them. Within a few years he removed all but the weakest, the king of Changsha. He gave their lands to his own sons and kinsmen and swore an oath: whoever is not a Liu and calls himself king, let the whole world strike him down. When he died nine kings of his house held most of the east, taxed it and appointed its officials. They were meant to shield the throne. Two generations later they threatened it."
+      ],
+      "facts": [
+       [
+        "Took the throne",
+        "2nd month of 202 BC"
+       ],
+       [
+        "Under the court",
+        "15 commanderies"
+       ],
+       [
+        "Land tax",
+        "one fifteenth"
+       ]
+      ]
+     }
+    ],
+    [
+     "Wen and Jing",
+     "When the Empress Dowager Lü was dead the ministers sent for the king of Dai, Liu Heng, who became Emperor Wen. For some forty years he and his son Jing fought little, called up few and taxed lightly, and later ages looked back on the rule of Wen and Jing as a golden time. In 167 BC, after a girl petitioned to save her father, Wen abolished mutilation as a punishment.",
+     {
+      "p": [
+       "After Liu Bang died his widow ruled for fifteen years and made kings of her own family. When she died in 180 BC the old ministers Zhou Bo and Chen Ping destroyed them and chose Liu Heng, whose mother's family was the weakest. In his reign the palace added no carriages or robes. He wanted a terrace, heard that it would cost a hundred catties of gold, as much as ten middling families owned, and gave it up. His tomb was given no mound, and most of what was buried with him was earthenware.",
+       "Chunyu Yi, keeper of the granary of Qi and a skilled physician, was sentenced to mutilation and taken to Chang'an. His youngest daughter Tiying went with him and wrote to the throne: the dead cannot be brought back to life, limbs cut off cannot be joined again, and such a man has no way to mend his life. She offered to become a slave of the state in his place. The emperor replaced mutilation with hard labour and flogging. At first the strokes were so many that men died of them; Jing cut the number twice and laid down the size of the cane.",
+       "In 168 BC the land tax was halved to a thirtieth, and the next year it was dropped altogether for more than ten years. Jing brought back the thirtieth, and it remained the Han rate. The court favoured the teaching of the Yellow Emperor and Laozi: do as little as possible. Sima Qian writes that by the start of Wu's reign the cords on the coins in the capital had rotted and old grain spilled out of the granaries. But the Xiongnu still raided, and the kings grew stronger. The empire, Jia Yi had warned, was like a sick man whose shin has swollen as thick as his waist."
+      ],
+      "facts": [
+       [
+        "Mutilation abolished",
+        "167 BC"
+       ],
+       [
+        "Land tax",
+        "one thirtieth"
+       ],
+       [
+        "Reigns",
+        "180–141 BC"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Revolt of the Seven Kingdoms",
+     "In the spring of 154 BC Liu Pi, king of Wu, rose with Chu, Zhao, Jiaoxi, Jiaodong, Zichuan and Jinan, to punish Chao Cuo, they said, and clear the emperor's court. Jing had Chao Cuo, who had urged him to cut down the kingdoms, put to death. The rebels did not go home. The king of Liang held out in Suiyang, Zhou Yafu cut the supply line of Wu and Chu, and it was over in three months. The map shows the seven as they rose.",
+     {
+      "p": [
+       "Wu had copper hills and sea salt. Liu Pi cast his own coin and took no poll tax, and runaways from all over the empire came to him. There was an old grudge too: as crown prince, Jing had quarrelled with the heir of Wu over a board game and killed him with the board. The minister Chao Cuo pressed for cutting the kingdoms. They would rebel if cut and rebel if not, he said, but if cut they would do it sooner and with less harm. Zhao lost Changshan, Jiaoxi six counties and Chu Donghai. When the turn of Wu came Liu Pi, now sixty-two, called up every man from fourteen to his own age, over 200,000 in all.",
+       "The rebels asked for the head of Chao Cuo. Yuan Ang, his enemy, advised the emperor to give it to them. Chao Cuo was told he was wanted at court, driven to the eastern market and cut in two in his court robes. Yuan Ang then went to announce the pardon. I am already emperor of the east, laughed Liu Pi; whose edict should I bow to? Only now was Jing resolved to fight it out.",
+       "Wu and Chu struck at Liang first, killed tens of thousands at Jibi and surrounded Suiyang. Its king, Jing's own brother, begged for help day after day. Zhou Yafu sat still at Changyi and sent light horse to cut the grain route where the Si meets the Huai. The rebels could neither take Suiyang nor bring him to battle, went hungry, retreated and were broken. Liu Pi fled to Dantu, where men of Eastern Yue killed him. The four kings in Shandong besieged Linzi for three months in vain. From 145 BC kings no longer governed: the court named their officials, and they lived on their rents."
+      ],
+      "facts": [
+       [
+        "Rising",
+        "1st month of 154 BC"
+       ],
+       [
+        "Army of Wu",
+        "over 200,000 men"
+       ],
+       [
+        "Lasted",
+        "three months"
+       ]
+      ]
+     }
+    ],
+    [
+     "Sons, Scholars, Salt and Iron",
+     "Emperor Wu took the kingdoms apart without a battle. From 127 BC a king might divide his land among all his sons, and each generation made the pieces smaller. He had men recommended from every commandery and opened an academy in the capital. War emptied the treasury, and about 119 BC the state took over salt and iron and laid heavy taxes on merchants.",
+     {
+      "p": [
+       "Zhufu Yan thought of it. A king had many sons, but only the eldest by his queen inherited. Let him extend his favour and give the others land as marquises. Everyone was pleased, and the kingdoms broke up of themselves. In 112 BC the emperor found fault with the gold that the marquises had sent for the sacrifices and took away a hundred and six titles at once. In 106 BC he divided the empire into thirteen circuits, each with an inspector whose salary was small but who could impeach governors far above him.",
+       "Until then office had come mostly through a father, a brother or a fortune. From 134 BC every commandery had to put forward the filial and the honest each year. In 124 BC, at the suggestion of Gongsun Hong, the court scholars of the Five Classics were given fifty students, free of labour service, who might be made officials if they did well: the Imperial Academy. The Confucian classics became a road to office. At the same time Wu trusted harsh judges such as Zhang Tang and Du Zhou. Full of desires within, Ji An told him, and outwardly all benevolence.",
+       "A single campaign cost hundreds of thousands of catties of gold in rewards and more than 100,000 horses. Selling ranks and issuing deerskin money did not cover it. Dongguo Xianyang, a great salt boiler, Kong Jin, a great ironmaster, and Sang Hongyang, a merchant's son, were called in. Salt and iron became state monopolies, and private makers were put in leg irons. Merchants had to declare their wealth for tax; informers got half of what was hidden, and most men of means in trade were ruined. The wuzhu coin of 118 BC was a success and stayed in use into the early Tang. Sang also had the state buy and sell goods across the country, to steady prices and to profit."
+      ],
+      "facts": [
+       [
+        "Land shared among sons",
+        "from 127 BC"
+       ],
+       [
+        "Imperial Academy",
+        "124 BC, fifty students"
+       ],
+       [
+        "Wuzhu coin",
+        "from 118 BC, over 700 years"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Debate on Salt and Iron",
+     "Wu's last years brought risings, and his heir was driven to his death in a witchcraft scare. After him came Zhao, a boy of eight, with Huo Guang as regent. In 81 BC more than sixty scholars from the provinces debated with Sang Hongyang at court. Should the state keep salt and iron? Should it compete with its people for profit? The argument survives in a book.",
+     {
+      "p": [
+       "About 99 BC bands of the homeless roamed the east, some thousands strong, and attacked towns; the emperor sent commissioners in embroidered robes, who put many to death. In 91 BC Jiang Chong accused the crown prince of cursing his father with wooden dolls. The prince took up arms, fought for five days in the streets of Chang'an, lost and killed himself. Wu learned later that he had been innocent. In 89 BC Sang Hongyang proposed a garrison farm at Luntai in the Tarim. The emperor refused: it would burden the people again, and what mattered was to end harshness and attend to farming. Two years later he was dead.",
+       "The guests were called the worthy and the learned, and most were Confucians. State iron tools, they said, were big, brittle and dear and could not even cut grass, so that some farmers ploughed with wood; and a government that trades teaches people greed. Sang answered: without salt and iron, what would feed the armies on the frontier? You cannot clothe yourselves, and you talk of the empire? Both sides quoted the classics and mocked each other. Afterwards the court gave up only the liquor monopoly and the iron offices within the passes. Under Emperor Xuan, Huan Kuan worked up the record into the sixty chapters of the Discourses on Salt and Iron.",
+       "Zhao died at twenty-one without a son. Huo Guang brought in Liu He, king of Changyi, and deposed him after twenty-seven days. His tomb, found near Nanchang in 2011, held over a hundred kilograms of gold. Next came Xuan, a grandson of the dead crown prince, who had grown up among the people and knew their troubles and the tricks of officials. He examined his governors himself. Grain was cheap in his reign, and granaries on the frontier bought low and sold high. When his heir asked for more Confucians in office he was angry: the house of Han has its own way, and has always mixed force with kindness."
+      ],
+      "facts": [
+       [
+        "Debate",
+        "2nd month of 81 BC"
+       ],
+       [
+        "The sides",
+        "Sang Hongyang against over 60 scholars"
+       ],
+       [
+        "Result",
+        "liquor freed, salt and iron kept"
+       ]
+      ]
+     }
+    ],
+    [
+     "Wang Mang's Reforms",
+     "Wang Mang, a nephew of Emperor Yuan's empress, was known for plain living and good manners, and many hoped he would save the age. In 9 he set the child heir aside and called his dynasty Xin, 'new'. He reformed by ancient books: land became public, slaves might not be sold, the coinage changed again and again. Officials were lost and people ruined. The map shows 1 BC, the great state that he took over.",
+     {
+      "p": [
+       "In the late Western Han land had passed to fewer and fewer hands, those who lost it became slaves, and a plan of 7 BC to limit estates came to nothing. Wang Mang alone of his clan lived like a poor scholar, looked after his brother's widow and sought out men of learning. When a son of his killed a slave he made him take his own life. From 1 BC he ran the government, enlarged the academy and helped victims of disaster. The Book of Han says that over 480,000 people petitioned for him to be rewarded. In 2 the officials counted 12.2 million households and 59.6 million people, the oldest national census to survive in China.",
+       "In 6 he named the two-year-old Liu Ying as heir and himself acting emperor, and three years later took the throne. All land, he announced, was 'king's fields' and slaves were 'private retainers', and neither might be sold. A family with fewer than eight men and more than nine hundred mu was to give the rest to kin and neighbours. Nobody would, and after three years he gave it up. The state took charge of salt, iron, liquor, coinage, hills and lakes and lending, and steadied prices in six great cities. The men who ran it were mostly rich merchants, and they helped themselves.",
+       "Money was the worst. It was changed four times in eight years, and for a while gold, silver, tortoiseshell, cowries and bronze pieces in twenty-eight kinds were all legal at once. People went on using the old wuzhu coins and were banished for it. Commanderies and offices were renamed over and over, one of them five times, so that documents had to add the old name. He lowered the titles of the Xiongnu chanyu and the king of Goguryeo, and the frontier was at war again. Some historians see a hypocrite and usurper, others a reformer who believed too much in books. Many historians think that what broke him was the Yellow River: in 11 it burst its banks, he left the breach open, several commanderies were flooded and their people took to the roads."
+      ],
+      "facts": [
+       [
+        "Took the throne",
+        "9, as the Xin dynasty"
+       ],
+       [
+        "Census of 2",
+        "12.23 million households, 59.59 million people"
+       ],
+       [
+        "Coinage",
+        "four changes, 7–14"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Lulin, the Red Eyebrows and Kunyang",
+     "Starving people hid in the Lulin ('Green Wood') hills and became the Lulin army; in Shandong the rebels painted their eyebrows red. In the sixth month of 23 Wang Mang sent 420,000 men against the little town of Kunyang. Liu Xiu broke into their camp with three thousand, and the great army ran. A few months later Chang'an fell and Wang Mang was killed. The map shows the end of 25: the Red Eyebrows in Chang'an, Liu Xiu in Luoyang.",
+     {
+      "p": [
+       "In 17 there was famine in Jing province. People dug water chestnuts in the marshes and fought over them; Wang Kuang and Wang Feng settled the quarrels, were chosen leaders and took refuge in the Lulin hills. The next year Fan Chong rose at Ju. The highest title in his band was 'thrice venerable', and its law was that who kills shall die and who wounds shall pay. In 22 the brothers Liu Yan and Liu Xiu, great landowners of Nanyang, rose at Chongling and joined the Lulin men. Liu Xiu was careful and fond of farming, and when his kinsmen saw even him in a general's coat they took heart. In 23 the rebels made Liu Xuan emperor.",
+       "Wang Mang's generals Wang Xun and Wang Yi claimed a million men and brought tigers, leopards, rhinoceroses and elephants to frighten the enemy. The eight or nine thousand in Kunyang wanted to scatter. Liu Xiu talked them round and rode out of the south gate by night with twelve others to fetch help. The besiegers would neither leave a gap nor accept surrender. On the first of the sixth month Liu Xiu came back, crossed the river west of the town with three thousand men, struck at the centre and killed Wang Xun. The garrison rushed out. A thunderstorm broke, the Zhi river rose, and more than ten thousand drowned.",
+       "All over the empire strong men killed their governors and joined in. In the ninth month the rebels entered Chang'an. Wang Mang fled to a tower in the palace lake, where a man named Du Wu killed him, and his head was shown at Wan. The new emperor moved to Chang'an but could not control his generals; Liu Yan, too famous for his own good, he had already put to death. In the winter of 24 the Red Eyebrows marched west in two columns. On the way, in the sixth month of 25, they made an emperor by drawing lots among the Lius in their ranks: Liu Penzi, a cowherd of fifteen. In the ninth month they took the city. Soon it had no food. They looted and burned the palaces and left, opened the imperial tombs, and at the end of the next year had to turn for home."
+      ],
+      "facts": [
+       [
+        "Battle of Kunyang",
+        "6th month of 23"
+       ],
+       [
+        "Numbers",
+        "420,000 against perhaps 20,000"
+       ],
+       [
+        "Red Eyebrows in Chang'an",
+        "9th month of 25"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Restoration",
+     "In 25 four men called themselves emperor at the same time. Liu Xiu took twelve years to deal with them all, and with the fall of Chengdu in 36 the empire was one again. He had studied at the academy. When the fighting was over he cut the army, merged counties, freed slaves and politely removed his generals from the government. But when he ordered a survey of the land he ran into people he could not touch. The map shows the rivals at the end of 25.",
+     {
+      "p": [
+       "In 23 Liu Xiu had been sent to calm Hebei without troops or money, and for a time there was a price on his head and he fled through ice and snow. The governor of Xindu and the horsemen of Shanggu and Yuyang saved him. In the sixth month of 25 he was proclaimed emperor at Hao, kept the name of Han, and in the tenth month entered Luoyang, his capital. He is known as Emperor Guangwu. In 27 Feng Yi beat the Red Eyebrows in the Xiao hills and Liu Penzi surrendered. In 29 Geng Yan subdued Zhang Bu in the east, and Liu Yong's party was destroyed. Wei Xiao in the north-west submitted and rebelled by turns and died, sick and hungry, in 33. Dou Rong of Hexi came over of his own accord.",
+       "Gongsun Shu in Sichuan had called himself emperor of Chengjia since 25. We have won Long, Liu Xiu wrote, and now we long for Shu; each time I send out an army my hair turns a little whiter. In 35 Cen Peng's fleet went up the Yangtze, burned the bridge of boats below the gorges and drove straight for Chengdu, where an assassin killed him. Wu Han took over. In the eleventh month of 36 Gongsun Shu fell in battle and the city surrendered. Wu Han let his men plunder it, and the emperor reproached him bitterly.",
+       "With peace won he did not care to speak of war. In 30 he abolished more than four hundred counties and nine officials in ten, and brought back the land tax of a thirtieth. Nine edicts freed slaves or forbade cruelty to them. The generals became marquises with rich incomes and mostly no office; business went to the imperial secretariat, and the three high ministers became ornaments. In 39 he had fields and households checked. In a report from Chenliu a note was found: Yingchuan and Hongnong may be asked about, Henan and Nanyang may not. Henan was the capital, full of courtiers, and Nanyang the emperor's home, full of his kin. The minister of the masses and more than ten governors were put to death for false returns, the great families rose and were calmed by playing one against another. Historians disagree how much the survey achieved. The great families remained strong as long as the Eastern Han lasted."
+      ],
+      "facts": [
+       [
+        "Proclaimed",
+        "6th month of 25, at Hao"
+       ],
+       [
+        "Shu taken",
+        "11th month of 36"
+       ],
+       [
+        "Census of 57",
+        "4.28 million households, 21 million people"
        ]
       ]
      }
@@ -7385,6 +7837,212 @@
     ]
    ]
   },
+  "song": {
+   "title": "Court and City under the Song",
+   "lede": "For three hundred years men won office by examination and quarrelled over reform, while Kaifeng and Hangzhou kept their lamps lit all night and paper money, markets and sea trade made a new society.",
+   "steps": [
+    [
+     "Office by Examination",
+     "The Song put away the sword and gave office to those who passed. From 973 the emperor examined candidates himself. Later their names were covered and their papers copied out by clerks, so that no examiner could know them. Several hundred passed at a time, far more than under the Tang. Birth counted for less, and study became the way for an ordinary family to rise.",
+     {
+      "p": [
+       "Under the Tang twenty or thirty men passed at a time, and it helped to be known to the examiner. In 973 failed candidates complained of favour, and Emperor Taizu held the test again himself. The palace examination became the rule, and all who passed were 'pupils of the Son of Heaven'. In Taizong's twenty-one years nearly fifteen hundred passed for the highest degree and thousands more in other subjects. From 992 names were pasted over in the palace test, from 1007 in the departmental one, and from 1015 clerks copied every paper, so that even the handwriting gave nothing away.",
+       "Two complete lists survive from the Southern Song, for 1148 and 1256. They give each man's father, grandfather and great-grandfather, and more than half had no official among the three. A family needed some land to keep a son at his books for years, but the door stood wider than before. Printed books grew cheaper, prefectures opened schools and private academies were founded. In 1057, with Ouyang Xiu as examiner, Su Shi, Su Zhe, Zeng Gong, Cheng Hao and Zhang Zai all passed together.",
+       "The Song seldom put a scholar to death, and censors could criticise the emperor to his face. Your Majesty, Wen Yanbo told Shenzong, rules the empire together with the scholars. There was a price. Generals were distrusted, civil officials commanded the army, and units were moved about until officers and men did not know each other. There were more graduates than posts, so posts were made for them, and the payroll grew. These were the two problems the reformers would try to solve."
+      ],
+      "facts": [
+       [
+        "Palace examination",
+        "the rule from 973"
+       ],
+       [
+        "Names covered, papers copied",
+        "step by step, 992–1015"
+       ],
+       [
+        "Graduates of 1148 and 1256",
+        "over half without an official in three generations"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Reforms of 1043",
+     "After years of war with Xi Xia the Song was feeding over a million soldiers, the treasury was empty and there were more officials than posts. In 1043 Emperor Renzong asked Fan Zhongyan what to do. He listed ten points, beginning with stricter assessment of officials and fewer posts for the sons of the great. He made too many enemies, and in little over a year it was finished.",
+     {
+      "p": [
+       "Fan Zhongyan lost his father as an infant and grew up in his stepfather's house. Studying in a temple, he cooked one pot of gruel a day, cut it in four when it was cold, and ate two pieces morning and evening. On the north-western frontier the Tanguts said that he had tens of thousands of soldiers in his breast. The army now had some 1,250,000 men, more than three times as many as at the beginning of the dynasty, and ate most of the revenue. Great officials could name their sons to posts, and even their hangers-on. The people paid, and in several places they rose.",
+       "In the ninth month the emperor opened the Tianzhang Pavilion and had Fan Zhongyan and Fu Bi sit down and write. Officials should no longer rise by years of service alone; fewer sons should be given posts; the examinations should ask for policy rather than verse; and able men should be sent to inspect the circuits. Fan struck the unfit off the list himself. It is easy to strike out a name, said Fu Bi, but a whole family will weep. Better one family weeping, answered Fan, than a whole circuit.",
+       "Their enemies called them a faction. Ouyang Xiu wrote that good men naturally band together, which made the emperor no easier. Early in 1045 Fan, Fu Bi and their friends left the court and most of the measures were dropped. The schools remained: every prefecture and county was told to open one, and the capital got an academy that taught by subjects, as Hu Yuan did. In 1046 Fan wrote his account of the Yueyang Tower for a friend, with the line that everyone knows: be the first to worry about the world's troubles and the last to enjoy its pleasures."
+      ],
+      "facts": [
+       [
+        "Begun",
+        "9th month of 1043"
+       ],
+       [
+        "Army",
+        "about 1.25 million men"
+       ],
+       [
+        "Ended",
+        "early 1045"
+       ]
+      ]
+     }
+    ],
+    [
+     "Wang Anshi's New Policies",
+     "In 1069 Emperor Shenzong, twenty years old, put Wang Anshi in charge of reform. The state lent to farmers in spring and was repaid with interest after the harvest; people paid money instead of doing service; households were grouped to drill and keep watch. The treasury filled. Forced loans and extra charges came with it, and Sima Guang, Su Shi and others fought the policies hard.",
+     {
+      "p": [
+       "Wang Anshi had been a local official for years, and at Yin county had lent out state grain in the hungry season with good results. The state was poor, he held, because it did not know how to manage wealth; a good manager could find enough without raising taxes. There is only so much wealth in the world, answered Sima Guang, and what is not with the people is with the government: this is only another way to take it. Shenzong wanted to beat Xi Xia and the Liao and needed money and men. He chose Wang.",
+       "The 'green sprouts' loans were made twice a year at twenty per cent, far below what moneylenders took. But officials were judged by how much they lent, so people who needed nothing were made to borrow, with richer neighbours as surety. The hired-service law let families who had taken turns at duty pay, and the state hired men. That eased the better-off villagers, and some poor families who had owed no service now had to pay too. More than ten thousand irrigation works were built. The state trade bureau bought up unsold goods and ended by competing with the pedlars of the capital.",
+       "In the drought of 1074 Zheng Xia, keeper of a city gate, painted the refugees he saw and sent the picture to the palace. The emperor did not sleep that night. Wang Anshi resigned twice, and from 1076 lived in Jiangning. Sima Guang spent fifteen years in Luoyang on his great history. Shen Kuo, one of the reformers, who had been envoy, builder and astronomer, wrote his Dream Pool Essays in old age. Wang Shao won land in the west, but two great attacks on Xi Xia in 1081 and 1082 were disasters. Shenzong died in 1085 at thirty-six. People have argued about the New Policies for nine hundred years."
+      ],
+      "facts": [
+       [
+        "Begun",
+        "1069"
+       ],
+       [
+        "Farm loans",
+        "twice a year at 20 per cent"
+       ],
+       [
+        "Irrigation works",
+        "over 10,000"
+       ]
+      ]
+     }
+    ],
+    [
+     "Factions and a Stone",
+     "When Shenzong died Sima Guang came back and within a year abolished nearly all the New Policies. The next emperor restored them all and drove their opponents to the ends of the empire. In 1102 Huizong and Cai Jing had over a hundred names of the old party cut in stone and barred their sons from the capital. What had begun as an argument had become a settling of scores.",
+     {
+      "p": [
+       "In 1085 Zhezong came to the throne, a boy of eight, and his grandmother Empress Dowager Gao ruled for him. Sima Guang was ill and in a hurry to undo everything before he died; officials had five days to bring back labour service. Su Shi had opposed the reforms, but now he said that hired service had its merits and should not go with the rest. The two argued, and Su went home shouting that Sima was as stubborn as an ox. In 1086 Wang Anshi and Sima Guang died within months of each other.",
+       "In 1093 the empress died, and Zhezong recalled the reformers. This time they wanted punishment as well as policies. Zhang Dun proposed to open Sima Guang's grave and was refused. Su Shi was banished to Huizhou and then across the sea to Danzhou on Hainan, thought to be no place for men to live. He and his son dug a well, made wine and taught the local people to read. He was pardoned in 1100 and died at Changzhou the next year.",
+       "Huizong came to the throne in 1100 and two years later chose Cai Jing, who used the name of reform to squeeze out money for the emperor's pleasures. In 1102 a stone listed over a hundred members of the 'Yuanyou party'. By 1104 the number had grown to 309, among them reformers whom Cai Jing disliked, and every prefecture had to cut the same stone. An Min, a mason in Chang'an, asked to be excused. I am a simple man, he said, but the whole empire calls Minister Sima upright, and I cannot bear to carve that he was wicked. Threatened, he wept and begged that at least his own name be left off the end."
+      ],
+      "facts": [
+       [
+        "Policies abolished",
+        "1085–1086"
+       ],
+       [
+        "Su Shi on Hainan",
+        "1097–1100"
+       ],
+       [
+        "The list of 1104",
+        "309 names"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Splendour of Kaifeng",
+     "Early in the twelfth century about a million people lived in Kaifeng, one of the largest cities in the world. The walls between the wards were gone, shops lined the streets, the night market closed at the third watch and the morning market opened before dawn. For the emperor's garden strange rocks came up from the south by the boatload, and anger came with them.",
+     {
+      "p": [
+       "In Tang Chang'an homes and markets had been walled off and locked at night. Kaifeng had no such walls, and people traded at every bridge and corner. Meng Yuanlao, an old man remembering, wrote it all down: fried mutton and iced dumplings at the Zhou Bridge, gay arches before the wine houses, and pleasure grounds with storytellers, puppets, wrestlers and comedies from morning to night, the largest halls seating thousands. Zhang Zeduan's scroll of the river at the Qingming festival shows the city in spring, with boats, a bridge, camels, tea houses, and over eight hundred people, each about his own business.",
+       "The Bian canal fed the city. Some six million piculs of rice a year came up from the Huai and the Yangtze, passed on from granary to granary. In winter people burned coal; every household depends on it, one writer says, and none burns wood. There was too much business for the copper coin, and Sichuan had long used paper money issued by the state. Sailors were beginning to find their way by the compass.",
+       "Huizong was a fine painter and calligrapher and left the government to Cai Jing and the eunuch Tong Guan. From 1105 Zhu Mian in Suzhou collected rare plants and rocks for him. If a family had a rock he liked, he stuck a yellow paper on it and broke down their wall to carry it off. The boats went in convoys of ten, and an artificial mountain, the Genyue, rose in the north-east of the city. In the autumn of 1120 Fang La, owner of a lacquer-tree garden at Muzhou, rose to punish Zhu Mian and within months took Hangzhou and five other prefectures. Tong Guan needed 150,000 men to put him down. In the north the Jurchens were destroying the Liao. Kaifeng had only a few years left."
+      ],
+      "facts": [
+       [
+        "Population",
+        "about a million (estimate)"
+       ],
+       [
+        "Grain by canal",
+        "some 6 million piculs a year"
+       ],
+       [
+        "Fang La's rising",
+        "1120–1121"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Temporary Capital",
+     "The north was lost, and the court and millions of people fled south. In 1138 Emperor Gaozong settled at Lin'an, today's Hangzhou. In name it remained only the 'place where the emperor is staying'. He and his heirs stayed for over a hundred and thirty years, and the rice, porcelain and ships of the south carried half an empire.",
+     {
+      "p": [
+       "After 1127 people crossed the Yangtze in crowds; from the lower river to Hunan, Fujian and Guangdong, one writer says, men of the north-west were everywhere. They wanted wheat, its price shot up, and southern farmers began to sow a winter crop of it in the rice fields. Around Lake Tai marshes were diked into fields. Champa rice ripened early, bore drought and gave two harvests. When Suzhou and Huzhou have a good year, people said, the empire is fed.",
+       "After the peace of 1141 Qin Hui held power for more than ten years and punished men for a poem. Some useful things were done too. From 1142 Li Chunnian had every field measured and drawn in registers so that people paid for the land they really had, and the great landowners did not like it. The Jin had to be paid 250,000 taels of silver and as many bolts of silk a year and the army was dear, so the Southern Song leaned more than any dynasty before it on trade taxes and monopolies.",
+       "It did not lack harbours. The customs offices of Quanzhou and Guangzhou taxed incoming spices and jewels, about two million strings in a year around 1159. The profit of the sea trade is the richest, said Gaozong, and better than taking it from the people. In 1160 the court began to issue paper notes, the huizi. In Lin'an shop stood beside shop and the wine houses had music every night; in the dynasty's last years, around 1270, over 1.2 million people were registered there, its outer counties included. On the wall of an inn the poet Lin Sheng wrote that the warm wind had made the visitors drunk, and they took Hangzhou for Kaifeng."
+      ],
+      "facts": [
+       [
+        "Capital",
+        "from 1138"
+       ],
+       [
+        "Land survey",
+        "from 1142"
+       ],
+       [
+        "Customs revenue",
+        "about 2 million strings around 1159"
+       ]
+      ]
+     }
+    ],
+    [
+     "Zhu Xi and the 'False Learning'",
+     "Zhu Xi held office for some nine years in his life and spent the rest teaching and writing. In 1195 Han Tuozhou, having beaten his rivals at court, had his teaching declared 'false learning', and fifty-nine men, himself among them, were put on a blacklist. He died under the ban in 1200, and nearly a thousand people still came to his funeral. Forty years later his learning was the orthodoxy of the state.",
+     {
+      "p": [
+       "Zhu Xi lived in the hills of northern Fujian, taught, and wrote commentaries. He took the Great Learning and the Doctrine of the Mean out of the Book of Rites and joined them with the Analects and Mencius as the Four Books, and he was still revising a few days before he died. Everything has its principle, he taught, and one comes to understand it little by little, through books and daily things. In 1175 he debated with Lu Jiuyuan at Goose Lake temple. Principle is in one's own mind, said Lu; there is no need for such small steps. Neither gave way, and in 1181 Zhu invited him to lecture at his White Deer Grotto Academy.",
+       "As an official he was not easy. He fought a famine at Nankang and sent up six memorials in a row against the prefect of Taizhou. In 1194 Zhao Ruyu and Han Tuozhou together put Emperor Ningzong on the throne, and Zhu Xi was called to lecture to him. After some forty days he was sent away for criticising Han. The next year Zhao fell, and Han's party declared the school of the Chengs and Zhu Xi false; candidates had to state that they did not belong to it. The list at the end of 1197 had fifty-nine names.",
+       "Han eased the ban in 1202 and looked for glory in the north. In the summer of 1206 the Song attacked the Jin on several fronts, won a few small fights and collapsed, and in Sichuan Wu Xi went over to the enemy. In 1207 Han was murdered by Shi Miyuan and others, and his head was sent to the Jin in a box as part of the price of peace. Zhu Xi's name was restored, and in 1241 Emperor Lizong gave him a place in the temple of Confucius. From the Yuan on the examinations knew no commentary but his, and there was less to argue about."
+      ],
+      "facts": [
+       [
+        "Zhu Xi",
+        "1130–1200"
+       ],
+       [
+        "The ban",
+        "1195–1202"
+       ],
+       [
+        "In the temple of Confucius",
+        "1241"
+       ]
+      ]
+     }
+    ],
+    [
+     "Public Fields and Paper Money",
+     "With the Mongols at the gates the army had to be fed, and the court printed money until prices ran away. In 1263 the chief minister Jia Sidao ordered that a third of the land which great owners held above a limit be sold to the state, whose rents would feed the troops. The grain came in, and the goodwill of the rich south was gone. Thirteen years later Lin'an opened its gates.",
+     {
+      "p": [
+       "In 1234 the Mongols destroyed the Jin, the Song tried to recover Kaifeng and Luoyang and was badly beaten, and forty years of war began. Hundreds of thousands of men on the frontier had to eat, and the state bought grain cheap by compulsion and paid in huizi. By the 1240s over six hundred million strings were in circulation, and a note for one string bought a few dozen copper coins' worth. The map shows 1234. Xiangyang and Sichuan were fought over again and again, and the line on the whole held for decades.",
+       "When Möngke Khan died in Sichuan in 1259 Kublai withdrew from Ezhou, and Jia Sidao, made chief minister while still at the front, reported it as his own victory and came home to run the government. He audited the generals' accounts and used the audits against men he disliked; Liu Zheng, commander at Luzhou, went over to the Mongols. The public fields law began in six prefectures of western Zhejiang and bought over 3.5 million mu, paid for mostly in paper money and in certificates of office that no one could sell. At first only great owners had to sell. When that did not make up the number, smaller ones were assessed too.",
+       "From 1268 the Mongol army besieged Xiangyang for five years. When someone told the emperor how things stood, Jia Sidao looked for the one who had talked. Xiangyang surrendered in 1273. In 1275 he had to take the field himself, was routed at Dingjiazhou, and on his way to exile his escort Zheng Huchen killed him in a temple near Zhangzhou. That year the court gave the public fields back and asked the owners to bring their tenants to fight. Nobody came. Early in 1276 Lin'an opened its gates, and by the Yuan commander's own report the markets did business as usual. The Yuan counted over ten million households in its new southern lands, the richest country in the world."
+      ],
+      "facts": [
+       [
+        "Public fields law",
+        "1263"
+       ],
+       [
+        "Land bought",
+        "over 3.5 million mu"
+       ],
+       [
+        "Lin'an surrendered",
+        "early 1276"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "mongols": {
    "title": "The Mongols and the Yuan",
    "lede": "Rising from the steppe, the Mongols destroyed the Xia, the Jin and the Song, became the first northern people to rule all of China, and within a century were back on the steppe.",
@@ -7560,6 +8218,187 @@
        [
         "Battle of Buir Lake",
         "1388"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "yuan": {
+   "title": "How the Yuan Ruled",
+   "lede": "From Kublai's founding of the dynasty to the Red Turbans, eighty years in which a dynasty from the steppe governed China: provinces, grain by sea, post roads, paper money, and examinations dropped for decades and taken up again.",
+   "steps": [
+    [
+     "The Great Yuan",
+     "The khans before Kublai had ruled by the sword and by sharing out land. He wanted to be emperor of China. In 1271 he took a name for the dynasty from the Book of Changes, 'great is Qian, the origin': the Great Yuan. The central secretariat had branches in the regions, xingsheng, shortened to sheng, and today's provinces still go by that name. The map shows 1279, with the Southern Song already gone.",
+     {
+      "p": [
+       "From 1251 Kublai governed the Chinese lands south of the Gobi for his brother Möngke and gathered Chinese advisers, among them the former monk Liu Bingzhong and the scholars Yao Shu and Xu Heng. When Möngke died he had himself proclaimed at Kaiping in 1260, with a reign title that meant 'the legitimate line of the centre'. His brother Ariq Böke became khan at Karakorum, and they fought for four years. The khanates of the west went their own ways. What Kublai really ruled was Mongolia and China.",
+       "His government was put together from two traditions. A secretariat for administration, a bureau for the army and a censorate came from the Jin and the Song. The keshig, the khan's guard, was Mongol: its men stood watch in turn, looked after his food, documents and horses, and went on to the highest offices. In every prefecture and county there was a darughachi, 'the one who presses the seal', usually a Mongol, seated above the Chinese official.",
+       "The branch secretariats were at first sent out for a task and then stayed. Apart from the north, under the secretariat itself, and Tibet, the empire was divided into about ten. Their borders ignored the lie of the land on purpose: Hanzhong went to Shaanxi and not to Sichuan, and Jiangxi reached the coast of Guangdong, so that no province could shut itself up behind its mountains. In 1269 Kublai issued a new script by the lama 'Phags-pa, meant to write every language. Seals and passes used it for decades, but the people never learned it."
+      ],
+      "facts": [
+       [
+        "Enthroned",
+        "1260, at Kaiping"
+       ],
+       [
+        "Named Great Yuan",
+        "1271"
+       ],
+       [
+        "Provinces",
+        "about ten"
+       ]
+      ]
+     }
+    ],
+    [
+     "Dadu and the Grain Ships",
+     "Beside the old Jin capital Kublai built a new city, Dadu, the forerunner of Beijing. Hundreds of thousands lived there, and their grain had to come from the lower Yangtze. In the spring of 1283 the first ships that had carried it by sea came in to Zhigu, today's Tianjin; a few decades later they brought 3.5 million piculs a year. The Grand Canal too was straightened and led from Hangzhou to the capital.",
+     {
+      "p": [
+       "Work began in 1267 to the plan of Liu Bingzhong, and the city was named in 1272. He followed the Rites of Zhou, with the palace in the south centre, the ancestral temple to the east and the altars of soil and grain to the west, a grid of streets, and a broad sheet of water in the middle. The lanes of old Beijing still keep the pattern. Yeheidie'er, a man from the Muslim west, worked on the palaces. Every spring the emperor went north with his court to Shangdu for the summer and its hunting and came back in autumn, over twenty days each way.",
+       "The old canal went round by Henan and had silted up. In 1282 Bayan remembered that he had sent the books of Lin'an north by sea, and proposed to try it with grain. Zhu Qing and Zhang Xuan, former pirates, built sixty flat-bottomed ships and carried 46,000 piculs. They kept to the shore and took months. Later the route moved out to sea, and with a good wind it took ten days or so. The two became as rich as princes, and in 1303 they lost everything, their lives included.",
+       "Inland, the Huitong canal opened in 1289 across the hills of Shandong, with dozens of locks. There remained the last stretch to Dadu, steep and short of water. The engineer Guo Shoujing found the Baifu spring at Changping, north of the city, led it round the foot of the hills, and finished the Tonghui canal in 1293. Kublai, coming home from Shangdu, saw the lake in his city covered with boats and was delighted. Guo also built instruments, measured the stars and made the Shoushi calendar, whose year of 365.2425 days is that of the calendar we use now."
+      ],
+      "facts": [
+       [
+        "Dadu begun",
+        "1267"
+       ],
+       [
+        "First grain by sea",
+        "1282–1283, 46,000 piculs"
+       ],
+       [
+        "In 1329",
+        "about 3.5 million piculs"
+       ]
+      ]
+     }
+    ],
+    [
+     "Death of a Finance Minister",
+     "Wars, gifts and buildings all cost money, and Kublai gave his finances to men who knew how to squeeze it out. One spring night in 1282 Ahmad, who had held power for twenty years, was struck dead with a bronze mace before a palace gate in Dadu, and the city bought wine to celebrate. Behind the murder lay money, and the distance between Mongols, westerners and Chinese.",
+     {
+      "p": [
+       "Ahmad came from Banakat in Central Asia. He raised the salt tax, put iron and tea under state control and hunted down arrears. Revenue rose every year, and so did his sons, nephews and estates. The heir Zhenjin, a friend of the Confucians, loathed him. While the emperor was at Shangdu, Wang Zhu, an officer from Yidu, and a monk set up a false crown prince who was supposed to have come back for a Buddhist rite, called Ahmad out late at night, and Wang killed him with a mace from his sleeve. He did not run. I die ridding the world of an evil, he said, and one day someone will write it down. When Kublai had looked into Ahmad's affairs he had the coffin opened and the body cut up.",
+       "Lu Shirong and Sangha, who came to power the same way after him, were both executed. Paper was the ordinary money of the Yuan. The notes of 1260 were at first backed by silver and trusted, and Marco Polo marvelled that the Great Khan turned the bark of trees into cash. After the conquest of the Song more and more were printed. In 1287 new notes were issued at one for five of the old, which was to admit that the old had lost four fifths of their value.",
+       "The Yuan is often said to have divided its people into four classes: Mongols; semu, people of the west; Han, those of the former Jin lands; and southerners, those of the former Song. No single edict set this up, but rules on office, punishment and the bearing of arms made the distinction again and again. People were also registered by calling, as soldier, artisan, post-station or scholar households, and son followed father. Few Chinese and fewer southerners held high office. Many southerners all the same grew rich in trade or served as clerks, and how a family lived depended more on its wealth."
+      ],
+      "facts": [
+       [
+        "Ahmad in charge",
+        "about 1262–1282"
+       ],
+       [
+        "Notes of 1287",
+        "one for five of the old"
+       ],
+       [
+        "Four kinds of people",
+        "Mongols, semu, Han, southerners"
+       ]
+      ]
+     }
+    ],
+    [
+     "Post Roads and Tibet",
+     "From Dadu the post roads ran to Karakorum, Yunnan and Tibet, with over fourteen hundred stations that kept horses, oxen and boats and, in the far north, dog sledges. In 1288 the office for Buddhism and Tibet was renamed the Xuanzheng Yuan, under the Imperial Preceptor. The Yuan counted households, appointed officials and set up stations in Tibet, which from now on was governed from the capital.",
+     {
+      "p": [
+       "In Mongolian the stations were jam. Messengers showed a gold or silver tablet or a document and changed horses; foot runners with bells at their belts carried the mail four hundred li in a day and a night. The station households had to keep the horses and feed the guests, a heavy burden, and many ran away. The Great Khan's messengers, says Marco Polo, ride two or three hundred miles a day. The figure may be too high, but the number of stations impressed him.",
+       "In 1247 the Sakya Pandita met the Mongol prince Köden at Liangzhou and wrote to the Tibetans advising them to submit. His nephew 'Phags-pa became Kublai's State Preceptor and then Imperial Preceptor. The office of 1264, renamed in 1288, had a minister at its head, and a monk named by the Preceptor beside him. The Yuan took three censuses in Tibet, grouped the centre into thirteen myriarchies, opened more than twenty large stations, kept troops and raised taxes. In 1290, when the Drigung order rose against Sakya, a Yuan army came and burned its monastery.",
+       "Yunnan had been left to Mongol princes after the fall of Dali. In 1274 Sayyid Ajall from Bukhara arrived as governor, set up the province, built the Songhua dam at Kunming and founded both a Confucian temple and mosques. Karakorum became the seat of a province in 1307 and lived on grain sent from the south. All religions were protected. Buddhist and Daoist clergy, the Church of the East and the Muslims were free of part of the taxes and services, and Dadu had its own bishop. Only one thing was asked of them: to pray for the emperor."
+      ],
+      "facts": [
+       [
+        "Post stations",
+        "over 1,400"
+       ],
+       [
+        "Xuanzheng Yuan",
+        "so named in 1288"
+       ],
+       [
+        "Central Tibet",
+        "thirteen myriarchies"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Examinations Return",
+     "For decades after the fall of the Jin there were no regular examinations. Educated men became clerks, teachers or doctors, and some wrote plays. In 1315 Emperor Renzong brought the examinations back, with questions from the Four Books and Zhu Xi's commentary as the standard. Few passed, but the effect was long: for the next six hundred years every candidate learned the same books.",
+     {
+      "p": [
+       "Kublai's Confucians had often asked for examinations and got nothing. Office came by birth, through the khan's guard, or by years of rising from clerk. A bitter joke had it that people came in ten grades, with scholars ninth, below prostitutes and above beggars. In fact scholar households were free of labour service and did not live worst of all, but their road upward was gone. Guan Hanqing, Ma Zhiyuan and Wang Shifu put their gifts into drama. The Injustice to Dou E and The Western Chamber were written in these years.",
+       "Renzong had been taught as a boy by a Chinese scholar, Li Meng. He came to the throne in 1311 and issued the edict in 1313. The provinces held their examinations in 1314, and in the spring of 1315 came those at the capital and in the palace. Mongols and semu sat two papers, Han and southerners three, and the results went up on two lists with equal places. At most a hundred could pass each time, and often fewer did. By the end of the dynasty sixteen examinations had passed over eleven hundred men, a small part of all officials.",
+       "Cotton was the new cloth of the south. Huang Daopo of Wunijing near Shanghai, it is said, brought home the craft of the Li people of Hainan and improved the tools for ginning, bowing and weaving, and a few decades later Songjiang cloth was sold all over China. The state printed a handbook on farming and silk that taught how to grow cotton. In 1313 the magistrate Wang Zhen finished his own Book of Agriculture with over two hundred drawings of tools, and added an account of printing with wooden movable type, sorted on a revolving table."
+      ],
+      "facts": [
+       [
+        "First examination",
+        "1315, 56 passed"
+       ],
+       [
+        "In all",
+        "16 examinations, over 1,100 men"
+       ],
+       [
+        "Standard",
+        "Zhu Xi on the Four Books"
+       ]
+      ]
+     }
+    ],
+    [
+     "Eight Emperors in Twenty-Six Years",
+     "Kublai's grandson Temür died in 1307 without a living son. In the next twenty-six years there were eight emperors: one was stabbed, one probably poisoned, and some reigned for only weeks. In 1328 Dadu and Shangdu each enthroned their own man and fought for two months. Power passed to the ministers who commanded troops.",
+     {
+      "p": [
+       "In a Chinese dynasty the throne went as a rule from father to son. On the steppe a gathering of princes chose, and whoever had the army had a chance. The brothers Külüg and Ayurbarwada had agreed that the younger should follow the elder and then hand the throne back to the elder's son. Ayurbarwada, Emperor Renzong, broke the bargain and chose his own son, Shidebala. He tried to cut the gifts to the princes and tighten the law. In 1323, on the way south from Shangdu, he was murdered in his tent at Nanpo by the censor Tegshi and others. He was twenty.",
+       "The murderers called in Yesün Temür from Mongolia. He died at Shangdu in the seventh month of 1328. El Temür, an old follower of Külüg left in charge at Dadu, seized the seals and sent to Jiangling for Külüg's second son, Tugh Temür. The ministers at Shangdu enthroned Yesün Temür's son and sent several armies through the Great Wall. El Temür rushed from pass to pass to meet them and often led the charge. In the tenth month a force from the east surprised Shangdu, the city surrendered, and the child emperor disappeared.",
+       "Tugh Temür offered the throne to his elder brother Kusala, an exile in the far west. Kusala was proclaimed north of Karakorum early in 1329, came south, met his brother at Ongghuchad in the eighth month, and a few days later was suddenly dead. Most historians think El Temür poisoned him. The younger brother took the throne again. He loved painting and calligraphy, founded an academy for them, and left the state to El Temür. In 1333 came Toghon Temür, aged thirteen, who was to be the last Yuan emperor in Dadu."
+      ],
+      "facts": [
+       [
+        "1307–1333",
+        "eight emperors"
+       ],
+       [
+        "Murder at Nanpo",
+        "1323"
+       ],
+       [
+        "War of the Two Capitals",
+        "8th to 10th month of 1328"
+       ]
+      ]
+     }
+    ],
+    [
+     "Toqto'a and the New Notes",
+     "In 1340 Toqto'a, twenty-six years old, drove out his overbearing uncle Bayan. He restored the examinations and had the histories of the Song, Liao and Jin written, and people called him a worthy minister. Then came floods, plague and banditry, and the treasury was empty. In 1350 he issued new paper money, and prices ran away. The next year he called up an army of labourers to mend the Yellow River. The river was mended, and the empire was not.",
+     {
+      "p": [
+       "Bayan, while he ruled, had stopped the examinations and forbidden the Chinese to learn Mongolian. On news of risings he had even proposed to kill all the Chinese named Zhang, Wang, Liu, Li and Zhao; the emperor refused. Toqto'a had grown up in Bayan's house and feared that the whole family would fall with him. He plotted with the emperor, waited until Bayan went out to hunt, shut the city gates and had him dismissed to the provinces.",
+       "Which of the Song, Liao and Jin had been the rightful dynasty had been argued over for decades, and no history could be begun. In 1343 Toqto'a settled it: each was rightful, and each should have its own book. All three were finished in under three years by a team that included Uyghurs and Mongols as well as Chinese such as Ouyang Xuan and Jie Xisi. He resigned in 1344. That spring drought, locusts and plague struck the Huai, and a boy named Zhu Chongba lost his parents and eldest brother in little over two weeks and later entered a monastery. In the fifth month the Yellow River broke its dyke at Baimao and flooded much of Henan and Shandong.",
+       "Toqto'a came back as chancellor in 1349. In 1350 he issued the Zhizheng notes, one string to count as a thousand copper coins or as two strings of the older notes, with no silver behind them. When the army needed money more were printed, and carts and boats moved them day and night. Within a few years ten ingots' worth would not buy a peck of millet in Dadu, and people went back to barter. In the fourth month of 1351 he overrode all objections and had Jia Lu close the breach with 150,000 labourers and 20,000 soldiers. In the eleventh month the river was back in its bed. In the camps a rhyme went round: a stone man with a single eye will stir the river, and the world will rise."
+      ],
+      "facts": [
+       [
+        "Three histories",
+        "1343–1345"
+       ],
+       [
+        "Zhizheng notes",
+        "1350"
+       ],
+       [
+        "River works",
+        "150,000 labourers, 20,000 soldiers"
        ]
       ]
      }
@@ -9518,6 +10357,16 @@
    ],
    "library-cave": [
     "Dunhuang manuscripts"
+   ],
+   "seven-kingdoms": [
+    "Rebellion of the Seven States"
+   ],
+   "dadu": [
+    "Khanbaliq",
+    "Beijing"
+   ],
+   "linan-capital": [
+    "Hangzhou"
    ]
   },
   "names": {
@@ -9644,6 +10493,22 @@
     "literature",
     "Tang poetry",
     "Chinese opera"
+   ],
+   "han-rule": [
+    "Emperor Wu of Han",
+    "Wang Mang",
+    "Xin dynasty",
+    "Guangwu"
+   ],
+   "song": [
+    "Northern Song",
+    "Southern Song",
+    "Kaifeng",
+    "Hangzhou"
+   ],
+   "yuan": [
+    "Yuan dynasty",
+    "Kublai Khan"
    ]
   }
  },
@@ -9660,7 +10525,7 @@
   {
    "h": "Maps",
    "p": [
-    "Borders start from the historical base maps of aourednik/historical-basemaps (GPL-3.0). That data is coarse for China, and all 80 snapshots are revised for this atlas: the extent of the Xia, Shang and Western Zhou, and the borders between the states of the Spring and Autumn and Warring States, the Northern and Southern dynasties, the Five Dynasties and other periods of division, are rough outlines after the standard historical atlases (chiefly the picture given by Tan Qixiang's Historical Atlas of China), not traced from them. Read them as sketches. In November 2026 an AI assistant also checked every snapshot against the histories, polity by polity, and corrected those the source puts in the wrong place, under the wrong name or far beyond their real extent (Nanzhao drawn in Burma, for one); the corrections too are rough outlines. In December the owner of some two hundred towns was checked on every snapshot, and more was corrected.",
+    "Borders start from the historical base maps of aourednik/historical-basemaps (GPL-3.0). That data is coarse for China, and all 82 snapshots are revised for this atlas: the extent of the Xia, Shang and Western Zhou, and the borders between the states of the Spring and Autumn and Warring States, the Northern and Southern dynasties, the Five Dynasties and other periods of division, are rough outlines after the standard historical atlases (chiefly the picture given by Tan Qixiang's Historical Atlas of China), not traced from them. Read them as sketches. In November 2026 an AI assistant also checked every snapshot against the histories, polity by polity, and corrected those the source puts in the wrong place, under the wrong name or far beyond their real extent (Nanzhao drawn in Burma, for one); the corrections too are rough outlines. In December the owner of some two hundred towns was checked on every snapshot, and more was corrected.",
     "Where the histories put a border on the Huai, the Yangtze or the Yellow River between Shanxi and Shaanxi, it follows the river as drawn by Natural Earth (public domain). Rivers and coastlines are today's; their changes over time are not shown. Areas are approximate and cover only the map window. Modern reservoirs are left out, and the Aral Sea has the extent it had before it began to shrink in the 1960s."
    ],
    "items": [
@@ -10072,7 +10937,29 @@
   "gunpowder-west": "Gunpowder goes west",
   "li-bai-yelang": "Li Bai's exile",
   "du-fu-chengdu": "Du Fu's way to Chengdu",
-  "huiban-north": "The Sanqing troupe goes north, 1790"
+  "huiban-north": "The Sanqing troupe goes north, 1790",
+  "wu-to-liang": "Wu and Chu against Liang",
+  "zhou-yafu-to-changyi": "Zhou Yafu by Wu Pass to Changyi",
+  "jiaoxi-to-linzi": "Four kings besiege Linzi",
+  "kunyang-ride": "Liu Xiu relieves Kunyang, 23",
+  "red-eyebrows-west": "The Red Eyebrows march on Chang'an",
+  "feng-yi-west": "Feng Yi into the Wei valley and Long",
+  "geng-yan-east": "Geng Yan subdues Zhang Bu",
+  "wu-han-to-chengdu": "Cen Peng and Wu Han up the Yangtze",
+  "su-shi-exile": "Su Shi into exile",
+  "grain-to-kaifeng": "Grain up the Bian canal",
+  "fang-la-rising": "Fang La takes Hangzhou",
+  "south-with-the-court": "Court and refugees go south",
+  "kaixi-north": "The Song attack on Suzhou (Anhui), 1206",
+  "grain-by-sea": "Grain north by sea",
+  "grand-canal-yuan": "The straightened Grand Canal",
+  "two-capitals-road": "The court between its two capitals",
+  "post-road-tibet": "Post road to Tibet",
+  "post-road-karakorum": "Post road to Karakorum",
+  "post-road-yunnan": "Post road to Yunnan",
+  "shangdu-to-dadu": "The Shangdu army comes south",
+  "tugh-temur-north": "Tugh Temür goes north to the throne",
+  "kusala-east": "Kusala comes south, 1329"
  },
  "art": {
   "xia-shang-zhou": [
@@ -10195,7 +11082,7 @@
    "The First Emperor, as later imagined",
    "Korean album · 19th century"
   ],
-  "qin-unification/3": [
+  "qin-unification/4": [
    "Burning the books and killing the scholars, as later imagined",
    "Chinese album · 18th century"
   ],
@@ -10482,6 +11369,86 @@
   "letters/7": [
    "A printed Water Margin, pictures above and text below",
    "Ming, c. 1600"
+  ],
+  "qin-unification/2": [
+   "The Eighteen Statutes of Qin, slips from Shuihudi",
+   "Qin, 3rd century BC · Hubei Provincial Museum · Photograph by Gary Todd"
+  ],
+  "han-rule": [
+   "The Han emperor's procession in Shanglin Park (detail)",
+   "Attributed to Qiu Ying · Ming, 16th century · National Palace Museum, Taipei"
+  ],
+  "han-rule/1": [
+   "Liu Bang, Emperor Gaozu, as a later age imagined him",
+   "Unknown artist, album of sage rulers and worthy ministers · National Palace Museum, Taipei"
+  ],
+  "han-rule/2": [
+   "Yuan Ang objects to a consort's seat beside the empress, before Emperor Wen (detail)",
+   "Unknown artist · Song · National Palace Museum, Taipei"
+  ],
+  "han-rule/5": [
+   "Jin Midi before his mother's portrait; he was regent together with Huo Guang",
+   "Wu Liang Shrine, Eastern Han, 2nd century · after the Jinshi suo of the Feng brothers"
+  ],
+  "han-rule/6": [
+   "Wang Mang's knife coin worth five thousand, two of its characters inlaid with gold",
+   "Cast from AD 7 · National Museum of China · Photograph by Gary Todd"
+  ],
+  "han-rule/8": [
+   "Emperor Guangwu Fording a River (detail)",
+   "Qiu Ying · Ming, c. 1534–1542 · National Gallery of Canada, Ottawa"
+  ],
+  "song": [
+   "A palace examination under the Song, as a later painter imagined it",
+   "Unknown artist, album of scenes from the lives of the Chinese emperors · Qing, 18th century · Bibliothèque nationale de France"
+  ],
+  "song/2": [
+   "Fan Zhongyan",
+   "Unknown artist, album of portraits of sages and famous men · National Museum of China"
+  ],
+  "song/3": [
+   "Wang Anshi",
+   "Unknown artist, album of portraits of sages and famous men · National Museum of China"
+  ],
+  "song/4": [
+   "Su Shi",
+   "Zhao Mengfu · Yuan, 1301 · National Palace Museum, Taipei"
+  ],
+  "song/5": [
+   "A gate of Kaifeng (Along the River During the Qingming Festival, detail)",
+   "Zhang Zeduan · Northern Song, early 12th century · Palace Museum, Beijing"
+  ],
+  "song/6": [
+   "Leifeng Pagoda and the West Lake (detail)",
+   "Attributed to Li Song · Southern Song, 13th century · Shanghai Museum"
+  ],
+  "song/7": [
+   "A letter in Zhu Xi's hand, autumn 1194",
+   "Zhu Xi · Southern Song · National Palace Museum, Taipei"
+  ],
+  "yuan": [
+   "Marco Polo at the court of the Great Khan, as a nineteenth-century European imagined it",
+   "Tranquillo Cremona · 1863"
+  ],
+  "yuan/1": [
+   "Kublai Khan",
+   "Yuan, about 1294 · National Palace Museum, Taipei"
+  ],
+  "yuan/2": [
+   "The Great Khan in the Catalan Atlas",
+   "Abraham Cresques · 1375 · Bibliothèque nationale de France"
+  ],
+  "yuan/4": [
+   "The Sakya Pandita, left, and 'Phags-pa, with two Mongols below",
+   "Thangka · 18th century"
+  ],
+  "yuan/5": [
+   "A theatre company on stage, mural in the Water God's Temple",
+   "Yuan, 1324 · Hongtong, Shanxi"
+  ],
+  "yuan/6": [
+   "Silk mandala with the brothers Tugh Temür and Kusala in the lower left corner and their consorts in the lower right",
+   "Yuan, c. 1330–1332 · The Metropolitan Museum of Art"
   ]
  }
 }

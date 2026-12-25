@@ -1977,6 +1977,10 @@
    "Crusaders take Jerusalem",
    "A little over ten thousand crusaders are left when they reach the city on 7 June. On 15 July they cross the wall from a siege tower and slaughter great numbers of Muslims and Jews. Godfrey was chosen as ruler but would not wear a crown where Jesus had worn thorns. He died the next year, and his brother Baldwin became king. The kingdom held Jerusalem for 88 years, and Muslims remembered the massacre for far longer."
   ],
+  "clairvaux": [
+   "Bernard founds Clairvaux",
+   "Bernard, twenty-five, leads twelve monks to a wild valley in Champagne and founds Clairvaux. His order, the Cistercians, wants to return to work and poverty and looks for waste land to clear. His sermons and letters moved popes and kings, and in 1146 he preached the Second Crusade. At his death in 1153 the order had more than three hundred houses."
+  ],
   "sicily-kingdom": [
    "Kingdom of Sicily founded",
    "In the 11th century Norman knights won southern Italy and Sicily from the Byzantines, the Lombards and the Muslims. In 1130 Roger II is crowned king in Palermo. Latin, Greek and Arab scholars worked at his court, and the geographer al-Idrisi drew him a map of the world. His palace chapel in Palermo joins Byzantine mosaics to a painted wooden ceiling in the Arab style."
@@ -1993,13 +1997,25 @@
    "Henry II becomes king",
    "Henry has his claim to England from his mother Matilda and Anjou from his father, and with his wife Eleanor comes Aquitaine: his lands run from the Scottish border to the Pyrenees. He sent judges round the country and had juries give evidence, the beginnings of English common law. In 1170 his knights murdered Thomas Becket, Archbishop of Canterbury, and from 1173 his sons rebelled again and again; he died in 1189, soon after defeat by one of them, Richard."
   ],
+  "becket": [
+   "The murder of Becket",
+   "Thomas Becket was the friend and chancellor of Henry II until he became archbishop of Canterbury, insisted that only the Church could try the clergy, and broke with the king. Four knights who have heard Henry's angry words force their way into the cathedral and cut him down. By early 1173 he was a saint, and the next year Henry came barefoot to do penance. His tomb became the busiest place of pilgrimage in England."
+  ],
   "toledo-translators": [
    "The translators of Toledo",
    "Gerard of Cremona came to Toledo, now in Christian hands, to learn Arabic so that he could read Ptolemy, and put the Almagest into Latin. One copy is dated this year. He translated more than seventy works in his life, by Euclid, al-Khwarizmi, Avicenna and others. Arabic-speaking Christians and Jews worked here with Latin scholars. Through them Greek and Arabic learning entered Latin Europe and gave the new universities their textbooks."
   ],
+  "legnano": [
+   "Battle of Legnano",
+   "North-west of Milan the army of the Lombard League meets the emperor Frederick Barbarossa. Its cavalry gives way at first, but the foot soldiers round the wagon with the cross and banners hold off the knights until the horsemen rally and strike back. The emperor is unhorsed and gets away. In 1183 the Peace of Constance recognised the self-government of the cities of northern Italy."
+  ],
   "hattin": [
    "Battle of Hattin",
    "King Guy leads almost the whole army of the kingdom of Jerusalem through great heat, without water, to relieve Tiberias. On 4 July Saladin sets fire to the grass and destroys the army below the twin peaks of Hattin. The king is captured. Jerusalem surrendered on 2 October. There was no massacre. People could leave for a ransom, but many who could not pay were enslaved. Western Europe answered with the Third Crusade."
+  ],
+  "paris-university": [
+   "A charter for the University of Paris",
+   "After a tavern brawl the provost's men kill several students, and the masters threaten to leave. Philip II grants a charter: students answer to the courts of the Church and are under the king's protection. The guild of masters and students got its statutes in 1215, and in 1231 the pope confirmed its right to suspend lectures and make its own rules. Paris became Europe's centre of theology and philosophy."
   ],
   "fibonacci": [
    "Fibonacci's Book of Calculation",
@@ -2008,6 +2024,14 @@
   "constantinople-1204": [
    "Fourth Crusade sacks Constantinople",
    "Unable to pay Venice for their ships, the crusaders have been drawn into a Byzantine quarrel over the throne, and the money they were promised never comes. On 12 April they storm the walls, then plunder for three days, Hagia Sophia included. Four bronze horses went from the Hippodrome to St Mark's in Venice, where they still are. Count Baldwin of Flanders became emperor. The Byzantines won the city back only in 1261."
+  ],
+  "francis": [
+   "Francis founds his order",
+   "Francis, son of a cloth merchant of Assisi, has given up his inheritance and comes to Rome with a dozen companions. Innocent III gives them leave by word of mouth to live in poverty and preach. The friars owned nothing and lived in the towns by work and begging. Dominic's order of preachers was approved in 1216. The two orders soon spread over Europe, entered the universities and travelled as far as Central Asia and the Yuan capital Dadu."
+  ],
+  "albigensian": [
+   "The Albigensian Crusade",
+   "After the murder of his legate in the south of France, Innocent III calls for a crusade against the Cathar heretics and the lords who shield them. In July the crusaders storm Béziers, massacre its people and go on to take Carcassonne. The war lasted twenty years. In 1229 the count of Toulouse gave in, and the south passed step by step to the French crown. The popes then set up the Inquisition to hunt for heresy."
   ],
   "las-navas": [
    "Battle of Las Navas de Tolosa",
@@ -2041,9 +2065,17 @@
    "Byzantium retakes Constantinople",
    "In July the Nicaean general Alexios Strategopoulos, passing the city with some 800 men, learns that the Latin garrison is away with the Venetian fleet. His men slip in by night and take the capital. The emperor Michael VIII entered on 15 August, and at the end of the year had the rightful boy emperor, John IV, blinded. His Palaiologan dynasty ruled until 1453, but over an empire far smaller and poorer than before."
   ],
+  "montfort-parliament": [
+   "Montfort's parliament",
+   "Simon de Montfort, leader of the opposition, holds King Henry III prisoner and calls a parliament in his name. Besides bishops and lords come two knights from each shire and two burgesses from chosen towns, the first time that townsmen sit in an English parliament. In August he was killed at Evesham, but Edward I later followed his example."
+  ],
   "marco-polo": [
    "Marco Polo sets out",
    "Seventeen-year-old Marco Polo sets out with his father Niccolò and uncle Maffeo, carrying letters from the pope to Kublai Khan and oil from the Holy Sepulchre in Jerusalem. They travelled by Persia, the Pamirs and the Hexi Corridor and reached Shangdu after about three and a half years. He was back in Venice in 1295 and later told his story in a Genoese prison. Columbus owned a copy, probably acquired after his first voyage, its margins full of notes."
+  ],
+  "genoa-bruges": [
+   "Genoese galleys reach Flanders",
+   "Galleys from Genoa pass Gibraltar and sail up the Atlantic coast straight to Flanders. A regular service grew out of it, bringing alum and spices and taking home cloth and English wool. The sea was cheaper than the Alpine passes. The fairs of Champagne declined, and Bruges became the greatest market of the north, with merchants meeting daily before the inn of the Van der Beurse family, from whom the bourse has its name."
   ],
   "vespers": [
    "Sicilian Vespers",
@@ -2933,6 +2965,10 @@
    "Berlin Blockade",
    "After the western zones bring in a new currency, the Soviet Union cuts the railways, roads and waterways to West Berlin in June. The Americans and British fly in food and coal instead. On the busiest day a plane landed about once a minute. The American pilot Gail Halvorsen dropped sweets to children on parachutes made of handkerchiefs. Some 278,000 flights kept over two million people alive. The blockade ended the next May, and Germany then became two states."
   ],
+  "schuman": [
+   "The Schuman Declaration",
+   "In the Clock Room of the foreign ministry in Paris, Robert Schuman proposes to put French and German coal and steel under a common authority open to other countries. Jean Monnet drafted the plan, so that neither country could ever again prepare for war alone. In 1951 six countries signed the treaty for the Coal and Steel Community. 9 May is now Europe Day."
+  ],
   "dna": [
    "The double helix",
    "At Cambridge James Watson and Francis Crick build a model of DNA: two strands wound round each other, their bases in pairs, so that each half can serve to copy the other. Key evidence came from the X-ray pictures of Rosalind Franklin and her student in London, which were shown to them without her knowledge. When Watson, Crick and Wilkins received the Nobel Prize in 1962 she had been dead for four years."
@@ -2965,6 +3001,10 @@
    "Prague Spring",
    "In January Alexander Dubček becomes leader of the Czechoslovak Communist Party, relaxes censorship and promises 'socialism with a human face'. Late on 20 August several hundred thousand Soviet and other troops cross the border. People take down road signs and argue with the tank crews. Over a hundred were dead by the end of the year. The next January the student Jan Palach burned himself to death in protest. In April Dubček lost his post, and the reforms were undone."
   ],
+  "enlargement-1973": [
+   "The first enlargement",
+   "Britain, Ireland and Denmark join the European Communities, and the six become nine. De Gaulle had vetoed the British applications of 1961 and 1967, and only after he left office could the talks succeed. Norway had signed too, but its voters said no by 53 per cent. Two years later Britain held a referendum, and 67 per cent voted to stay in."
+  ],
   "carnation-revolution": [
    "Carnation Revolution",
    "In the early hours of 25 April a song on the radio, 'Grândola, Vila Morena', gives the signal. Young officers tired of the colonial wars in Africa occupy Lisbon, and a dictatorship over forty years old falls in a day, almost without bloodshed. People put carnations in the soldiers' rifles. The next year Portugal held free elections, and Angola, Mozambique and other colonies became independent."
@@ -2976,6 +3016,10 @@
   "solidarity": [
    "Solidarity founded",
    "On 14 August workers at the Lenin Shipyard in Gdańsk strike over the dismissal of a woman colleague, and the electrician Lech Wałęsa becomes their leader. On the 31st, with a giant ballpoint bearing the pope's picture, he signs an agreement in which the government accepts independent trade unions. Solidarity soon had about ten million members. In December 1981 the government declared martial law, and later it banned the union. Solidarity survived underground and swept the elections of 1989."
+  ],
+  "schengen": [
+   "The Schengen Agreement",
+   "On a boat on the Moselle, near the Luxembourg village of Schengen, France, West Germany, Belgium, the Netherlands and Luxembourg agree to do away with checks at their common borders step by step. A convention of 1990 added common visas and police cooperation, and the borders opened in 1995. By the end of 2000 about ten countries applied it."
   ],
   "chernobyl": [
    "Chernobyl disaster",
@@ -3012,6 +3056,10 @@
   "dayton": [
    "Dayton Agreement",
    "The war in Bosnia lasted from 1992 to 1995 and killed about 100,000 people. In July 1995 Bosnian Serb forces murdered some 8,000 Bosniak men and boys at Srebrenica, which international courts have ruled a genocide. After NATO air strikes the parties reach an agreement at Dayton, Ohio, in November and sign it in Paris in December. Bosnia stays one state, made up of the Bosniak-Croat Federation and the Serb Republic, with NATO-led troops to keep the peace."
+  ],
+  "srebrenica": [
+   "The Srebrenica massacre",
+   "The Bosnian Serb army takes Srebrenica, a safe area of the United Nations. The Dutch peacekeepers are few, the air support they ask for hardly comes, and they do not resist. General Mladić's men send the women and small children away and within days shoot about eight thousand Muslim men and boys and bury them in mass graves. The international tribunal for the former Yugoslavia has ruled that it was genocide."
   ],
   "euro": [
    "Euro introduced",
@@ -4833,6 +4881,212 @@
        [
         "Fall of Acre",
         "18 May 1291"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "high-middle-ages": {
+   "title": "Towns, Cathedrals and Magna Carta",
+   "lede": "While crusaders went east, western Europe changed at home: forest became wheat, markets grew outside the walls, students crowded into Paris, and a king was made to set his seal to a sheet of parchment.",
+   "steps": [
+    [
+     "Monks in the Wilderness",
+     "In 1098 some twenty monks who found their abbey too comfortable moved to a marsh in Burgundy and founded Cîteaux. In 1115 Bernard took twelve men to a wild valley and called it Clairvaux. Within decades houses of the order stood all over Europe. Peasants too were felling trees, draining land and building villages, and there were more people every year.",
+     {
+      "p": [
+       "The Cistercians wanted the Rule of Saint Benedict as it was written: undyed habits, bare churches, monks who worked the fields. They looked for remote places and took in lay brothers, who could not read, to run their farms. Bernard spoke so well that young nobles entered the cloister in groups. He lectured popes and kings, and in 1146 he preached the Second Crusade. When he died in 1153 there were more than three hundred Cistercian houses. They led streams to their mills, kept sheep in Yorkshire and sold the wool, and within a few generations they were rich.",
+       "Lords who wanted land cleared offered terms: no rent for the first years, no labour service, freedom to buy and sell. About 1155 the king of France confirmed the charter of Lorris, by which a newcomer who had lived there a year and a day unclaimed by any lord was free, and over eighty places copied it. Hundreds of Villeneuves and Villefranches are still on the map of France.",
+       "In the east, peasants from Germany and Flanders crossed the Elbe, village by village, into the lands of the Slavs, some invited by local princes, some in the wake of armies. Dutchmen brought their skill with dikes. Lübeck, founded in 1143 and again in 1159, became the centre of the Baltic trade. The movement went on for two hundred years, and left quarrels that lasted much longer."
+      ],
+      "facts": [
+       [
+        "Cîteaux founded",
+        "1098"
+       ],
+       [
+        "Clairvaux founded",
+        "1115"
+       ],
+       [
+        "In 1153",
+        "over 300 Cistercian houses"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Light of Saint-Denis",
+     "In 1144 a new choir was consecrated in the abbey of Saint-Denis outside Paris. Abbot Suger had raised its vault on pointed arches and ribs, so that the walls could open into great windows of coloured glass and the whole choir was filled with light. The style spread across western Europe. Centuries later it was called Gothic, which was meant as an insult.",
+     {
+      "p": [
+       "Saint-Denis was the burial place of the kings of France. Suger advised two of them and governed the country while Louis VII was on crusade. Light that we see, he believed, leads the mind to light that we do not. Nearly twenty bishops came to the consecration. Sens was already building; now Noyon, Senlis and Paris began too, and Notre-Dame was started in 1163.",
+       "A round arch pushes outwards and needs thick walls. A pointed one sends the weight down, ribs gather it onto pillars, flying buttresses hold them from outside, and the wall can be glass. Chartres burned in 1194, and the main body was rebuilt in some thirty years, its nave about thirty-seven metres high. Most of its more than 170 windows survive, some given by kings, others showing bakers, shoemakers and furriers at work. Builders went higher and higher: forty-two metres at Amiens, forty-eight at Beauvais, where part of the vault fell in 1284.",
+       "A cathedral took decades or centuries. Masons, carpenters and glaziers followed the work from site to site, and the master drew his plans full size on the floor with compass and cord. The sketchbook of Villard de Honnecourt has come down to us, with towers, a hoist, and a lion he claims to have drawn from life. The money came from the bishop's rents, from gifts and from pilgrims to the relics. It came from pride too: if the next town had thirty-five metres, ours must have more."
+      ],
+      "facts": [
+       [
+        "Choir consecrated",
+        "11 June 1144"
+       ],
+       [
+        "Chartres rebuilt",
+        "from 1194"
+       ],
+       [
+        "Highest vault",
+        "Beauvais, about 48 m"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Courts of Henry II",
+     "From 1154 Henry II of England ruled from the Scottish border to the Pyrenees, more land than the king of France himself held. He spent his life in the saddle, but what he left was law: judges who went round the counties, and twelve local men who told them the truth on oath. The common law and the jury grew from this.",
+     {
+      "p": [
+       "England and Normandy came to Henry from his mother and Anjou from his father; in 1152 he married Eleanor, duchess of Aquitaine, whose marriage to the king of France had just been annulled, and with her came the south-west. Each land had its own laws, and only he held them together. He seldom stayed a month in one place, and his followers complained of half-baked bread and sour wine.",
+       "He began with order. By the Assize of Clarendon of 1166 twelve men of every hundred had to name on oath the robbers and murderers of the neighbourhood. A man turned out of his land could buy a writ from the king, and twelve neighbours would say who had held it before. The judges used the same rules everywhere, their decisions piled up, and there came to be one law common to all England. The king's courts were quick and reliable, and their fines filled his treasury.",
+       "He also wanted clerics who committed crimes to answer to him, and there he ran into his old friend Thomas Becket. Henry had made him archbishop of Canterbury; Becket gave way in nothing and spent six years in exile in France. On 29 December 1170 four knights who had heard the king's angry words came to Canterbury and killed him in his cathedral. Europe was appalled. In 1174 Henry walked barefoot to the tomb and let the monks whip him. It became a place of pilgrimage, and two hundred years later Chaucer's pilgrims were on their way there."
+      ],
+      "facts": [
+       [
+        "Reigned",
+        "1154–1189"
+       ],
+       [
+        "Assize of Clarendon",
+        "1166"
+       ],
+       [
+        "Becket murdered",
+        "29 December 1170"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Cities and the Emperor",
+     "The towns of northern Italy had councils and armies of their own and no wish for the emperor's officials. Frederick I, called Barbarossa for his red beard, crossed the Alps six times and once razed Milan. In 1176 at Legnano the foot and horse of the Lombard cities stood up to his knights, and he had to recognise their self-government.",
+     {
+      "p": [
+       "From the late eleventh century the citizens of Milan, Pisa, Genoa and other towns chose consuls to run their affairs, and bishops and counts were gradually left out. Great families built towers and fought each other; later the towns hired a podestà from outside for a year at a time, because he took no side. Florence and Bologna each had a hundred towers or more. In 1158 Frederick held a diet at Roncaglia and had the jurists of Bologna confirm that tolls, coinage and the naming of officials belonged to the emperor.",
+       "Milan refused, held out for nearly three years, the last nine months under siege, and surrendered in March 1162. Its people were driven out, and its rivals among the neighbouring towns pulled down the houses. But the emperor's officials squeezed so hard that even the rivals had enough. In 1167 more than a dozen cities formed the Lombard League, brought the Milanese home and the next year built a new fortress, which they named Alessandria after Pope Alexander III, the emperor's worst enemy.",
+       "On 29 May 1176 the two sides met at Legnano, north-west of Milan. The League's infantry stood round the carroccio, a wagon with a cross and banners, spears outward, and held off the charges until its cavalry came back. The emperor was unhorsed, and for some days people thought him dead. The next year he made his peace with the pope in Venice, and in 1183 the Peace of Constance recognised the cities' right to elect officials, build walls and keep their league. For the first time in Europe towns had beaten an emperor by their own strength."
+      ],
+      "facts": [
+       [
+        "Milan destroyed",
+        "1162"
+       ],
+       [
+        "Lombard League",
+        "1167"
+       ],
+       [
+        "Peace of Constance",
+        "1183"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Students of Paris",
+     "In 1200 students and townsmen of Paris fought in a tavern and several students were killed. The masters threatened to leave in a body, and the king hurried to give them a charter: students answered to church courts, and the provost might not touch them. The guild of masters and students came to be called a university. Aristotle, newly arrived from Spain, was waiting to be argued about.",
+     {
+      "p": [
+       "A century earlier Peter Abelard had taught on the left bank of the Seine that doubt leads to inquiry and inquiry to truth, and had set contradictory sayings of the Church Fathers side by side. Students came from every country and spoke Latin together, and the district is still the Latin Quarter. Like craftsmen they joined in a guild, in Latin universitas. In 1215 a papal legate gave Paris its statutes: a master of arts must be twenty-one and have studied for six years, a master of theology thirty-five.",
+       "Boys came at fourteen or fifteen, learned grammar, rhetoric and logic, then arithmetic, geometry, music and astronomy, and went on to law, medicine or theology. Books were dear. The master read aloud and the students wrote, or they hired a text from a stationer a few sheets at a time and copied it. After another brawl in 1229 Paris stopped teaching for two years, and many went to Toulouse, Oxford and Cambridge. About 1257 the king's chaplain Robert de Sorbon founded a college for poor students, whose name the Sorbonne still bears.",
+       "In Toledo and Sicily translators had put Aristotle and the scholars of the Arab world into Latin, and with them came the commentaries of Ibn Rushd. Is the world eternal? How much can reason prove? The Church forbade the lectures several times and could not stop them. Thomas Aquinas, who taught in Paris between the 1250s and the 1270s and wrote the Summa Theologiae, held that faith and reason cannot truly conflict. In 1277 the bishop of Paris condemned 219 propositions, some of which sounded much like Thomas. The argument went on."
+      ],
+      "facts": [
+       [
+        "Royal charter",
+        "1200"
+       ],
+       [
+        "Statutes of Paris",
+        "1215"
+       ],
+       [
+        "College of Sorbon",
+        "about 1257"
+       ]
+      ]
+     }
+    ],
+    [
+     "Barefoot Friars and an Army",
+     "In 1209 Francis, a merchant's son, came barefoot to Rome to ask the pope's leave to live with his dozen companions without owning anything, and to preach. In the same year a crusade called by the same pope marched into the south of France against other people who also preached poverty. The Church took in the first and destroyed the others with sword and tribunal.",
+     {
+      "p": [
+       "Francis was the son of a rich cloth merchant of Assisi. He had been a soldier and a prisoner. After an illness he gave his clothes back to his father and washed the sores of lepers. Innocent III hesitated and then gave his word. Dominic, a Spaniard, came another way. In the south he had seen how simply the heretics' preachers lived, and understood that whoever wants to persuade must be both learned and poor. The two orders of friars did not stay in cloisters. They went into the towns to preach, teach and hear confessions, spread over Europe in a few decades, and gave the University of Paris its most famous professors.",
+       "Many people in the south of France and northern Italy followed the Cathars. The world of matter, they held, came from an evil power; they rejected the sacraments, and their leaders ate no meat and did not marry. The count of Toulouse would not or could not put them down. In 1208 a papal legate was murdered, and Innocent proclaimed a crusade. In July 1209 knights from the north broke into Béziers and killed thousands, perhaps many more, heretics and Catholics alike. 'Kill them all, God will know his own' was written down later by a monk, and may never have been said.",
+       "The war dragged on for twenty years. Simon de Montfort for a time held most of the south and was killed by a stone before Toulouse in 1218. By the treaty of 1229 the land passed towards the French crown. From 1231 the popes appointed special judges, mostly Dominicans, to hunt for heresy: the Inquisition. The Lateran Council of 1215 had ruled that every Christian must confess at least once a year, and that Jews and Muslims must wear clothes that marked them out. The Church had come closer to ordinary people, and watched them more closely."
+      ],
+      "facts": [
+       [
+        "Francis approved",
+        "1209, or 1210"
+       ],
+       [
+        "Massacre at Béziers",
+        "22 July 1209"
+       ],
+       [
+        "Fourth Lateran Council",
+        "1215"
+       ]
+      ]
+     }
+    ],
+    [
+     "Bouvines and Magna Carta",
+     "King John of England lost Normandy, and to win it back he raised taxes and took hostages from his barons. In 1214 his allies were crushed at Bouvines. The next June rebel barons at Runnymede by the Thames made him set his seal to a document: no free man should be imprisoned or harmed except by the lawful judgement of his equals. This was Magna Carta.",
+     {
+      "p": [
+       "In 1204 Philip II of France took Normandy and Anjou, and the English kings kept only the south-west. John demanded high payments in place of military service year after year, charged heirs enormous sums and seized hostages for debt. He also fell out with the pope over the archbishopric of Canterbury, and for six years England went without public services of the Church. In 1213 he did homage to the pope, gained his support and prepared to strike back.",
+       "On 27 July 1214, a Sunday, John's nephew the emperor Otto IV, with the count of Flanders, met Philip at Bouvines. Philip was dragged from his horse with hooks, and his armour saved his life. He won completely and took the count of Flanders and many lords prisoner. Otto lost his crown, John went home empty-handed, and France was from now on the strongest kingdom in the west.",
+       "The barons entered London in arms. On 15 June 1215 John accepted sixty-three demands. Most served the barons themselves, but there was something for towns and merchants too: one measure for the whole kingdom, no taking of people's carts and corn at will. Clauses 39 and 40 say that no free man shall be seized except by the lawful judgement of his equals or the law of the land, and that justice will not be sold, refused or delayed. About half the people were villeins and not free men in this sense. Some ten weeks later the pope declared it void, and civil war began again. John died the next year. His son, nine years old, had the charter issued again, and the version of 1225 became law. Later ages have gone on reading more into it."
+      ],
+      "facts": [
+       [
+        "Battle of Bouvines",
+        "27 July 1214"
+       ],
+       [
+        "Magna Carta",
+        "15 June 1215, 63 clauses"
+       ],
+       [
+        "Still in force",
+        "three or four clauses, in the text of 1225"
+       ]
+      ]
+     }
+    ],
+    [
+     "Parliaments, Fairs and a Full Continent",
+     "Kings needed money for war and called in men from the counties and towns to talk about it. In the parliament of Edward I in 1295 sat bishops, lords, knights and burgesses. Western Europe had more than twice as many people as three centuries before, Genoese ships sailed straight to Bruges, and bankers wrote debit and credit in their books. The next generation would meet famine and plague.",
+     {
+      "p": [
+       "The king of León had already called townsmen to his council in 1188. In 1265 Simon de Montfort, in revolt against Henry III, summoned two knights from each shire and two burgesses from chosen towns. Within months he was killed in battle, but the idea stayed. Edward I had wars with France, Scotland and Wales, and his summons of 1295 says that what touches all should be approved by all. In 1302 Philip IV of France, quarrelling with the pope, called his own Estates General. The kings did not mean to limit their own power. They had found out that money came in faster if one asked first.",
+       "The cloth of the north and the spices of the south had met at the fairs of Champagne: four towns, six fairs a year, one after another, under the count's protection, with officers who made debtors pay. In 1277 Genoese galleys came round by Gibraltar to Flanders. The sea was cheaper than the road, and the fairs slowly emptied. Italian firms stayed at home, traded through branches and letters, sent bills of exchange instead of bags of silver, and began to reckon with Arabic numerals. The gold florin that Florence struck from 1252 was taken everywhere.",
+       "About 1300 Europe had perhaps seventy to eighty million people. All the land that could be cleared had been, poor slopes were under wheat, holdings grew smaller, bread dearer, and wages stood still. In 1290 Edward I expelled all the Jews from England, and in 1306 France did the same. From 1315 it rained through several summers, the harvests of the north failed, and in some towns one person in ten died. The great age of growth was over."
+      ],
+      "facts": [
+       [
+        "Montfort's parliament",
+        "January 1265"
+       ],
+       [
+        "The 'Model Parliament'",
+        "November 1295"
+       ],
+       [
+        "Genoese ships at Bruges",
+        "1277"
        ]
       ]
      }
@@ -6986,6 +7240,187 @@
     ]
    ]
   },
+  "union": {
+   "title": "Toward a United Europe",
+   "lede": "Countries that had fought two world wars began with coal and steel and came to share a market, borders and money. There were vetoes and referendums on the way, and a war they failed to stop.",
+   "steps": [
+    [
+     "Coal and Steel",
+     "On 9 May 1950 the French foreign minister Robert Schuman proposed to put the coal and steel of France and West Germany under one common authority. Neither could then make guns in secret, and war between them would be not only unthinkable but materially impossible. The next year six countries signed a treaty in Paris. The map marks the six; their borders were those of 1960, except that the Saar joined West Germany only in 1957.",
+     {
+      "p": [
+       "The coal of the Ruhr and the iron of Lorraine had been in the middle of three wars in seventy years. After 1945 France wanted the Ruhr taken from Germany, but the Americans needed Germany to recover. The plan was drafted by Jean Monnet, a brandy merchant's son who had never been to university and had organised Allied supplies in both wars. He gave it to Schuman, and Konrad Adenauer, the West German chancellor, agreed the same day. Schuman was born and brought up in Luxembourg, a German citizen because his father came from annexed Lorraine. He practised law in Metz under German rule and became a French deputy only in 1919. He knew what it was to live on a border.",
+       "On 18 April 1951 France, West Germany, Italy, the Netherlands, Belgium and Luxembourg signed the Treaty of Paris, and the next year the Coal and Steel Community began work in Luxembourg. A High Authority of nine could decide on quotas and investment over the heads of the governments, balanced by an assembly and a court. Britain stayed out: its Labour government had only just nationalised the mines and would not hand them to anyone else.",
+       "The next step was too fast. When war broke out in Korea the Americans wanted West Germany armed again, and France proposed a European army with German soldiers inside it. The treaty was signed, and in August 1954 France's own National Assembly threw it out. So in 1955 West Germany joined NATO with an army of its own, and the Soviet Union founded the Warsaw Pact. The lesson was to begin with business and leave defence and foreign policy for later."
+      ],
+      "facts": [
+       [
+        "Schuman Declaration",
+        "9 May 1950"
+       ],
+       [
+        "Treaty of Paris",
+        "18 April 1951"
+       ],
+       [
+        "Founders",
+        "France, West Germany, Italy, the Netherlands, Belgium, Luxembourg"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Treaty of Rome",
+     "On 25 March 1957 the six signed the treaty that founded the European Economic Community. They would abolish customs duties among themselves and let goods, people, services and capital move freely. The final text, the story goes, had not been printed in time, and many pages of the book the ministers signed were blank. Britain gathered six others in a trading group of its own.",
+     {
+      "p": [
+       "In 1955 the foreign ministers had met at Messina in Sicily and asked the Belgian Paul-Henri Spaak for a draft. The failure of the year before was fresh, so they left sovereignty alone and talked only about markets. The Suez crisis of 1956 gave them a push. Britain and France sent troops to Egypt and were made to withdraw by the United States and the Soviet Union together. No European country could match those two any longer, Adenauer is said to have told the French premier; there was only one way left, and that was to unite.",
+       "Duties inside were to go in three steps over twelve years, with one tariff for the outside, and it was done early, in 1968. Within ten years trade among the six more than tripled. From 1962 came the Common Agricultural Policy, which bought grain and milk at guaranteed prices out of the common budget. Food was no longer short. Later there were butter mountains and wine lakes, and for a long time farm support swallowed well over half the budget.",
+       "In the same years workers from southern Italy took the train to Germany and Belgium, and West Germany recruited in Turkey and Yugoslavia. The French call the time the thirty glorious years. Growth had many causes, among them reconstruction, American aid and cheap oil. Britain did not want to give up its trade with the Commonwealth. In 1960 it formed the European Free Trade Association with Sweden, Norway, Denmark, Austria, Switzerland and Portugal, for lower tariffs and nothing more. For a time western Europe was divided into the six and the seven."
+      ],
+      "facts": [
+       [
+        "Signed",
+        "25 March 1957"
+       ],
+       [
+        "Customs union complete",
+        "1 July 1968"
+       ],
+       [
+        "EFTA",
+        "1960, seven countries"
+       ]
+      ]
+     }
+    ],
+    [
+     "De Gaulle Says No",
+     "Britain watched the six grow rich and in 1961 asked to join. In January 1963 the French president Charles de Gaulle turned it down flat at a press conference, and four years later he did so again. Only after he had gone did Britain, Ireland and Denmark come in, in 1973, and the six became nine. The Norwegians voted to stay out.",
+     {
+      "p": [
+       "Britain, de Gaulle thought, was an island that looked to the sea and to America, and with it the Community would become an appendage of the Atlantic. A few days later he and Adenauer signed a treaty of friendship at the Élysée palace; the leaders of the two countries have met regularly ever since, and young people went back and forth in great numbers. Nor did he like Brussels to decide too much. In 1965, when some matters were to go to majority vote, France left its chair empty for seven months. The Luxembourg compromise of 1966 in effect gave every country a veto where it saw its vital interests at stake, and the habit held the Community back for twenty years.",
+       "De Gaulle resigned in 1969. Georges Pompidou, his successor, wanted Britain as a counterweight to a stronger West Germany, and talks began again. For Edward Heath, the British prime minister, it was the work of his life. In September 1972 the Norwegians voted against joining by 53 per cent, with fishermen and farmers in the lead. The other three came in on 1 January 1973, and the Community had almost 260 million people.",
+       "The timing was bad. That autumn brought the oil crisis: growth stopped and prices shot up. A new Labour government asked for better terms and held a referendum in 1975, in which 67 per cent voted to stay. Margaret Thatcher later fought for five years over the budget and won a rebate in 1984. The British were in, and always felt half outside. More than forty years later another referendum, in 2016, took them out."
+      ],
+      "facts": [
+       [
+        "First veto",
+        "14 January 1963"
+       ],
+       [
+        "First enlargement",
+        "1 January 1973"
+       ],
+       [
+        "British referendum",
+        "1975, 67 per cent to stay"
+       ]
+      ]
+     }
+    ],
+    [
+     "The South Comes In",
+     "In 1974 the dictatorships of Portugal and Greece fell. Franco died the next year, and Spain too became a democracy. For all three, joining the Community meant coming back to Europe. Greece became a member in 1981, Spain and Portugal in 1986. The posts at the borders began to come down as well.",
+     {
+      "p": [
+       "The Greek colonels meddled in Cyprus, brought on a Turkish invasion and fell in July 1974. Portuguese officers, tired of fighting in Africa, had risen on 25 April, and people put carnations in the soldiers' guns. In Spain the young king Juan Carlos did not follow the path that Franco had laid out. With Adolfo Suárez as prime minister parties were allowed, there were elections in 1977 and a constitution in 1978. On 23 February 1981 a band of civil guards burst into parliament and held all the deputies. The king went on television in uniform and ordered the army back to barracks, and by morning the coup was over.",
+       "Community money helped to build roads, railways and schools. In 1986 income per head in Portugal was little more than half the Community's average, and the gap later narrowed a good deal. Farmers in France and Italy feared cheap tomatoes and wine, and the talks took seven years.",
+       "On 14 June 1985 France, West Germany, Belgium, the Netherlands and Luxembourg signed an agreement on a river boat near the village of Schengen, where three countries meet, to do away with border checks step by step; the borders really opened in 1995. In the same year Jacques Delors became president of the Commission. He listed nearly three hundred measures to remove every invisible barrier by the end of 1992: standards, taxes, public contracts, diplomas. The Single European Act of 1986 brought back majority voting, and the machine that had stood still for twenty years began to move."
+      ],
+      "facts": [
+       [
+        "Greece joined",
+        "1981"
+       ],
+       [
+        "Spain and Portugal joined",
+        "1 January 1986"
+       ],
+       [
+        "Schengen Agreement",
+        "14 June 1985"
+       ]
+      ]
+     }
+    ],
+    [
+     "Maastricht",
+     "The Berlin Wall was down and Germany was one. France feared a neighbour grown too strong, and Germany was ready to pay for trust with what it was proudest of, the mark. On 7 February 1992 twelve countries signed a treaty in the Dutch town of Maastricht. The Community became part of a European Union, which would have a single currency by 1999 at the latest. Ordinary people were less eager.",
+     {
+      "p": [
+       "François Mitterrand and Helmut Kohl had once stood hand in hand before the graves of Verdun. In 1990 Kohl needed his neighbours to agree to unification, and Mitterrand wanted Germany tied firmly to Europe. A currency union had long been discussed; now there was a political reason for it. Germany's conditions were a central bank as independent as its own, deficits of no more than 3 per cent of national output and debts of no more than 60. The 3 per cent had been improvised by French budget officials in 1981, and economists still argue about whether the numbers make sense.",
+       "The treaty also created citizens of the Union, who could vote in local elections wherever they lived in it, and began to coordinate foreign policy and justice. John Major negotiated two exceptions for Britain, from the single currency and from the social chapter. In June 1992 the Danes voted no by 50.7 per cent, to general astonishment, and in September the French said yes with only 51. Denmark got exceptions too and voted again the next year, this time in favour. The treaty came into force on 1 November 1993.",
+       "On 16 September 1992 speculators sold the pound. The Bank of England announced two rises in interest rates in a single day, in vain, and Britain left the European exchange rate mechanism; the day is remembered as Black Wednesday. The lira dropped out as well. On 1 January 1993 the single market opened on time, and lorries no longer queued for customs at the borders. In 1995 Austria, Finland and Sweden joined. Countries that had had to be neutral in the Cold War could now choose."
+      ],
+      "facts": [
+       [
+        "Signed",
+        "7 February 1992"
+       ],
+       [
+        "In force",
+        "1 November 1993"
+       ],
+       [
+        "Members",
+        "12, and 15 from 1995"
+       ]
+      ]
+     }
+    ],
+    [
+     "The War They Did Not Stop",
+     "When Yugoslavia began to break up in 1991, a foreign minister speaking for the Community declared that the hour of Europe had come. For four years the Europeans sent observers and blue helmets, and watched the siege of Sarajevo and the murder of some eight thousand men and boys at Srebrenica. In the end it was the Americans who brought the sides to an air base at Dayton and got a peace. The map shows 1994.",
+     {
+      "p": [
+       "The words were those of Jacques Poos of Luxembourg, who was mediating for the presidency of the day. The twelve did not agree. Germany was in a hurry to recognise Croatia and Slovenia; France and Britain feared that this would make things worse. The United Nations sent troops, but only to protect convoys of food, not to fight. Serb forces held about seventy per cent of Bosnia, drove out the others and set up camps. Crimes were committed on all three sides, and the Bosnian Muslims suffered most.",
+       "Sarajevo, host of the Winter Olympics in 1984, was besieged from April 1992 for almost four years, one of the longest sieges of modern times. Guns and snipers in the hills aimed at markets, water points and trams, and about eleven thousand people died. The citizens dug a tunnel eight hundred metres long under the airport to bring in food. In July 1995 the Bosnian Serb army entered Srebrenica, a 'safe area' of the United Nations. The Dutch peacekeepers did not resist, and within days some eight thousand Muslim men and boys were shot. International courts have found that it was genocide.",
+       "In August the Croatian army struck back, and some two hundred thousand Serbs fled Croatia; at the end of the month NATO began to bomb Bosnian Serb positions. In November the three leaders negotiated for three weeks at Dayton, Ohio, and they signed in Paris in December: Bosnia remained one state made of two entities. About a hundred thousand people had died and two million had left their homes. In 1998 war broke out in Kosovo, and the next year NATO bombed Yugoslavia for seventy-eight days without a mandate from the United Nations. What the Union learned was that a market alone could not keep war from its door."
+      ],
+      "facts": [
+       [
+        "Siege of Sarajevo",
+        "April 1992 to February 1996"
+       ],
+       [
+        "Srebrenica",
+        "July 1995, about 8,000 killed"
+       ],
+       [
+        "Dayton",
+        "agreed on 21 November 1995"
+       ]
+      ]
+     }
+    ],
+    [
+     "One Money",
+     "On 1 January 1999 eleven countries fixed their exchange rates for good and the euro was born. Three years later marks, francs and lire vanished from people's purses. Outside the door stood a long line: Poland, the Czech Republic, Hungary, the Baltic states and more. The map marks the first eleven. This atlas ends in 2000, and the story does not.",
+     {
+      "p": [
+       "To qualify, governments cut spending, and some touched up their accounts. In May 1998 eleven were chosen. Britain, Denmark and Sweden stayed out. Greece did not qualify until 2001, and later admitted that its figures had been wrong. The European Central Bank sits in Frankfurt. At midnight on 1 January 2002 cash machines began to give out the new notes. The bridges, gates and windows on them are not real buildings, so that nobody could ask why it was theirs and not ours.",
+       "The countries of the east had been applying since 1994. A summit at Copenhagen in 1993 had set the terms: stable democracy and the rule of law, a market economy that could compete, and the ability to apply all the Union's rules, some eighty thousand pages of them. On 1 May 2004 ten countries joined at once, eight of which had been under communist rule fifteen years before; two more came in 2007. Old people on the western border of the Czech lands remembered electric fences along the line.",
+       "It has not been smooth since. In 2005 voters in France and the Netherlands rejected a constitution for Europe. In the debt crisis from 2010 Greeks and Germans blamed each other. In 2015, when refugees came in great numbers, some countries brought border checks back. Britain left in 2020. But since 1945 no member has fought another, and in the seventy-five years before that they had fought three great wars. In 2012 the Union was given the Nobel Peace Prize."
+      ],
+      "facts": [
+       [
+        "The euro begins",
+        "1 January 1999, 11 countries"
+       ],
+       [
+        "Notes and coins",
+        "1 January 2002"
+       ],
+       [
+        "Enlargement to the east",
+        "10 countries in 2004"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
   "renaissance": {
    "title": "The Renaissance",
    "lede": "From Giotto's frescoes to the anatomy of Vesalius: how the cities of Italy found the ancient world again, and looked at human beings with new eyes.",
@@ -7878,6 +8313,17 @@
     "Scientific Revolution",
     "physics",
     "chemistry"
+   ],
+   "high-middle-ages": [
+    "High Middle Ages",
+    "Gothic",
+    "parliament"
+   ],
+   "union": [
+    "EU",
+    "EEC",
+    "European Union",
+    "European integration"
    ]
   }
  },
@@ -8352,7 +8798,17 @@
   "napoleon-volta": "Volta to Paris, 1801",
   "telegraph-atlantic": "The Atlantic cable, 1866",
   "curie-to-paris": "Maria Skłodowska to Paris, 1891",
-  "exiles-from-germany": "Scholars flee to Britain, from 1933"
+  "exiles-from-germany": "Scholars flee to Britain, from 1933",
+  "settlers-east": "Settlers cross the Elbe",
+  "barbarossa-1174": "Barbarossa's fifth march into Italy",
+  "aristotle-north": "Aristotle comes north in Latin",
+  "albigensian-crusade": "Knights of the north go south",
+  "otto-to-bouvines": "Otto IV advances",
+  "philip-to-bouvines": "Philip II goes to meet him",
+  "john-to-anjou": "John attacks Anjou",
+  "genoese-to-bruges": "Genoese galleys to Bruges",
+  "champagne-fairs": "Italian merchants to the Champagne fairs",
+  "wool-to-flanders": "English wool to Flanders"
  },
  "profiles": {
   "Assyria": [
@@ -11560,6 +12016,62 @@
   "science/8": [
    "A poster urging workers to finish a penicillin plant",
    "United States · c. 1944 · US National Archives"
+  ],
+  "high-middle-ages": [
+   "The royal palace and the Sainte-Chapelle in Paris, with haymakers (June, Très Riches Heures, detail)",
+   "Limbourg brothers · c. 1412–1416 · Musée Condé, Chantilly"
+  ],
+  "high-middle-ages/1": [
+   "Cistercians at the harvest, with Bernard at prayer",
+   "Jörg Breu the Elder · 1500 · Zwettl Abbey, Austria"
+  ],
+  "high-middle-ages/2": [
+   "Abbot Suger at the feet of the Virgin, window at Saint-Denis",
+   "12th century, later restored · Basilica of Saint-Denis · Photograph by Vassil"
+  ],
+  "high-middle-ages/3": [
+   "The murder of Becket, from the Carrow Psalter",
+   "England · c. 1250 · The Walters Art Museum, Baltimore"
+  ],
+  "high-middle-ages/4": [
+   "The carroccio at Legnano, a nineteenth-century view",
+   "Massimo d'Azeglio · 1831"
+  ],
+  "high-middle-ages/5": [
+   "Doctors of the University of Paris in session",
+   "Étienne Colaud · c. 1537 · Bibliothèque nationale de France"
+  ],
+  "high-middle-ages/6": [
+   "Innocent III approves the Rule of Saint Francis",
+   "Attributed to Giotto · c. 1300 · Basilica of Saint Francis, Assisi"
+  ],
+  "high-middle-ages/7": [
+   "Magna Carta of 1215, one of the four surviving originals",
+   "British Library, Cotton MS Augustus II.106"
+  ],
+  "union": [
+   "Fifty-euro notes of the first series",
+   "Photograph by Usien, 2012"
+  ],
+  "union/1": [
+   "The Dutch act approving the Coal and Steel treaty, 1952",
+   "National Archives of the Netherlands, The Hague"
+  ],
+  "union/3": [
+   "De Gaulle with his visitor John F. Kennedy at the Élysée, 2 June 1961",
+   "John F. Kennedy Library"
+  ],
+  "union/4": [
+   "From Portugal into Spain across the Minho: beside the old customs house only a sign is left",
+   "Photograph by Dantadd, 2006"
+  ],
+  "union/5": [
+   "The German signatures on the Maastricht Treaty, Genscher and Waigel",
+   "7 February 1992"
+  ],
+  "union/6": [
+   "Milošević, Tuđman and Izetbegović sign the Dayton Agreement in Paris, 14 December 1995",
+   "NATO"
   ]
  }
 }
