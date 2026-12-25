@@ -45,7 +45,10 @@ def check_shared(langs, regions):
                 errors.append(f"locales/{code}.json: ui has no \"place.{r}\", the short name of the region's place")
         missing = [r for r in regions if len(loc.get("regions", {}).get(r, [])) != 2]
         if missing:
-            errors.append(f"locales/{code}.json regions: no [name, subtitle] for {missing} (the region menu)")
+            errors.append(f"locales/{code}.json regions: no [name, subtitle] for {missing} (the read/ pages)")
+    for r in regions:
+        if not os.path.exists(f"{ROOT}/regions/{r}/cover.webp"):
+            errors.append(f"regions/{r}/cover.webp: missing (the region's picture in the picker)")
 
 
 def check_deploy(regions, unpublished):

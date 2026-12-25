@@ -117,7 +117,7 @@ window.BOOT = (() => {
   <header>
     <div class="brand">
       <a class="home" id="home" href="?" title="开场" data-i18n-attr="title:home,aria-label:home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.4 9.5h17.2M3.4 14.5h17.2"/></svg></a>
-      <h1><button class="rgn" id="rgn" aria-expanded="false" aria-controls="regions" data-i18n-attr="title:region.pick"><span data-i18n="title">欧陆古今</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></h1>
+      <h1><button class="rgn" id="rgn" aria-expanded="false" aria-controls="regions" data-i18n-attr="title:region.pick"><span data-i18n="title">欧洲历史地图</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></h1>
       <nav class="regions" id="regions" aria-label="切换地区" data-i18n-attr="aria-label:region.pick" hidden></nav>
     </div>
     <div class="modes" role="group" aria-label="模式" data-i18n-attr="aria-label:modes">
@@ -202,6 +202,7 @@ window.BOOT = (() => {
 
   // UI text with {name} placeholders; params go in as given, so escape anything that comes from data first
   const tr = (key, params) => String(LOC.ui[key] ?? key).replace(/\{(\w+)\}/g, (m, k) => params && params[k] != null ? params[k] : "");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const srcName = key => String(key).split("|")[0];
   // display name of a polity key; a missing translation falls back to the source data's (English) name
   const pname = key => LOC.names[key] ?? LOC.names[srcName(key)] ?? srcName(key);
@@ -231,30 +232,30 @@ window.BOOT = (() => {
   }
   applyText();
 
-  // ---------- the region picker under the title (js/regions.js, fetched when it is first wanted) ----------
-  const rgnBtn = $("#rgn"), rgnNav = $("#regions");
-  let yearNow = () => null, picker = null, globeText = null; // yearNow: set once the map has a year; globeText: globe/text.<lang>.json
+  // ---------- the region picker under the title: a picture (regions/<id>/cover.webp) and a name for each region ----------
+  const rgnBtn = $("#rgn"), rgnNav = $("#regions"), brand = document.querySelector(".brand");
+  let yearNow = () => null, globeText = null; // yearNow: set once the map has a year; globeText: globe/text.<lang>.json
   const loadGlobeText = () => globeText = globeText || getJSON(`globe/text.${LOC.meta.code}.json`).catch(() => globeText = null);
-  const loadPicker = () => picker = picker || import("./js/regions.js").then(m => m.regionPicker({
-    nav: rgnNav, ids: OPEN, here: RID, tr, warm,
-    name: id => LOC.regions[id] || [id],
-    href: (id, y) => { const q = new URLSearchParams(params); q.set("region", id); return `?${q}` + (y == null ? "" : `#${hy(y)}`); },
-  })).catch(() => picker = null);
-  async function openRegions(on) {
+  function openRegions(on) {
     rgnBtn.setAttribute("aria-expanded", on);
-    if (!on) { rgnNav.hidden = true; return; }
-    const [p, texts] = await Promise.all([loadPicker(), loadGlobeText()]);
-    if (!p) { location.href = $("#home").href; return; } // the opening shows every region too
-    if (rgnBtn.getAttribute("aria-expanded") !== "true") return;
-    rgnNav.hidden = false;
-    p.render(texts, yearNow());
+    rgnNav.hidden = !on;
+    if (!on) return;
+    const y = yearNow();
+    rgnNav.style.setProperty("--n", Math.min(OPEN.length, 3));
+    rgnNav.innerHTML = OPEN.map(id => {
+      const q = new URLSearchParams(params), inner = `<img src="regions/${id}/cover.webp" alt="" width="360" height="270">${esc(tr(`place.${id}`))}`;
+      q.set("region", id); // the year is kept
+      return id === RID ? `<span class="rg-card" aria-current="true">${inner}</span>` : `<a class="rg-card" data-region="${id}" href="?${esc(q)}${y == null ? "" : `#${hy(y)}`}">${inner}</a>`;
+    }).join("");
   }
   if (OPEN.length > 1) {
     rgnBtn.addEventListener("click", () => openRegions(rgnNav.hidden));
-    rgnBtn.addEventListener("pointerenter", () => { loadPicker(); loadGlobeText(); });
+    rgnNav.addEventListener("click", ev => { if (ev.target.closest("[aria-current]")) openRegions(false); }); // already here
+    rgnBtn.addEventListener("pointerenter", () => { for (const id of OPEN) new Image().src = `regions/${id}/cover.webp`; }, { once: true });
+    for (const type of ["pointerover", "focusin"]) rgnNav.addEventListener(type, ev => { const a = ev.target.closest("a.rg-card"); if (a) warm(a.dataset.region); });
     document.addEventListener("pointerdown", ev => { if (!rgnNav.hidden && !ev.target.closest(".brand")) openRegions(false); });
-    document.querySelector(".brand").addEventListener("focusout", ev => { if (!rgnNav.hidden && ev.relatedTarget && !ev.relatedTarget.closest(".brand")) openRegions(false); });
-    document.querySelector(".brand").addEventListener("keydown", ev => {
+    brand.addEventListener("focusout", ev => { if (!rgnNav.hidden && ev.relatedTarget && !ev.relatedTarget.closest(".brand")) openRegions(false); });
+    brand.addEventListener("keydown", ev => {
       if (rgnNav.hidden) return;
       const cards = [...rgnNav.querySelectorAll("a.rg-card")], step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[ev.key];
       if (ev.key === "Escape") { openRegions(false); rgnBtn.focus(); }
@@ -327,7 +328,6 @@ window.BOOT = (() => {
   const fyBare = y => y < 0 ? tr("bc", { y: -y }) : String(y);
   const fy = y => y < CIRCA ? tr("circa", { y: fyBare(y) }) : fyBare(y);
   const fyr = (a, b) => a === b ? fy(a) : b < CIRCA ? tr("circa", { y: `${fyBare(a)}–${fyBare(b)}` }) : `${fy(a)}–${fy(b)}`;
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const hash = s => { let h = 0; for (const ch of s) h = (h * 31 + ch.codePointAt(0)) | 0; return Math.abs(h); };
   const textW = (s, fs) => { let w = 0; for (const ch of s) w += /[\u2e80-\uffff]/.test(ch) ? 1 : .58; return w * fs; };
 
@@ -868,6 +868,7 @@ window.BOOT = (() => {
   }
   const testCtx = document.createElement("canvas").getContext("2d");
   const inside = (f, [x, y]) => x >= f._bounds[0][0] && x <= f._bounds[1][0] && y >= f._bounds[0][1] && y <= f._bounds[1][1] && testCtx.isPointInPath(f._d, x, y);
+  const ASIDE = d3.cross(d3.range(-120, 121, 6), d3.range(-60, 61, 4)).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
   const LABEL_MIN = 12; // px; smaller Chinese names are hard to read, so a state too small for this goes unlabelled until zoomed
   function placeLabelSet(list, group, f, side) {
     const k = zt.k, cands = [];
@@ -963,6 +964,28 @@ window.BOOT = (() => {
         }
       }
       if (!spot) return false;
+      // an event's mark would lie on the name: the nearest place clear of it, no further off the polity's land than now
+      // (a small name may reach a little over the border), or else the same for a large name in a smaller size; where there
+      // is none, it stays under the mark
+      if (hits(evMarks, spot.b)) {
+        const own = q => [-.5, -.25, 0, .25, .5].filter(t => home(q.x + w * t, q.y)).length, on = own(spot), far = Math.max(26, s * .35), fs0 = fs;
+        const least = fs > 14 ? on : Math.min(on, 3);
+        const clear = () => {
+          for (const [dx, dy] of ASIDE) {
+            if (Math.hypot(dx, dy) > far) return null;
+            const q = at(spot.x + dx, spot.y + dy);
+            if (q && !hits(evMarks, q.b) && own(q) >= least) return q;
+          }
+          return null;
+        };
+        let q = null;
+        for (const f of [1, .85, .7]) {
+          if (f < 1 && fs0 * f < 13) break;
+          size(fs0 * f);
+          if (q = clear()) break;
+        }
+        if (q) spot = q; else size(fs0);
+      }
       labelBoxes.push(spot.b);
       out.push({ p: c.p, x: spot.x, y: spot.y, fs, big, txt });
       return true;
@@ -1023,10 +1046,13 @@ window.BOOT = (() => {
   const fitsIn = b => b[0] >= V[0] + 2 && b[2] <= V[2] - 2 && b[1] >= V[1] + 2 && b[3] <= V[3] - 2;
   const hits = (boxes, b) => boxes.some(q => q[0] < b[2] && b[0] < q[2] && q[1] < b[3] && b[1] < q[3]);
   // a story step's own events come first: the routes' and the states' names keep clear of them
-  let reserved = new Map();
+  let reserved = new Map(), evMarks = []; // evMarks: the other events' marks, which names step aside for where they can
   function reserveEvents() {
     reserved = new Map();
-    const evs = ((curStep() || {}).evIds || []).map(id => EVENTS.find(e => e.id === id)).filter(e => e && e.id !== (state.sel && state.sel.kind === "event" ? state.sel.id : -1))
+    const own = (curStep() || {}).evIds || [];
+    evMarks = visibleEvents().filter(e => !own.includes(e.id)).map(e => at(e.lon, e.lat)).filter(([x, y]) => x > V[0] && x < V[2] && y > V[1] && y < V[3])
+      .map(([x, y]) => [x - 7, y - 7, x + 7, y + 7]);
+    const evs = own.map(id => EVENTS.find(e => e.id === id)).filter(e => e && e.id !== (state.sel && state.sel.kind === "event" ? state.sel.id : -1))
       .map(e => { const [x, y] = at(e.lon, e.lat); return { e, x, y }; }).filter(d => fitsIn([d.x, d.y, d.x, d.y]));
     const marks = evs.map(d => [d.x - 8, d.y - 8, d.x + 8, d.y + 8]);
     evs.forEach((d, i) => {
@@ -1360,6 +1386,15 @@ window.BOOT = (() => {
   const picking = () => !state.ruler && !state.playing && !comparing();
   const pkTop = $("#pk-top"), pkRow = $("#pk-row");
   const mapTitle = y => LOC.overviews[y]?.[0] ?? "";
+  // how wide a title must be to stand whole on a card's two lines
+  function twoLines(t) {
+    const probe = pkRow.querySelector("span") || pkRow.appendChild(document.createElement("button")).appendChild(document.createElement("span")), css = getComputedStyle(probe);
+    testCtx.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+    const w = s => testCtx.measureText(s.trim()).width;
+    let best = w(t);
+    for (let i = 1; i < t.length; i++) if (t[i] === " " || t[i - 1] === "-" || /[\u2e80-\uffff]/.test(t[i])) best = Math.min(best, Math.max(w(t.slice(0, i)), w(t.slice(i))));
+    return Math.ceil(best * 1.03) + 1;
+  }
   let pkKeys = ["", "", ""]; // what the two rows hold, and what is marked in them
   function drawPicker(w) {
     const ch = state.story && STORIES[state.story.ch], code = LOC.meta.code;
@@ -1375,7 +1410,7 @@ window.BOOT = (() => {
       pkTop.setAttribute("aria-label", tr(ch ? "pick.chapters" : "pick.eras"));
     }
     if (row !== pkKeys[1]) {
-      const card = (i, y, title, era) => `<button data-i="${i}" title="${esc(`${fy(y)} · ${title}`)}"><b>${fy(y)}${era ? `<i>${esc(tr("pick.held", { e: era }))}</i>` : ""}</b><span>${esc(title)}</span></button>`;
+      const card = (i, y, title, era) => `<button data-i="${i}" style="--two:${twoLines(title)}px" title="${esc(`${fy(y)} · ${title}`)}"><b>${fy(y)}${era ? `<i>${esc(tr("pick.held", { e: era }))}</i>` : ""}</b><span>${esc(title)}</span></button>`;
       pkRow.innerHTML = ch ? ch.steps.map((st, i) => card(i, st.when, st.t)).join("")
         : YEARS.map((y, i) => card(i, y, mapTitle(y), LOC.erasShort[eraIndex(y)] || LOC.eras[eraIndex(y)])).join("");
       pkRow.setAttribute("aria-label", tr(ch ? "pick.steps" : "pick.maps"));
@@ -2235,7 +2270,10 @@ window.BOOT = (() => {
       hotChange = null;
       renderSnapshot("snap");
     } else if (stale) applySelection();
-    else renderCities();
+    else {
+      if (!fromPlay) placeLabels(); // names step aside for the events' marks, but do not stir while the map plays
+      renderCities();
+    }
     renderEvents();
     updateClock();
     movePlayhead();
@@ -2314,7 +2352,7 @@ window.BOOT = (() => {
     };
   }
   bindToggle("#t-chg", "chg", () => { repaint("focus"); renderSide(true); });
-  bindToggle("#t-ev", "ev", () => { renderEvents(); });
+  bindToggle("#t-ev", "ev", placeOverlay);
   bindToggle("#t-modern", "modern", () => repaint("focus"));
   bindToggle("#t-phys", "phys", () => { repaint("focus"); placePhysLabels(); });
   // the layers menu stays open while switches are flipped; a press anywhere else or Esc closes it
@@ -2943,7 +2981,12 @@ window.BOOT = (() => {
   applyStatic();
   drawTimeline(); // first: its height sets the free part of the map, so the map is fitted once at its final size
   // names are measured again in the web font once it, or a further slice of it, has loaded
-  const refont = () => { pkKeys[0] = ""; drawTimeline(); placeOverlay(); };
+  const refont = () => {
+    pkKeys[0] = "";
+    [...pkRow.children].forEach(b => b.style.setProperty("--two", twoLines(b.lastElementChild.textContent) + "px"));
+    drawTimeline();
+    placeOverlay();
+  };
   document.fonts.ready.then(refont);
   document.fonts.addEventListener("loadingdone", refont);
   fit();

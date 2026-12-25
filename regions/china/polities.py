@@ -16,19 +16,20 @@ from shapely.ops import substring
 # Redrawn: -1750, -1500, -1250, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, 111, 127, 177, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580, 589, 610, 619, 630, 669, 742, 763, 819, 851, 910, 926, 938,
 # 950, 958, 970, 1142, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1600, 1650, 1676, 1759, 1895 (and 1949).
 # 119 BC, 1644 and 1860 are drawn at the end of this file, from the layers of 100 BC, 1650 and 1900; and 1046 BC, 89, 1206 and 1550 in
-# its last section, from those of 1000 BC, 100, 1200 and 1600; and 1044 at the very end, from that of 1000.
+# its last section, from those of 1000 BC, 100, 1200 and 1600; and 1044 and 1363 at the very end, from
+# those of 1000 and 1400. The warlords of 200 are drawn there too.
 # Left out: 1200 (Liao still stands, no Jin;
 # 1142 replaces it), 1300 (= 1279), 1530 (= 1600), 1700 (keeps the Southern Ming, which ended in 1662), 1880 (= 1900).
 YEARS = [-1750, -1500, -1250, -1046, -1000, -800, -700, -650, -600, -500, -453, -350, -300, -260, -221, -200, -119, -100, -1, 89, 100, 111, 127, 177, 200, 229, 262, 280, 320, 360, 383, 400, 420, 439, 500, 540, 560, 580,
          589, 610, 619, 630, 669, 700, 742, 763, 800, 819, 851, 900, 910,
-         926, 938, 950, 958, 970, 1000, 1044, 1100, 1142, 1206, 1234, 1279, 1330, 1400, 1420, 1449, 1500, 1550, 1600, 1644, 1650, 1676, 1715, 1759, 1800, 1860, 1895, 1900, 1914, 1920, 1930, 1938, 1945, 1949, 1960,
+         926, 938, 950, 958, 970, 1000, 1044, 1100, 1142, 1206, 1234, 1279, 1330, 1363, 1400, 1420, 1449, 1500, 1550, 1600, 1644, 1650, 1676, 1715, 1759, 1800, 1860, 1895, 1900, 1914, 1920, 1930, 1938, 1945, 1949, 1960,
          2000]
 # For now the timeline ends with the Qing (region.json "end"); the later snapshots stay listed above for when it is
 # extended, and 2000 gives the "today's borders" layer.
 YEARS = [y for y in YEARS if y < 1912]
 MODERN = 2000
 # snapshots built from another year's historical-basemaps file: year -> source year
-BASE = {1044: 1000, -1750: -1000, -1500: -1000, -1250: -1000, -1046: -1000, -800: -1000, -650: -500, -600: -500, -453: -400, -350: -400, -260: -300, -221: -200, -119: -100, 89: 100, 111: 100, 127: 100, 177: 100, 229: 200, 262: 200, 280: 300, 320: 300, 360: 300, 383: 400, 420: 400, 439: 500, 540: 600, 560: 600, 580: 600,
+BASE = {1044: 1000, 1363: 1400, -1750: -1000, -1500: -1000, -1250: -1000, -1046: -1000, -800: -1000, -650: -500, -600: -500, -453: -400, -350: -400, -260: -300, -221: -200, -119: -100, 89: 100, 111: 100, 127: 100, 177: 100, 229: 200, 262: 200, 280: 300, 320: 300, 360: 300, 383: 400, 420: 400, 439: 500, 540: 600, 560: 600, 580: 600,
         589: 600, 610: 600, 619: 600, 630: 600,
         669: 700, 742: 700, 763: 800, 819: 800, 851: 800, 910: 1000, 926: 1000, 938: 1000, 950: 1000, 958: 1000, 970: 1000,
         1142: 1200, 1206: 1200, 1234: 1279, 1330: 1279, 1420: 1400, 1449: 1400, 1550: 1600, 1644: 1650, 1676: 1650, 1759: 1783, 1860: 1900, 1895: 1900, 1949: 1960}
@@ -1076,7 +1077,6 @@ ASSIGN += [
     ((-1, 100), TARIM, "Protectorate of the Western Regions", {"Han"}),
     ((100,), [(106.5, 37.6), (106.3, 40.2), (107.5, 41.3), (110.5, 41.4), (111.6, 40.6), (111.4, 39.2), (110.6, 38.0), (109.0, 37.4)],
      "Southern Xiongnu", ()),  # the chanyu's court at Meiji, in the Ordos
-    ((200,), [(110.6, 36.0), (110.8, 38.6), (111.8, 39.4), (113.0, 39.0), (112.8, 37.6), (112.2, 36.2)], "Southern Xiongnu", ()),  # Pingyang
     ((100, 200), XIANBEI, "Xianbei", {"Han", "Southern Xiongnu", "Koguryo", "Buyeo"}),
     ((229, 262, 280), XIANBEI, "Xianbei", {"Cao Wei", "Gongsun (Liaodong)", "Jin", "Koguryo", "Buyeo"}),
     ((229, 262, 280), NORTH_FRONTIER_262, "Xianbei", ()),
@@ -1781,7 +1781,7 @@ ASSIGN += [
 # ---------------------------------------------------------------------------------------------------------------------------
 # 1046 BC, 89, 1206 and 1550: four more years for which the source has no layer, so that a story that begins with the year is told on
 # the borders of that year. Each takes over the corrections of the snapshot named with it, and then its own.
-for year, base in ((-1046, -1250), (89, 100), (1206, 1142), (1550, 1600), (1044, 1000)):
+for year, base in ((-1046, -1250), (89, 100), (1206, 1142), (1550, 1600), (1044, 1000), (1363, 1400)):
     for table in (RENAMES, OVERLORD_FIXES):
         for name, tests in table.items():
             table[name] = [(lambda y, test=test, year=year, base=base: test(base if y == year else y), to) for test, to in tests]
@@ -2020,3 +2020,120 @@ JUMA_N = [(115.1, 39.8), (115.1, 39.25), (115.45, 39.18), (115.75, 39.14), (116.
 _south = {938: ["Later Jin"], 950: ["Later Han"], 958: ["Later Zhou", "Northern Han"], 970: ["Song Empire", "Northern Han"], 1000: ["Song Empire"], 1044: ["Song Empire"], 1100: ["Song Empire"]}
 CUT += [((y,), n, area, "Liao") for y, names in _south.items() for n in names
         for area in (YANMEN_N, *([YING_MO] if y < 959 else []), *([YIZHOU] if y in (950, 958) else []), *([JUMA_N] if y > 989 else []))]
+
+# --- 200: the governors and generals who shared out the empire, late in the year of Guandu, after the biographies in the Records of the
+# Three Kingdoms and the Zizhi tongjian. Cao Cao, with the emperor at Xu, held what no other line takes. The Yellow River ran north of
+# today's: by Liyang, Puyang, Chiping and Pingyuan to the sea near Lijin
+YUAN_CAO = [(112.9, 35.5), (113.6, 35.6), (114.2, 35.35), (114.6, 35.6), (115.1, 35.8), (115.6, 36.1), (116.2, 36.4), (116.8, 36.45), (117.3, 36.4), (118.0, 36.3), (118.5, 36.2), (118.9, 36.15),
+            (119.5, 36.2), (119.9, 35.95), (120.6, 35.6), (123.5, 35.6)]
+XIONGNU_YUAN = [(111.7, 39.4), (111.6, 38.6), (111.55, 37.7), (111.6, 37.0), (112.0, 36.4), (112.2, 35.95)]  # Lishi and Pingyang to the Xiongnu, Taiyuan and Shangdang to Gao Gan
+YUAN_SHAO = [*YUAN_CAO, (123.5, 39.0), (120.0, 39.3), (119.6, 39.85), (119.3, 40.3), (118.8, 40.55), (117.8, 40.75), (116.6, 40.9), (115.3, 41.0), (114.6, 40.9), (114.2, 40.5), (113.0, 39.8), *XIONGNU_YUAN]
+WUHUAN_200 = [(119.6, 39.85), (119.3, 40.3), (118.8, 40.55), (117.8, 40.75), (118.3, 41.0), (118.4, 42.4), (121.9, 42.8), (121.8, 41.4), (121.7, 40.7), (120.9, 40.2), (120.5, 39.6)]  # Tadun at Liucheng
+XIONGNU_200 = [*ORDOS_LOOP[-8:], *along(YELLOW, (111.12, 40.24), (111.36, 39.75)), *XIONGNU_YUAN, (111.7, 35.75), (111.0, 35.75), (110.55, 35.7), (110.0, 35.75), (109.0, 36.0), (108.0, 36.4), (107.0, 36.9), (106.0, 37.3)]
+CAO_LIU = [(110.1, 33.25), (110.9, 33.2), (111.5, 33.0), (112.0, 32.75), (112.6, 32.7), (113.2, 32.45), (113.7, 32.2), (114.1, 31.9), (114.7, 31.6), (115.2, 31.3), (115.6, 31.0)]
+SUN_CAO = [(115.6, 31.0), (116.2, 31.0), (116.8, 31.15), (117.4, 31.3), (117.9, 31.2), (118.35, 31.55), (118.6, 32.0), (119.0, 32.2), (119.6, 32.22), (120.3, 32.0), (120.9, 31.85), (123.0, 31.6)]
+LIU_SUN = [(115.6, 31.0), (115.8, 30.4), (115.5, 29.85), (114.8, 29.45), (114.3, 29.1), (114.05, 28.6), (113.9, 27.6), (114.0, 26.6), (113.9, 25.9), (114.0, 25.3), (114.1, 24.9)]
+JIAO_N = [(123.0, 22.0), (117.5, 23.3), (116.9, 23.9), (116.4, 24.3), (116.0, 24.8), (115.3, 24.9), (114.7, 24.7), (114.1, 24.9)]
+JIAO_LIU = [(114.1, 24.9), (114.0, 24.3), (113.4, 24.0), (112.6, 24.3), (112.0, 24.7), (111.4, 24.9), (110.7, 24.75), (110.0, 24.7), (109.5, 25.2)]
+YI_E = [(109.5, 25.2), (109.3, 25.9), (109.0, 26.6), (108.8, 27.6), (108.6, 28.5), (109.0, 29.3), (109.5, 30.0), (109.7, 30.6), (109.75, 31.0), (109.75, 31.5)]
+YI_S = [(109.5, 25.2), (108.6, 25.0), (107.3, 24.6), (106.3, 24.2), (105.8, 23.4), (105.2, 23.0), (104.4, 22.8), (103.5, 22.5), (102.0, 22.0)]
+HANZHONG_S = [(109.75, 31.5), (109.2, 31.8), (108.6, 31.8), (107.9, 31.55), (107.2, 31.5), (106.5, 31.6), (106.2, 32.1), (105.95, 32.6), (105.7, 33.1)]
+HANZHONG_N = [(105.7, 33.1), (106.0, 33.5), (106.3, 33.9), (107.0, 33.95), (108.0, 33.9), (109.0, 33.8), (109.7, 33.5), (110.1, 33.25)]
+GUANXI = [*HANZHONG_N[::-1], (105.2, 32.95), (104.5, 33.0), (103.8, 33.0), (100.0, 34.5), (100.0, 37.5), (101.7, 37.5), (102.6, 36.95), (103.3, 36.75), (104.0, 36.95), (104.6, 37.1), (105.3, 37.2),
+          (106.0, 37.3), (107.0, 36.9), (108.0, 36.4), (109.0, 36.0), (110.0, 35.75), (110.55, 35.7), (110.45, 35.2), (110.25, 34.65), (110.2, 34.3), (110.0, 33.8)]  # Guanzhong west of Tong Pass, Longyou
+HEXI_200 = [(80.0, 44.0), (105.3, 44.0), (105.9, 41.0), (105.6, 38.5), (105.3, 37.2), *GUANXI[13:19][::-1], (100.0, 35.0), (80.0, 35.0)]
+WARLORDS_200 = [
+    ("Gongsun (Liaodong)", GONGSUN), ("Yuan Shao", YUAN_SHAO), ("Wuhuan", WUHUAN_200),
+    ("Liu Biao", [*CAO_LIU, *LIU_SUN[1:], *JIAO_LIU[1:], *YI_E[1:], (109.7, 32.6)]),
+    ("Sun Quan", [*SUN_CAO, *JIAO_N, *LIU_SUN[::-1][1:-1]]),
+    ("Jiaozhou", [*JIAO_N, *JIAO_LIU[1:], *YI_S[1:], (102.0, 14.0), (123.0, 14.0)]),
+    ("Zhang Lu", [*HANZHONG_S, *HANZHONG_N[1:], (109.7, 32.6)]),
+    ("Guanxi generals", GUANXI), ("Hexi commanderies", HEXI_200),
+    ("Liu Zhang", [*YI_E, *HANZHONG_S[1:], (105.2, 32.95), (104.5, 33.0), (103.8, 33.0), (95.0, 33.0), (95.0, 22.0), *YI_S[::-1]]),
+    ("Xianbei", [(105.2, 37.3), (105.2, 43.0), (122.0, 43.0), (118.4, 42.4), (118.3, 41.0), *YUAN_SHAO[YUAN_SHAO.index((117.8, 40.75)):YUAN_SHAO.index((111.7, 39.4)) + 1], (109.0, 38.0)]),
+    ("Guanxi generals", rect(103.0, 36.5, 106.5, 37.8)), ("Cao Cao", WORLD),
+]
+
+
+class AllBut:
+    """for the keep of an ASSIGN row: every polity except these"""
+    def __init__(self, *names):
+        self.names = names
+
+    def __contains__(self, name):
+        return name not in self.names
+
+
+# the Hetao north of the river, Yunzhong and Dingxiang, whose people had fled in the 180s: Budugen's Xianbei
+ASSIGN += [((200,), NORTH_FRONTIER_262, "Xianbei", AllBut("Han")), ((200,), XIONGNU_200, "Southern Xiongnu", AllBut("Han", "Xianbei"))]
+ASSIGN += [((200,), a, n, AllBut("Han")) for n, a in WARLORDS_200]
+ASSIGN += [((200,), rect(112.0, 41.0, 124.3, 44.0), "Xianbei", AllBut(None))]
+OVERLORD_FIXES["Southern Xiongnu"] = [(lambda y: y == 200, "")] + OVERLORD_FIXES.get("Southern Xiongnu", [])
+LINEAGE_NAMES["china"].append("Cao Cao")  # with the emperor in his camp
+IDENTITY_GROUPS.update({"Cao Wei": ["Cao Wei", "Cao Cao"], "Eastern Wu": ["Eastern Wu", "Sun Quan"]})
+
+# --- 1363: the autumn of the battle of Lake Poyang, after the History of Ming (1, 123, 124) and the biographies of Chaghan and Kökö Temür
+# in the History of Yuan. The Yuan court was obeyed directly round Dadu, in Liaoyang, Mongolia, Yunnan and the far south; its generals
+# in the north fought one another. The outer states are those of 1400 with the clock turned back
+in_year(1363, RENAMES, {"Great Khanate": "Great Khanate", "Timurid Empire": "Chagatai Khanate"})
+YALU = [(124.0, 39.6), (124.3, 40.05), (124.48, 40.25), (124.9, 40.5), (125.6, 40.78), (126.0, 40.95), (126.35, 41.2), (126.8, 41.7)]
+YUAN_1363 = [(90.0, 60.0), (90.0, 44.0), (92.8, 41.6), (92.8, 36.5), (101.7, 36.4), (102.3, 33.8), (100.9, 29.0), (98.4, 27.6), (98.6, 25.6), (100.2, 23.0), (101.6, 22.4), (103.0, 22.6), (106.0, 23.2), (108.3, 21.6),
+             (108.3, 17.8), (112.0, 17.8), (119.0, 22.5), (122.8, 27.0), (123.5, 36.0), (121.0, 38.4), (124.2, 39.9), (125.2, 40.6), (126.9, 41.7), (127.4, 41.0), (129.8, 40.8), (131.5, 42.0), (143.0, 47.0), (143.0, 60.0)]
+YANGTZE_1363 = [(119.5, 32.24), (120.1, 32.0), (120.6, 31.98), (120.95, 31.75)]
+ZHANG_N = [(123.0, 31.6), *YANGTZE_1363[:0:-1], (119.75, 32.35), (119.5, 32.6), (119.1, 32.75), (118.6, 32.85), (118.0, 32.7), (117.3, 32.65), (116.95, 32.7), (116.6, 33.0), (116.1, 33.2), (115.95, 33.8), (116.2, 34.3),
+           (116.5, 34.7), (116.6, 35.1), (117.2, 35.0), (117.8, 34.8), (118.6, 34.95), (119.3, 35.1), (123.0, 35.0)]
+ZHANG_S = [(123.0, 31.6), (120.95, 31.75), (120.5, 31.75), (120.15, 31.65), (120.0, 31.4), (119.95, 31.05), (119.85, 30.7), (119.55, 30.45), (119.45, 30.1), (119.8, 29.95), (120.0, 29.75), (120.15, 29.5), (120.5, 29.4), (120.85, 29.35),
+           (121.0, 29.5), (120.9, 29.8), (120.88, 30.2), (121.3, 30.6), (123.0, 30.9)]  # the Cao'e river was the border with Fang Guozhen
+FANG = [(120.88, 30.2), (120.9, 29.8), (121.0, 29.5), (120.85, 29.35), (120.55, 29.05), (120.4, 28.6), (120.4, 28.25), (120.1, 27.9), (119.75, 27.55), (120.2, 27.3), (120.6, 27.05), (123.5, 26.5), (123.5, 30.6), (121.3, 30.6)]
+ZUO_JUNBI = [(116.0, 31.7), (116.5, 31.2), (117.1, 31.15), (117.6, 31.45), (117.85, 31.8), (117.75, 32.15), (117.2, 32.3), (116.5, 32.2)]
+CHEN_ZHU = [(116.0, 30.95), (115.85, 30.3), (115.45, 29.85), (114.6, 29.35), (114.1, 28.7), (113.9, 28.0), (113.95, 27.5), (114.5, 27.45), (114.8, 27.9), (115.05, 28.2), (115.55, 28.2), (115.7, 27.7), (115.95, 27.2), (116.45, 26.9)]
+FUJIAN_N = [(116.45, 26.9), (117.0, 27.25), (117.4, 27.75), (118.0, 28.15), (118.5, 28.25), (118.85, 27.85), (119.2, 27.5), (119.75, 27.55)]
+CHEN_S = [(116.45, 26.9), (116.35, 26.4), (116.15, 25.9), (115.95, 25.0), (115.4, 24.6), (114.7, 24.6), (114.1, 24.5), (113.3, 24.4), (112.9, 24.9), (113.3, 25.4), (113.9, 25.75), (113.95, 26.6), (113.5, 26.75), (112.8, 27.15), (112.0, 27.4),
+          (111.2, 27.6), (110.3, 27.6), (109.7, 28.0), (109.5, 28.8), (109.9, 29.6), (110.1, 30.4), (110.2, 31.3)]
+CHEN_N = [(110.2, 31.3), (111.2, 31.2), (112.2, 31.0), (112.9, 31.0), (113.5, 31.45), (114.3, 31.6), (115.0, 31.5), (115.6, 31.2), (116.0, 30.95)]
+XIA_1363 = [(110.2, 31.3), (109.9, 31.7), (109.2, 32.0), (108.3, 32.3), (107.3, 32.6), (106.0, 32.7), (105.0, 32.9), (104.0, 33.1), (103.4, 32.5), (103.1, 31.7), (102.7, 30.9), (102.3, 30.2), (102.5, 29.4), (102.9, 28.9), (103.6, 28.5), (104.3, 28.2),
+            (105.0, 27.9), (105.8, 27.7), (106.6, 27.3), (107.5, 27.5), (108.0, 28.2), (108.6, 28.5), *CHEN_S[-4:-1]]
+SHILING = [(111.2, 38.9), (112.0, 38.5), (112.7, 38.35), (113.4, 38.3), (113.8, 38.2)]  # the pass that the court named in 1360 as the line between Bolad's command and Chaghan's
+KOKO = [*SHILING, (113.8, 37.6), (114.1, 37.0), (115.2, 36.9), (116.0, 37.3), (117.3, 37.9), (118.3, 38.3), (121.0, 38.6), (123.5, 37.8), (123.5, 34.0), (117.3, 32.7), (117.1, 31.6), (116.5, 31.0), (110.2, 31.0), (109.9, 31.7), (110.3, 32.6), (111.2, 33.2),
+        (110.8, 33.8), (110.35, 34.6), *along(YELLOW, (110.27, 34.64), (111.1, 38.9))]
+BOLAD = [*SHILING, (114.2, 38.8), (114.3, 39.5), (114.0, 40.2), (114.2, 40.9), (113.5, 41.3), (111.5, 41.3), (110.0, 41.0), (109.8, 40.3), (110.6, 39.7)]
+SHAANXI_1363 = [(110.35, 34.6), (110.8, 33.8), (111.2, 33.2), (110.3, 32.6), (109.9, 31.7), (109.2, 32.0), (108.3, 32.3), (107.3, 32.6), (106.0, 32.7), (105.0, 32.9), (104.0, 33.1), (103.6, 34.0), (103.4, 35.0), (104.0, 36.0), (105.3, 36.6), (107.0, 37.0),
+                (108.5, 37.6), (110.0, 38.7), *along(YELLOW, (111.1, 38.9), (110.27, 34.64))]
+REBELS_1363 = [
+    ("Zhang Shicheng", ZHANG_N), ("Zhang Shicheng", ZHANG_S), ("Fang Guozhen", FANG), ("Zuo Junbi", ZUO_JUNBI),
+    ("Zhu Yuanzhang", [*CHEN_ZHU, *FUJIAN_N[1:], (120.1, 27.9), *FANG[6:2:-1], *ZHANG_S[-6:0:-1], *YANGTZE_1363[-1:0:-1], *ZHANG_N[5:11], (117.2, 32.4), *ZUO_JUNBI[5:0:-1]]),
+    ("Chen Han", [*CHEN_N, *CHEN_ZHU[1:], *CHEN_S[1:-1]]), ("Ming Xia", XIA_1363),
+    ("Kökö Temür", KOKO), ("Bolad Temür", BOLAD), ("Shaanxi generals", SHAANXI_1363),
+]
+_after = {"Ava": "Burmese kingdoms", "Đại Ngu": "Đại Việt", "Gujarat Sultanate": "Sultanate of Delhi", "Malwa Sultanate": "Sultanate of Delhi", "Jaunpur Sultanate": "Sultanate of Delhi", "Oirat Confederation": "Moghulistan"}
+ASSIGN += [
+    ((1363,), YUAN_1363, "Great Khanate", AllBut("Oirat Confederation", "Ming Chinese Empire", "Jurchens")),
+    ((1363,), [*YALU[:6], (126.8, 41.0), (127.6, 40.75), (128.6, 40.7), (129.4, 40.8), (131.0, 40.0), (131.0, 33.0), (124.0, 33.0)], "Goryeo", AllBut("Great Khanate")),  # with the north-east, retaken in 1356
+    ((1363,), rect(80.0, 34.0, 92.8, 41.6), "Moghulistan", AllBut("Great Khanate")),
+    *[((1363,), WORLD, new, AllBut(old)) for old, new in _after.items()],
+]
+ASSIGN += [((1363,), a, n, AllBut("Great Khanate")) for n, a in REBELS_1363]
+for n in ("Kökö Temür", "Bolad Temür", "Shaanxi generals", "Tibet"):
+    OVERLORD_FIXES.setdefault(n, []).insert(0, (lambda y: y == 1363, "Great Khanate"))
+OWN_COLOUR = {"Zhu Yuanzhang": lambda y: "zhu"}
+IDENTITY_GROUPS.update({"Ming Chinese Empire": ["Ming Chinese Empire", "Zhu Yuanzhang"]})
+
+# --- Found by asking for the owner of some two hundred smaller towns on every snapshot (December 2026)
+KAIYUAN = [(123.0, 42.2), (123.6, 42.7), (124.25, 42.75), (124.45, 42.5), (124.3, 42.1), (124.1, 41.8), (123.3, 41.8)]  # the northern end of Ming Liaodong, garrisoned from 1388 to 1619
+EAST_OF_THE_WALL = [(125.0, 44.0), (124.9, 41.6), (125.1, 40.75), (131.5, 40.75), (131.5, 44.0)]  # the Jianzhou Jurchens on the upper Yalu and the Tumen
+TUMEN = [(127.2, 41.5), (128.1, 41.4), (128.3, 41.6), (128.1, 42.0), (128.9, 42.05), (129.4, 42.4), (129.85, 42.95), (130.3, 42.8), (130.6, 42.45)]
+YUNNEI = [(108.6, 41.4), (108.6, 40.62), (109.4, 40.5), (110.0, 40.5), (110.8, 40.3), (111.3, 40.2), (111.3, 41.4)]  # the prefecture of Yunnei and Tiande, taken by the Khitan in 920
+SEMIRECHYE = [(72.5, 42.4), (72.8, 43.6), (74.5, 44.6), (77.0, 45.0), (79.8, 44.6), (80.3, 43.0), (79.5, 41.8), (78.0, 40.9), (76.0, 40.5), (74.5, 40.6)]  # Balasagun, the eastern Karakhanids' capital
+ASSIGN += [
+    ((1400, 1420, 1449, 1500, 1550, 1600), KAIYUAN, "Ming Chinese Empire", AllBut("Jurchens", "Northern Yuan", "Nurgan Commission")),
+    ((1400, 1449, 1500, 1550, 1600), EAST_OF_THE_WALL, "Jurchens", AllBut("Ming Chinese Empire", "Jurchens")), ((1420,), EAST_OF_THE_WALL, "Nurgan Commission", AllBut("Ming Chinese Empire", "Nurgan Commission")),
+    ((1330,), [*YALU[:6], (125.5, 39.5), (124.5, 39.5)], "Goryeo", AllBut("Great Khanate")),
+    ((1400, 1420), [*YALU, (127.0, 41.35), (128.2, 41.3), (128.9, 41.5), (129.4, 41.9), (130.2, 42.0), (130.5, 38.5), (124.0, 38.5)], "Korea", AllBut("Jurchens", "Nurgan Commission", "Ming Chinese Empire")),
+    ((1449, 1500, 1550, 1600), [*YALU, *TUMEN, (130.9, 42.2), (130.5, 38.5), (124.0, 38.5)], "Korea", AllBut("Jurchens", "Ming Chinese Empire")),  # the Yalu and the Tumen, reached by the 1440s
+    ((1449, 1500, 1550, 1600), [*YALU[5:], *TUMEN, (131.0, 44.0), (125.6, 44.0)], "Jurchens", AllBut("Korea")),
+    ((1420, 1449, 1500, 1550), TENGCHONG, "Ming Chinese Empire", ()),  # a Ming post from 1403, a garrison command from 1445
+    ((938, 950, 958, 970, 1000, 1044, 1100), YUNNEI, "Liao", AllBut("Xixia", "Dingnan", None)),
+    ((1044, 1100), SEMIRECHYE, "Karkhanids", ()),
+    ((1100,), [(79.4, 42.9), (79.4, 44.7), (81.0, 45.0), (82.3, 44.3), (82.5, 43.3), (81.0, 42.8)], "Karkhanids", AllBut("Cuman-Kipchak confederation")),  # the Ili valley, with Almaliq
+    ((200,), [(109.5, 31.75), (110.45, 31.75), (110.45, 32.4), (109.5, 32.6)], "Zhang Lu", AllBut("Liu Biao")),  # Shangyong
+]

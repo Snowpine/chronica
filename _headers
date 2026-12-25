@@ -10,6 +10,8 @@
 # pictures and terrain, which seldom change (a pattern may hold only one *, so the region is a :placeholder)
 /regions/:region/art/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/regions/:region/cover.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
 /regions/:region/relief/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
 /globe/*.webp

@@ -170,7 +170,7 @@ html.opening .app { visibility: hidden; }
 .home svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .home:hover { color: var(--accent); }
 .brand h1 { margin: 0; font: 900 27px/1 var(--f-display); letter-spacing: .1em; white-space: nowrap; }
-/* the title opens the region picker (js/regions.js): an index map with a frame per region, and a card for each */
+/* the title opens the region picker: a picture and a name for each region */
 .rgn { display: flex; align-items: center; gap: 9px; margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .rgn:disabled { color: inherit; cursor: default; }
 .rgn svg { flex: none; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--panel) 88%, transparent); box-shadow: 0 1px 2px rgba(16, 32, 40, .14); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .2s; }
@@ -178,42 +178,16 @@ html.opening .app { visibility: hidden; }
 .rgn[aria-expanded="true"] svg { rotate: 180deg; }
 .rgn:not(:disabled):hover { color: var(--accent); }
 .regions {
-  position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); top: calc(var(--head) - 2px); z-index: 20; width: 600px; max-width: calc(100vw - 32px);
-  max-height: calc(100vh - var(--head) - 14px); max-height: calc(100dvh - var(--head) - 14px); overflow: auto; overscroll-behavior: contain;
-  padding: 14px 16px 16px; border-radius: 16px; background: var(--panel); box-shadow: var(--shadow); animation: rg-in .18s ease-out;
+  position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); top: calc(var(--head) - 2px); z-index: 20; display: grid; grid-template-columns: repeat(var(--n, 2), 156px); gap: 6px;
+  max-width: calc(100vw - 32px); max-height: calc(100vh - var(--head) - 14px); max-height: calc(100dvh - var(--head) - 14px); overflow: auto; overscroll-behavior: contain;
+  padding: 8px; border-radius: 16px; background: var(--panel); box-shadow: var(--shadow); animation: rg-in .18s ease-out;
 }
+.regions[hidden] { display: none; }
 @keyframes rg-in { from { opacity: 0; translate: 0 -6px; } }
-.rg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 2px 10px; }
-.rg-head b { font: 700 16px/1.4 var(--f-display); }
-.rg-head span { font-size: 12.5px; color: var(--muted); }
-.rg-map { position: relative; overflow: hidden; border-radius: 10px; background: var(--g-shallow); }
-.rg-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.rg-frame { position: absolute; border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 5px; text-decoration: none; }
-.rg-frame.here { border-color: var(--accent); }
-.rg-frame span { position: absolute; left: 6px; top: 6px; padding: 2px 8px; border-radius: 5px; background: var(--ink); color: var(--panel); font-size: 12.5px; line-height: 1.5; font-weight: 600; white-space: nowrap; }
-.rg-frame.here span { background: var(--accent); color: var(--on-accent); }
-.rg-frame.hot { z-index: 1; border-width: 2.5px; }
-.rg-frame.hot:not(.here) { border-color: var(--ink); }
-.rg-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
-.rg-list li { display: grid; }
-.rg-card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 3px; padding: 11px 14px 12px; border: 1px solid var(--rule); border-radius: 11px; color: var(--ink); text-decoration: none; }
-.rg-card.here { border-color: transparent; background: var(--accent-soft); }
-.rg-card.hot:not(.here) { border-color: var(--n0); background: var(--wash); }
-.rg-card b { font: 700 18px/1.35 var(--f-display); }
-.rg-now { font-size: 13.5px; line-height: 1.55; min-height: 1.55em; }
-.rg-now.out { color: var(--muted); }
-.rg-bar { position: relative; height: 4px; margin: 6px 0 2px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
-.rg-bar i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--n0); }
-.rg-card.here .rg-bar i { background: color-mix(in srgb, var(--accent) 62%, transparent); }
-.rg-bar u { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--ink); }
-.rg-sub { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
-.rg-sub em { flex: none; font-style: normal; color: var(--accent); }
-/* five regions or more: three smaller cards to a line */
-.regions.many .rg-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.regions.many .rg-card { padding: 9px 12px 10px; gap: 1px; }
-.regions.many .rg-card b { font-size: 16px; }
-.regions.many .rg-now { font-size: 12.5px; }
-.regions.many .rg-frame span { left: 4px; top: 4px; padding: 0 6px; font-size: 12px; }
+.rg-card { display: grid; gap: 7px; padding: 6px 6px 8px; border-radius: 11px; color: var(--ink); font: 700 17px/1.3 var(--f-display); text-align: center; text-decoration: none; }
+.rg-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 7px; background: var(--wash); }
+.rg-card[aria-current] { background: var(--accent-soft); color: var(--accent); cursor: pointer; }
+a.rg-card:hover { background: var(--wash); }
 .modes { flex: none; display: inline-flex; gap: 4px; padding: 3px; border-radius: 11px; background: color-mix(in srgb, var(--panel) 88%, transparent); box-shadow: 0 1px 2px rgba(16, 32, 40, .1); }
 .modes button { height: 32px; padding: 0 17px; border: 0; border-radius: 8px; background: none; cursor: pointer; font-size: 14px; color: var(--muted); }
 .modes button:hover { color: var(--ink); }
@@ -294,7 +268,7 @@ html.opening .app { visibility: hidden; }
 .pk-top button:hover { background: color-mix(in srgb, var(--ink) 13%, var(--wash)); }
 .pk-top .aim { box-shadow: inset 0 0 0 1px var(--ink); }
 .pk-top .on, .pk-top .on:hover { background: var(--accent); color: var(--on-accent); font-weight: 900; }
-.pk-row button { flex: 1 1 auto; min-width: 0; max-width: 240px; height: 53px; padding: 0 10px; display: grid; align-content: center; gap: 2px; text-align: left; border: 1px solid var(--rule); border-radius: 9px; background: none; cursor: pointer; }
+.pk-row button { flex: 1 1 auto; min-width: 0; max-width: 240px; height: 53px; padding: 0 var(--pad, 10px); display: grid; align-content: center; gap: 2px; text-align: left; border: 1px solid var(--rule); border-radius: 9px; background: none; cursor: pointer; }
 .pk-row b { display: flex; gap: 6px; font: 600 12px/1.25 var(--f-num); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 0; overflow: hidden; }
 .pk-row::before { content: ""; flex: none; width: var(--in, 0px); margin-right: -4px; } /* few cards: moves them under their era */
 .pk-row button[hidden] { display: none; }
@@ -306,7 +280,7 @@ html.opening .app { visibility: hidden; }
 .pk-row .on, .pk-row .on:hover { border-color: var(--accent); background: var(--accent-soft); }
 .pk-row .on b { color: var(--accent); }
 @media (min-width: 861px) {
-  .pk-row button { min-width: 88px; }
+  .pk-row button { min-width: clamp(88px, var(--two, 0px) + 2 * var(--pad, 10px) + 2px, 240px); } /* wide enough for the title in two lines */
 }
 .picking #tl { overflow: visible; }
 .picking .era-r { fill: color-mix(in srgb, var(--ink) 17%, var(--panel)); stroke-width: 1.5; }
@@ -592,7 +566,7 @@ h2 + .row, h3 + .row { border-top: 0; }
 /* per-language typography: the defaults above are for Chinese; every other language gets a Latin display face and
    tighter tracking (a language in another script, such as Japanese, would need rules of its own here) */
 :root:not([lang|="zh"]) { --f-display: "Spectral", Georgia, serif; --f-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-:root:not([lang|="zh"]) :is(.brand h1, .rg-head b, .rg-card b, .chapter b, .card h4, .story h4, .rd-head h2, .rd-step h3) { letter-spacing: 0; font-weight: 700; }
+:root:not([lang|="zh"]) :is(.brand h1, .rg-card, .chapter b, .card h4, .story h4, .rd-head h2, .rd-step h3) { letter-spacing: 0; font-weight: 700; }
 :root:not([lang|="zh"]) .brand h1 { font-size: 24px; }
 :root:not([lang|="zh"]) .label.big { letter-spacing: .08em; font-weight: 700; }
 :root:not([lang|="zh"]) .label.people { letter-spacing: .02em; font-style: italic; }
@@ -603,7 +577,7 @@ h2 + .row, h3 + .row { border-top: 0; }
 :root:not([lang|="zh"]) .pk-top { gap: 3px; }
 :root:not([lang|="zh"]) .pk-top button { padding-inline: 6px; font-size: 12.5px; letter-spacing: 0; }
 :root:not([lang|="zh"]) .pk-row span { font-weight: 600; font-size: 12.5px; }
-:root:not([lang|="zh"]) .pk-row button { padding-inline: 8px; }
+:root:not([lang|="zh"]) .pk-row button { --pad: 8px; }
 :root:not([lang|="zh"]) :is(.year, .read-year, .story .cy) { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
 :root:not([lang|="zh"]) .story p { line-height: 1.68; }
 :root:not([lang|="zh"]) .rd-step p { font-family: "Spectral", Georgia, serif; font-size: 18px; line-height: 1.75; }
@@ -645,10 +619,8 @@ h2 + .row, h3 + .row { border-top: 0; }
   .brand h1 { font-size: 22px; letter-spacing: .06em; }
   :root:not([lang|="zh"]) .brand h1 { font-size: 18px; }
   .app > header:has(.rgn[aria-expanded="true"]) { z-index: 14; } /* over the time deck */
-  .regions { left: 10px; right: 10px; top: calc(max(12px, env(safe-area-inset-top, 0px)) + 42px); width: auto; max-width: none; max-height: calc(100svh - 74px); padding: 12px; }
-  .rg-list, .regions.many .rg-list { grid-template-columns: minmax(0, 1fr); }
+  .regions { left: 10px; top: calc(max(12px, env(safe-area-inset-top, 0px)) + 42px); grid-template-columns: repeat(2, min(156px, 50vw - 21px)); max-width: none; max-height: calc(100svh - 74px); }
   .rgn { min-height: 34px; }
-  .rg-head span { display: none; }
   .home { width: 28px; }
   .lang { order: 1; padding: 0 4px; height: 32px; margin-left: auto; }
   .modes { order: 2; }

@@ -203,12 +203,13 @@
   "Koguryo"
  ],
  "200": [
-  "Han",
-  "Xianbei",
+  "Cao Wei",
+  "Yuan Shao",
+  "Liu Biao",
+  "Eastern Wu",
+  "Liu Zhang",
   "Southern Xiongnu",
-  "Buyeo",
-  "Koguryo",
-  "Samhan"
+  "Xianbei"
  ],
  "229": [
   "Cao Wei",
@@ -560,6 +561,15 @@
   "korea",
   "vietnam",
   "japan"
+ ],
+ "1363": [
+  "yuan",
+  "Ming Chinese Empire",
+  "Chen Han",
+  "Zhang Shicheng",
+  "Ming Xia",
+  "Kökö Temür",
+  "korea"
  ],
  "1400": [
   "Ming Chinese Empire",

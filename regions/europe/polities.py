@@ -6,8 +6,8 @@ Lineage ids must match the "lineages" in region.json, which gives each one its c
 """
 
 # the historical-basemaps snapshots used; negative years are BC (-500 = 500 BC, file world_bc500.geojson)
-YEARS = [-700, -600, -500, -431, -400, -336, -323, -300, -218, -200, -146, -100, -1, 70, 100, 117, 200, 271, 300, 378, 400, 451, 476, 500, 540, 555, 600, 641, 700, 751, 800,
-         843, 900, 1000, 1095, 1100, 1187, 1200, 1212, 1279, 1300, 1347, 1400, 1453, 1492, 1500, 1530, 1600, 1650, 1700, 1715, 1783, 1800, 1812, 1815,
+YEARS = [-700, -600, -500, -431, -400, -336, -323, -300, -218, -200, -146, -100, -50, -1, 70, 100, 117, 200, 271, 300, 378, 400, 451, 476, 500, 540, 555, 600, 641, 700, 751, 800,
+         843, 900, 962, 1000, 1095, 1100, 1187, 1200, 1212, 1279, 1300, 1347, 1400, 1453, 1492, 1500, 1530, 1600, 1650, 1700, 1715, 1756, 1783, 1800, 1812, 1815,
          1861, 1871, 1878, 1880, 1900, 1914, 1920, 1930, 1938, 1942, 1945, 1960, 1991, 1994, 2000]
 
 
@@ -812,7 +812,7 @@ ASSIGN = [
     ((1900,), EASTERN_RUMELIA, "Bulgaria", []),  # united in 1885
 ]
 # snapshots built from another year's historical-basemaps file: year -> source year
-BASE = {540: 500, 641: 700, 1861: 1878, 1991: 1994, -600: -700, -146: -100, 70: 100, 271: 300, 451: 500, 843: 800, 1212: 1200, -431: -400, -336: -400, -218: -200, 117: 100, 378: 300, 476: 500, 555: 500, 751: 700, 1095: 1100, 1187: 1200, 1347: 1400, 1453: 1492, 1812: 1815, 1871: 1878, 1942: 1938}
+BASE = {-50: -100, 962: 1000, 1756: 1783, 540: 500, 641: 700, 1861: 1878, 1991: 1994, -600: -700, -146: -100, 70: 100, 271: 300, 451: 500, 843: 800, 1212: 1200, -431: -400, -336: -400, -218: -200, 117: 100, 378: 300, 476: 500, 555: 500, 751: 700, 1095: 1100, 1187: 1200, 1347: 1400, 1453: 1492, 1812: 1815, 1871: 1878, 1942: 1938}
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -2281,3 +2281,190 @@ CUT += [
     ((1960,), "Israel", WEST_BANK, "Jordan"), ((1960,), "Israel", GAZA, "Egypt"),  # as they were from 1948 to 1967
 ]
 ASSIGN += [((1815, 1861), LAUENBURG, "Holstein", ["Mecklenburg-Schwerin", "Mecklenburg-Strelitz"])]
+
+# --- Caesar on the eve of the civil war (-50), Otto's imperial crown (962) and the Seven Years' War (1756)
+like(-50, -100), like(962, 1000), like(1756, 1783)
+called(-50, {"Dacians": "Dacia"})
+called(962, {"Denmark-Norway": "Denmark", "Kingdom of Georgia": "Abkhazia", "Duchy of Swabia": "Holy Roman Empire", "Ghaznavid Emirate": "Samanid Empire", "Aragón": "Navarre", "Peshemegs": "Pechenegs"})
+
+
+class AllBut:
+    """for the keep of an ASSIGN row: every polity except these"""
+    def __init__(self, *names):
+        self.names = names
+
+    def __contains__(self, name):
+        return name not in self.names
+
+
+# -50: December of 50 BC. Caesar's three provinces, with the Gaul he had conquered up to the Rhine; Pompey's eastern settlement of 63 BC
+RHINE_50 = [(3.9, 51.98), (5.0, 51.98), *RHINE_BANK[2:-2], (7.8, 48.5), (7.58, 48.1), (7.58, 47.58), (8.5, 47.6), (9.0, 47.68), (9.55, 47.5)]
+CAESAR = [*RHINE_50, (9.5, 47.2), (9.0, 46.9), (8.2, 46.6), (7.3, 46.4), (6.95, 46.3), (6.8, 45.9), (7.6, 45.95), (8.6, 46.1), (9.4, 46.2), (10.3, 46.0), (11.0, 45.95), (11.6, 46.1), (12.3, 46.3), (13.3, 46.5), (13.75, 46.3),
+          (13.8, 45.8), (14.4, 45.6), (14.95, 45.2), (15.35, 44.6), (15.95, 44.1), (16.5, 43.75), (17.2, 43.35), (17.7, 43.15), (18.4, 42.75), (19.4, 42.35), (19.65, 41.75), (18.9, 41.5), (17.0, 42.4), (14.0, 43.8), *CISALPINE_GAUL[4:],
+          (7.6, 43.0), (4.5, 42.9), (3.3, 42.4), (1.6, 42.4), (-1.4, 43.0), (-2.2, 43.35), (-6.0, 47.5), (-5.8, 49.2), (-2.0, 50.2), (1.3, 50.75), (2.0, 51.4), (3.2, 51.9)]
+NORICUM = [(12.2, 46.6), (13.5, 46.6), (14.6, 46.45), (15.7, 46.35), (16.3, 47.0), (16.4, 48.15), (15.0, 48.3), (13.5, 48.55), (12.6, 48.2), (12.2, 47.6)]
+SUEBI = [*RHINE_50[:-1], (9.0, 48.1), (10.0, 48.4), (11.5, 48.75), (12.4, 49.0), (12.6, 49.3), (12.1, 50.2), (13.0, 50.65), (14.3, 51.0), (15.5, 50.8), (16.5, 50.3), (17.8, 49.9), (19.0, 49.6), (19.5, 53.5), (3.9, 53.5)]
+BUREBISTA = [(19.0, 47.75), (19.1, 46.5), (19.3, 45.6), (20.3, 44.8), (21.3, 44.5), (22.3, 43.7), (22.8, 43.0), (23.6, 42.9), (25.0, 42.75), (26.5, 42.75), (27.4, 42.6), (27.6, 42.3), (28.5, 42.3), (30.5, 45.0), (32.2, 46.3), (32.0, 46.95),
+             (30.5, 46.9), (28.5, 47.6), (27.0, 48.3), (25.0, 48.5), (22.5, 48.8), (20.5, 48.7)]
+THRACE_50 = [(22.8, 42.6), (23.0, 42.0), (23.4, 41.55), (24.2, 41.4), (25.2, 41.35), (26.1, 41.1), (26.9, 40.95), (27.6, 41.2), (28.2, 41.45), (28.6, 41.9), (27.6, 42.3), (27.4, 42.6), (26.5, 42.75), (25.0, 42.75), (23.6, 42.9)]
+OLD_KINGDOMS = AllBut("Bithynia", "Kingdom of Pontus", "Seleucid Kingdom", "Crete", "minor states")
+ASSIGN += [
+    ((-50,), [(-3.1, 43.8), (-2.0, 43.6), (-1.4, 43.0), (0.6, 42.7), (0.6, 41.5), (-3.1, 41.5)], "Roman Republic", AllBut("Iberian peoples", "La Tène culture")),  # Pompaelo; the Cantabri and Astures stayed free
+    ((-50,), SUEBI, "Germanic tribes", AllBut("La Tène culture")),
+    ((-50,), CAESAR, "Caesar's provinces", AllBut("La Tène culture", "Roman Republic", "Illyrians", "Celts")),
+    ((-50,), rect(6.5, 45.8, 13.9, 47.3), "La Tène culture", AllBut("Roman Republic")),  # the peoples of the Alps, free until 25-15 BC
+    ((-50,), NORICUM, "Noricum", AllBut("La Tène culture")),
+    ((-50,), THRACE_50, "Odrysian Kingdom", AllBut("Roman Republic", "Dacia")),
+    ((-50,), BUREBISTA, "Dacia", AllBut("Odrysian Kingdom", "La Tène culture", "Illyrians", "Sarmates", "Roman Republic", None)),
+    ((-50,), [(39.1, 35.9), (39.6, 35.5), (40.2, 34.95), (40.7, 34.3), (41.2, 33.4), (42.0, 33.0), (42.0, 36.5), (39.0, 36.5)], "Parthia", AllBut("Seleucid Kingdom")),  # Dura on the Euphrates
+    ((-50,), [(39.2, 36.0), (38.9, 34.9), (38.4, 33.9), (37.6, 33.2), (36.9, 32.5), (42.0, 32.5), (42.0, 35.0)], None, AllBut("Seleucid Kingdom")),
+    ((-50,), [(36.4, 41.6), (37.1, 40.8), (36.9, 40.3), (37.2, 39.7), (39.3, 39.7), (41.2, 40.9), (41.45, 41.5), (41.0, 42.0), (37.0, 42.0)], "Galatians", AllBut("Kingdom of Pontus")),  # Trapezus and Lesser Armenia, given to Deiotarus
+    ((-50,), rect(39.0, 41.0, 44.0, 43.8), "Colchis", AllBut("Kingdom of Pontus")),
+    ((-50,), [(37.1, 37.1), (37.1, 37.8), (37.7, 38.25), (38.7, 38.15), (38.9, 37.8), (38.4, 37.4), (37.9, 37.0)], "Commagene", AllBut("Seleucid Kingdom", "Parthia", "Cappadocia")),
+    ((-50,), EVERYWHERE, "Roman Republic", OLD_KINGDOMS),
+    ((-50,), rect(19.0, 29.0, 25.2, 33.5), "Roman Republic", AllBut("Ptolemaic Kingdom")), ((-50,), rect(31.5, 34.2, 35.0, 36.0), "Roman Republic", AllBut("Ptolemaic Kingdom")),  # Cyrene, 74 BC; Cyprus, 58 BC
+    ((-50,), [(34.0, 31.35), (34.5, 31.35), (34.78, 31.7), (34.92, 32.0), (34.98, 32.5), (35.12, 32.75), (35.15, 33.3), (34.0, 33.3)], "Roman Republic", AllBut("Judea")),  # the coast and the Decapolis
+    ((-50,), [(35.65, 33.4), (35.62, 32.5), (35.7, 32.2), (37.0, 32.2), (37.0, 33.4)], "Roman Republic", AllBut("Judea")),
+]
+subject(-50, "Roman Republic", ["Caesar's provinces", "Galatians", "Cappadocia", "Commagene", "Judea", "Bosporan Kingdom", "Colchis"])
+
+# 962: February, when Otto was crowned in Rome
+NORWAY = [(4.0, 57.87), (10.8, 57.87), (11.3, 58.9), (32.0, 58.9), (32.0, 72.0), (4.0, 72.0)]
+MIESZKO = [(14.9, 52.0), (14.9, 52.9), (16.0, 53.1), (17.2, 53.2), (18.5, 53.2), (19.4, 52.9), (20.0, 52.5), (20.2, 51.7), (19.5, 51.1), (18.5, 51.1), (17.3, 51.5), (16.2, 51.7)]
+BOLESLAV = [(12.0, 50.4), (12.1, 49.5), (12.6, 49.0), (13.4, 48.6), (14.4, 48.6), (15.2, 48.95), (16.9, 48.7), (17.3, 48.75), (18.2, 48.95), (19.0, 49.45), (20.1, 49.3), (21.3, 49.4), (22.0, 50.0), (21.3, 50.8), (20.2, 51.2), (19.5, 51.1),
+            (18.5, 51.1), (17.3, 51.5), (16.2, 51.7), (15.3, 51.4), (15.0, 50.95), (14.0, 51.0), (13.2, 50.7)]
+HAMDANIDS = [(33.8, 36.0), (34.0, 36.5), (34.5, 37.2), (35.3, 37.6), (36.3, 37.8), (37.2, 37.9), (38.2, 37.9), (39.2, 38.2), (40.3, 38.5), (41.3, 38.7), (42.7, 38.2), (43.4, 37.3), (43.9, 36.2), (43.6, 35.4), (42.5, 34.6), (41.0, 34.4),
+             (39.5, 35.0), (38.3, 34.6), (37.3, 34.2), (36.3, 34.3), (35.6, 34.6), (35.4, 35.9)]
+KHAZARIA = [(37.9, 47.3), (38.5, 48.8), (40.5, 50.3), (44.5, 51.5), (48.5, 51.0), (50.5, 48.5), (51.5, 46.5), (48.5, 45.5), (47.7, 43.3), (46.5, 43.3), (44.5, 43.8), (42.0, 44.4), (39.5, 44.8), (37.0, 44.6), (36.55, 45.4), (38.0, 46.0)]
+ASSIGN += [
+    ((962,), NORWAY, "Kingdom of Norway", AllBut("Denmark")),
+    ((962,), [(-3.4, 55.95), (-3.1, 55.45), (-2.4, 55.35), (-1.5, 55.6), (-1.7, 56.1), (-2.7, 56.15)], "England", AllBut("Scotland")),  # Lothian, ceded about 973
+    ((962,), rect(31.5, 34.2, 35.0, 36.0), "Cyprus", AllBut("Byzantine Empire")),  # shared with the caliphs until 965
+    ((962,), HAMDANIDS, "Hamdanids", AllBut("Byzantine Empire", "Buwayhid Emirates", "Fatimid Caliphate", None)),
+    ((962,), [(25.1, 20.0), (25.1, 33.5), (33.0, 33.2), (35.0, 34.4), (35.6, 34.6), (36.3, 34.3), (37.3, 34.2), (38.0, 33.5), (40.0, 32.0), (42.0, 20.0)], "Ikhshidids", AllBut("Fatimid Caliphate")),
+    ((962,), [(-14.0, 25.0), (-14.0, 34.8), (-6.3, 35.45), (-5.2, 35.6), (-4.0, 35.0), (3.0, 37.0), (3.0, 25.0)], "Berbers", AllBut("Caliphate of Córdoba")),  # all but Ceuta and Tangier, after Jawhar's campaign
+    ((962,), MIESZKO, "Poland", AllBut("Holy Roman Empire", "Slavic tribes")),
+    ((962,), BOLESLAV, "Bohemia", AllBut("Holy Roman Empire", "Poland", "Magyars", "Kyivan Rus")),
+    ((962,), [(13.0, 54.6), (13.0, 52.0), (14.9, 52.0), (14.9, 52.95), *MIESZKO[2:9], (20.2, 51.2), (21.3, 50.8), (22.0, 50.0), (24.5, 50.0), (24.5, 54.6), (18.0, 55.0)], "Slavic tribes", AllBut("Poland")),  # Pomeranians and Mazovians
+    ((962,), [(14.0, 51.0), (15.0, 50.95), (15.3, 51.4), (16.2, 51.7), (14.9, 52.0), (14.9, 52.95), (14.0, 53.2)], "Slavic tribes", AllBut("Poland")),
+    ((962,), [(14.6, 48.3), (14.6, 47.8), (15.9, 47.5), (17.2, 47.5), (17.2, 48.75), (16.9, 48.7), (15.2, 48.95), (14.4, 48.6)], "Magyars", AllBut("Holy Roman Empire")),  # east of the Enns
+    ((962,), [(21.3, 49.3), (22.0, 50.0), (22.0, 53.3), (25.6, 53.0), (25.9, 51.0), (25.7, 49.2), (24.0, 48.6)], "Slavic tribes", AllBut("Kyivan Rus", "Poland")),  # Volhynia, taken in 981
+    ((962,), [(26.3, 54.6), (26.3, 56.6), (29.5, 56.6), (30.3, 55.6), (29.9, 54.4), (28.0, 54.0)], "Principality of Polotsk", AllBut("Kyivan Rus", "Baltic tribes")),
+    ((962,), [(34.5, 52.5), (34.5, 55.3), (36.5, 55.9), (39.5, 55.4), (41.0, 54.6), (41.0, 52.0), (36.0, 51.8)], "Slavic tribes", AllBut("Kyivan Rus", "Pechenegs")),  # the Vyatichi, tributary to the Khazars
+    ((962,), KHAZARIA, "Khazars", AllBut("Pechenegs", "Alans", "Volga Bulgars", "Byzantine Empire", "Kyivan Rus", None)),
+    ((962,), rect(46.0, 43.0, 62.0, 52.0), "Oghuz Turks", AllBut("Pechenegs")),
+]
+subject(962, "Khazars", ["Volga Bulgars"]), subject(962, "León", ["Castilla"]), subject(962, "Fatimid Caliphate", ["Emirate of Sicily"]), subject(962, "Holy Roman Empire", ["Bohemia"])
+
+# 1756: August, when Frederick marched into Saxony. Poland before the partitions, the Crimean Khanate with its steppe, Lorraine under Stanisław
+POLAND_1756 = [(23.89, 49.26), (21.77, 49.59), (21.77, 49.74), (21.3, 49.8), (20.98, 49.76), (20.68, 49.65), (20.53, 49.8), (20.02, 49.8), (19.9, 49.47), (19.56, 49.53), (19.56, 49.71), (19.38, 49.8), (19.11, 49.59), (18.95, 49.85),
+               (19.17, 50.15), (19.08, 50.3), (19.0, 50.5), (18.9, 50.75), (18.45, 50.95), (17.64, 51.44), (17.55, 51.65), (17.29, 51.79), (17.2, 51.61), (16.86, 51.65), (16.86, 51.92), (16.51, 52.18), (16.51, 52.0), (15.77, 52.26), (15.76, 52.57),
+               (15.84, 52.71), (16.05, 52.72), (16.2, 53.34), (16.42, 53.53), (16.66, 53.86), (16.99, 54.19), (17.11, 54.13), (17.75, 54.43), (17.66, 54.69), (18.28, 54.95), (19.0, 54.6), (19.3, 54.35), (19.55, 54.25), (18.99, 53.86),
+               (18.81, 53.74), (18.93, 53.49), (19.8, 53.53), (20.01, 53.04), (20.1, 53.18), (20.48, 53.13), (20.7, 53.32), (21.12, 53.27), (22.81, 53.81), (22.66, 54.57), (22.82, 54.79), (22.79, 54.9), (21.68, 55.35), (21.28, 55.86),
+               (20.92, 56.1), (20.6, 57.2), (21.6, 57.8), (22.7, 57.8), (23.3, 57.1), (23.7, 56.88), (24.03, 56.54), (25.67, 56.63), (26.3, 56.85), (27.4, 56.85), (27.9, 56.55), (28.4, 56.6), (29.0, 56.5), (30.1, 56.2), (30.9, 56.15), (31.7, 55.85),
+               (31.25, 55.6), (31.51, 55.56), (31.73, 54.95), (31.43, 54.91), (31.56, 54.3), (32.21, 54.43), (32.47, 53.09), (31.38, 53.26), (31.3, 52.96), (31.38, 52.0), (30.56, 51.83), (30.34, 51.39), (30.4, 50.8), (30.1, 50.8), (29.7, 50.5),
+               (29.9, 50.1), (30.47, 50.1), (30.52, 49.96), (31.51, 49.96), (31.51, 49.7), (32.6, 49.25), (32.9, 49.0), (32.2, 48.85), (31.5, 48.85), (30.95, 48.75), (30.85, 48.1), (30.0, 48.1), (29.2, 47.95), (28.65, 47.9), (27.8, 48.4), (26.6, 48.55),
+               (26.2, 48.5), (25.6, 48.3), (25.1, 47.9), (24.8, 47.81), (24.74, 48.23), (24.34, 48.35), (24.16, 48.99)]
+ERMLAND = [(20.47, 54.34), (21.01, 54.1), (20.56, 53.83), (20.41, 53.43), (20.08, 53.59), (19.93, 53.92), (19.68, 53.86), (19.57, 54.26), (19.91, 54.39), (20.05, 54.19)]
+KHANATE_1756 = [(31.5, 46.2), (32.5, 46.5), (33.3, 46.8), (34.1, 47.5), (35.0, 47.45), (35.6, 47.35), (36.3, 47.2), (36.85, 46.75), (36.9, 46.3), (38.0, 46.7), (38.9, 47.0), (39.6, 46.9), (40.9, 46.4), (41.3, 45.6), (40.5, 45.25), (39.0, 45.0),
+                (37.5, 45.05), (36.6, 44.9), (35.0, 44.3), (33.0, 44.2), (31.8, 45.3)]
+YEDISAN = [(28.65, 47.9), (29.2, 47.95), (30.0, 48.1), (30.85, 48.1), (31.9, 47.2), (32.1, 46.85), (32.5, 46.55), (31.5, 46.2), (29.5, 45.9), (28.9, 47.0)]
+NORTH_CAUCASUS = [(36.4, 45.3), (36.6, 44.9), (37.5, 45.05), (39.0, 45.0), (40.5, 45.25), (41.3, 45.6), (42.5, 44.6), (44.0, 43.85), (45.5, 43.75), (46.6, 43.85), (47.7, 43.5), (47.6, 42.0), (45.0, 41.8), (43.0, 42.6), (39.5, 43.2), (36.5, 44.4)]
+INNVIERTEL = [(12.7, 48.1), (12.75, 48.35), (13.4, 48.6), (13.55, 48.5), (13.6, 48.3), (13.45, 48.05), (13.2, 47.98), (12.95, 48.02)]
+ASSIGN += [
+    ((1756,), POLAND_1756, "Poland", AllBut("Prussia", "Russian Empire", "Austrian Empire", "Ottoman Empire", "Moldova", None)), ((1756,), ERMLAND, "Poland", AllBut("Prussia")),
+    ((1756,), MOLDAVIA_1538, "Moldova", AllBut("Austrian Empire", "Ottoman Empire")),
+    ((1756,), KHANATE_1756, "Crimean Khanate", AllBut("Russian Empire", "Ottoman Empire")), ((1756,), YEDISAN, "Ottoman Empire", AllBut("Russian Empire", "Poland")),
+    ((1756,), NORTH_CAUCASUS, None, AllBut("Russian Empire")), ((1756,), rect(46.5, 41.0, 49.0, 42.8), "Caucasian khanates", AllBut("Russian Empire")),
+    ((1756,), INNVIERTEL, "Bavaria", AllBut("Austrian Empire")),
+    ((1756,), LORRAINE, "Lorraine", AllBut("France")), ((1756,), CORSICA, "Corsican Republic", AllBut("France")),
+    ((1756,), rect(3.7, 39.7, 4.4, 40.2), "France", AllBut("Spain", "United Kingdom")),  # Minorca, taken in June
+]
+subject(1756, "Ottoman Empire", ["Crimean Khanate"]), subject(1756, "", ["Georgia"]), subject(1756, "France", ["Lorraine"])
+
+# --- Found by asking for the owner of some two hundred smaller towns on every snapshot (December 2026)
+LIEGE = [(4.95, 51.1), (5.35, 51.25), (5.85, 51.17), (5.75, 50.95), (5.62, 50.85), (5.65, 50.72), (5.82, 50.65), (5.85, 50.52), (6.2, 50.5), (6.2, 50.35), (5.75, 50.3), (5.5, 50.4), (5.25, 50.4), (5.1, 50.1), (4.75, 49.98), (4.35, 49.95),
+         (4.35, 50.15), (4.15, 50.2), (4.15, 50.4), (4.5, 50.42), (4.7, 50.3), (5.0, 50.4), (5.1, 50.65), (5.05, 50.8)]  # the prince-bishopric, with the abbey of Stavelot
+EUPEN = [(5.95, 50.78), (6.15, 50.78), (6.4, 50.6), (6.45, 50.3), (6.17, 50.12), (6.0, 50.2), (5.95, 50.5)]
+UPPER_SILESIA = [(18.1, 50.9), (18.45, 50.95), (18.9, 50.75), (19.0, 50.5), (19.08, 50.3), (19.17, 50.15), (18.95, 49.85), (18.6, 49.85), (18.3, 49.95)]
+BREMEN_VERDEN = [(8.4, 53.95), (8.4, 53.5), (8.55, 53.2), (8.95, 53.2), (9.0, 52.95), (9.0, 52.8), (9.6, 52.9), (9.75, 53.2), (9.8, 53.5), (9.55, 53.62), (9.3, 53.85), (8.9, 53.95)]
+WISMAR = [(11.2, 53.85), (11.2, 54.1), (11.75, 54.05), (11.7, 53.85), (11.45, 53.78)]
+HALLAND = [(11.7, 57.5), (12.15, 57.45), (12.6, 57.4), (13.1, 57.1), (13.45, 56.6), (13.0, 56.45), (12.7, 56.4), (12.2, 56.4)]
+EPIRUS_1900 = [(20.15, 39.75), (20.15, 39.45), (20.55, 38.9), (20.75, 38.93), (20.95, 39.02), (20.94, 39.18), (21.1, 39.45), (21.28, 39.7), (21.55, 39.83), (21.95, 39.82), (22.35, 39.84), (22.65, 39.93), (23.2, 40.1), (23.2, 41.0), (20.0, 41.0)]
+BRESSE = [(4.83, 45.8), (4.85, 46.3), (5.0, 46.5), (5.45, 46.5), (5.6, 46.3), (5.85, 46.15), (5.83, 45.95), (5.83, 45.72), (5.65, 45.62), (5.4, 45.85), (5.1, 45.83)]  # with Bugey; exchanged for Saluzzo in 1601
+SOPRON = [(16.42, 47.5), (16.42, 47.73), (16.65, 47.82), (17.0, 47.9), (17.3, 47.6), (16.9, 47.4), (16.6, 47.42)]
+KOTOR = [(18.55, 42.4), (18.66, 42.53), (18.8, 42.52), (18.83, 42.42), (18.9, 42.32), (19.02, 42.2), (18.9, 42.0), (18.6, 42.25)]  # Venetian from 1420 to 1797
+ARBOREA = [(8.0, 39.7), (8.0, 40.35), (8.6, 40.4), (9.0, 40.35), (9.2, 40.1), (9.0, 39.75), (8.7, 39.6)]
+RIGA = [(23.1, 56.75), (23.1, 57.4), (24.9, 57.4), (24.9, 56.6), (24.0, 56.55)]
+PSKOV_LAND = [(27.6, 56.85), (28.0, 58.6), (31.0, 58.6), (32.6, 57.6), (32.6, 56.0), (31.7, 55.85), (30.9, 56.15), (30.1, 56.2), (29.0, 56.5), (28.4, 56.6), (27.9, 56.55)]
+SEBEZH = [(28.0, 56.0), (27.9, 56.55), (28.4, 56.6), (29.0, 56.5), (30.1, 56.2), (30.9, 56.15), (31.7, 55.85), (31.5, 55.4), (30.0, 55.4)]  # and Nevel, Velizh: Polish by the truces of 1618 and 1678
+TOROPETS = [(30.9, 56.15), (30.9, 57.2), (32.6, 57.2), (32.6, 56.0), (31.7, 55.85)]
+STADE = [(8.9, 53.95), (8.9, 53.5), (9.75, 53.4), (9.78, 53.53), (9.5, 53.68), (9.25, 53.88)]
+ASSIGN += [
+    ((1453, 1492, 1500, 1530, 1600, 1650, 1700, 1715, 1756, 1783), LIEGE, "Holy Roman Empire", AllBut("Burgundian State", "Habsburg Netherlands", "Austrian Netherlands")),
+    ((1815,), EUPEN, "Prussia", AllBut("United Kingdom of Netherlands")), ((1861,), EUPEN, "Prussia", AllBut("Belgium")), ((1871, 1878, 1880, 1900), EUPEN, "Germany", AllBut("Belgium")), ((1914,), EUPEN, "German Empire", AllBut("Belgium")),
+    ((1347, 1400, 1453, 1492, 1500, 1530, 1600, 1650, 1700), UPPER_SILESIA, "Holy Roman Empire", AllBut("Poland", "Poland-Lithuania", "Polish–Lithuanian Commonwealth")),
+    ((1715,), UPPER_SILESIA, "Austrian Empire", AllBut("Polish–Lithuanian Commonwealth")),
+    ((1756, 1783, 1800, 1812, 1815, 1861), UPPER_SILESIA, "Prussia", AllBut("Poland", "Austrian Empire", "Duchy of Warsaw", "Russian Empire", "Republic of Kraków")),
+    ((1871, 1878, 1880, 1900), UPPER_SILESIA, "Germany", AllBut("Russian Empire", "Austria Hungary")), ((1914,), UPPER_SILESIA, "German Empire", AllBut("Russian Empire", "Austro-Hungarian Empire")),
+    ((1650, 1700), BREMEN_VERDEN, "Sweden", AllBut("Holy Roman Empire")), ((1715,), [(8.4, 52.8), (8.4, 53.95), (9.9, 53.95), (9.9, 52.8)], "Holy Roman Empire", AllBut("Sweden")),
+    ((1715,), BREMEN_VERDEN, "Hanover", AllBut("Holy Roman Empire")), ((1756, 1783, 1800, 1815, 1861), STADE, "Hanover", AllBut("Holstein")), ((1812,), STADE, "France", AllBut("Denmark-Norway")),
+    ((1650, 1700, 1715, 1756, 1783, 1800), WISMAR, "Sweden", AllBut("Holy Roman Empire", "Mecklenburg-Schwerin")), ((1650,), HALLAND, "Sweden", AllBut("Denmark-Norway")),
+    ((1900,), EPIRUS_1900, "Ottoman Empire", AllBut("Greece")),
+    ((1347, 1400, 1453, 1492, 1500, 1530, 1600), BRESSE, "Savoy", AllBut("France", "Holy Roman Empire")), ((1650, 1700), BRESSE, "France", AllBut("Sardinia-Piedmont", "Savoy")),
+    ((1400,), SOPRON, "Kingdom of Hungary", AllBut("Holy Roman Empire")), ((1300, 1347), SOPRON, "Hungary", AllBut("Holy Roman Empire")), ((1453, 1492, 1500), SOPRON, "Imperial Hungary", AllBut("Holy Roman Empire")),
+    ((1530, 1600, 1650), SOPRON, "Royal Hungary", AllBut("Holy Roman Empire")), ((1700,), SOPRON, "Austrian Empire", AllBut("Holy Roman Empire")),
+    ((1492, 1500, 1530, 1600, 1650, 1700, 1715, 1756, 1783), KOTOR, "Venice", AllBut("Ottoman Empire", "Montenegro")), ((1800,), KOTOR, "Austrian Empire", AllBut("Ottoman Empire", "Montenegro")),
+    ((1914,), KOTOR, "Austro-Hungarian Empire", AllBut("Montenegro")),
+    ((1347,), rect(7.9, 38.7, 10.0, 41.35), "Aragón", AllBut("Sardinia")), ((1347,), ARBOREA, "Sardinia", AllBut("Aragón")),
+    ((1400,), [(8.9, 38.8), (8.9, 39.45), (9.3, 39.5), (9.9, 39.2), (9.6, 38.8)], "Aragón", AllBut("Sardinia")), ((1400,), rect(8.0, 40.45, 8.42, 40.72), "Aragón", AllBut("Sardinia")),  # Cagliari and Alghero
+    ((1715,), RIGA, "Tsardom of Muscovy", AllBut("Sweden")), ((1650, 1715), PSKOV_LAND, "Tsardom of Muscovy", AllBut("Polish–Lithuanian Commonwealth")),
+    ((1700,), SEBEZH, "Polish–Lithuanian Commonwealth", AllBut("Tsardom of Muscovy")), ((1600,), TOROPETS, "Tsardom of Muscovy", AllBut("Poland-Lithuania")),
+    ((1715,), YEDISAN, "Ottoman Empire", AllBut("Polish–Lithuanian Commonwealth", "Tsardom of Muscovy")),
+]
+rename(1715, {"Egypt": "Ottoman Empire"})  # a province; the dynasty that broke away came with Mehmed Ali
+
+# --- After a second reader had gone through the three new maps town by town. Where an older layer had the same fault it is corrected there as well
+UPPER_MARCH = [(-2.0, 41.9), (-1.95, 42.2), (-1.5, 42.25), (-1.0, 42.27), (-0.4, 42.28), (0.2, 42.2), (0.7, 42.1), (0.9, 41.5), (-2.0, 41.5)]  # Tudela, Huesca, Barbastro
+HAINAUT = [(3.12, 50.0), (3.15, 50.24), (3.38, 50.33), (3.45, 50.47), (4.3, 50.5), (4.3, 49.97)]  # Cambrai and Valenciennes, east of the Scheldt
+AZERBAIJAN = [(44.45, 38.95), (44.5, 38.2), (44.65, 37.6), (44.75, 36.9), (45.3, 36.5), (46.5, 36.4), (47.6, 36.9), (48.3, 37.4), (48.55, 37.9), (48.95, 38.4), (48.95, 39.0), (48.2, 39.4), (47.3, 39.2), (46.5, 38.9), (45.7, 38.95),
+              (45.0, 39.3)]
+BAR = [(4.95, 48.55), (4.95, 48.95), (5.2, 49.02), (5.45, 48.95), (5.6, 49.05), (6.3, 48.95), (6.3, 48.4), (6.0, 48.0), (5.6, 48.15), (5.3, 48.5)]
+RAVENSBERG = [(8.3, 51.95), (8.5, 51.88), (8.75, 52.0), (8.75, 52.1), (8.95, 52.17), (9.1, 52.27), (9.1, 52.45), (8.75, 52.5), (8.5, 52.45), (8.45, 52.3), (8.3, 52.15)]  # with Minden
+GEX = [(5.8, 46.12), (5.98, 46.4), (6.08, 46.46), (6.15, 46.36), (6.1, 46.27), (6.0, 46.2)]
+SAALKREIS = [(11.75, 51.4), (12.1, 51.38), (12.15, 51.6), (11.95, 51.75), (11.65, 51.7), (11.6, 51.5)]
+ASSIGN += [
+    ((-100, -50), rect(56.0, 23.0, 64.0, 39.5), "Parthia", AllBut("Kushan Empire")),  # the Kushans came a century later
+    ((-100, -50), rect(-2.5, 28.0, 4.7, 37.8), "Mauretania", AllBut("Numidia")),  # given to Bocchus in 105 BC
+    ((-50,), [(40.6, 38.0), (41.5, 37.85), (43.0, 37.85), (44.2, 38.0), (44.2, 39.2), (40.6, 39.2)], "Armenia", AllBut("Parthia")),
+    ((-146, -100), [(42.2, 37.95), (43.0, 37.85), (44.2, 38.0), (44.2, 39.2), (42.2, 39.2)], "Armenia", AllBut("Parthia")),  # round Lake Van
+    ((-100, -50), [(35.6, 31.0), (35.7, 31.6), (36.1, 31.75), (36.15, 32.45), (36.35, 32.65), (36.9, 32.6), (37.6, 32.1), (37.6, 31.0), (36.6, 30.7)], "Nabatean Kingdom", AllBut("Roman Republic", "Seleucid Kingdom", None)),  # Bostra
+    ((-50,), [(37.4, 33.2), (37.6, 34.3), (37.9, 35.1), (38.7, 35.3), (39.4, 35.4), (39.3, 34.9), (38.4, 33.8), (37.6, 33.1)], None, AllBut("Roman Republic")),  # Palmyra, between the two empires
+    ((962,), [(-9.2, 40.12), (-8.4, 40.15), (-7.6, 40.3), (-6.9, 40.6), (-6.9, 41.4), (-9.2, 41.4)], "León", AllBut("Caliphate of Córdoba")),  # Coimbra and Viseu, until al-Mansur
+    ((962, 1000), UPPER_MARCH, "Caliphate of Córdoba", AllBut("Navarre", "Aragón", "Castilla")), ((1095,), UPPER_MARCH, "Taifa of Zaragoza", AllBut("Navarre", "Aragón")),
+    ((1100,), rect(-2.0, 41.6, -1.2, 42.2), "Taifa of Zaragoza", AllBut("Navarre", "Aragón")),  # Tudela fell in 1119
+    ((962, 1000), rect(-3.05, 42.25, -2.5, 42.6), "Navarre", AllBut("Castilla")),  # Nájera
+    ((962, 1000, 1095, 1100), EAST_BRITTANY, "Britany", AllBut("Kingdom of France")), ((1279, 1300, 1347, 1400, 1453, 1492), EAST_BRITTANY, "Britany", AllBut("France")),  # with Rennes and Nantes, its capitals
+    ((962,), rect(19.0, 40.95, 19.9, 41.7), "Byzantine Empire", AllBut("Bulgar Khanate")),  # Dyrrhachium
+    ((962,), [(24.3, 42.32), (24.4, 41.95), (25.1, 41.95), (25.25, 42.32)], "Bulgar Khanate", AllBut("Byzantine Empire")),  # Philippopolis
+    ((962,), rect(35.4, 44.3, 38.6, 45.8), "Khazars", AllBut("Kyivan Rus")),  # Tmutarakan came after 965
+    ((962,), AZERBAIJAN, "Sallarids", AllBut("Armenia", "Buwayhid Emirates")), ((1000,), AZERBAIJAN, "Rawadids", AllBut("Armenia", "Buwayhid Emirates")),
+    ((962, 1000), rect(47.3, 41.75, 49.5, 42.6), "Derbent", AllBut("Buwayhid Emirates")), ((962, 1000), rect(47.75, 40.9, 49.6, 41.75), "Shirvan", AllBut("Buwayhid Emirates")),
+    ((962, 1000), rect(46.0, 40.3, 47.75, 41.75), "Arran", AllBut("Buwayhid Emirates")),
+    ((962,), rect(46.5, 38.9, 49.6, 40.3), "Sallarids", AllBut("Buwayhid Emirates")), ((1000,), rect(46.5, 38.9, 49.6, 40.3), "Rawadids", AllBut("Buwayhid Emirates")),  # Mughan
+    ((962,), [(37.3, 37.75), (37.9, 37.48), (38.8, 37.48), (38.9, 38.2), (37.3, 38.2)], "Byzantine Empire", AllBut("Hamdanids")),  # Samosata, taken in 958
+    ((962, 1000, 1095, 1100, 1187, 1200, 1212), HAINAUT, "Holy Roman Empire", AllBut("Kingdom of France")),
+    ((962, 1000, 1095, 1100), rect(13.3, 44.7, 14.3, 45.6), "Holy Roman Empire", AllBut("Venice")),  # the march of Istria
+    ((1756, 1783), rect(13.3, 44.7, 14.2, 45.6), "Venice", AllBut("Austrian Empire")),  # the coast of Istria, Venetian until 1797
+    ((1756, 1783, 1800, 1815), rect(13.6, 45.6, 14.1, 45.85), "Austrian Empire", AllBut("Venice", "Venetia")),  # Trieste
+    ((1756,), [(31.8, 46.3), (31.9, 47.15), (33.4, 47.15), (33.35, 46.85), (32.6, 46.5)], "Ottoman Empire", AllBut("Russian Empire")),  # Russian from 1774
+    ((1756, 1783, 1800), rect(9.5, 50.0, 12.8, 52.4), "Holy Roman Empire", AllBut("Thuringia")),  # three pieces in the Harz and the Eichsfeld, not the Thuringian duchies
+    ((1756, 1783, 1800), SAALKREIS, "Prussia", AllBut("Saxony")), ((1756, 1783, 1800, 1815, 1861), RAVENSBERG, "Prussia", AllBut("Hanover", "Lippe-Detmold")),
+    ((1756,), BAR, "Lorraine", AllBut("France")),
+    ((1756, 1783, 1800), [(27.9, 61.45), (28.1, 61.95), (28.6, 62.1), (29.5, 62.0), (30.0, 61.6)], "Russian Empire", AllBut("Sweden")),  # Savonlinna, from 1743
+    ((1756,), rect(44.0, 45.0, 75.0, 60.0), "Quazaq Khanate", AllBut("central Asian khanates")), ((1756,), rect(44.0, 30.0, 75.0, 45.0), "Khiva Khanate", AllBut("central Asian khanates")),  # apart, as in 1715
+    ((1500,), rect(29.9, 56.0, 31.2, 56.65), "Grand Duchy of Moscow", AllBut("Pskov")),
+    ((1650, 1700), GEX, "France", AllBut("Swiss Confederation", "Switzerland")), ((1812, 1815, 1861, 1871, 1878, 1880, 1900, 1914, 1920, 1930, 1938, 1945, 1960, 1991, 1994, 2000), GEX, "France", AllBut("Switzerland")),
+    ((1812,), [*GEX[:3], (6.25, 46.32), (6.35, 46.2), (6.2, 46.05), (5.9, 46.1)], "France", AllBut("Switzerland")),  # Geneva, annexed from 1798 to 1813
+]
+subject(962, "Kingdom of France", ["County of Barcelona"])

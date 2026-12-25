@@ -509,7 +509,7 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
       moved = true;
       const [t, text] = (s != null && TEXT[id].overviews[s]) || ["", ""];
       const out = s == null ? tr(y < ATLAS[id].eras[0] ? "open.before" : "open.after", { y: fy(y < ATLAS[id].eras[0] ? ATLAS[id].eras[0] : ATLAS[id].end) }) : "";
-      a.querySelector(".op-place").innerHTML = `<span>${esc(TEXT[id].title + (era >= 0 && TEXT[id].eras[era] ? ` · ${TEXT[id].eras[era]}` : ""))}</span>${s == null ? "" : `<span class="op-snap">${esc(tr("open.snap", { y: fy(s) }))}</span>`}`;
+      a.querySelector(".op-place").innerHTML = `<span>${esc(TEXT[id].place + (era >= 0 && TEXT[id].eras[era] ? ` · ${TEXT[id].eras[era]}` : ""))}</span>${s == null ? "" : `<span class="op-snap">${esc(tr("open.snap", { y: fy(s) }))}</span>`}`;
       a.querySelector("b").textContent = t || out;
       a.querySelector("p").textContent = firstSentence(text);
       a.classList.toggle("off", s == null);

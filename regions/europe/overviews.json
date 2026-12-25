@@ -97,6 +97,15 @@
   "numidia",
   "minor states"
  ],
+ "-50": [
+  "rome",
+  "Caesar's provinces",
+  "dacia",
+  "persia",
+  "Armenia",
+  "numidia",
+  "Ptolemaic Kingdom"
+ ],
  "-1": [
   "rome",
   "persia",
@@ -267,6 +276,16 @@
   "hungary",
   "moravia"
  ],
+ "962": [
+  "hre",
+  "france",
+  "byzantine",
+  "cordoba",
+  "Fatimid Caliphate",
+  "hungary",
+  "kyivan_rus",
+  "Khazars"
+ ],
  "1000": [
   "hre",
   "byzantine",
@@ -429,6 +448,15 @@
   "austria",
   "russia",
   "sweden"
+ ],
+ "1756": [
+  "prussia",
+  "austria",
+  "france",
+  "britain",
+  "russia",
+  "poland",
+  "ottoman"
  ],
  "1783": [
   "britain",

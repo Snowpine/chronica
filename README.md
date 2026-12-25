@@ -2,9 +2,9 @@
 
 [中文说明](README.zh.md)
 
-Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧陆古今), which covers Europe from 700 BC to AD 2000: 70 border snapshots, the territory that changed hands between each pair of them, 333 events and 23 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
+Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧洲历史地图), which covers Europe from 700 BC to AD 2000: 73 border snapshots, the territory that changed hands between each pair of them, 333 events and 23 story chapters. Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
 
-The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中华古今), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 79 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 369 events, 88 cities with their names through history, and 19 story chapters, all with full texts.
+The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中国历史地图), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 80 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 369 events, 88 cities with their names through history, and 19 story chapters, all with full texts.
 
 The site opens on a 3D globe that shows both regions in the same year on one time axis. The maps are drawn on shaded terrain, which can be tilted into relief.
 
@@ -17,7 +17,7 @@ The site opens on a 3D globe that shows both regions in the same year on one tim
 - **Story**: chapters such as *The Century of Athens* or *The Age of Napoleon*, each a sequence of steps that moves the map. Campaigns, voyages, migrations and trade routes draw themselves on it, and each chapter opens with a historical picture. "Read in full" opens the reading view: the chapter on the right, the map on the left following the section you are reading.
 - **Compare**: two years side by side with a draggable divider, the largest gains and losses, and the events in between.
 - **Search** (`/`): states, lineages, cities (also under their former names), events and stories, including common nicknames such as *HRE*, *WWII*, 神罗, 一战. It also reads the texts themselves, so a person or thing that has no entry of its own (*Nightingale*, 秦始皇) leads to the story step or event that tells of it, in this region or in another.
-- **Regions**: the title at the top left opens an index map with a frame round every region, and a card for each that says what is happening there in the year on screen. Choosing one keeps the year.
+- **Regions**: the title at the top left opens a picture for each region; click one to go there. The year stays the same.
 - **Links**: the address always reflects the view, so any view can be shared (see [Links](#links)).
 
 ## Running it locally
@@ -57,7 +57,6 @@ chronica/
   404.html                   what an unknown address shows                                  — built
   js/ground.js               the map's ground: terrain, painted states, dissolves, tilt (WebGL 2)
   js/opening.js              the opening globe
-  js/regions.js              the region picker under the title
   js/search.js               the search in the texts of stories, events and descriptions
   js/vendor/                 d3 and TopoJSON client, unchanged
   fonts/                     the fonts, cut to the characters in use (see Fonts)            — built
@@ -81,6 +80,7 @@ chronica/
       overviews.json         the main powers of each snapshot, for its overview: {year: [identity id, …]}
       routes.json            optional: campaigns, voyages, migrations and trade drawn at story steps
       art.json  art/         optional: one picture per story chapter; the -card.jpg files are built
+      cover.webp             the picture in the region picker, cut from one of them
       locales/
         en.json  zh.json     the region's content: names, eras, events, stories, search aliases
       polities.py            how to read the border source: snapshots, lineages, corrections
@@ -226,9 +226,9 @@ Ancient snapshots include many peoples and archaeological cultures (Celts, Halls
    Two optional files enrich the chapters:
    - `routes.json`: `{chapter id: {step, from 1: [{"id", "kind", "tone"?, "path": [[longitude, latitude], …]}]}}`. `kind` is `army`, `voyage`, `trade`, `migration` or `plague`; `"tone": "b"` marks the other side. The path is smoothed, and drawn in the order of the points.
    - `art.json`: `{chapter id: {"file", "w", "h", "pos"?, "source", "via"?}}`, with the file in `art/`, next to a copy 640 px wide named `<name>-s.webp` for the cards. `pos` is the CSS `object-position` of the crop `source` the page the picture comes from, and `via` that site's name when it is not Wikimedia Commons.
-5. **List the region.** Add its id to `REGIONS` in `index.html`, and its name and subtitle to `regions` in each interface locale (`locales/<lang>.json`), which the region picker under the title shows, together with a short name of its place as `place.<id>` under `ui`. Open `http://localhost:8000/?region=<id>`. The first region in the list is the default.
+5. **List the region.** Add its id to `REGIONS` in `index.html`, and its name and subtitle to `regions` in each interface locale (`locales/<lang>.json`), together with a short name of its place as `place.<id>` under `ui`. The region picker under the title shows that short name below the region's picture, `regions/<id>/cover.webp` (360 x 270 pixels). Open `http://localhost:8000/?region=<id>`. The first region in the list is the default.
    To work on a region before it goes live, also add its id to `UNPUBLISHED` and a `/regions/<id>/` line to `.assetsignore`. A local copy then shows it like the others, while the deployment leaves its folder out and the live site neither lists nor opens it. `check.py` reports it when the two lists disagree.
-6. **Bake the terrain and refresh the globe** (see [Terrain](#terrain-relief-and-globe)). Without `relief/` the region's map is flat. The picker's index map and the opening take the region's place from its `window`: the index map widens to take it in, and from three regions on the opening shows their cards in a row, where the globe turns to the marked one. The globe's finer terrain covers `OLD_WORLD` (in `build_relief.py` and `js/opening.js`); beyond it the coarser world image is used.
+6. **Bake the terrain and refresh the globe** (see [Terrain](#terrain-relief-and-globe)). Without `relief/` the region's map is flat. The opening takes the region's place from its `window`; from three regions on it shows their cards in a row, where the globe turns to the marked one. The globe's finer terrain covers `OLD_WORLD` (in `build_relief.py` and `js/opening.js`); beyond it the coarser world image is used.
 7. **Check it.** Run `python3 scripts/check.py <id>`. It lists untranslated names, story steps that don't match, unknown event keys, lineage mismatches and other problems.
 
 ## Links
