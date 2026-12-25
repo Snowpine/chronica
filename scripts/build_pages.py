@@ -137,13 +137,22 @@ def chapter_page(url, langs, lang, region, chapters, i, art, years, maps):
 <p><a href="{at(n)}">{esc(t.tr("page.map"))}</a>{of}</p>
 </div>"""
         facts = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in more.get("facts", []))
+        own = art.get(f"{c['id']}/{n}")  # the step's own picture stands after the first paragraph
+        shot = ""
+        if own:
+            cap, by = t.art.get(f"{c['id']}/{n}", ["", ""])
+            shot = f"""<figure class="pic"><img src="{up}regions/{region}/art/{own["file"]}" width="{own["w"]}" height="{own["h"]}" alt="" style="aspect-ratio: {max(1.25, own["w"] / own["h"]):.3f}" loading="lazy">
+<figcaption>{esc(cap)}<br>{esc(by)} · <a href="{esc(own["source"])}" rel="noopener">{esc(own.get("via", "Wikimedia Commons"))}</a></figcaption></figure>
+"""
+        paras = [f"<p>{esc(p)}</p>" + chr(10) for p in more.get("p", [])]
+        body = "".join(paras[:1]) + shot + "".join(paras[1:])
         toc.append(f'<li><a href="#{n}"><span>{t.fy(when(s))}</span>{esc(title)}</a></li>')
         steps.append(f"""<section id="{n}">
 <p class="when">{t.fy(when(s))}</p>
 <h2>{esc(title)}</h2>
 <p class="lead">{esc(lead)}</p>
 {see}
-{"".join(f"<p>{esc(p)}</p>" + chr(10) for p in more.get("p", []))}{f'<dl aria-label="{esc(t.tr("read.facts"))}">{facts}</dl>' + chr(10) if facts else ""}</section>""")
+{body}{f'<dl aria-label="{esc(t.tr("read.facts"))}">{facts}</dl>' + chr(10) if facts else ""}</section>""")
     figure = ""
     if pic:
         cap, by = t.art.get(c["id"], ["", ""])
@@ -256,6 +265,8 @@ def cards():
     from PIL import Image
     for r in site()[2]:
         for ch, pic in load(f"regions/{r}/art.json").items():
+            if "/" in ch:  # a step's picture, not a cover
+                continue
             im = Image.open(f"{ROOT}/regions/{r}/art/{pic['file']}").convert("RGB")
             px, py = (float(v.rstrip("%")) / 100 for v in pic.get("pos", "50% 50%").split())
             k = min(im.width / CARD[0], im.height / CARD[1])

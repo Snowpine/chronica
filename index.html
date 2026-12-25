@@ -2001,6 +2001,13 @@ window.BOOT = (() => {
     return a ? `<figure class="rd-art">${artImg(c, "")}<figcaption>${title ? `<b>${esc(title)}</b> ${esc(credit)} · ` : ""}<a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(a.via || "Wikimedia Commons")}</a></figcaption></figure>` : "";
   }
 
+  // a step's own picture (art.json, key "chapter/step"): shown whole, a tall one on a quiet ground
+  function stepArt(c, i) {
+    const k = `${c.id}/${i + 1}`, a = ART[k], [title, credit] = LOC.art[k] || [];
+    return a ? `<figure class="st-art"><img src="${RDIR}/art/${a.file}" width="${a.w}" height="${a.h}" alt="" loading="lazy" decoding="async" style="aspect-ratio: ${Math.max(1.25, a.w / a.h).toFixed(3)}">
+      <figcaption>${title ? `<b>${esc(title)}</b> ${esc(credit)} · ` : ""}<a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(a.via || "Wikimedia Commons")}</a></figcaption></figure>` : "";
+  }
+
   function storySec() {
     if (state.mode !== "story") return "";
     if (!state.story) {
@@ -2023,7 +2030,7 @@ window.BOOT = (() => {
         `<button class="sd${j === i ? " on" : ""}" data-act="sstep" data-i="${j}" aria-label="${esc(tr("story.stepLabel", { n: j + 1, t: o.t }))}"></button>`).join("")}</div>
       <div class="story-nav"><button class="btn" data-act="sprev">${esc(tr(i ? "story.prev" : "story.toc"))}</button>
         <button class="btn primary" data-act="snext">${esc(nextLabel)}</button></div>
-      ${c.chart ? `<div class="story-chart"><div class="cap">${esc(tr("chart", { t: c.title }))}</div>${chartSlot(state.story.ch, st.y)}</div>` : ""}</div>`;
+      ${c.chart ? `<div class="story-chart"><div class="cap">${esc(tr("chart", { t: c.title }))}</div>${chartSlot(state.story.ch, st.y)}</div>` : ""}${stepArt(c, i)}</div>`;
   }
 
   // A step is shared as its chapter's page under read/ (scripts/build_pages.py), whose head gives the link the chapter's
@@ -2117,7 +2124,7 @@ window.BOOT = (() => {
         <ol class="rd-toc">${c.steps.map((st, j) => `<li><button data-act="rd-go" data-i="${j}"><span class="yr" style="min-width: ${yw}em">${fy(st.when)}</span>${esc(st.t)}</button></li>`).join("")}</ol></header>
       ${c.steps.map((st, j) => `<section class="rd-step" data-i="${j}">
         <div class="rd-k">${esc(tr("read.step", { n: j + 1 }))} · ${fy(st.when)}${mapOf(st)}</div><h3>${esc(st.t)}</h3>
-        <p class="rd-lead">${esc(st.b)}</p>${(st.long ? st.long.p : []).map(t => `<p>${esc(t)}</p>`).join("")}${facts(st.long && st.long.facts)}</section>`).join("")}
+        <p class="rd-lead">${esc(st.b)}</p>${(st.long ? st.long.p : []).map((t, n) => `<p>${esc(t)}</p>${n ? "" : stepArt(c, j)}`).join("") || stepArt(c, j)}${facts(st.long && st.long.facts)}</section>`).join("")}
       <div class="rd-end">${nextCh ? `<button class="btn" data-act="rd-next">${esc(tr("story.nextChapter", { t: nextCh.title }))}</button>` : ""}
         <button class="btn primary" data-act="unread">${esc(tr("read.close"))}</button></div></article>`;
   }

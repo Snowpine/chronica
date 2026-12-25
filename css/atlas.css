@@ -506,6 +506,11 @@ h2 + .row, h3 + .row { border-top: 0; }
 .story-nav .btn:not(.primary) { flex: none; }
 .story-chart { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .story-chart .cap { font-size: 12.5px; color: var(--muted); }
+.st-art { margin: 32px 0 0; }
+.st-art img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: scale-down; border-radius: 12px; background: var(--wash); }
+.st-art figcaption { margin-top: 8px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.st-art a { color: inherit; }
+.rd-step .st-art { margin: 8px 0 26px; }
 .chart-slot { margin: 8px 0 2px; }
 .rd-head .chart-slot { margin: 18px 0 4px; }
 .chart { display: block; width: 100%; max-width: 440px; height: auto; overflow: visible; }

@@ -110,7 +110,7 @@ def check_pages(regions, unpublished):
         errors.append(f"{p}: its chapter is gone or unpublished; delete it")
     for r in set(regions) - set(unpublished):
         art = f"{ROOT}/regions/{r}/art.json"
-        for ch in load(art) if os.path.exists(art) else []:
+        for ch in [k for k in load(art) if "/" not in k] if os.path.exists(art) else []:
             if not os.path.exists(f"{ROOT}/regions/{r}/art/{ch}-card.jpg"):
                 errors.append(f"regions/{r}/art/{ch}-card.jpg: missing, run scripts/build_pages.py cards")
 
@@ -234,9 +234,13 @@ def check_region(rid, langs, types):
     routes = check_routes(where, load(f"{rdir}/routes.json"), stories, rc["window"]) if os.path.exists(f"{rdir}/routes.json") else set()
     art = load(f"{rdir}/art.json") if os.path.exists(f"{rdir}/art.json") else {}
     for ch, a in art.items():
-        if ch not in {c["id"] for c in stories}:
-            errors.append(f"{where}/art.json: no chapter {ch!r}")
-        for f in (str(a.get("file")), "-s".join(os.path.splitext(str(a.get("file"))))):  # the picture, and the small copy for the cards
+        cid, _, n = ch.partition("/")  # a chapter's cover, or "chapter/step": a step's own picture
+        size = {c["id"]: len(c["steps"]) for c in stories}.get(cid)
+        if size is None or n and not (n.isdigit() and 1 <= int(n) <= size):
+            errors.append(f"{where}/art.json: no chapter or step {ch!r}")
+        if not (isinstance(a.get("w"), int) and isinstance(a.get("h"), int)):
+            errors.append(f"{where}/art.json {ch}: no width and height")
+        for f in (str(a.get("file")), *([] if n else ["-s".join(os.path.splitext(str(a.get("file"))))])):  # the picture, and a cover's small copy for the cards
             if not os.path.exists(f"{rdir}/art/{f}"):
                 errors.append(f"{where}/art.json {ch}: no file art/{f}")
         if not str(a.get("source", "")).startswith("https://"):

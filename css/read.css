@@ -56,6 +56,8 @@ dd { margin: 0; text-align: right; font-weight: 500; }
 /* a step's map: the picture (scripts/step_maps.py) with its names laid over it, placed so that they clear each other at this column and on a phone */
 .map { margin: 6px 0 24px; }
 .map > a { position: relative; display: block; overflow: hidden; border-radius: 12px; background: var(--wash); text-decoration: none; }
+.pic { max-width: none; margin: 6px 0 24px; padding: 0; }
+.pic img { aspect-ratio: auto; max-height: 480px; object-fit: scale-down; border-radius: 12px; }
 .map img { display: block; width: 100%; height: auto; }
 .map span { position: absolute; translate: -50% -50%; font-size: 12px; line-height: 1; white-space: nowrap; color: var(--label); opacity: .8; text-shadow: 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 5px var(--halo); }
 .map .on { font: var(--black) 14px/1 var(--f-display); opacity: 1; }
@@ -100,8 +102,8 @@ dd { margin: 0; text-align: right; font-weight: 500; }
   .bar { gap: 16px; padding: 14px 18px; }
   .bar .home { font-size: 19px; }
   figure { padding: 0; }
-  figure img { border-radius: 0; aspect-ratio: 16 / 9; }
-  figcaption { padding: 0 18px; }
+  figure:not(.pic) img { border-radius: 0; aspect-ratio: 16 / 9; }
+  figure:not(.pic) figcaption { padding: 0 18px; }
   .head, article section { padding-inline: 18px; }
   .head { padding-top: 30px; }
   .more { padding-inline: 18px; }
