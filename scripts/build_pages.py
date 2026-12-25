@@ -141,7 +141,7 @@ def chapter_page(url, langs, lang, region, chapters, i, art, years, maps):
         shot = ""
         if own:
             cap, by = t.art.get(f"{c['id']}/{n}", ["", ""])
-            shot = f"""<figure class="pic"><img src="{up}regions/{region}/art/{own["file"]}" width="{own["w"]}" height="{own["h"]}" alt="" style="aspect-ratio: {max(1.25, own["w"] / own["h"]):.3f}" loading="lazy">
+            shot = f"""<figure class="pic"><a href="{up}regions/{region}/art/{own["file"]}"><img src="{up}regions/{region}/art/{own["file"]}" width="{own["w"]}" height="{own["h"]}" alt="{esc(cap)}" style="aspect-ratio: {max(1.25, own["w"] / own["h"]):.3f}" loading="lazy"></a>
 <figcaption>{esc(cap)}<br>{esc(by)} · <a href="{esc(own["source"])}" rel="noopener">{esc(own.get("via", "Wikimedia Commons"))}</a></figcaption></figure>
 """
         paras = [f"<p>{esc(p)}</p>" + chr(10) for p in more.get("p", [])]
@@ -157,7 +157,7 @@ def chapter_page(url, langs, lang, region, chapters, i, art, years, maps):
     if pic:
         cap, by = t.art.get(c["id"], ["", ""])
         pos = f' style="object-position: {pic["pos"]}"' if pic.get("pos") else ""
-        figure = f"""<figure><img src="{up}regions/{region}/art/{pic["file"]}" width="{pic["w"]}" height="{pic["h"]}" alt="{esc(cap)}"{pos}>
+        figure = f"""<figure><a href="{up}regions/{region}/art/{pic["file"]}"><img src="{up}regions/{region}/art/{pic["file"]}" width="{pic["w"]}" height="{pic["h"]}" alt="{esc(cap)}"{pos}></a>
 <figcaption>{esc(cap)}<br>{esc(by)} · <a href="{esc(pic["source"])}" rel="noopener">{esc(pic.get("via", "Wikimedia Commons"))}</a></figcaption></figure>
 """
     link = lambda j, key: f'<a href="../{chapters[j]["id"]}/"><small>{esc(t.tr(key))}</small><b>{esc(t.stories[chapters[j]["id"]]["title"])}</b></a>' if 0 <= j < len(chapters) else "<span></span>"

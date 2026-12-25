@@ -28,6 +28,7 @@ h1, h2, b { font-family: var(--f-display); font-weight: var(--black); text-wrap:
 .bar nav { margin-left: auto; display: flex; gap: 16px; }
 
 figure { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+figure > a { display: block; }
 figure img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 14px; background: var(--wash); }
 figcaption { margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
 

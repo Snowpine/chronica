@@ -109,6 +109,7 @@ window.BOOT = (() => {
     <div class="read-year" id="read-year"></div>
     <button class="off" id="off" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span></span></button>
     <div class="tip" id="tip" hidden></div>
+    <div class="peek" id="peek" hidden></div>
     <div class="maphint" id="maphint" hidden data-i18n="twoFinger">用两指移动和缩放地图</div>
     <noscript><div class="loading">The atlas needs JavaScript; its stories can be read without: <a href="read/en/">English</a> · <a href="read/zh/" lang="zh">故事文字版（中文）</a></div></noscript>
     <div class="loading" id="loading" data-i18n="loading">载入中 · Loading…</div>
@@ -158,6 +159,7 @@ window.BOOT = (() => {
   </div>
 </div>
 <dialog class="about" id="about" aria-labelledby="about-h"></dialog>
+<dialog class="pic" id="pic" aria-labelledby="pic-t"></dialog>
 
 <script>
 (async function () {
@@ -461,6 +463,7 @@ window.BOOT = (() => {
   // first such zoom, as a place and a zoom level so that it survives a change of the map's size. Once the reader moves
   // the map, it stays where they put it.
   let viewBack = null;
+  const viewOf = {}; // the view each mode was left with (a story's steps have their own)
   let covered = []; // boxes over the map (title, buttons) that names and labels keep clear of
   let featsA = [], divX = .5; // compare mode: left-year features and the divider position as a share of the map width
   const comparing = () => state.mode === "compare";
@@ -486,7 +489,7 @@ window.BOOT = (() => {
       svg.node().__zoom = zt;
     }
     moved();
-  });
+  }).on("end", () => { if (state.mode !== "story" && proj) viewOf[state.mode] = { at: proj.invert(zt.invert(mid())), k: zt.k }; });
   svg.call(zoom);
   // In the one-column layout the page scrolls past the map: one finger scrolls the page, two fingers move the map.
   const oneColumn = matchMedia("(max-width: 860px)");
@@ -1279,6 +1282,7 @@ window.BOOT = (() => {
     tip.style.transform = `translate(${Math.max(4, x)}px,${Math.max(4, y)}px)`;
   }
   const hideTip = () => { tip.hidden = true; };
+  let resting = null; // where the pointer rests over the map
   function polyTip(p) {
     if (p.i === "_none") return `<b>${esc(pname("_none"))}</b>`;
     const name = pname(p.n), en = enName(p.n);
@@ -1311,8 +1315,12 @@ window.BOOT = (() => {
       hideTip();
       return moved();
     }
-    if (ev.pointerType === "touch" || ev.buttons) return hideTip();
-    const t = ev.target, evG = t.closest && t.closest(".ev");
+    if (ev.pointerType === "touch" || ev.buttons) { resting = null; return hideTip(); }
+    resting = { clientX: ev.clientX, clientY: ev.clientY };
+    tipAt(resting, ev.target);
+  }).on("pointerleave", () => { resting = null; hideTip(); });
+  function tipAt(ev, t) {
+    const evG = t.closest && t.closest(".ev");
     if (evG) return showTip(evTip(d3.select(evG).datum().e), ev);
     if (t.closest && t.closest(".cmp-div")) return hideTip();
     const { chg, poly } = pick(...d3.pointer(ev, svg.node()));
@@ -1320,9 +1328,18 @@ window.BOOT = (() => {
     if (chg) return showTip(chgTip(chg.properties), ev);
     if (poly) return showTip(polyTip(poly.properties), ev);
     hideTip();
-  }).on("pointerleave", hideTip);
+  }
+  function retip() { // the year changed by a key or while the map plays, and the pointer has not moved
+    if (!resting) return;
+    const t = document.elementFromPoint(resting.clientX, resting.clientY);
+    if (t && svg.node().contains(t)) tipAt(resting, t); else hideTip();
+  }
 
   svg.on("click", ev => {
+    chooseAt(ev);
+    uncover(d3.pointer(ev, svg.node()));
+  });
+  function chooseAt(ev) {
     const t = ev.target, evG = t.closest && t.closest(".ev");
     if (evG) return select({ kind: "event", id: d3.select(evG).datum().e.id });
     if (t.closest && t.closest(".cmp-div")) return; // a click on the compare divider is not a click on the map
@@ -1330,7 +1347,14 @@ window.BOOT = (() => {
     if (chg) return select({ kind: "ident", id: chg.properties.to });
     if (poly && poly.properties.i !== "_none") return select({ kind: "ident", id: poly.properties.i, side: left ? "a" : "b" });
     select(null);
-  });
+  }
+  function uncover([x, y]) { // on a phone: what was tapped comes out from under the small card that names it
+    const top = peekEl.hidden ? Infinity : peekEl.offsetTop - 34;
+    if (y < top || y > H || x > peekEl.offsetLeft + peekEl.offsetWidth) return false;
+    keepView();
+    aim(d3.zoomIdentity.translate(zt.x, zt.y - (y - top)).scale(zt.k), 450, () => {});
+    return true;
+  }
 
   const motion = ms => matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ms;
   // a zoom to a target computed for the map's current size; again() computes and starts it afresh after a refit
@@ -1341,28 +1365,30 @@ window.BOOT = (() => {
   // forSel: the zoom shows a selection, so keep the view to return to (viewBack)
   const keepView = () => { viewBack = viewBack || (zt.k === 1 && !zt.x && !zt.y ? { home: true } : { at: proj.invert(zt.invert(mid())), k: zt.k }); };
   const mid = () => [(V[0] + V[2]) / 2, (V[1] + V[3]) / 2];
-  const centred = (x, y, k) => d3.zoomIdentity.translate(mid()[0] - k * x, mid()[1] - k * y).scale(k); // puts map point x, y in the middle
+  const foot = () => peekEl.hidden ? V[3] : Math.min(V[3], peekEl.offsetTop); // on a phone the small card covers the foot of the map
+  const open = () => [mid()[0], (V[1] + foot()) / 2];
+  const centred = (x, y, k, [mx, my] = open()) => d3.zoomIdentity.translate(mx - k * x, my - k * y).scale(k); // puts map point x, y in the middle
   function restoreView() {
     const v = viewBack;
     viewBack = null;
     if (!v) return;
     const go = () => {
       const [x, y] = v.home ? [0, 0] : proj(v.at);
-      aim(v.home ? d3.zoomIdentity : centred(x, y, v.k), 500, go);
+      aim(v.home ? d3.zoomIdentity : centred(x, y, v.k, mid()), 500, go);
     };
     go();
   }
   function zoomToFeature(f, forSel) {
     if (forSel) keepView();
     const [[x0, y0], [x1, y1]] = path.bounds(f);
-    const k = Math.max(.5, Math.min(6, .7 / Math.max((x1 - x0) / (V[2] - V[0]), (y1 - y0) / (V[3] - V[1]))));
+    const k = Math.max(.5, Math.min(6, .7 / Math.max((x1 - x0) / (V[2] - V[0]), (y1 - y0) / (foot() - V[1]))));
     aim(centred((x0 + x1) / 2, (y0 + y1) / 2, k), 900, () => zoomToFeature(f));
   }
   // Bring a point into view at the current zoom, and only if it is out of sight: a selected event should not take the
   // reader away from the map they were reading.
   function reveal(px, py, again) { // px, py: projected coordinates
     const [x, y] = ground.project(px, py), m = 40;
-    if (x >= V[0] + m && x <= V[2] - m && y >= V[1] + m && y <= V[3] - m) return;
+    if (x >= V[0] + m && x <= V[2] - m && y >= V[1] + m && y <= foot() - m) return;
     aim(centred(px, py, zt.k), 600, again);
   }
   const revealPoint = (lon, lat) => reveal(...proj([lon, lat]), () => revealPoint(lon, lat));
@@ -1807,6 +1833,26 @@ window.BOOT = (() => {
     return !at || state.story && state.story.ch === at.i ? "" :
       `<button class="link ev-go" data-act="ov-story" data-i="${at.i}" data-s="${at.s}">${esc(tr("overview.story", { t: STORIES[at.i].title }))}&nbsp;→</button>`;
   };
+  // The step to read about a state: the nearest in time of those that mark it on the map, mark its lineage or name it in
+  // their text; the latter two, and a chapter on a theme, count as farther off. None within 120 years: the story of the time.
+  function storyAbout(id, name, year) {
+    const l = IDENTS[id] && IDENTS[id].l, short = name.replace(/\s*[（(].*/, "");
+    const named = latin(short) ? (re => t => re.test(t))(new RegExp(`\\b${short.replace(/[^\w\s-]/g, "\\$&")}\\b`)) : t => short.length > 1 && t.includes(short);
+    let best = null;
+    STORIES.forEach((c, i) => state.story && state.story.ch === i || c.steps.forEach((st, s) => {
+      let d = Math.abs(st.when - year) + (c.theme ? 30 : 0);
+      const most = best ? best.d : 121, hl = st.hl || [];
+      if (d >= most) return;
+      if (!hl.includes(id)) {
+        d += l && hl.includes(l) ? 40 : 20;
+        if (d >= most || !(l && hl.includes(l)) && ![st.t, st.b, ...(st.long ? st.long.p : [])].some(named)) return;
+      }
+      best = { i, s, d, title: c.title };
+    }));
+    const other = !best && state.mode === "explore" && storyFor(YEARS[state.snap]);
+    return best || (other ? { ...other, k: "story.ofTime" } : null);
+  }
+  const storyBtn = at => at ? `<button class="link" data-act="ov-story" data-i="${at.i}" data-s="${at.s}">${esc(tr(at.k || "overview.story", { t: at.title }))} →</button>` : "";
   const recentRange = Y => { const a = Math.max(Y0, Y - windowAt(Y) + 1); return fyr(a || 1, Y); };
   function upcomingEvents() { return EVENTS.filter(e => e.year > state.year).slice(0, 2); }
   const linSwatch = id => {
@@ -1879,7 +1925,7 @@ window.BOOT = (() => {
     const ch = storyFor(y);
     return `<div class="card ov">${head}${ids ? `<div class="ov-ids">${ids}</div>` : ""}
       ${card || `<p class="ov-text">${esc(tx[1])}</p>
-      ${ch ? `<button class="link" data-act="ov-story" data-i="${ch.i}" data-s="${ch.s}">${esc(tr("overview.story", { t: ch.title }))} →</button>` : ""}`}</div>`;
+      ${storyBtn(ch)}`}</div>`;
   }
 
   // body: the rest of the panel. What is listed there is shown by its row, marked, with no card of its own: an event,
@@ -1918,6 +1964,7 @@ window.BOOT = (() => {
       ${prof ? `${prof[0] ? `<p class="when">${esc(prof[0])}</p>` : ""}<p class="prof">${esc(prof[1])}</p>` : ""}
       ${p && p.o ? `<p>${esc(tr("overlord", { name: pname(p.o) }))}</p>` : ""}
       ${metas}
+      ${storyBtn(storyAbout(s.id, name, s.side === "a" && comparing() ? state.yearA : state.year))}
       ${prof ? `<h3>${foldBtn("stat", tr("card.stats"))}</h3>${state.open.stat ? stats : ""}` : stats}
       ${info.l ? `<button class="link" data-act="lineage" data-id="${info.l}"><i style="background:var(--lin-${info.l})"></i>${esc(tr("viewLineage", { name: LOC.lineages[info.l] || info.l }))}</button>` : ""}</div>`;
   }
@@ -1984,7 +2031,7 @@ window.BOOT = (() => {
       <button class="x" data-act="about-x" aria-label="${esc(tr("read.close"))}" title="${esc(tr("read.close"))}">×</button></div>` +
       LOC.about.map(sec => `<section><h3>${esc(sec.h)}</h3>${(sec.p || []).map(t => `<p>${esc(t)}</p>`).join("")}
         ${sec.items ? `<ul>${sec.items.map(item).join("")}</ul>` : ""}</section>`).join("") + `<section class="about-foot">${credits()}</section>`;
-    aboutEl.showModal();
+    showOver(aboutEl);
     aboutEl.scrollTop = 0;
   }
   // a click on the backdrop lands on the dialog itself
@@ -1996,15 +2043,38 @@ window.BOOT = (() => {
     const a = ART[c.id];
     return a ? `<img class="${cls}" src="${RDIR}/art/${cls === "art" ? a.file.replace(/(?=\.\w+$)/, "-s") : a.file}" width="${a.w}" height="${a.h}" alt="" loading="lazy" decoding="async"${a.pos ? ` style="object-position: ${a.pos}"` : ""}>` : "";
   };
+  // a click opens the whole picture over the page; there another shows it at its full size, to be moved about
+  const bigger = (k, img) => `<button class="big" data-act="pic" data-k="${esc(k)}" aria-label="${esc(tr("pic.open", { t: (LOC.art[k] || [""])[0] }))}">${img}</button>`;
+  const picEl = $("#pic");
+  function openPic(k) {
+    const a = ART[k], [title, credit] = LOC.art[k] || ["", ""];
+    picEl.classList.remove("full");
+    picEl.innerHTML = `<button class="x" data-act="pic-x" aria-label="${esc(tr("close"))}" title="${esc(tr("close"))}">×</button>
+      <div class="pic-in"><img src="${RDIR}/art/${a.file}" width="${a.w}" height="${a.h}" alt=""></div>
+      <p><b id="pic-t">${esc(title)}</b> ${esc(credit)} · <a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(a.via || "Wikimedia Commons")}</a></p>`;
+    showOver(picEl);
+    const im = picEl.querySelector("img");
+    picEl.classList.toggle("fits", im.clientWidth >= a.w - 1);
+  }
+  picEl.addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    if (e.target.matches("img") && !picEl.classList.contains("fits")) {
+      const im = e.target, box = im.getBoundingClientRect(), at = [(e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height];
+      const inn = im.parentNode;
+      picEl.classList.toggle("full");
+      inn.scrollLeft = at[0] * inn.scrollWidth - inn.clientWidth / 2; // the place clicked stays in view
+      inn.scrollTop = at[1] * inn.scrollHeight - inn.clientHeight / 2;
+    } else picEl.close();
+  });
   function artFigure(c) {
     const a = ART[c.id], [title, credit] = LOC.art[c.id] || [];
-    return a ? `<figure class="rd-art">${artImg(c, "")}<figcaption>${title ? `<b>${esc(title)}</b> ${esc(credit)} · ` : ""}<a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(a.via || "Wikimedia Commons")}</a></figcaption></figure>` : "";
+    return a ? `<figure class="rd-art">${bigger(c.id, artImg(c, ""))}<figcaption>${title ? `<b>${esc(title)}</b> ${esc(credit)} · ` : ""}<a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(a.via || "Wikimedia Commons")}</a></figcaption></figure>` : "";
   }
 
   // a step's own picture (art.json, key "chapter/step"): shown whole, a tall one on a quiet ground
   function stepArt(c, i) {
     const k = `${c.id}/${i + 1}`, a = ART[k], [title, credit] = LOC.art[k] || [];
-    return a ? `<figure class="st-art"><img src="${RDIR}/art/${a.file}" width="${a.w}" height="${a.h}" alt="" loading="lazy" decoding="async" style="aspect-ratio: ${Math.max(1.25, a.w / a.h).toFixed(3)}">
+    return a ? `<figure class="st-art">${bigger(k, `<img src="${RDIR}/art/${a.file}" width="${a.w}" height="${a.h}" alt="" loading="lazy" decoding="async" style="aspect-ratio: ${Math.max(1.25, a.w / a.h).toFixed(3)}">`)}
       <figcaption>${title ? `<b>${esc(title)}</b> ${esc(credit)} · ` : ""}<a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(a.via || "Wikimedia Commons")}</a></figcaption></figure>` : "";
   }
 
@@ -2145,19 +2215,21 @@ window.BOOT = (() => {
     side.querySelectorAll(".rd-toc li").forEach((n, j) => n.classList.toggle("on", j === i));
     syncHash();
   }
-  // the reading line sits a third of the way down the panel; on phones the page scrolls under the map, so lower
+  // the reading line sits a third of the way down the panel; on phones the page scrolls under the map and the bar below
+  // it, so just under them
   function watchSteps() {
     if (readObs) readObs.disconnect();
-    const page = oneColumn.matches;
+    const page = oneColumn.matches, bar = side.querySelector(".rd-bar"), line = page ? Math.round(parseFloat(getComputedStyle(bar).top) + bar.offsetHeight) + 20 : 0;
     readObs = new IntersectionObserver(entries => {
       if (!state.reading) return;
       const hit = entries.filter(en => en.isIntersecting).map(en => +en.target.dataset.i);
       if (hit.length && hit[hit.length - 1] !== state.story.step) goStep(hit[hit.length - 1], true);
-    }, { root: page ? null : side, rootMargin: page ? "-44% 0px -52% 0px" : "-30% 0px -66% 0px" });
+    }, { root: page ? null : side, rootMargin: page ? `-${line}px 0px ${Math.min(0, line + 30 - innerHeight)}px 0px` : "-30% 0px -66% 0px" });
     side.querySelectorAll(".rd-step").forEach(n => readObs.observe(n));
   }
   // the reading line belongs to the panel or the page depending on the layout, so follow a change of layout
   oneColumn.addEventListener("change", () => { if (state.reading) watchSteps(); });
+  addEventListener("resize", () => { if (state.reading && oneColumn.matches) watchSteps(); });
   // the first step scrolls to the top, so the chapter's title and contents show above it
   function scrollToStep(i) {
     const n = side.querySelector(`.rd-step[data-i="${i}"]`);
@@ -2179,8 +2251,46 @@ window.BOOT = (() => {
 
   // The panel is rebuilt only when its content changes; what moves with every year (the events window, the sparkline's
   // year line) is patched in place, so playback doesn't replace a row under the pointer or the keyboard focus.
+  // On a phone the panel with the card lies below the screen, so what was tapped is named over the foot of the map: a tap
+  // on it goes to the whole card.
+  const peekEl = $("#peek");
+  let peeked = "";
+  function renderPeek() {
+    const s = oneColumn.matches && !state.reading && state.sel;
+    let html = "";
+    if (s) {
+      let sw = "", name, when, text;
+      if (s.kind === "event") {
+        const e = EVENTS[s.id];
+        [name, when, text] = [e.title, `${fy(e.year)} · ${typeName(e.type)}`, e.note];
+      } else {
+        const list = s.side === "a" ? featsA : feats, f = s.kind === "ident" ? list.filter(f => f.properties.i === s.id).sort((a, b) => b.properties.a - a.properties.a)[0] : null;
+        const names = s.kind === "ident" ? (IDENTS[s.id] || {}).names : null, key = f ? f.properties.n : names && names[names.length - 1][0];
+        const prof = key && (LOC.profiles[key] ?? LOC.profiles[srcName(key)]);
+        sw = `<i style="background:${s.kind === "ident" ? linSwatch(s.id) : `var(--lin-${s.id})`}"></i>`;
+        name = key ? pname(key) : LOC.lineages[s.id] || s.id;
+        [when, text] = prof || [f ? approx(f.properties.a) : "", ""];
+      }
+      html = `<button class="peek-go" data-peek="go"><b>${sw}${esc(name)}</b><span>${esc(when)}</span>${text ? `<small>${esc(text)}</small>` : ""}</button>
+        <button class="x" data-peek="x" aria-label="${esc(tr("close"))}">×</button>`;
+    }
+    if (html === peeked) return;
+    peeked = html;
+    peekEl.innerHTML = html;
+    peekEl.hidden = !html;
+  }
+  peekEl.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.peek === "x") return select(null);
+    const it = side.querySelector(".card.sel, .row.on");
+    if (it) scrollTo({ top: it.getBoundingClientRect().top + scrollY - 14, behavior: motion(1) ? "smooth" : "auto" });
+  });
+  oneColumn.addEventListener("change", () => { renderPeek(); syncHash(); });
+
   let sidePressed = false, sidePending = false;
   function renderSide(force) {
+    renderPeek();
     if (state.reading) return renderReader();
     const rec = recentEvents(), up = upcomingEvents(), s = state.sel;
     const key = [state.snap, eraIndex(state.year), s && s.kind, s && s.id, s && s.side, rec.map(e => e.id).join(","), up.map(e => e.id).join(","),
@@ -2242,9 +2352,11 @@ window.BOOT = (() => {
       const pool = (left ? [featsA, feats] : [feats, featsA]).map(l => l.filter(f => f.properties.i === b.dataset.id)).find(l => l.length);
       if (pool) revealFeature({ type: "FeatureCollection", features: pool });
     }
-    else if (act === "chapter") openStory(+b.dataset.i);
+    else if (act === "pic") openPic(b.dataset.k);
+    else if (act === "chapter") { listY = scrollY; openStory(+b.dataset.i); }
     else if (act === "st-tab") {
       state.themes = b.dataset.k === "theme";
+      listY = scrollY;
       renderSide(true);
       showChapter();
     }
@@ -2256,7 +2368,7 @@ window.BOOT = (() => {
     else if (act === "lineage") select({ kind: "lineage", id: b.dataset.id });
     else if (act === "ident") select({ kind: "ident", id: b.dataset.id });
     else if (act === "ov-id") select(b.getAttribute("aria-pressed") === "true" ? null : { kind: "ident", id: b.dataset.id }); // a second press lets go
-    else if (act === "ov-story") openStory(+b.dataset.i, +b.dataset.s);
+    else if (act === "ov-story") { jump = true; openStory(+b.dataset.i, +b.dataset.s); }
     else if (act === "fold") { state.open[b.dataset.k] = !state.open[b.dataset.k]; renderSide(true); }
     else if (act === "about") openAbout();
     else if (act === "ev") {
@@ -2324,6 +2436,7 @@ window.BOOT = (() => {
     updateClock();
     movePlayhead();
     renderSide();
+    if (newMap) retip();
     // another map: its title comes into view, unless the reader is following a list they opened from map to map
     if (newMap && !fromPlay && state.mode === "explore" && !oneColumn.matches && !Object.values(state.open).some(Boolean)) side.scrollTop = 0;
   }
@@ -2414,7 +2527,7 @@ window.BOOT = (() => {
 
   document.addEventListener("keydown", e => {
     const target = e.target instanceof Element ? e.target : document.body;
-    if (aboutEl.open) return; // the dialog has the keys (Esc closes it)
+    if (aboutEl.open || picEl.open) return; // the dialog has the keys (Esc closes it)
     // leave modified keys to the browser (Cmd/Alt+← is Back, Ctrl+Home scrolls)
     if (target.closest("input, textarea, select") || e.altKey || e.metaKey || e.ctrlKey) return;
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
@@ -2461,8 +2574,10 @@ window.BOOT = (() => {
     const k = Math.max(.5, Math.min(8, .94 * Math.min((V[2] - V[0] - side) / (x1 - x0), (V[3] - V[1]) / (y1 - y0))));
     aim(centred((x0 + x1) / 2 + side / 2 / k, (y0 + y1) / 2, k), 1500, () => zoomToBox(box));
   }
+  let mapY = 0; // how far down the panel (on a phone the page) was when a story was opened from it
   function setMode(m) {
     const was = state.mode;
+    if (m === "story" && was !== "story") mapY = oneColumn.matches ? scrollY : side.scrollTop;
     if (m !== "story" && state.reading) setReading(false); // before the mode changes: compare isn't set up yet
     state.mode = m;
     if (m !== "story") state.story = null;
@@ -2489,9 +2604,11 @@ window.BOOT = (() => {
     if (m === "story" && !state.story) showChapter();
   }
   // the list of chapters opens at the one about the year on the map, the end of the one before it showing above
+  let listY = 0; // on a phone: how far down the list was when a chapter was opened
   function showChapter() {
-    if (state.themes && !oneColumn.matches) side.scrollTop = 0;
-    const ch = !oneColumn.matches && !state.themes && storyFor(state.year), el = ch && side.querySelector(`.chapter[data-i="${ch.i}"]`);
+    if (oneColumn.matches) return scrollTo(0, listY);
+    if (state.themes) side.scrollTop = 0;
+    const ch = !state.themes && storyFor(state.year), el = ch && side.querySelector(`.chapter[data-i="${ch.i}"]`);
     if (el) side.scrollTop = ch.i ? el.offsetTop - (THEMES < 0 ? 44 : 84) : 0; // clear of the two tabs
   }
   function refreshStory() {
@@ -2656,7 +2773,7 @@ window.BOOT = (() => {
         ${between.length > 10 ? `<p class="more">${T("cmp.moreEvents", { n: between.length - 10 })}</p>` : ""}</section>`;
   }
 
-  document.querySelectorAll(".modes button").forEach(b => { b.onclick = () => setMode(b.dataset.mode); });
+  document.querySelectorAll(".modes button").forEach(b => { b.onclick = () => { listY = 0; setMode(b.dataset.mode); }; });
 
   // ---------- search ----------
   const KIND_ORDER = { ident: 0, lineage: 1, city: 2, event: 3, story: 4 };
@@ -2771,6 +2888,42 @@ window.BOOT = (() => {
     return res.slice(0, 8).map(x => x.via && x.via !== x.r.sid && !x.r.sub.includes(x.via) && !norm(x.r.name).includes(norm(x.via)) ? { ...x.r, via: x.via } : x.r);
   }
 
+  // Nothing found: the names a slip of the pen away. In an alphabet one letter wrong, missing, extra or swapped with its
+  // neighbour in a word of five or more, two in one of eight or more; in Chinese one character in a name of three or more.
+  function slips(a, b, most) { // the number of such slips between two words, or more than most
+    if (Math.abs(a.length - b.length) > most) return most + 1;
+    let p2 = null, p = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const c = [i];
+      for (let j = 1; j <= b.length; j++) {
+        c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1]));
+        if (p2 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1);
+      }
+      if (Math.min(...c) > most) return most + 1;
+      [p2, p] = [p, c];
+    }
+    return p[b.length];
+  }
+  function nearMatches(q) {
+    const nq = norm(q), han = !latin(q), most = han ? +(nq.length > 2) : nq.length > 7 ? 2 : +(nq.length > 4), res = [];
+    if (!most) return res;
+    const words = t => String(t).split(/[\s·,.()\-–—/]+/).filter(Boolean), nw = words(q).length; // as many words together as were typed
+    for (const r of SEARCH) {
+      let best = most + 1;
+      for (const n of [r.name, ...(r.alt || [])]) {
+        if (latin(n) === han) continue;
+        const nn = norm(n), parts = han ? Array.from({ length: Math.max(0, nn.length - nq.length + 1) }, (_, i) => nn.slice(i, i + nq.length))
+          : words(n).map((w, i, all) => norm(all.slice(i, i + nw).join(" "))).concat(nn);
+        for (const w of parts) {
+          if (han && w[0] !== nq[0]) continue; // the first character is seldom the wrong one
+          best = Math.min(best, slips(nq, w, most));
+        }
+      }
+      if (best <= most) res.push({ r, d: best });
+    }
+    return res.sort((a, b) => a.d - b.d || KIND_ORDER[b.r.kind] - KIND_ORDER[a.r.kind]).slice(0, 5).map(x => ({ ...x.r, near: true }));
+  }
+
   // Then the texts (js/search.js): this region's, and where they hold next to nothing, the other regions', whose texts
   // are fetched for it. A step already found by its name isn't listed twice.
   let texts = null, textDocs = null, far = null, farTimer = 0;
@@ -2803,15 +2956,16 @@ window.BOOT = (() => {
   const MOST = 8;
   function findAll(q) {
     const named = findMatches(q);
-    if (!texts || texts.then) return named;
+    if (!texts || texts.then) return named.length ? named : nearMatches(q);
     const seen = new Set(named.map(r => r.kind === "event" ? "event" + r.e.key : r.kind + r.id));
     const told = texts.find(ownDocs(q), queries(q), MOST, d => seen.has(d.kind + d.id)).map(d => d.kind === "event" ? { ...d, e: EVENTS.find(e => e.key === d.id) } : d);
     const some = named.slice(0, Math.max(6, MOST - told.length)), out = [...some, ...told.slice(0, MOST - some.length)];
     clearTimeout(farTimer);
-    if (out.length > 2 || OPEN.length < 2) return out;
+    if (out.length > 2 || OPEN.length < 2 && out.length) return out;
+    if (OPEN.length < 2) return nearMatches(q);
     if (!far || far.code !== LOC.meta.code) farTimer = setTimeout(loadFar, 300); // once the typing rests
     else for (const r of far.regions) out.push(...texts.find(r.docs, queries(q, r.loc), 4).map(d => ({ ...d, far: r.id })));
-    return out;
+    return out.length ? out : nearMatches(q);
   }
 
   const qIn = $("#q"), qList = $("#qlist");
@@ -2827,7 +2981,7 @@ window.BOOT = (() => {
     qSel = Math.min(qSel, Math.max(0, qRes.length - 1));
     const sub = r => r.snip ? `<span class="q-sub q-text">${esc(fy(r.year))} · ${esc(r.snip[0])}<mark>${esc(r.snip[1])}</mark>${esc(r.snip[2])}</span>`
       : `<span class="q-sub">${r.via ? markHit(r.via, q) + " · " : ""}${esc(r.sub ?? fy(r.year))}</span>`;
-    const group = (r, i) => r.far && (!i || qRes[i - 1].far !== r.far) ? `<li class="q-group" role="presentation">${esc(tr("search.far", { r: (LOC.regions[r.far] || [r.far])[0] }))}</li>` : "";
+    const group = (r, i) => r.near && !i ? `<li class="q-group" role="presentation">${esc(tr("search.near", { q: q.trim() }))}</li>` : r.far && (!i || qRes[i - 1].far !== r.far) ? `<li class="q-group" role="presentation">${esc(tr("search.far", { r: (LOC.regions[r.far] || [r.far])[0] }))}</li>` : "";
     qList.innerHTML = qRes.length ? qRes.map((r, i) => `${group(r, i)}<li role="option" id="qo-${i}" data-i="${i}" aria-selected="${i === qSel}">
         <span class="q-name">${markHit(r.name, q)}</span><span class="q-type">${esc(tr("kind." + r.kind))}</span>${sub(r)}</li>`).join("")
       : `<li class="q-empty" role="option" aria-disabled="true">${tr("search.none", { q: esc(q.trim()) })}</li>`;
@@ -2848,6 +3002,7 @@ window.BOOT = (() => {
     qList.querySelector(`#qo-${qSel}`).scrollIntoView({ block: "nearest" });
   }
   function choose(r) {
+    jump = true;
     closeResults();
     qIn.blur();
     if (r.far) { // in another region's map
@@ -2934,7 +3089,7 @@ window.BOOT = (() => {
     try { localStorage.setItem(LANG_KEY, code); } catch (e) { /* storage unavailable */ }
     if (params.has("lang")) { // the address would otherwise win over this choice on the next visit
       params.set("lang", code);
-      history.replaceState(null, "", `?${params}${location.hash}`);
+      history.replaceState(history.state, "", address(location.hash));
     }
     localizeContent();
     ALT = null;
@@ -2968,17 +3123,46 @@ window.BOOT = (() => {
     const sel = !s ? "" : "/" + (s.kind === "event" ? `event:${EVENTS[s.id].key}` : `${s.kind === "ident" ? "state" : "lineage"}:${encodeURIComponent(s.id)}`);
     return (comparing() ? `compare-${hy(state.yearA)}-${hy(state.year)}` : hy(state.year)) + sel;
   }
-  // written a moment after the view settles (browsers limit how often the URL may change), not during playback
-  let hashTimer = 0;
+  // Back goes to the place before in the atlas. The places are the map being explored (on a phone also the map with
+  // something chosen on it), compare, the list of chapters, a chapter and its full text; what changes within one (the
+  // year, a story's step) only rewrites the address. Closing a place is the same as going back to the one it was opened
+  // from. A search result and a link from one text to another (jump) are a step of their own.
+  // Rewritten a moment after the view settles (browsers limit how often the URL may change), not during playback.
+  let hashTimer = 0, here = null, jump = false, closing = false;
+  history.scrollRestoration = "manual"; // the page is rebuilt on the way back, and showChapter finds the place in the list
+  const address = hash => (String(params) ? `?${params}` : "") + hash; // places left behind may name the language of then
+  const placeNow = () => state.mode === "story" ? (!state.story ? "stories" : state.reading ? "read" : "chapter") : state.mode + (oneColumn.matches && state.sel ? "+sel" : "");
+  const closes = (from, to) => from === to + "+sel" || to === "chapter" && from === "read" || to === "stories" && (from === "chapter" || from === "read");
   function syncHash() {
     clearTimeout(hashTimer);
-    hashTimer = setTimeout(() => {
-      document.title = (state.story ? `${STORIES[state.story.ch].title} · ` : "") + tr("title");
-      if (state.playing) return;
-      const h = stateHash(), want = "#" + h;
-      if (want !== location.hash) history.replaceState(null, "", want || location.pathname + location.search);
-    }, 400);
+    hashTimer = setTimeout(writeHash, jump || here !== null && placeNow() !== here ? 0 : 400);
   }
+  function writeHash() {
+    document.title = (state.story ? `${STORIES[state.story.ch].title} · ` : "") + tr("title");
+    if (state.playing) return;
+    const from = here, to = placeNow(), leap = jump, want = address("#" + stateHash());
+    here = to;
+    jump = false;
+    if (want === location.search + location.hash) return;
+    if (from !== null && (leap || to !== from) && !closes(from, to)) return history.pushState({ up: from }, "", want);
+    if (from !== null && closes(from, to) && history.state && history.state.up === to) {
+      closing = true;
+      return history.back(); // then popstate puts in what the place shows now
+    }
+    history.replaceState(history.state, "", want);
+  }
+  function showOver(dialog) { // over the page, and a step of its own: Back closes it
+    if (here !== null) { clearTimeout(hashTimer); writeHash(); }
+    dialog.showModal();
+    history.pushState({ ...history.state, over: true }, "");
+  }
+  for (const d of [aboutEl, picEl]) d.addEventListener("close", () => { if (history.state && history.state.over) history.back(); });
+  addEventListener("popstate", () => {
+    for (const d of [aboutEl, picEl]) if (d.open) d.close();
+    if (!closing) return travel();
+    closing = false;
+    history.replaceState(history.state, "", address("#" + stateHash()));
+  });
   function applyHash(raw) {
     const anchor = raw.replace(/^#/, ""), cut = anchor.indexOf("/");
     const head = cut < 0 ? anchor : anchor.slice(0, cut), tail = cut < 0 ? "" : anchor.slice(cut + 1);
@@ -3006,6 +3190,12 @@ window.BOOT = (() => {
       if (state.mode !== "explore") setMode("explore");
       setYear(py(head));
     }
+    const spot = tail.match(/^at:(-?[\d.]+),(-?[\d.]+)$/); // from the opening: the place clicked on the globe
+    if (spot) {
+      const f = feats.find(f => inside(f, proj([+spot[1], +spot[2]])));
+      if (f && f.properties.i !== "_none") { select({ kind: "ident", id: f.properties.i }); keepView(); revealFeature(f); }
+      return;
+    }
     const decode = t => { try { return decodeURIComponent(t); } catch (e) { return null; } }; // a malformed link selects nothing
     const m = tail.match(/^(state|lineage|event):(.+)$/), id = m && decode(m[2]);
     if (m && m[1] === "event") {
@@ -3018,7 +3208,21 @@ window.BOOT = (() => {
       if (fs.length) zoomToFeature({ type: "FeatureCollection", features: fs });
     } else if (state.sel) select(null);
   }
-  addEventListener("hashchange", () => applyHash(location.hash));
+  // Back, Forward, or an address typed in. Coming out of a story, the map is shown as it was left
+  function travel() {
+    if (location.hash === "#" + stateHash()) return syncHash();
+    const was = state.mode, views = { ...viewOf };
+    applyHash(location.hash);
+    clearTimeout(hashTimer);
+    here = placeNow();
+    if (state.mode !== was && views[state.mode]) { viewBack = views[state.mode]; restoreView(); }
+    if (state.mode !== "story") { // the panel as it was left; on a phone, with its small card closed, the map
+      const y = state.mode !== was ? mapY : 0;
+      if (oneColumn.matches) scrollTo(0, y); else if (y) side.scrollTop = y;
+    }
+    syncHash();
+  }
+  addEventListener("hashchange", () => { if (!closing) travel(); });
 
   readTheme();
   applyStatic();
@@ -3040,7 +3244,7 @@ window.BOOT = (() => {
   await Promise.race([terrain, new Promise(r => setTimeout(r, 2500))]);
   $("#loading").remove();
   if (state.mode === "explore" && !state.sel && zt.k === 1 && motion(1)) { // it settles into place
-    svg.call(zoom.transform, centred(...zt.invert(mid()), .9));
+    svg.call(zoom.transform, centred(...zt.invert(mid()), .9, mid()));
     aim(d3.zoomIdentity, 1600, null);
   }
   yearNow = () => { if (state.playing) stopPlay(); return state.year; };

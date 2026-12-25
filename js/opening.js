@@ -359,6 +359,34 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
     const X = c * Math.sin(d), Y = Math.sin(p) * Math.cos(p0) - c * Math.cos(d) * Math.sin(p0), Z = Math.sin(p) * Math.sin(p0) + c * Math.cos(d) * Math.cos(p0), f = focal() / (DIST - Z);
     return [cx + X * f, cy - Y * f, (Z - 1 / DIST) / (1 - 1 / DIST)];
   }
+  function groundAt(x, y) { // the other way round: the [lon, lat] seen at a point of the screen, or null beside the globe
+    let lon = cam.lon + cam.sway, lat = cam.lat;
+    for (let i = 0; i < 14; i++) {
+      const p = project(lon, lat), a = project(lon + .05, lat), b = project(lon, lat + .05), dx = x - p[0], dy = y - p[1];
+      if (Math.hypot(dx, dy) < .4) return p[2] > .02 ? [lon, lat] : null;
+      const m = [(a[0] - p[0]) * 20, (b[0] - p[0]) * 20, (a[1] - p[1]) * 20, (b[1] - p[1]) * 20], det = m[0] * m[3] - m[1] * m[2];
+      if (Math.abs(det) < 1e-6) return null;
+      lon += clamp((m[3] * dx - m[1] * dy) / det, -25, 25);
+      lat = clamp(lat + clamp((m[0] * dy - m[2] * dx) / det, -25, 25), -89, 89);
+    }
+    return null;
+  }
+  const outlines = {};
+  function stateAt(x, y) { // the state named or painted at a point of the screen: { id: its region, at }
+    const name = tags.find(g => g.on && g.id && (([X, Y]) => Math.abs(x - X) < g.w / 2 && Math.abs(y - Y) < g.h / 2 + 3)(project(g.lon, g.lat)));
+    if (name) return { id: name.id, at: [name.lon, name.lat] };
+    const g = groundAt(x, y);
+    if (!g) return null;
+    const X = (g[0] - PAINT[0]) * px, Y = (PAINT[3] - g[1]) * px, ctx = whole.getContext("2d");
+    const hits = order.filter(id => {
+      const s = snapOf(id, Math.round(year) || 1);
+      if (s == null) return false;
+      const ps = outlines[`${id}${s}`] = outlines[`${id}${s}`] || ATLAS[id].states[s].filter(r => r[0] !== -1).map(r => pathOf(id, r[2]));
+      return ps.some(p => ctx.isPointInPath(p, X, Y));
+    });
+    // land on both maps belongs to the one whose middle is nearer
+    return hits.length ? { id: hits.sort((a, b) => Math.abs(mid(a).lon - g[0]) - Math.abs(mid(b).lon - g[0]))[0], at: g } : null;
+  }
   const invalidate = () => { dirty = true; if (!raf) raf = requestAnimationFrame(frame); };
   let raf = 0, last = 0, drawn = 0;
   function frame(t) {
@@ -587,12 +615,17 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
   });
   cv.addEventListener("pointerdown", ev => {
     cv.setPointerCapture(ev.pointerId);
-    drag = { x: ev.clientX, y: ev.clientY, t: ev.timeStamp, v: [0, 0], far: 0 };
+    drag = { x: ev.clientX, y: ev.clientY, t: ev.timeStamp, v: [0, 0], far: 0, from: ev.timeStamp };
     vel = null; touched = 0;
     root.classList.add("held");
   });
+  let looked = 0;
   cv.addEventListener("pointermove", ev => {
-    if (!drag) return;
+    if (!drag) { // over a state the pointer says that a click leads on
+      if (ev.pointerType !== "mouse" || ev.timeStamp - looked < 70) return;
+      looked = ev.timeStamp;
+      return void cv.classList.toggle("over", !!stateAt(ev.clientX, ev.clientY));
+    }
     const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y, dt = Math.max(1, ev.timeStamp - drag.t), k = 57.3 / (R * cam.zoom) * .8;
     turnTo(cam.lon - dx * k, cam.lat + dy * k);
     drag.v = [-dx * k / dt, dy * k / dt];
@@ -602,6 +635,8 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
   });
   for (const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, ev => {
     if (!drag) return;
+    const hit = n === "pointerup" && !ev.button && drag.far < 6 && ev.timeStamp - drag.from < 500 && stateAt(ev.clientX, ev.clientY);
+    if (hit) enter(hit.id, `/at:${hit.at.map(v => v.toFixed(2))}`); // a click on a state: into its map, with the state chosen
     if (ev.timeStamp - drag.t < 60 && drag.far > 6) vel = drag.v.map(v => clamp(v, -.08, .08));
     drag = null;
     root.classList.remove("held");
@@ -609,17 +644,30 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
   });
   cv.addEventListener("wheel", ev => { ev.preventDefault(); cam.zoom = clamp(cam.zoom * Math.exp(-ev.deltaY * .0012), .8, 2.2); invalidate(); }, { passive: false });
   // into a region: the camera goes down to it first
+  function enter(id, spot = "") {
+    stopIntro(); setPlay(false);
+    const href = root.querySelector(`.op-card[data-region="${id}"]`).href + spot;
+    const go = () => { location.href = href; };
+    warm(id);
+    keepYear();
+    if (calm.matches) return go();
+    root.classList.add("leaving");
+    fly = { t0: performance.now(), ms: 1150, from: { ...cam }, to: { lon: mid(id).lon, lat: mid(id).lat - 9, zoom: 1.75, sway: 0 }, then: go };
+    setTimeout(go, 1500); // a hidden tab draws no frames
+    invalidate();
+  }
+  function keepYear() { // so that Back finds the globe at the year it was left
+    const u = new URL(location.href);
+    u.searchParams.set("y", Math.round(year) || 1);
+    history.replaceState(null, "", u);
+  }
   root.querySelectorAll(".op-card").forEach(a => {
     const id = a.dataset.region;
     a.addEventListener("click", ev => {
+      keepYear();
       if (ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || calm.matches) return;
       ev.preventDefault();
-      stopIntro(); setPlay(false);
-      const go = () => { location.href = a.href; };
-      root.classList.add("leaving");
-      fly = { t0: performance.now(), ms: 1150, from: { ...cam }, to: { lon: mid(id).lon, lat: mid(id).lat - 9, zoom: 1.75, sway: 0 }, then: go };
-      setTimeout(go, 1500); // a hidden tab draws no frames
-      invalidate();
+      enter(id);
     });
     a.addEventListener("pointerenter", ev => { warm(id); if (ev.pointerType === "mouse") { clearTimeout(marking); marking = setTimeout(() => mark(id, true), 140); } });
     a.addEventListener("pointerleave", () => clearTimeout(marking));

@@ -137,6 +137,7 @@ html.opening .app { visibility: hidden; }
 .layers .chip:hover { background: var(--wash); }
 .layers .chip::after { content: ""; width: 9px; height: 5px; margin: 0 1px 3px auto; border: solid var(--ink); border-width: 0 0 2px 2px; transform: rotate(-45deg); opacity: 0; }
 .layers .chip[aria-pressed="true"]::after { opacity: 1; }
+.peek { display: none; }
 .tip {
   position: absolute; left: 0; top: 0; pointer-events: none; max-width: 270px; z-index: 5;
   padding: 9px 13px 10px; border-radius: 10px; background: var(--panel); box-shadow: var(--shadow); font-size: 12px; line-height: 1.5;
@@ -442,6 +443,7 @@ h2 + .row, h3 + .row { border-top: 0; }
 .credit, .keys { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
 .credit a, .foot-text { color: inherit; }
 .foot-text { display: inline-block; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+.link + .foot-text { margin-left: 16px; }
 .keys kbd { font: 500 11px var(--f-num); border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; }
 .about { width: min(660px, calc(100vw - 32px)); max-height: min(82vh, 780px); padding: 0 0 22px; border: 0; border-radius: 18px;
   background: var(--panel); color: var(--ink); box-shadow: 0 20px 80px rgba(0, 0, 0, .35); overscroll-behavior: contain; }
@@ -506,7 +508,20 @@ h2 + .row, h3 + .row { border-top: 0; }
 .story-nav .btn:not(.primary) { flex: none; }
 .story-chart { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .story-chart .cap { font-size: 12.5px; color: var(--muted); }
-.st-art { margin: 32px 0 0; }
+/* a picture is a button: it opens whole and large (dialog .pic) */
+.big { display: block; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; cursor: zoom-in; }
+.pic { width: max-content; max-width: min(1240px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 14px 14px 12px; border: 0; border-radius: 16px; overflow: hidden; background: var(--panel); color: var(--ink); box-shadow: 0 24px 70px rgba(8, 18, 24, .45); }
+.pic::backdrop { background: rgba(8, 18, 24, .78); }
+.pic-in { overflow: auto; overscroll-behavior: contain; border-radius: 8px; }
+.pic img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 120px); margin: 0 auto; cursor: zoom-in; }
+.pic.fits img { cursor: default; }
+.pic.full .pic-in { max-height: calc(100dvh - 120px); }
+.pic.full img { max-width: none; max-height: none; cursor: zoom-out; }
+.pic p { max-width: 900px; margin: 10px 44px 0 4px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.pic b { color: var(--ink); }
+.pic a { color: inherit; }
+.pic .x { position: absolute; right: 12px; bottom: 10px; z-index: 1; }
+.st-art { margin: 32px 0 0; border-radius: 12px; }
 .st-art img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: scale-down; border-radius: 12px; background: var(--wash); }
 .st-art figcaption { margin-top: 8px; font-size: 12px; line-height: 1.6; color: var(--muted); }
 .st-art a { color: inherit; }
@@ -690,6 +705,15 @@ h2 + .row, h3 + .row { border-top: 0; }
   .zoomctl { right: 12px; bottom: 12px; }
   .zoomctl .btn { width: 40px; height: 40px; }
   .layers { right: 62px; bottom: 12px; }
+  /* what was tapped, named over the foot of the map beside its buttons; the whole card is below */
+  .peek:not([hidden]) { position: absolute; z-index: 7; left: 10px; right: 62px; bottom: 12px; display: block; border-radius: 13px; background: var(--panel); box-shadow: 0 6px 22px rgba(16, 32, 40, .24); }
+  .peek-go { display: grid; gap: 2px; width: 100%; padding: 10px 42px 11px 14px; border: 0; background: none; text-align: left; color: var(--ink); cursor: pointer; }
+  .peek b { display: flex; align-items: center; gap: 8px; font: 700 18px/1.35 var(--f-display); }
+  .peek i { flex: none; width: 13px; height: 13px; border-radius: 4px; }
+  .peek span { font-size: 12.5px; line-height: 1.45; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .peek small { margin-top: 2px; font-size: 13.5px; line-height: 1.55; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .peek .x { position: absolute; top: 4px; right: 4px; width: 38px; height: 38px; }
+  .layers { z-index: 8; }
   .tip { display: none; }
   /* a story: the card comes straight after the map, the timeline below it */
   .app.side-first .mapwrap { height: 50vh; height: 50svh; min-height: 300px; }
@@ -725,6 +749,7 @@ h2 + .row, h3 + .row { border-top: 0; }
 .op-globe, .op-road, .op-names { position: absolute; inset: 0; width: 100%; height: 100%; }
 .op-globe { cursor: grab; touch-action: none; opacity: 0; transition: opacity 1.4s; }
 .op.in .op-globe { opacity: 1; }
+.op-globe.over { cursor: pointer; }
 .op.held .op-globe { cursor: grabbing; }
 .op-road, .op-names { pointer-events: none; }
 .op-road { opacity: 0; transition: opacity 1.6s 1.6s; }
