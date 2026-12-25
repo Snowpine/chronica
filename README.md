@@ -13,9 +13,9 @@ The site opens on a 3D globe that shows both regions in the same year on one tim
 ## What it does
 
 - **Opening**: a globe with the states of China and Europe through time, on two era strips over one axis. Play it or drag the year, turn the globe, and enter either map at the year shown. The Silk Road is drawn between 120 BC and AD 1450.
-- **Explore**: choose an era, then one of its maps by name, at the foot of the page; or press play to watch borders change. The full timeline opens with the button beside play, and by itself while the map plays and in Compare. Hatched areas mark this snapshot's territorial changes. Click a state to see its name history and an area chart. Click an event to read about it; most lead on to the story that tells it. Click a coloured lane (the "Powers" button left of the full timeline opens them) to follow a lineage such as France or Russia across renamings.
+- **Explore**: choose an era, then one of its maps by name, at the foot of the page; or press play to watch borders change. The full timeline opens with the button beside play, and by itself while the map plays. Hatched areas mark this snapshot's territorial changes. Click a state to see its name history and an area chart. Click an event to read about it; most lead on to the story that tells it. Click a coloured lane (the "Powers" button left of the full timeline opens them) to follow a lineage such as France or Russia across renamings.
 - **Story**: chapters such as *The Century of Athens* or *The Age of Napoleon*, each a sequence of steps that moves the map. Campaigns, voyages, migrations and trade routes draw themselves on it, and each chapter opens with a historical picture. "Read in full" opens the reading view: the chapter on the right, the map on the left following the section you are reading.
-- **Compare**: two years side by side with a draggable divider, the largest gains and losses, and the events in between.
+- **Compare**: two maps side by side with a draggable divider. Click the left or the right card at the foot of the page, then choose that side's era and map as in Explore. The panel lists the largest states of both maps next to each other, the states that grew or shrank most, and the events in between.
 - **Search** (`/`): states, lineages, cities (also under their former names), events and stories, including common nicknames such as *HRE*, *WWII*, 神罗, 一战. It also reads the texts themselves, so a person or thing that has no entry of its own (*Nightingale*, 秦始皇) leads to the story step or event that tells of it, in this region or in another.
 - **Regions**: the title at the top left opens a picture for each region; click one to go there. The year stays the same.
 - **Links**: the address always reflects the view, so any view can be shared (see [Links](#links)).
@@ -180,7 +180,7 @@ Polity names in `borders.json` are keys, not text in any language:
 
 To show a name, the page looks up `names[key]` in the locale, then the key without its `|tag`. If both are missing it shows the source's English name, so a missing translation never breaks anything.
 
-Ancient snapshots include many peoples and archaeological cultures (Celts, Hallstatt culture, …). These are not states, and the source often maps them in one snapshot and not the next. `PEOPLES` in `polities.py` lists them. The map draws them pale with italic labels, their spread is not counted as a territorial change, and compare mode leaves them out of gains and losses.
+Ancient snapshots include many peoples and archaeological cultures (Celts, Hallstatt culture, …). These are not states, and the source often maps them in one snapshot and not the next. `PEOPLES` in `polities.py` lists them. The map draws them pale with italic labels, their spread is not counted as a territorial change, and compare mode leaves them out of its lists of states.
 
 ### Fallbacks
 

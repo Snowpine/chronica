@@ -151,7 +151,7 @@ html.opening .app { visibility: hidden; }
 .cmp-knob path { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .cmp-knob:focus { outline: none; }
 .cmp-knob:focus-visible circle { stroke: var(--accent); stroke-width: 3px; }
-.cmp-badge { pointer-events: none; }
+.cmp-badge { cursor: pointer; }
 .cmp-badge text { font: 700 17px var(--f-display); dominant-baseline: central; }
 .cmp-badge .cmp-lag { font: 500 12px var(--f-body); }
 .cmp-badge.a rect { fill: var(--panel); }
@@ -317,8 +317,7 @@ a.rg-card:hover { background: var(--wash); }
 .ph-knob { fill: var(--accent); stroke: var(--panel); stroke-width: 2.5; pointer-events: none; }
 .ghost { stroke: var(--muted); stroke-dasharray: 2 3; pointer-events: none; }
 .ghost-t { font: 500 12px var(--f-body); fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
-.ph-a-line { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 3 2; pointer-events: none; }
-.ph-a-knob { fill: var(--panel); stroke: var(--muted); stroke-width: 2; pointer-events: none; }
+.ph-a-knob { fill: var(--ink); stroke: var(--panel); stroke-width: 2.5; pointer-events: none; }
 .story-band { fill: var(--accent-soft); pointer-events: none; }
 .sdot { fill: var(--panel); stroke: var(--accent); stroke-width: 2; cursor: pointer; }
 .sdot.on { fill: var(--accent); }
@@ -386,7 +385,11 @@ h2 + .row, h3 + .row { border-top: 0; }
 .row.on .ev-mark path { fill: var(--accent); }
 .row.cmp { grid-template-columns: auto minmax(0, 1fr) auto; gap: 11px; padding-block: 8px; }
 .row.cmp .delta { color: var(--muted); font-size: 13px; line-height: 1.75; }
-.row.cmp + .card.sel { margin-block: 6px 12px; }
+.row.cmp + .card.sel, .cmp-top + .card.sel { margin-block: 6px 12px; }
+.cmp-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+.cmp-top h3 { display: flex; align-items: center; gap: 7px; margin: 2px 0 4px; font: 700 16px/1.3 var(--f-display); }
+.cmp-top .row.cmp { grid-template-columns: auto minmax(0, 1fr); gap: 0 9px; padding-block: 7px; }
+.cmp-top .delta { grid-column: 2; line-height: 1.5; }
 .row.later { opacity: .7; }
 .row.later::after { content: "→"; color: var(--muted); font-size: 14px; }
 .row.later:hover, .row.later.on { opacity: 1; }
@@ -550,10 +553,29 @@ h2 + .row, h3 + .row { border-top: 0; }
 .rd-end .btn { height: 42px; padding: 0 18px; font-size: 14px; border-radius: 11px; }
 
 /* ---------- compare ---------- */
-.cmp-steps { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 14px; }
-.cmp-step { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
-.cmp-step b { font: 700 16px var(--f-display); color: var(--ink); min-width: 2.8em; text-align: center; }
-.cmp-step .btn { height: 30px; min-width: 30px; padding: 0 6px; }
+/* the two maps stand in place of the year: the pressed one is the one the picker chooses. The left is ink, the right accent */
+.sides { display: grid; grid-template-columns: repeat(2, 140px); gap: 6px; }
+.sides[hidden], .cmp :is(.yearbox, .play, #tl-tog) { display: none; }
+.sides button, .cmp-top [data-side] { --side-c: var(--accent); }
+.sides [data-side="a"], .cmp-top [data-side="a"] { --side-c: var(--ink); }
+.sides button { min-width: 0; height: 84px; padding: 9px 11px; display: grid; grid-template: auto 1fr / auto minmax(0, 1fr); gap: 5px 7px; align-items: center; text-align: left; border: 1px solid var(--rule); border-radius: 11px; background: none; cursor: pointer; }
+.sides button:hover { border-color: var(--side-c); }
+.sides [aria-pressed="true"] { border-color: var(--side-c); background: color-mix(in srgb, var(--side-c) 9%, transparent); box-shadow: inset 0 0 0 1px var(--side-c); }
+.sides i, .cmp-top h3 i, .cmp [data-tag]::after { padding: 2px 5px; border-radius: 5px; background: var(--side-c); color: var(--panel); font: 600 12px/1.25 var(--f-body); font-style: normal; }
+.sides b { font: 700 21px/1.1 var(--f-display); white-space: nowrap; overflow: hidden; }
+.sides .long { font-size: 15px; letter-spacing: -.01em; }
+.sides span { grid-column: 1 / -1; align-self: start; font: 600 12.5px/1.3 var(--f-display); color: var(--muted); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.cmp { --on-c: var(--accent); --far-c: var(--ink); }
+.cmp.side-a { --on-c: var(--ink); --far-c: var(--accent); }
+.cmp .pk-top .on, .cmp .pk-top .on:hover { background: var(--on-c); color: var(--panel); }
+.cmp .pk-top .far { box-shadow: inset 0 0 0 1.5px var(--far-c); }
+.cmp .pk-row button { position: relative; }
+.cmp .pk-row .on, .cmp .pk-row .on:hover { border-color: var(--on-c); background: color-mix(in srgb, var(--on-c) 9%, transparent); }
+.cmp .pk-row .on b { color: var(--on-c); }
+.cmp .pk-row .far { border-color: var(--far-c); }
+.cmp [data-tag]::after { content: attr(data-tag); position: absolute; top: 5px; right: 5px; padding: 1px 4px; font-size: 11px; --side-c: var(--on-c); }
+.cmp .far[data-tag]::after { --side-c: var(--far-c); }
+.cmp .era-r.on { fill: var(--on-c); }
 .presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 7px; }
 .preset { text-align: left; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 10px; background: none; cursor: pointer; }
 .preset:hover { border-color: var(--ink); }
@@ -596,6 +618,11 @@ h2 + .row, h3 + .row { border-top: 0; }
   .year { font-size: 40px; line-height: 46px; } /* the year clears the buttons, "约前1100 年" too */
   .year.long { font-size: 27px; }
   .picking .era > span + span { display: none; } /* the marked card says which map is shown */
+  .sides { grid-template-columns: repeat(2, 106px); }
+  .sides button { grid-template: auto auto 1fr / 1fr; gap: 3px; padding: 7px 9px; }
+  .sides i { justify-self: start; }
+  .sides b { font-size: 18px; }
+  .sides span { -webkit-line-clamp: 1; }
 }
 @media (max-width: 1279px) {
   :root:not([lang|="zh"]) .brand h1 { font-size: 20px; }
@@ -637,6 +664,9 @@ h2 + .row, h3 + .row { border-top: 0; }
   .year.long { font-size: 27px; line-height: 36px; }
   .era { margin-top: 4px; }
   .transport .play { width: 44px; height: 44px; }
+  .sides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sides button { height: 62px; padding: 7px 10px; gap: 3px 7px; }
+  .sides span { -webkit-line-clamp: 1; }
   /* the era's maps are cards to swipe through; the thin strip is left out */
   .timewrap { min-height: 89px; display: grid; align-content: center; }
   .picking #tl { display: none; }

@@ -142,6 +142,7 @@ window.BOOT = (() => {
   <div class="deck" id="deck">
     <div class="clock">
       <div class="yearbox"><div class="year" id="yearline"><span id="year">&nbsp;</span><small data-i18n="yearUnit">年</small></div><div class="era" id="era">&nbsp;</div></div>
+      <div class="sides" id="sides" role="group" data-i18n-attr="aria-label:cmp.sides" hidden></div>
       <div class="transport">
         <button class="btn" id="prev" aria-label="上一次边界更新" title="上一次边界更新（←）"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="btn play" id="play" aria-label="播放" title="播放（空格）" data-i18n-attr="title:playHint"><svg viewBox="0 0 24 24" id="playicon"><path d="M7 4.5v15l12-7.5z"/></svg></button>
@@ -336,7 +337,7 @@ window.BOOT = (() => {
   // lanes: the timeline's per-power lanes are open; chgAll: the side panel lists all of this snapshot's changes, not just the largest;
   // wide: the side panel is put away; tilt: which modes show the terrain in relief, tilted;
   // reading: a story is open in the reading layout (its full text beside the map); open: the side panel's folded sections
-  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, yearA: null, snapA: -1, lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, open: { chg: false, note: false, stat: false, pre: false }, tilt: { explore: false, story: true, compare: false } };
+  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, yearA: null, snapA: -1, side: "a", lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, open: { chg: false, note: false, stat: false, pre: false }, tilt: { explore: false, story: true, compare: false } };
   const STORIES = storyRows.map(ch => ({
     id: ch.id, span: ch.span, chart: ch.chart, title: ch.id, lede: "",
     // a step's year y sets the map; "when" is the year it tells of, where the map that shows it is of another year
@@ -746,13 +747,17 @@ window.BOOT = (() => {
   let clockLine = "";
   function updateClock() {
     const y = state.year, sy = YEARS[state.snap], next = YEARS[state.snap + 1];
+    if (!comparing()) deck.classList.remove("side-a");
     $("#year").textContent = fy(y);
     $("#yearline").classList.toggle("long", fy(y).length > 5);
     $("#read-year").innerHTML = `${fy(y)}<small>${esc(tr("yearUnit"))}</small>`;
     if (comparing()) {
-      $("#era").innerHTML = `<span>${esc(tr("compareLine"))} <b>${fy(state.yearA)}</b> ↔ <b>${fy(y)}</b></span>`;
       clockLine = "";
-      $("#era").title = tr("compareTitle", { a: fy(YEARS[state.snapA]), b: fy(sy) });
+      const box = $("#sides"), held = box.contains(document.activeElement);
+      box.innerHTML = [["a", "cmp.left", state.yearA, state.snapA], ["b", "cmp.right", y, state.snap]].map(([c, k, v, i]) =>
+        `<button data-side="${c}" aria-pressed="${c === state.side}"><i>${esc(tr(k))}</i><b${fy(v).length > 5 ? ' class="long"' : ""}>${fy(v)}</b><span>${esc(mapTitle(YEARS[i]))}</span></button>`).join("");
+      if (held) box.querySelector("[aria-pressed=true]").focus({ preventScroll: true });
+      deck.classList.toggle("side-a", state.side === "a");
       placeBadges();
       return;
     }
@@ -1382,8 +1387,18 @@ window.BOOT = (() => {
   // ---------- picker ----------
   // A map is chosen by name: the eras in one row and the maps of the current era in the next, and no others, so that
   // every card belongs to the marked era. In a story chapter the rows hold the chapters and the chapter's steps.
-  // The timeline under them is a thin strip. It opens in full on request, while the map plays and to compare two years.
-  const picking = () => !state.ruler && !state.playing && !comparing();
+  // The timeline under them is a thin strip. It opens in full on request and while the map plays.
+  // Comparing, they choose the map of one side at a time (state.side: "a" left, "b" right), and the maps of both are marked.
+  const picking = () => comparing() || !state.ruler && !state.playing;
+  const onA = () => comparing() && state.side === "a";
+  const yearHere = () => onA() ? state.yearA : state.year, snapHere = () => onA() ? state.snapA : state.snap;
+  const setHere = y => onA() ? setYearA(y) : setYear(y);
+  function pickSide(c) {
+    if (c === state.side) return;
+    state.side = c;
+    updateClock();
+    movePlayhead();
+  }
   const pkTop = $("#pk-top"), pkRow = $("#pk-row");
   const mapTitle = y => LOC.overviews[y]?.[0] ?? "";
   // how wide a title must be to stand whole on a card's two lines
@@ -1419,16 +1434,24 @@ window.BOOT = (() => {
     markPicker();
   }
   function markPicker() {
-    const st = state.story, group = st ? st.ch : eraIndex(state.year), at = st ? st.step : state.snap, key = `${group}|${at}`;
+    const st = state.story, group = st ? st.ch : eraIndex(yearHere()), at = st ? st.step : snapHere();
+    // the other side's map and era, when comparing
+    const cmp = comparing(), far = cmp ? onA() ? [eraIndex(state.year), state.snap] : [eraIndex(state.yearA), state.snapA] : [-1, -1];
+    const key = [group, at, cmp && state.side, ...far].join("|");
     if (key === pkKeys[2]) return;
     const fresh = !pkKeys[2];
     pkKeys[2] = key;
-    const mark = (box, i) => [...box.children].forEach((b, j) => {
+    const mark = (box, i, o) => [...box.children].forEach((b, j) => {
       b.classList.toggle("on", j === i);
+      b.classList.toggle("far", j === o && j !== i);
       if (j === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
     });
-    mark(pkTop, group);
-    mark(pkRow, at);
+    mark(pkTop, group, far[0]);
+    mark(pkRow, at, far[1]);
+    [...pkRow.children].forEach((b, j) => { // "left" and "right" on the cards of the two maps
+      const tag = cmp ? [["cmp.left", state.snapA], ["cmp.right", state.snap]].filter(q => q[1] === j).map(q => tr(q[0])).join(" ") : "";
+      if (tag) b.dataset.tag = tag; else delete b.dataset.tag;
+    });
     // before an era's first map the last one of the era before is still in use: its card says so
     if (!st) [...pkRow.children].forEach((n, j) => {
       const own = eraIndex(YEARS[j]) === group;
@@ -1442,8 +1465,8 @@ window.BOOT = (() => {
       const n = box.children[i], w = box.clientWidth, mid = n ? n.offsetLeft + n.offsetWidth / 2 : 0, over = box.scrollWidth - w;
       const left = Math.max(0, Math.min(over, mid - w / 2));
       if (n && over > 0) {
-        const far = Math.abs(left - box.scrollLeft) > w;
-        box.scrollTo({ left, behavior: fresh || far || !motion(1) ? "auto" : "smooth" }); // glide to a near one, go straight to a far one
+        const jump = Math.abs(left - box.scrollLeft) > w;
+        box.scrollTo({ left, behavior: fresh || jump || !motion(1) ? "auto" : "smooth" }); // glide to a near one, go straight to a far one
       }
       if (box === pkTop) under = mid - left;
       else if (over <= 0) { // a few cards leave room: they stand under their era
@@ -1464,7 +1487,7 @@ window.BOOT = (() => {
     letGo(b, ev);
     if (state.story) return openStory(i);
     stopPlay();
-    setYear(eraMap(...ERAS[i]));
+    setHere(eraMap(...ERAS[i]));
   };
   pkRow.onclick = ev => {
     const b = ev.target.closest("button"), i = b && +b.dataset.i;
@@ -1472,8 +1495,9 @@ window.BOOT = (() => {
     letGo(b, ev);
     if (state.story) return goStep(i);
     stopPlay();
-    setYear(YEARS[i]);
+    setHere(YEARS[i]);
   };
+  $("#sides").onclick = ev => { const b = ev.target.closest("button"); if (b) { letGo(b, ev); pickSide(b.dataset.side); } };
   // a row wider than its box: a mouse wheel moves it, and it fades at the ends that run on
   function fadeEnds(box) {
     box.classList.toggle("more-l", box.scrollLeft > 4);
@@ -1502,8 +1526,8 @@ window.BOOT = (() => {
       if (st) return { text: `${fy(st.when)} ${st.t}`, i: step + dir };
       return dir > 0 && STORIES[ch + 1] ? { text: STORIES[ch + 1].title, top: ch + 1 } : { text: tr("story.all").replace(/^‹\s*/, "") };
     }
-    const y = snapStep(state.year, dir), i = YEARS.indexOf(y);
-    return y === state.year ? {} : { text: `${fy(y)} ${i < 0 ? "" : mapTitle(y)}`.trim(), i, top: eraIndex(y) };
+    const y = snapStep(yearHere(), dir), i = YEARS.indexOf(y);
+    return y === yearHere() ? {} : { text: `${fy(y)} ${i < 0 ? "" : mapTitle(y)}`.trim(), i, top: eraIndex(y) };
   }
   function nameSteps() {
     for (const [id, dir, key] of [["#prev", -1, "prev"], ["#next", 1, "next"]]) {
@@ -1538,9 +1562,11 @@ window.BOOT = (() => {
     if (!w) return;
     const narrow = w < 640, slim = picking(), tb = $("#tl-tog");
     deck.classList.toggle("picking", slim);
+    deck.classList.toggle("cmp", comparing());
+    $("#sides").hidden = !comparing();
     $("#picker").hidden = !slim;
     if (slim) drawPicker(w); else pkKeys[2] = ""; // marked and centred afresh when it comes back
-    tb.disabled = state.playing || comparing(); // they need the full timeline
+    tb.disabled = state.playing; // it needs the full timeline
     tb.setAttribute("aria-pressed", !slim);
     tb.title = tr(slim ? "tl.open" : "tl.close");
     tb.setAttribute("aria-label", tb.title);
@@ -1663,7 +1689,6 @@ window.BOOT = (() => {
     ph.append("line").attr("class", "ph-line").attr("y1", slim ? axisY : eraY + eraH).attr("y2", axisY);
     ph.append("circle").attr("class", "ph-knob").attr("cy", axisY).attr("r", 5);
     const phA = tl.append("g").attr("class", "ph-a").style("display", comparing() ? null : "none");
-    phA.append("line").attr("class", "ph-a-line").attr("y1", eraY).attr("y2", axisY);
     phA.append("circle").attr("class", "ph-a-knob").attr("cy", axisY).attr("r", 5);
 
     if (slim) ghost.raise(); // its label stands over the strip
@@ -1677,9 +1702,11 @@ window.BOOT = (() => {
       ev.preventDefault();
       hit.node().setPointerCapture(ev.pointerId);
       const [px, py] = d3.pointer(ev, tl.node());
-      // in compare mode, grabbing near the grey playhead moves the left year
-      const nearA = comparing() && Math.abs(px - X(state.yearA)) < 16 && Math.abs(px - X(state.yearA)) < Math.abs(px - X(state.year));
-      drag = { x0: px, y0: py, moved: false, set: nearA ? setYearA : setYear };
+      if (comparing()) { // taking hold of a side's knob chooses that side
+        const [a, b] = [state.yearA, state.year].map(y => Math.abs(px - X(y)));
+        if (a !== b && Math.min(a, b) < 12) pickSide(a < b ? "a" : "b");
+      }
+      drag = { x0: px, y0: py, moved: false };
       ghost.style("display", "none");
     }).on("pointermove", ev => {
       const [px] = d3.pointer(ev, tl.node());
@@ -1688,7 +1715,7 @@ window.BOOT = (() => {
           drag.moved = true;
           stopPlay();
         }
-        if (drag.moved) drag.set(yearAt(px));
+        if (drag.moved) setHere(yearAt(px));
       } else if (ev.pointerType !== "touch") {
         const [, py] = d3.pointer(ev, tl.node()), bar = onEras(py) && barAt(px), y = bar ? eraMap(bar.a, bar.b) : pinAt(px) ?? yearAt(px);
         hit.style("cursor", bar ? "pointer" : "ew-resize");
@@ -1703,10 +1730,10 @@ window.BOOT = (() => {
         else if (onEras(drag.y0)) {
           const bar = barAt(drag.x0);
           stopPlay();
-          drag.set(eraMap(bar.a, bar.b));
+          setHere(eraMap(bar.a, bar.b));
         } else {
           stopPlay();
-          drag.set(pinAt(drag.x0) ?? yearAt(drag.x0));
+          setHere(pinAt(drag.x0) ?? yearAt(drag.x0));
         }
       }
       drag = null;
@@ -1738,14 +1765,14 @@ window.BOOT = (() => {
       const a = TL.X(state.snap ? YEARS[state.snap] : Y0), b = TL.X(YEARS[state.snap + 1] ?? YN);
       tl.select(".snap-span").attr("x", a).attr("width", Math.max(2, b - a));
     }
-    const era = TL.bars.find(o => state.year < o.b) || TL.bars[TL.bars.length - 1];
+    const era = TL.bars.find(o => yearHere() < o.b) || TL.bars[TL.bars.length - 1];
     if (era !== TL.era) {
       TL.era = era;
       tl.selectAll(".era-r, .era-t").classed("on", d => d === era);
     }
     if (picking()) markPicker();
     if (!state.playing) nameSteps();
-    tl.attr("aria-valuenow", state.year).attr("aria-valuetext", tr("yearAria", { y: fy(state.year) }));
+    tl.attr("aria-valuenow", yearHere()).attr("aria-valuetext", tr("yearAria", { y: fy(yearHere()) }));
   }
 
   // ---------- side panel ----------
@@ -2166,7 +2193,7 @@ window.BOOT = (() => {
     const act = el.dataset && el.dataset.act;
     if (!act) return "";
     const k = ["i", "id", "k", "a", "d"].find(k => el.dataset[k] != null);
-    return `[data-act="${act}"]` + (k ? `[data-${k}="${CSS.escape(el.dataset[k])}"]` : "");
+    return `[data-act="${act}"]` + [k, "col"].filter(k => el.dataset[k]).map(k => `[data-${k}="${CSS.escape(el.dataset[k])}"]`).join("");
   }
   side.addEventListener("pointerdown", () => { sidePressed = true; });
   for (const type of ["pointerup", "pointercancel"]) addEventListener(type, () => {
@@ -2192,14 +2219,12 @@ window.BOOT = (() => {
       if (first) first.focus({ preventScroll: true });
     }
     else if (act === "preset") { setYearA(+b.dataset.a); setYear(+b.dataset.b); }
-    else if (act === "ya") setYearA(snapStep(state.yearA, +b.dataset.d));
-    else if (act === "yb") setYear(snapStep(state.year, +b.dataset.d));
     else if (act === "cmp-id") {
       if (b.getAttribute("aria-pressed") === "true") return select(null);
-      select({ kind: "ident", id: b.dataset.id });
-      const fs = feats.filter(f => f.properties.i === b.dataset.id);
-      const pool = fs.length ? fs : featsA.filter(f => f.properties.i === b.dataset.id);
-      if (pool.length) revealFeature({ type: "FeatureCollection", features: pool });
+      const left = b.dataset.col === "a";
+      select({ kind: "ident", id: b.dataset.id, side: left ? "a" : "b" });
+      const pool = (left ? [featsA, feats] : [feats, featsA]).map(l => l.filter(f => f.properties.i === b.dataset.id)).find(l => l.length);
+      if (pool) revealFeature({ type: "FeatureCollection", features: pool });
     }
     else if (act === "chapter") openStory(+b.dataset.i);
     else if (act === "chapters") closeStory();
@@ -2305,7 +2330,7 @@ window.BOOT = (() => {
   };
   function stepSnap(dir) {
     stopPlay();
-    setYear(snapStep(state.year, dir));
+    setHere(snapStep(yearHere(), dir));
   }
 
   let lastTs = null;
@@ -2374,21 +2399,21 @@ window.BOOT = (() => {
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
       const dir = e.key === "ArrowRight" ? 1 : -1, row = target.closest(".pk-top, .pk-row");
-      if (e.shiftKey) { stopPlay(); setYear(state.year + 10 * dir); }
+      if (e.shiftKey) { stopPlay(); setHere(yearHere() + 10 * dir); }
       else go(dir);
       const on = row && row.querySelector(".on"); // in the picker the focus goes with the mark
       if (on) on.focus({ preventScroll: true });
     } else if (e.key === " " && !target.closest("button") && !state.reading) {
       e.preventDefault();
-      if (!e.repeat) togglePlay();
+      if (!e.repeat && !comparing()) togglePlay();
     } else if (e.key === "Escape") {
       if (!layersMenu.hidden) { openLayers(false); layersBtn.focus(); }
       else if (state.reading) setReading(false);
       else state.sel ? select(null) : state.story && closeStory();
     }
     else if (e.key === "/") { e.preventDefault(); $("#q").focus(); }
-    else if (e.key === "Home" && !state.reading) { stopPlay(); setYear(Y0); }
-    else if (e.key === "End" && !state.reading) { stopPlay(); setYear(YN); }
+    else if (e.key === "Home" && !state.reading) { stopPlay(); setHere(Y0); }
+    else if (e.key === "End" && !state.reading) { stopPlay(); setHere(YN); }
   });
 
   // a step's view: its box, drawn in part of the way towards the routes it shows, and always holding the whole of them
@@ -2421,12 +2446,13 @@ window.BOOT = (() => {
     state.mode = m;
     if (m !== "story") state.story = null;
     document.querySelectorAll(".modes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
-    $(".app").classList.toggle("side-first", m === "story"); // on phones the story card goes right under the map; compare keeps the timeline there
+    $(".app").classList.toggle("side-first", m === "story"); // on phones the story card goes right under the map; compare keeps the picker there
     if (m === "compare" && was !== "compare") {
       stopPlay();
       if (state.snap === 0) setYear(YEARS[1]);
       state.yearA = YEARS[state.snap - 1];
       state.snapA = state.snap - 1;
+      state.side = "a"; // the map on show stays on the right; the one to set beside it is still to be chosen
       say();
     }
     if (m === "compare" || was === "compare") {
@@ -2531,7 +2557,7 @@ window.BOOT = (() => {
       positionDivider();
     }));
     for (const c of ["a", "b"]) {
-      const g = gCmp.append("g").attr("class", "cmp-badge " + c);
+      const g = gCmp.append("g").attr("class", "cmp-badge " + c).on("click", ev => { ev.stopPropagation(); pickSide(c); });
       g.append("rect").attr("rx", 6);
       g.append("text");
     }
@@ -2584,30 +2610,24 @@ window.BOOT = (() => {
       const runs = IDENTS[id].names, y = YEARS[i], r = runs.find(r => r[1] <= y && y <= r[2]);
       return pname((r || runs[runs.length - 1])[0]);
     };
-    const rows = Object.entries(IDENTS).filter(([, info]) => !info.p) // peoples' spread is not a gain or loss
-      .map(([id, info]) => ({ id, a: info.s[ia], b: info.s[ib], d: info.s[ib] - info.s[ia] }))
-      .filter(r => Math.abs(r.d) >= 5000);
-    const row = r => {
-      const tag = !r.a ? tr("cmp.new") : !r.b ? tr("cmp.gone") : "";
-      const on = !!state.sel && state.sel.kind === "ident" && state.sel.id === r.id;
-      return `<button class="row cmp${on ? " on" : ""}" data-act="cmp-id" data-id="${esc(r.id)}" aria-pressed="${on}"><i class="sw" style="background:${linSwatch(r.id)}"></i>
-        <span><b>${esc(nameAt(r.id, r.b ? ib : ia))}</b>${esc(tag)}</span><span class="delta">${r.d > 0 ? "+" : "−"}${fmtArea(Math.abs(r.d))}</span></button>${on ? selCard() : ""}`;
-    };
-    const gains = rows.filter(r => r.d > 0).sort((x, y) => y.d - x.d).slice(0, 6);
-    const losses = rows.filter(r => r.d < 0).sort((x, y) => x.d - y.d).slice(0, 6);
+    const states = Object.entries(IDENTS).filter(([, info]) => !info.p); // peoples' spread is not a state's land
+    const isOn = id => !!state.sel && state.sel.kind === "ident" && state.sel.id === id;
+    const btn = (id, i, col, end) => `<button class="row cmp${isOn(id) ? " on" : ""}" data-act="cmp-id" data-id="${esc(id)}"${col && ` data-col="${col}"`} aria-pressed="${isOn(id)}"><i class="sw" style="background:${linSwatch(id)}"></i>
+        <span><b>${esc(nameAt(id, i))}</b></span><span class="delta">${end}</span></button>`;
+    // the largest states of either side next to each other, then the ones on both sides that grew or shrank most
+    const big = i => states.filter(([, info]) => info.s[i]).sort((x, y) => y[1].s[i] - x[1].s[i]).slice(0, 6).map(([id]) => id);
+    const tops = [["a", "cmp.left", A, ia], ["b", "cmp.right", B, ib]].map(([c, k, y, i]) => ({ c, k, y, i, ids: big(i) }));
+    const inTop = tops.some(t => t.ids.some(isOn));
+    const changed = states.map(([id, info]) => ({ id, d: info.s[ib] - info.s[ia], both: info.s[ia] && info.s[ib] }))
+      .filter(r => r.both && Math.abs(r.d) >= 5000).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 6);
     const lo = Math.min(A, B), hi = Math.max(A, B);
     const between = EVENTS.filter(e => e.year > lo && e.year <= hi);
     const same = ia === ib;
-    const arrow = d => `<svg viewBox="0 0 24 24"><path d="${d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}"/></svg>`;
-    const stepper = (act, side, y) => `<span class="cmp-step"><span>${T(side)}</span>${[-1, 1].map(d =>
-      `<button class="btn" data-act="${act}" data-d="${d}" aria-label="${T(side)} · ${T(d < 0 ? "cmp.earlier" : "cmp.later")}">${arrow(d)}</button>`).join(`<b>${fy(y)}</b>`)}</span>`;
     return `<section><h2>${T("cmp.title")} <span>${FA} ↔ ${FB}</span></h2>
-        <p class="empty">${T("cmp.help")}</p>
-        <div class="cmp-steps">${stepper("ya", "cmp.left", A)}${stepper("yb", "cmp.right", B)}</div>
         ${presets ? `<div class="folds"><section><h2>${foldBtn("pre", tr("cmp.presets"))} <span>${T("cmp.presetsCount", { n: PRESETS.length })}</span></h2>${state.open.pre ? `<div class="presets">${presets}</div>` : ""}</section></div>` : ""}</section>
-      <section><h2>${T("cmp.gains", { a: FA, b: FB })} <span>${T("cmp.window")}</span></h2>
-        ${same ? `<p class="empty">${T("cmp.same", { y: fy(YEARS[ib]) })}</p>` : gains.map(row).join("") || `<p class="empty">${T("cmp.noGains")}</p>`}</section>
-      ${same ? "" : `<section><h2>${T("cmp.losses", { a: FA, b: FB })}</h2>${losses.map(row).join("") || `<p class="empty">${T("cmp.noLosses")}</p>`}</section>`}
+      ${same ? `<section><p class="empty">${T("cmp.same", { y: fy(YEARS[ib]) })}</p></section>` : `<section><h2>${T("cmp.top")} <span>${T("cmp.window")}</span></h2>
+        <div class="cmp-top">${tops.map(t => `<div data-side="${t.c}"><h3><i>${T(t.k)}</i>${fy(t.y)}</h3>${t.ids.map(id => btn(id, t.i, t.c, fmtArea(IDENTS[id].s[t.i]))).join("")}</div>`).join("")}</div>${inTop ? selCard() : ""}</section>${changed.length ? `<section><h2>${T("cmp.change")} <span>${FA} → ${FB}</span></h2>
+        ${changed.map(r => btn(r.id, ib, "", `${r.d > 0 ? "+" : "−"}${fmtArea(Math.abs(r.d))}`) + (isOn(r.id) && !inTop ? selCard() : "")).join("")}</section>` : ""}`}
       <section><h2>${T("cmp.events")} <span>${T("cmp.eventsCount", { n: between.length })}</span></h2>
         ${between.length ? `<div class="evs">${between.slice(0, 10).map(e => evRow(e)).join("")}</div>` : `<p class="empty">${T("cmp.noEvents")}</p>`}
         ${between.length > 10 ? `<p class="more">${T("cmp.moreEvents", { n: between.length - 10 })}</p>` : ""}</section>`;
