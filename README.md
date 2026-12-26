@@ -14,7 +14,7 @@ The site opens on a 3D globe that shows both regions in the same year on one tim
 
 - **Opening**: a globe with the states of China and Europe through time, on two era strips over one axis. Play it or drag the year, turn the globe, and enter either map at the year shown; a click on a state opens its map with that state selected. The Silk Road is drawn between 120 BC and AD 1450.
 - **Explore**: choose an era, then one of its maps by name, at the foot of the page; or press play to watch borders change. The full timeline opens with the button beside play, and by itself while the map plays. Hatched areas mark this snapshot's territorial changes. Click a state to read about it, see its name history and an area chart, and go on to a story that tells of it. On a phone a small card over the map names what you tapped; tap it for the rest. Click an event to read about it; most lead on to the story that tells it. Click a coloured lane (the "Powers" button left of the full timeline opens them) to follow a lineage such as France or Russia across renamings.
-- **Story**: chapters such as *The Century of Athens* or *The Age of Napoleon*, each a sequence of steps that moves the map. The list has two tabs: "By period" follows the course of time, "Themes" holds chapters that cross many periods, such as *The Silk Road*. Campaigns, voyages, migrations and trade routes draw themselves on it, each chapter opens with a historical picture, and most steps show one of their own, with its maker, date and collection; click a picture to see it whole and large. "Read in full" opens the reading view: the chapter on the right, the map on the left following the section you are reading.
+- **Story**: chapters such as *The Century of Athens* or *The Age of Napoleon*, each a sequence of steps that moves the map. The list has two tabs: "By period" follows the course of time, "Themes" holds chapters that cross many periods, such as *The Silk Road*. Campaigns, voyages, migrations and trade routes draw themselves on it, each chapter opens with a historical picture, and most steps show one of their own, with its maker, date and collection; click a picture to see it whole and large. Under its lead each step shows a few key facts, and in some chapters words of the time with their source; the rest waits in rows that open in place: "More on this step" for the full text, and in some chapters questions that weigh causes or a dispute among historians. "Read in full" opens the reading view: the chapter on the right, the map on the left following the section you are reading.
 - **Compare**: two maps side by side with a draggable divider. Click the left or the right card at the foot of the page, then choose that side's era and map as in Explore. The panel lists the largest states of both maps next to each other, the states that grew or shrank most, and the events in between.
 - **Search** (`/`): states, lineages, cities (also under their former names), events and stories, including common nicknames such as *HRE*, *WWII*, 神罗, 一战. It also reads the texts themselves, so a person or thing that has no entry of its own (*Nightingale*, 秦始皇) leads to the story step or event that tells of it, in this region or in another. When nothing matches, it offers the names a slip or two away (*napolean*, 拿坡仑).
 - **Regions**: the title at the top left opens a picture for each region; click one to go there. The year stays the same.
@@ -58,6 +58,7 @@ chronica/
   js/ground.js               the map's ground: terrain, painted states, dissolves, tilt (WebGL 2)
   js/opening.js              the opening globe
   js/search.js               the search in the texts of stories, events and descriptions
+  js/read.js                 the contents of the plain story pages
   js/vendor/                 d3 and TopoJSON client, unchanged
   fonts/                     the fonts, cut to the characters in use (see Fonts)            — built
   globe/                     what the opening globe draws, from all regions                 — built
@@ -81,6 +82,7 @@ chronica/
       routes.json            optional: campaigns, voyages, migrations and trade drawn at story steps
       art.json  art/         optional: a cover per story chapter and pictures for its steps; the -card.jpg files are built
       cover.webp             the picture in the region picker, cut from one of them
+      read/<language>/<chapter>.json   optional: a chapter told at length (see Story pages)
       locales/
         en.json  zh.json     the region's content: names, eras, events, stories, search aliases
       polities.py            how to read the border source: snapshots, lineages, corrections
@@ -159,7 +161,7 @@ The page combines two files per language: `locales/<lang>.json`, which holds the
 - `art`: `{chapter id or "<chapter id>/<step>": [title, artist · date · collection]}`, the caption of each picture in `art.json`.
 - `short` (optional): shorter map labels used when a full name doesn't fit, e.g. `Polish–Lithuanian Commonwealth` → `Poland–Lithuania`. A trailing parenthesis such as "(France)" is dropped automatically and needs no entry.
 - `events`: `{event key: [title, description]}`.
-- `stories`: `{chapter id: {title, lede, steps: [[title, lead, full text?], …]}}`. The steps must match `stories.json` in number. The full text is optional and has the form `{"p": [paragraph, …], "facts": [[label, value], …]}`. A chapter that has full text on any step gets "Read in full" and the reading view. All chapters have it: three paragraphs per step, about 280 words in English.
+- `stories`: `{chapter id: {title, lede, steps: [[title, lead, full text?], …]}}`. The steps must match `stories.json` in number. The full text is optional and has the form `{"p": [paragraph, …], "facts": [[label, value], …], "voices": [[after which paragraph, 0 for right under the lead; words of the time; the same in plain words or ""; source], …], "asides": [[question, answer], …]}`; the last two are optional, and every language has the same number of them. A chapter that has full text on any step gets "Read in full" and the reading view. All chapters have it: about 280 words per step in English. A chapter with voices and asides is not longer, its paragraphs are shorter instead: up to 230 words, a voice under the lead, and two questions of about 70 words each.
 - `aliases` (optional): other names search should recognise, e.g. `HRE`, `WWII`, 神罗, 沙俄. There are four groups:
   - `names`, keyed by polity name key;
   - `lineages`, keyed by lineage id;
@@ -337,6 +339,19 @@ Titles, years and names on the map have fonts of their own, served with the site
 ### Story pages: `read/`
 
 The atlas is one page that draws itself in the browser, so a search engine or a link preview sees little of it. `python3 scripts/build_pages.py` therefore writes every story chapter as a plain page of its own, `read/<language>/<region>/<chapter>/`, with the full texts, the chapter's title, summary and picture, and at each step a small map that links into the atlas. The maps are SVG files without words, `read/maps/<region>/<chapter>-<step>.svg`, drawn by `scripts/step_maps.py` from the region's borders in the atlas's own colours and shared by all languages; the page lays the names over them. Only those whose borders or step have changed are drawn again. The script also writes a list of all chapters per language, `404.html`, `sitemap.xml` and `robots.txt`. The pages use `css/read.css` and can be read without scripts. The share button on a story card hands out the address of the chapter's page with the step added (`?map=3`): the link preview comes from the page, and a browser goes straight on to that step in the atlas.
+
+Every page has its contents: beside the text on a wide window, following the reader and opening the headings of the step being read; on a phone behind a button at the foot (`js/read.js`; without scripts they are a list under the title). Each chapter ends with a timeline made of the events its steps refer to, whose descriptions open in place.
+
+The panel beside the map has to be short, the text version may be long. A chapter can have a long text of its own, `regions/<id>/read/<language>/<chapter>.json`, with `"read": true` on the chapter in `stories.json`. The plain pages and "Read in full" in the atlas both use it, while the panel keeps the short text of the locales. The file has the form `{"steps": [[block, …], …], "sources": [[title, note], …]}`: one list of blocks per step, and the histories and studies the chapter rests on, shown at its end, which may differ between languages. A block is:
+
+- a string: a paragraph;
+- `["h", heading]`;
+- `["q", words of the time, the same in plain words or "", source]`;
+- `["w", person, years, short life]`;
+- `["a", question, answer]`;
+- `["pic"]`: the step's picture goes here; without it, after the first paragraph.
+
+The blocks must match in every language; `check.py` reports a difference. The long texts are being written chapter by chapter, with some 900 words a step in English; the other chapters go on using the short text of the locales.
 
 Run it after changing a region's stories, texts or borders; `check.py` reports when the pages are out of date. `python3 scripts/build_pages.py cards` (needs Pillow) makes the 1200×630 picture a shared link shows, `regions/<id>/art/<chapter>-card.jpg`, from the chapter's cover. Run it after adding or changing a cover.
 

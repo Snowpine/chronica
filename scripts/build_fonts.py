@@ -52,11 +52,17 @@ def load(path):
     with open(path, encoding="utf-8") as f: return json.load(f)
 
 
-def titles(t):
-    """the characters of a region's titles and names"""
+def told(rid):
+    """the long texts of a region's chapters: read/zh/<chapter>.json"""
+    return [load(p) for p in sorted(glob.glob(f"{ROOT}/regions/{rid}/read/zh/*.json"))]
+
+
+def titles(t, long=()):
+    """the characters of a region's titles and names, with the headings of its long texts"""
     out = chars([t.get(k, "") for k in TITLES])
     out |= chars([row[0] for k in ("events", "overviews") for row in t.get(k, {}).values()])
     out |= chars([[s["title"]] + [step[0] for step in s["steps"]] for s in t["stories"].values()])
+    out |= chars([b[1] for chapter in long for step in chapter["steps"] for b in step if b[0] == "h"])
     return out | chars([part["h"] for part in t.get("about", [])])
 
 
@@ -64,11 +70,11 @@ def slices():
     """[(name, characters)] of the Chinese face; no character is in two of them"""
     ui = chars(load(f"{ROOT}/locales/zh.json"))
     texts = {p.split(os.sep)[-3]: load(p) for p in sorted(glob.glob(f"{ROOT}/regions/*/locales/zh.json"))}
-    by = {rid: wide(titles(t)) for rid, t in texts.items()}
+    by = {rid: wide(titles(t, told(rid))) for rid, t in texts.items()}
     core = wide(ui) | LATIN | {c for a in by for b in by if a != b for c in by[a] & by[b]}
     out = [("core", core)] + [(rid, cs - core) for rid, cs in by.items()]
     level1 = {bytes([a, b]).decode("gb2312") for a in range(0xb0, 0xd8) for b in range(0xa1, 0xff) if (a, b) < (0xd7, 0xfa)}
-    used = wide(chars(list(texts.values()))) | wide(chars(load(f"{ROOT}/globe/text.zh.json")))
+    used = wide(chars([list(texts.values()), [told(rid) for rid in texts]])) | wide(chars(load(f"{ROOT}/globe/text.zh.json")))
     rest = sorted((used | level1) - set().union(*(cs for _, cs in out)))
     return out + [(f"more-{i // MORE + 1}", set(rest[i:i + MORE])) for i in range(0, len(rest), MORE)]
 

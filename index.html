@@ -341,9 +341,9 @@ window.BOOT = (() => {
   // lanes: the timeline's per-power lanes are open; chgAll: the side panel lists all of this snapshot's changes, not just the largest;
   // wide: the side panel is put away; tilt: which modes show the terrain in relief, tilted;
   // reading: a story is open in the reading layout (its full text beside the map); open: the side panel's folded sections
-  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, themes: false, yearA: null, snapA: -1, side: "a", lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, open: { chg: false, note: false, stat: false, pre: false }, tilt: { explore: false, story: true, compare: false } };
+  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, themes: false, yearA: null, snapA: -1, side: "a", lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, rows: [], open: { chg: false, note: false, stat: false, pre: false }, tilt: { explore: false, story: true, compare: false } };
   const STORIES = storyRows.map(ch => ({
-    id: ch.id, span: ch.span, chart: ch.chart, theme: !!ch.theme, title: ch.id, lede: "",
+    id: ch.id, span: ch.span, chart: ch.chart, theme: !!ch.theme, read: !!ch.read, title: ch.id, lede: "",
     // a step's year y sets the map; "when" is the year it tells of, where the map that shows it is of another year
     steps: ch.steps.map(st => ({ ...st, when: st.when ?? st.y, t: "", b: "", evIds: (st.ev || []).map(k => EVENTS.findIndex(e => e.key === k)).filter(i => i >= 0) })),
   }));
@@ -2078,6 +2078,41 @@ window.BOOT = (() => {
       <figcaption>${title ? `<b>${esc(title)}</b> ${esc(credit)} · ` : ""}<a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(a.via || "Wikimedia Commons")}</a></figcaption></figure>` : "";
   }
 
+  // A step's full text (locales, stories): paragraphs ("p"); what people of the time said ("voices": [after which paragraph,
+  // 0 for right under the lead, words, the same in plain words or "", source]); questions ("asides": [question, answer]); facts.
+  const voices = (l, at) => (l.voices || []).filter(v => at(v[0])).map(([, words, plain, source]) =>
+    `<blockquote class="voice"><p>${esc(words)}</p>${plain ? `<p class="plain">${esc(plain)}</p>` : ""}<footer>${esc(source)}</footer></blockquote>`).join("");
+  const factList = l => l.facts && l.facts.length ? `<dl class="facts" aria-label="${esc(tr("read.facts"))}">${l.facts.map(([k, v]) => `<div${textW(v, 1) > 28 ? ' class="long"' : ""}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : "";
+  // The panel shows a step at a glance: lead, the words under it, a row for the paragraphs and one for each question, which
+  // open in place (state.rows: the open ones, let go when the step changes), and the facts.
+  function stepRows(l) {
+    const rows = [[tr("story.more"), l.p.map((t, n) => `<p>${esc(t)}</p>${voices(l, k => k === n + 1)}`).join("")], ...(l.asides || []).map(([q, a]) => [q, `<p>${esc(a)}</p>`])];
+    return `<div class="folds st-rows">${rows.map(([t, html], n) => { const on = state.rows.includes(n);
+      return `<section><h5><button class="fold" data-act="row" data-i="${n}" aria-expanded="${on}">${esc(t)}</button></h5>${on ? html : ""}</section>`; }).join("")}</div>`;
+  }
+  // A chapter told at length (stories.json, "read") has that text in a file of its own, regions/<id>/read/<language>/<chapter>.json,
+  // fetched when the reading view opens: for each step its blocks, as scripts/build_pages.py sets them on the plain pages.
+  const told = {}, toldKey = c => `${LOC.meta.code}/${c.id}`;
+  function fetchTold(c) {
+    const k = toldKey(c);
+    if (!c.read || told[k]) return;
+    getJSON(`${RDIR}/read/${k}.json`).then(t => { told[k] = t; if (state.reading) renderReader(); }, () => {}); // without it the shorter text stays
+  }
+  function toldBody(blocks, art) {
+    let put = blocks.some(b => b[0] === "pic");
+    const pic = () => { put = true; return art; };
+    return blocks.map(b => typeof b === "string" ? `<p>${esc(b)}</p>${put || /[：:]$/.test(b) ? "" : pic()}`
+      : b[0] === "pic" ? art : b[0] === "h" ? `<h4>${esc(b[1])}</h4>` : b[0] === "q" ? voices({ voices: [b] }, () => true)
+      : b[0] === "w" ? `<div class="who"><small>${esc(tr("page.who"))}</small><h5>${esc(b[1])} <span>${esc(b[2])}</span></h5><p>${esc(b[3])}</p></div>`
+      : `<div class="ask"><h5>${esc(b[1])}</h5><p>${esc(b[2])}</p></div>`).join("");
+  }
+  // the reading view: the paragraphs in the open, the picture after the first; only the questions are folded
+  function longBody(c, i) {
+    const l = c.steps[i].long, art = stepArt(c, i), t = told[toldKey(c)];
+    if (t) return toldBody(t.steps[i], art) + factList(l);
+    return !l ? art : voices(l, k => !k) + l.p.map((t, n) => `<p>${esc(t)}</p>${n ? "" : art}${voices(l, k => k === n + 1)}`).join("")
+      + (l.asides || []).map(([q, a]) => `<details class="aside"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("") + factList(l);
+  }
   function storySec() {
     if (state.mode !== "story") return "";
     if (!state.story) {
@@ -2095,7 +2130,7 @@ window.BOOT = (() => {
     return `<div class="story">
       <div class="story-top"><button class="back" data-act="chapters">${esc(tr("story.all"))}</button>${hasLong(c) ? `<button class="link" data-act="read">${esc(tr("story.read"))}</button>` : ""}${shareBtn()}<span class="tag">${i + 1} / ${c.steps.length}</span></div>
       <div class="story-ch">${esc(c.title)} · ${fyr(...c.span)}</div>
-      <div class="cy">${fy(st.when)}${mapOf(st)}</div><h4>${esc(st.t)}</h4><p>${esc(st.b)}</p>${routeKeys()}${away}
+      <div class="cy">${fy(st.when)}${mapOf(st)}</div><h4>${esc(st.t)}</h4><p>${esc(st.b)}</p>${routeKeys()}${st.long ? voices(st.long, k => !k) + stepRows(st.long) + factList(st.long) : ""}${away}
       <div class="story-dots">${c.steps.map((o, j) =>
         `<button class="sd${j === i ? " on" : ""}" data-act="sstep" data-i="${j}" aria-label="${esc(tr("story.stepLabel", { n: j + 1, t: o.t }))}"></button>`).join("")}</div>
       <div class="story-nav"><button class="btn" data-act="sprev">${esc(tr(i ? "story.prev" : "story.toc"))}</button>
@@ -2183,24 +2218,25 @@ window.BOOT = (() => {
   // reading line moves the map to that step; choosing a step (contents, arrow keys, a link) scrolls to its section.
   function readSec() {
     const c = STORIES[state.story.ch], nextCh = nextOf(state.story.ch);
-    const facts = f => f && f.length ? `<dl class="facts"><dt>${esc(tr("read.facts"))}</dt>${f.map(([k, v]) =>
-      `<dd><span>${esc(k)}</span><b>${esc(v)}</b></dd>`).join("")}</dl>` : "";
     const yw = Math.max(...c.steps.map(st => textW(fy(st.when), 1))); // one width for the TOC's years, so the titles line up
+    const toc = `<ol class="rd-toc">${c.steps.map((st, j) => `<li><button data-act="rd-go" data-i="${j}"><span class="yr" style="min-width: ${yw}em">${fy(st.when)}</span>${esc(st.t)}</button></li>`).join("")}</ol>`;
     return `<article class="reader">
-      <div class="rd-bar"><span>${esc(c.title)} · <b class="rd-n"></b> / ${c.steps.length}</span>${shareBtn()}
+      <div class="rd-bar"><details class="rd-menu"><summary>${esc(tr("page.toc"))}</summary>${toc}</details><span>${esc(c.title)} · <b class="rd-n"></b> / ${c.steps.length}</span>${shareBtn()}
         <button class="x" data-act="unread" aria-label="${esc(tr("read.close"))}" title="${esc(tr("read.close"))}">×</button></div>
       ${artFigure(c)}<header class="rd-head"><div class="rd-span">${fyr(...c.span)}</div><h2>${esc(c.title)}</h2><p>${esc(c.lede)}</p>
         ${chartSlot(state.story.ch, c.steps[state.story.step].y)}
-        <ol class="rd-toc">${c.steps.map((st, j) => `<li><button data-act="rd-go" data-i="${j}"><span class="yr" style="min-width: ${yw}em">${fy(st.when)}</span>${esc(st.t)}</button></li>`).join("")}</ol></header>
+        ${toc}</header>
       ${c.steps.map((st, j) => `<section class="rd-step" data-i="${j}">
         <div class="rd-k">${esc(tr("read.step", { n: j + 1 }))} · ${fy(st.when)}${mapOf(st)}</div><h3>${esc(st.t)}</h3>
-        <p class="rd-lead">${esc(st.b)}</p>${(st.long ? st.long.p : []).map((t, n) => `<p>${esc(t)}</p>${n ? "" : stepArt(c, j)}`).join("") || stepArt(c, j)}${facts(st.long && st.long.facts)}</section>`).join("")}
+        <p class="rd-lead">${esc(st.b)}</p>${longBody(c, j)}</section>`).join("")}
+      ${told[toldKey(c)] ? `<section class="rd-src"><h3>${esc(tr("page.sources"))}</h3><ul>${told[toldKey(c)].sources.map(([t, note]) => `<li><b>${esc(t)}</b> ${esc(note)}</li>`).join("")}</ul></section>` : ""}
       <div class="rd-end">${nextCh ? `<button class="btn" data-act="rd-next">${esc(tr("story.nextChapter", { t: nextCh.title }))}</button>` : ""}
         <button class="btn primary" data-act="unread">${esc(tr("read.close"))}</button></div></article>`;
   }
   let readObs = null;
   function renderReader() {
-    const key = `read|${state.story.ch}|${LOC.meta.code}`;
+    const c = STORIES[state.story.ch], key = `read|${state.story.ch}|${LOC.meta.code}|${!!told[toldKey(c)]}`;
+    fetchTold(c);
     if (key !== sideKey) {
       sideKey = key;
       side.innerHTML = readSec();
@@ -2212,7 +2248,7 @@ window.BOOT = (() => {
     side.querySelector(".rd-n").textContent = i + 1;
     side.querySelectorAll(".chart").forEach(svg => moveChartMark(svg, STORIES[state.story.ch].steps[i].y));
     side.querySelectorAll(".rd-step").forEach((n, j) => n.classList.toggle("on", j === i));
-    side.querySelectorAll(".rd-toc li").forEach((n, j) => n.classList.toggle("on", j === i));
+    side.querySelectorAll(".rd-toc button").forEach(n => n.parentNode.classList.toggle("on", +n.dataset.i === i)); // the list under the title and the one in the bar
     syncHash();
   }
   // the reading line sits a third of the way down the panel; on phones the page scrolls under the map and the bar below
@@ -2237,6 +2273,9 @@ window.BOOT = (() => {
     else if (oneColumn.matches) scrollTo(0, 0);
     else side.scrollTop = 0;
   }
+  // the contents in the bar close on a choice, a click elsewhere and Escape
+  const shutMenu = () => { const m = side.querySelector(".rd-menu[open]"); if (m) m.open = false; return !!m; };
+  addEventListener("click", e => { if (!e.target.closest(".rd-menu")) shutMenu(); });
   function setReading(on) {
     state.reading = !!on && !!state.story && hasLong(STORIES[state.story.ch]);
     $(".app").classList.toggle("reading", state.reading);
@@ -2294,7 +2333,7 @@ window.BOOT = (() => {
     if (state.reading) return renderReader();
     const rec = recentEvents(), up = upcomingEvents(), s = state.sel;
     const key = [state.snap, eraIndex(state.year), s && s.kind, s && s.id, s && s.side, rec.map(e => e.id).join(","), up.map(e => e.id).join(","),
-      state.show.chg, state.chgAll, Object.keys(state.open).filter(k => state.open[k]).join(), state.playing, oneColumn.matches, state.mode, state.story ? `${state.story.ch}-${state.story.step}-${curStep().y === state.year}` : "",
+      state.show.chg, state.chgAll, Object.keys(state.open).filter(k => state.open[k]).join(), state.rows.join(), state.playing, oneColumn.matches, state.mode, state.story ? `${state.story.ch}-${state.story.step}-${curStep().y === state.year}` : "",
       comparing() ? `${state.yearA}-${state.year}` : ""].join("|");
     if (key !== sideKey || force) {
       if (sidePressed) sidePending = true; // rebuild once the button is released, so its click still lands
@@ -2336,7 +2375,7 @@ window.BOOT = (() => {
     else if (act === "read") setReading(true);
     else if (act === "share") share(b);
     else if (act === "unread") setReading(false);
-    else if (act === "rd-go") goStep(+b.dataset.i);
+    else if (act === "rd-go") { shutMenu(); goStep(+b.dataset.i); }
     else if (act === "rd-next") openStory(state.story.ch + 1);
     else if (act === "chg-all") {
       state.chgAll = true;
@@ -2370,6 +2409,12 @@ window.BOOT = (() => {
     else if (act === "ov-id") select(b.getAttribute("aria-pressed") === "true" ? null : { kind: "ident", id: b.dataset.id }); // a second press lets go
     else if (act === "ov-story") { jump = true; openStory(+b.dataset.i, +b.dataset.s); }
     else if (act === "fold") { state.open[b.dataset.k] = !state.open[b.dataset.k]; renderSide(true); }
+    else if (act === "row") {
+      const n = +b.dataset.i, shut = state.rows.includes(n);
+      state.rows = shut ? state.rows.filter(k => k !== n) : [...state.rows, n];
+      renderSide(true);
+      if (!shut) side.querySelectorAll(".st-rows section")[n].scrollIntoView({ block: "nearest", behavior: motion(1) ? "smooth" : "auto" }); // clear of the buttons at the foot
+    }
     else if (act === "about") openAbout();
     else if (act === "ev") {
       const e = EVENTS[+b.dataset.id];
@@ -2542,7 +2587,7 @@ window.BOOT = (() => {
       if (!e.repeat && !comparing()) togglePlay();
     } else if (e.key === "Escape") {
       if (!layersMenu.hidden) { openLayers(false); layersBtn.focus(); }
-      else if (state.reading) setReading(false);
+      else if (state.reading) shutMenu() || setReading(false);
       else state.sel ? select(null) : state.story && closeStory();
     }
     else if (e.key === "/") { e.preventDefault(); $("#q").focus(); }
@@ -2620,6 +2665,8 @@ window.BOOT = (() => {
   }
   function openStory(ch, step = 0) {
     state.story = { ch, step: 0 };
+    state.rows = [];
+    fetchTold(STORIES[ch]); // at hand when the reading view opens
     state.themes = STORIES[ch].theme; // the list to go back to
     if (state.reading && !hasLong(STORIES[ch])) setReading(false);
     if (state.mode !== "story") setMode("story");
@@ -2634,6 +2681,7 @@ window.BOOT = (() => {
   // fromScroll: the reader scrolled to this step, so its text is already in view
   function goStep(i, fromScroll) {
     const c = STORIES[state.story.ch];
+    if (i !== state.story.step) state.rows = [];
     state.story.step = Math.max(0, Math.min(c.steps.length - 1, i));
     const st = c.steps[state.story.step];
     stopPlay();

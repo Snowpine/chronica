@@ -38,7 +38,7 @@ export function textSearch(norm) {
     return [(cut ? "…" : "") + raw.slice(from, a).trimStart(), raw.slice(a, b), raw.slice(b, to).trimEnd() + (to < raw.length ? "…" : "")];
   }
   const steps = (loc, id) => (loc && loc.stories && loc.stories[id] || {}).steps || [];
-  const longText = st => { const l = st && st[2]; return !l ? "" : [...(l.p || []), ...(l.facts || []).map(f => f.join(" "))].join("\n"); };
+  const longText = st => { const l = st && st[2]; return !l ? "" : [...(l.p || []), ...(l.voices || []).map(v => v.slice(1).join(" ")), ...(l.asides || []).map(a => a.join(" ")), ...(l.facts || []).map(f => f.join(" "))].join("\n"); };
 
   return {
     // locs: the texts to look in, the one on screen first; stories: [{ id, steps: [{ year }] }]; events: [{ key, year }];

@@ -4037,7 +4037,7 @@
   ],
   "ran-min": [
    "Ran Min seizes Ye",
-   "Ran Min, a Han Chinese, is the adopted grandson of the Later Zhao emperor Shi Hu, whose sons fought after his death. He seizes Ye, kills the emperor Shi Jian and founds his own state of Wei. He also orders the slaughter of the Jie and other non-Chinese peoples. The histories give over 200,000 dead, a doubtful figure, and say some died just for high noses and thick beards. War engulfed the north. In 352 the Former Yan executed him."
+   "Ran Min, a Han Chinese, is the adopted grandson of the Later Zhao emperor Shi Hu, whose sons fought after his death. He seizes Ye and orders the slaughter of the Jie and other non-Chinese peoples. The histories give over 200,000 dead, a doubtful figure, and say some died just for high noses and thick beards. Then he kills the emperor Shi Jian and founds his own state of Wei. War engulfed the north. In 352 the Former Yan executed him."
   ],
   "former-yan-emperor": [
    "Former Yan takes the Central Plain",
@@ -5294,6 +5294,14 @@
   "zhizheng-notes": [
    "The Zhizheng notes",
    "The treasury is empty, and the chancellor Toqto'a issues new notes, one string to count as a thousand copper coins or two strings of the older notes, with no gold or silver behind them. The next year rebellion broke out and the army needed money. Notes were printed day and night, prices rose tenfold within a few years, and people went back to copper and barter. So the first paper money to serve a whole empire lost its credit."
+  ],
+  "suiyang-757": [
+   "The fall of Suiyang",
+   "With fewer than seven thousand men Zhang Xun and Xu Yuan hold Suiyang for ten months and bar the rebels' way to the south. When the horses, sparrows and rats are eaten they eat people. Helan Jinming, a Tang general near by, will not move. On the ninth of the tenth month the city falls and Zhang Xun and thirty-five others are killed. Relief came three days later. The taxes and grain of the south had been saved, and with them the court could finish the war."
+  ],
+  "two-capitals-757": [
+   "The two capitals retaken",
+   "In the ninth month the Prince of Guangping and Guo Ziyi, with 150,000 men, among them four thousand Uyghur horsemen, rout the rebels by the Xiangji Temple south-west of Chang'an, take sixty thousand heads and enter the city the next day. In the tenth month they win again at Xindian and recover Luoyang, where the Uyghurs plundered for three days, as had been agreed. An Qingxu fled to Ye. Two years later Luoyang was lost again, and the war ended only in 763."
   ]
  },
  "stories": {
@@ -6704,7 +6712,7 @@
      "After Shi Hu's death in 349 the Later Zhao collapsed, and Ran Min, a Han Chinese, took the throne at Ye. The Former Yan swept south, captured Ran Min in 352 and moved to Ye in 357; the Di Fu clan founded the Former Qin in 351. Jin's Huan Wen took Sichuan in 347 and Luoyang in 356. On the map of 360 Yan holds Hebei, the Central Plain and Liaoxi, Qin Guanzhong, Former Liang Hexi.",
      {
       "p": [
-       "Shi Le died in 333, and his nephew Shi Hu seized power, moving the capital to Ye in 335. He drafted 100,000 men at a time for his palaces and taxed his people hard, but revered the Central Asian monk Fotudeng, who spread Buddhism across the north. After his death in 349 his sons killed one another. In 350 his adopted grandson Ran Min, a Han Chinese, killed the emperor Shi Jian, proclaimed a state of Wei and ordered the slaughter of the Jie and other non-Chinese; the History of Jin's figure of over 200,000 dead is doubtful. The Later Zhao ended in 351, and uprooted peoples streamed home, many dying on the way.",
+       "Shi Le died in 333, and his nephew Shi Hu seized power, moving the capital to Ye in 335. He drafted 100,000 men at a time for his palaces and taxed his people hard, but revered the Central Asian monk Fotudeng, who spread Buddhism across the north. After his death in 349 his sons killed one another. In 350 his adopted grandson Ran Min, a Han Chinese, ordered the slaughter of the Jie and other non-Chinese; the History of Jin's figure of over 200,000 dead is doubtful. He then killed the emperor Shi Jian and proclaimed a state of Wei. The Later Zhao ended in 351, and uprooted peoples streamed home, many dying on the way.",
        "Murong Huang's Former Yan defeated Goguryeo, destroyed the Yuwen Xianbei and in 342 moved to Longcheng, modern Chaoyang. His son Murong Jun, king from 348, took Ji, modern Beijing, in 350. In 352 his general Murong Ke captured Ran Min at Liantai, Yan took Ye, and Murong Jun proclaimed himself emperor at Ji; in 357 he moved to Ye. Meanwhile, after the Di chief Fu Hong was poisoned in 350, his son led their people from Fangtou to Guanzhong and in 351 became Heavenly King of Qin at Chang'an. In 357 the founder's nephew Fu Jian killed his cruel cousin Fu Sheng, took power and made the Han Chinese Wang Meng his minister.",
        "In the south Huan Wen, governor of Jing province, sailed up the Yangtze late in 346 and in 347 took Chengdu; the Cheng Han ruler Li Shi surrendered. Huan Wen's prestige soared. In 354 he attacked the Former Qin and reached Bashang outside Chang'an, but the Qin stripped the fields and hunger forced him back. In 356 he beat the Qiang leader Yao Xiang on the Yi River and recovered Luoyang, then asked in vain for the capital to return there. The Former Yan retook Luoyang in 365. On the map of 360 the Jin border runs near Luoyang, Yan and Qin face each other across the Yellow River, and Dai lies to the north."
       ],
@@ -7194,12 +7202,36 @@
    "steps": [
     [
      "Heavenly Qaghan",
-     "In 626 Li Shimin, Prince of Qin, killed his brothers, the crown prince Li Jiancheng and Li Yuanji, at the Xuanwu Gate of the palace in Chang'an, and two months later became emperor as Taizong. In 630 Li Jing broke the Eastern Turks and Tang troops captured Illig Qaghan, and the chiefs of the north-west hailed Taizong as 'Heavenly Qaghan'. The map shows the outcome: the Tang over the steppe south of the Gobi, the Xueyantuo north of it.",
+     "In 626 Li Shimin killed his two brothers, the crown prince among them, at the Xuanwu Gate in Chang'an, and two months later became emperor as Taizong. In 630 his army captured the qaghan of the Eastern Turks, and the chiefs of the north-west hailed him as 'Heavenly Qaghan'. On the map the Tang hold the steppe south of the Gobi, the Xueyantuo the north.",
      {
       "p": [
-       "After the Tang was founded in 618, Li Shimin, the second son, won its decisive wars against Xue Ju's son Xue Rengao, Liu Wuzhou, Wang Shichong and Dou Jiande, which made him a threat to the crown prince Li Jiancheng and their brother Li Yuanji. On 2 July 626 Li Shimin and his men, among them Yuchi Jingde and Zhangsun Wuji, lay in wait at the Xuanwu Gate on the north side of the palace; he shot Li Jiancheng himself, and Yuchi Jingde killed Li Yuanji. Emperor Gaozu named him heir and soon abdicated. Taizong's ministers Fang Xuanling, Du Ruhui and the outspoken Wei Zheng helped make his Zhenguan reign a model of good government.",
-       "In the chaos at the end of the Sui the Eastern Turks had grown strong, and northern warlords, Li Yuan among them, had accepted their overlordship. In the autumn of 626, less than three weeks after Taizong's accession, Illig Qaghan reached the Wei River just north of Chang'an with over 100,000 horsemen; Taizong rode out to parley and bought a treaty with gold and silk. Then heavy snows killed the Turks' herds, and the Tiele tribes under them rebelled. Taizong struck in the winter of 629. Early in 630 Li Jing took Dingxiang in a night attack with 3,000 horsemen and fell on Illig's camp near the Yin mountains; Illig was captured.",
-       "Taizong did not slaughter the surrendered Turks. About 100,000 were settled along the Great Wall in new prefectures and area commands under their own chiefs, the first of the Tang's 'loose-rein' prefectures for frontier peoples. That spring the chiefs of the north-west came to Chang'an and asked Taizong to take the title Tian Kehan, 'Heavenly Qaghan', which he used thereafter in his letters to them. The Tang emperor was now overlord of the steppe as well as of China. The Turkic Khaganate had split into eastern and western halves around 583; the Western Turks, beyond the Altai, were not destroyed until 657."
+       "In the chaos at the end of the Sui the Eastern Turks were the strongest power, and northern warlords, Li Yuan among them, had accepted their overlordship. In the autumn of 626, less than three weeks after Taizong's accession, Illig Qaghan reached the Wei River just north of Chang'an with over 100,000 horsemen. Taizong rode out to parley and bought his withdrawal with gold and silk.",
+       "Then snow fell on the steppe year after year, the herds froze and the tribes rebelled. Early in 630 Li Jing took Dingxiang in a night attack with 3,000 horsemen and fell on Illig's camp. About 100,000 surrendered Turks were spared and settled along the Great Wall under their own chiefs, a method the Tang often used on its frontiers afterwards.",
+       "At court Taizong relied on Fang Xuanling and Du Ruhui and put up with the outspoken Wei Zheng, and his Zhenguan reign became a model of good government."
+      ],
+      "voices": [
+       [
+        0,
+        "I am the Son of Heaven of the great Tang. Must I stoop to do a qaghan's work as well?",
+        "",
+        "Taizong in the 3rd month of 630, Zizhi tongjian"
+       ],
+       [
+        2,
+        "The sons of the nobles became slaves of the Chinese, and their pure daughters became servants.",
+        "",
+        "The inscription of Kul Tigin, set up in 732, on the fifty years after the fall (paraphrased from the Turkic)"
+       ]
+      ],
+      "asides": [
+       [
+        "Can we trust the story of the Xuanwu Gate?",
+        "Almost all we know comes from histories written at Taizong's own court. He read the record of that day himself, found it full of hints and ordered it put plainly: it was like the Duke of Zhou killing his brothers to keep the state safe. The outline of the coup can be believed. Who meant to strike first, and what father and son said to each other, remain open."
+       ],
+       [
+        "Why did the Eastern Turks fall so fast?",
+        "A steppe empire held together by sharing out plunder and the gains of trade. Snow killed the herds year after year, while Illig Qaghan raised his demands and preferred Sogdian advisers to his own nobles. The Xueyantuo and the Uyghurs rebelled, and his nephew Tuli turned to the Tang. When there was nothing to share, the tribes went their own ways."
+       ]
       ],
       "facts": [
        [
@@ -7218,17 +7250,83 @@
      }
     ],
     [
-     "The Four Garrisons",
-     "Under Taizong and Gaozong the Tang conquered Gaochang, broke the Western Turks and garrisoned Kucha, Khotan, Kashgar and Suyab, the Four Garrisons. Meanwhile Songtsen Gampo united Tibet, and in 641 the Tang married Princess Wencheng to him. Tibet then fought the Tang for the Tarim Basin until Wang Xiaojie retook the garrisons in 692. The map shows 700, under Wu Zetian, at the height of the rivalry.",
+     "The Woman Emperor",
+     "In the ninth month of 690 Wu Zetian, sixty-six years old, mounted the gate tower of her palace in Luoyang, changed the dynasty's name from Tang to Zhou and called herself emperor. A few women in Chinese history have taken that title; she alone sat firmly on the throne. Fifteen years later a coup gave the empire back to the Li family.",
      {
       "p": [
-       "In 640 Hou Junji conquered the oasis kingdom of Gaochang, near Turfan, and the Tang set up its Anxi Protectorate there, later moving it to Kucha, taken in 648. In 657 Su Dingfang crushed the Western Turkic qaghan Ashina Helu, and for a time Tang suzerainty reached beyond the Pamirs. Kucha, Khotan and Kashgar commanded the routes north and south of the Taklamakan, while Suyab, near modern Tokmok in Kyrgyzstan, stood on the steppe beyond the Tianshan; at times Karashahr took its place. The garrisons were small and relied on the obedience of the oasis cities and on military farms.",
-       "Early in the seventh century Songtsen Gampo united the Tibetan plateau and made Rasa, modern Lhasa, his capital. In 641 Taizong sent him Princess Wencheng, a lady of the imperial clan. Later Tibetan histories say she brought books and Buddhist images, among them the Buddha statue in the Jokhang temple. After Songtsen Gampo died, the family of his minister Gar Tongtsen ruled Tibet, swallowed the Tuyuhun of Qinghai and pushed into the Tarim. In 670 the Tibetans overran the Tang outposts, the garrisons were given up, and a Tang army under Xue Rengui was crushed at Dafeichuan. For twenty years the garrisons changed hands.",
-       "In 690 Wu Zetian replaced the Tang with her own Zhou dynasty. In 692 her generals Wang Xiaojie and Ashina Zhongjie routed the Tibetans and retook the Four Garrisons, and this time 30,000 Chinese troops were posted to Kucha to stay; critics who wanted to save the cost were overruled. In 699 the Tibetan king destroyed the overmighty Gar family; its leader Gar Trinring killed himself, and his brother and son went over to the Tang. In 702 the Tang added a Beiting Protectorate north of the Tianshan. On the map of 700 Tibet is vast, but the Tang hold the Tarim oases."
+       "Wu Zetian entered the palace at about thirteen as a minor consort of Taizong and later became the empress of his son Gaozong. Gaozong suffered from dizziness and could hardly see, and from 660 she dealt with the state papers in his place; officials called the couple the Two Sages. After his death she deposed one son, kept another as an ornament and decided everything herself.",
+       "In 684 Xu Jingye rose at Yangzhou and gathered over 100,000 men within ten days or so, and the poet Luo Binwang's proclamation went all over the empire. When Wu Zetian saw it, she blamed her ministers:",
+       "The rising was finished in less than two months. From then on she encouraged informers and employed judges such as Zhou Xing and Lai Junchen, who sent many princes of the Li house and ministers to their deaths. She also examined candidates herself in the palace and let men recommend themselves; Di Renjie, Yao Chong and Song Jing all rose under her. In the first month of 705 the minister Zhang Jianzhi led troops into the palace and made her abdicate. She died that winter, having asked to be buried beside Gaozong as his empress."
+      ],
+      "voices": [
+       [
+        0,
+        "Look at the land within our borders today: whose empire is it, after all?",
+        "",
+        "Luo Binwang, proclamation against Wu Zetian, 684"
+       ],
+       [
+        2,
+        "This is the ministers' fault. How could they let a man with such gifts drift about without a post?",
+        "",
+        "Zizhi tongjian"
+       ]
+      ],
+      "asides": [
+       [
+        "How could she become emperor?",
+        "By then she had in fact ruled for thirty years. The officials were mostly of her choosing, and the princes who might have opposed her were nearly all dead. The Confucian classics know of no woman as Son of Heaven, but a sutra foretells a woman who becomes a king, and monks declared her the Buddha Maitreya come down. She did not change the system. She used the emperor's power to the full."
+       ],
+       [
+        "Why is there nothing on her stele?",
+        "Her deeds were too great for words, say some, or her crimes too heavy, or she wished posterity to judge. All of these are later guesses. A regular grid is cut into the surface, as if a text had been planned. Perhaps it was for her son to write it, and he did not know what to call such a mother."
+       ]
       ],
       "facts": [
        [
-        "Princess Wencheng",
+        "Became emperor",
+        "9th day of the 9th month of 690, as the Zhou dynasty"
+       ],
+       [
+        "Reigned",
+        "690–705"
+       ],
+       [
+        "Registered households",
+        "3.8 million in 652, 6.15 million in 705"
+       ]
+      ]
+     }
+    ],
+    [
+     "The Four Garrisons",
+     "The Tang garrisoned Kucha, Khotan, Kashgar and Suyab, the Four Garrisons. Tibet wanted the Western Regions too, and the garrisons changed hands several times, until Wang Xiaojie retook them in 692. The map shows 700, at the height of the rivalry.",
+     {
+      "p": [
+       "The Tang had conquered Gaochang and broken the Western Turks. The garrisons commanded the routes north and south of the desert and the steppe beyond the Tianshan. At first they were small and relied on the obedience of the oasis cities and on military farms. Men sent out from the interior to relieve them travelled thousands of miles and stayed for years; their rolls and contracts of debt have been found in the tombs of Turfan.",
+       "Songtsen Gampo had united Tibet. After his death it swallowed the Tuyuhun in the east and pushed north into the Tarim. In 670 the Tang gave up the garrisons, and Xue Rengui's army was crushed at Dafeichuan. In 692 Wu Zetian sent Wang Xiaojie and Ashina Zhongjie west, and they beat the Tibetans badly. By 699, when the Tibetan king destroyed the over-mighty Gar family, the Tang held the oases of the Tarim firmly."
+      ],
+      "voices": [
+       [
+        0,
+        "To hold the Western Regions is like owning a field of stones: it costs more than we have, and brings loss and no gain.",
+        "",
+        "Di Renjie to the throne, 697, Old Book of Tang"
+       ]
+      ],
+      "asides": [
+       [
+        "Were the Four Garrisons worth holding?",
+        "Di Renjie wanted local rulers to defend themselves. Others, such as Cui Rong, answered that if the garrisons went, Tibet would press on Hexi and the whole north-west would know no peace. Wu Zetian listened to them. For sixty years the Silk Road stayed open and the frontier army grew, until it was too strong for the court. Historians still do not agree how to draw up the account."
+       ],
+       [
+        "What did Princess Wencheng bring?",
+        "The Chinese histories have only a few lines. In 641 Taizong gave a woman of the imperial clan to Songtsen Gampo, who came to meet her, built a palace for her and asked for silkworm eggs and for men who could make wine, paper and ink. That she founded temples and brought images comes from later Tibetan books, and the story grew. What is certain is that she lived in Tibet for nearly forty years, and that the king died some nine years after the wedding."
+       ]
+      ],
+      "facts": [
+       [
+        "Princess Wencheng to Tibet",
         "641"
        ],
        [
@@ -7236,45 +7334,127 @@
         "692, by Wang Xiaojie"
        ],
        [
-        "The Four Garrisons",
-        "Kucha, Khotan, Kashgar, Suyab"
+        "Troops at Kucha",
+        "30,000 from 692"
        ]
       ]
      }
     ],
     [
      "Kaiyuan",
-     "Xuanzong came to the throne in 712 and the next year began the Kaiyuan era, which with able ministers such as Yao Chong and Song Jing became a byword for prosperity. In 742 the registers counted about 48.9 million people, and Chang'an was among the largest cities in the world. Yet the old militia had withered, and the frontiers were held by military governors with some 490,000 professional troops. The Tang lands in the Western Regions are drawn in by this atlas.",
+     "Xuanzong came to the throne in 712. With able ministers such as Yao Chong and Song Jing, with full granaries and safe roads, his Kaiyuan era became a byword for prosperity. Yet the old militia had withered, the frontiers were held by military governors, and they had far more troops than the court itself.",
      {
       "p": [
-       "After Wu Zetian's fall the court went through years of turmoil. When Emperor Zhongzong died suddenly in 710, poisoned by the Empress Wei according to the histories, Li Longji destroyed her faction and put his father Ruizong on the throne, succeeding him in 712. Ministers such as Yao Chong, Song Jing and Zhang Jiuling cut surplus offices, re-registered households that had fled the tax rolls and moved the grain of the Yangtze and Huai north to the capital. Du Fu later recalled Kaiyuan's 'days of fullness', when even small towns held ten thousand households. In 742 the registers counted some 8.5 million households; the true population was probably considerably higher.",
-       "Chang'an's outer wall ran for about 36 kilometres around some 84 square kilometres, with over a hundred walled wards and two great markets; its population is usually put at around a million. Japanese envoys, students from Silla, Sogdian merchants, Persians and Arabs came and went; the Japanese scholar Abe no Nakamaro served the Tang for decades, and Zoroastrian shrines and a Church of the East temple stood among the Buddhist monasteries. In 742 Li Bai was summoned to court; after leaving in 744 he met Du Fu at Luoyang. The monk Jianzhen began his attempts to sail to Japan, succeeding on the sixth in 753.",
-       "Beneath the prosperity the army was changing. The fubing militia relied on farmers serving in rotation, and as land concentrated and households fled the registers it broke down; by the Kaiyuan years the state hired professionals instead. To face the Turks, Tibetans and Khitans, frontier regions were placed under military governors, jiedushi, who controlled a region's troops, revenue and military farms. The Zizhi Tongjian lists for 742 nine governors and one commissioner in the far south, with about 490,000 troops and 80,000 horses, far more than the court held near the capital. That year An Lushan became governor of Pinglu in the north-east."
+       "A golden age needs grain. From 721 Yuwen Rong's men searched the country for runaways and in a few years found over 800,000 unregistered households, which were allowed to settle and pay tax where they were. The land around Chang'an could not feed the city, and in bad years the emperor had to move his whole court to Luoyang to eat. In 734 Pei Yaoqing reformed the grain transport; in three years seven million piculs reached the capital, and the emperor could stay at home.",
+       "To face the Turks, Tibetans and Khitans, frontier regions were placed one after another under military governors, who controlled a region's troops, revenue and military farms. In 742 An Lushan became governor of Pinglu. The Tang lands in the Western Regions are drawn in on the map by this atlas."
+      ],
+      "voices": [
+       [
+        0,
+        "I remember the full splendour of Kaiyuan: even small towns held ten thousand homes. The rice ran with oil, the millet was white, and every granary, public and private, was full.",
+        "",
+        "Du Fu, 'Remembering the Past', about 764, after the wars"
+       ],
+       [
+        2,
+        "The blood shed on the frontier has made a sea, and still the emperor's mind is set on more land.",
+        "",
+        "Du Fu, 'Ballad of the Army Carts', about 751, before the wars"
+       ]
+      ],
+      "asides": [
+       [
+        "Why were all the soldiers on the frontier?",
+        "The militia of the early Tang farmed, served by turns and brought their own bows and food. That worked while every family had land. As people multiplied and the rich bought up fields, men ran away, and the court hired professionals instead, who stayed on the border for good. Soldiers were no longer relieved and generals no longer moved, and in time the men knew only their own commander."
+       ],
+       [
+        "How many people lived in Tang China?",
+        "The registers show their highest figure, about 52.9 million, in 755. They were made for taxes, and slaves, soldiers, monks and farmers who had put themselves under a great family were often left out. Modern estimates mostly lie between seventy and ninety million. Only by taking the registers for the real population does one arrive at the claim that the An Lushan rebellion killed over thirty million."
+       ]
       ],
       "facts": [
        [
-        "Registered population, 742",
-        "about 8.5 million households, 48.9 million people"
+        "Registered in 742",
+        "8.52 million households, 48.9 million people"
        ],
        [
         "Frontier armies",
         "about 490,000 men, 80,000 horses"
        ],
        [
-        "Area of Chang'an",
-        "about 84 km²"
+        "Price of rice, about 725",
+        "a little over ten cash a peck in the east"
+       ]
+      ]
+     }
+    ],
+    [
+     "Inside Chang'an",
+     "The hundred and more wards of Chang'an were set out like a chessboard. At dawn the drums beat, the ward gates opened, and Persians, Sogdians, Japanese and examination candidates came out into the avenues. At dusk the drums beat again, the gates closed, and only the watch was left. In the spring of 744 Li Bai, after little more than a year at court, went away.",
+     {
+      "p": [
+       "Trade was kept to the East and the West Market. Three hundred drumbeats at noon opened them, and three hundred strokes of the gong before sunset closed them. The West Market lay where the Silk Road came in and had most of the foreigners. There one could buy grape wine and flat cakes hot from the oven, and in the wine shops see the Sogdian whirl. The city had fire temples and a monastery of the Church of the East. In 1970 two jars of gold and silver came to light at Hejiacun in Xi'an, and with them coins from Persia, Byzantium and Japan.",
+       "Poets did not live as gaily as they wrote. Li Bai had a place at the academy, where he wrote songs for the emperor's parties, until he was dismissed with a present of gold; that summer in Luoyang he met Du Fu. Du Fu came to Chang'an in 746, sat examinations, sent in rhapsodies and asked for favours for nearly ten years before he got a small post in an armoury."
+      ],
+      "voices": [
+       [
+        0,
+        "A thousand homes, a hundred thousand, laid out like a game of go; twelve avenues like the beds of a kitchen garden.",
+        "",
+        "Bai Juyi, 'Looking at the City from the Guanyin Terrace', early 9th century"
+       ]
+      ],
+      "asides": [
+       [
+        "Was it the largest city in the world?",
+        "By the area inside its walls it probably was: about seven times what the surviving Ming wall of Xi'an encloses. By population it is hard to say, and estimates run from half a million to well over a million. Constantinople had shrunk by then, and Baghdad was begun only in 762. The size had its price: a third or more of the wards, in the south, were never filled."
+       ],
+       [
+        "What became of the students from Japan?",
+        "Abe no Nakamaro came when he was about nineteen, passed the examinations, took a Chinese name and rose to head the imperial library; Li Bai and Wang Wei were his friends. On his way home in 753 he was caught in a storm. Li Bai thought him dead and wrote a lament. In fact he had drifted to Vietnam, came back, and died in Chang'an an old man."
+       ]
+      ],
+      "facts": [
+       [
+        "Outer city",
+        "about 84 square kilometres"
+       ],
+       [
+        "Out after curfew",
+        "twenty strokes"
+       ],
+       [
+        "Li Bai in Chang'an",
+        "742–744"
        ]
       ]
      }
     ],
     [
      "Talas",
-     "In 747 the Tang general Gao Xianzhi led an army over the Pamirs against Little Balur. In 750 he attacked the kingdom of Shi, around Tashkent, and captured its king, whose son appealed to the new Abbasid caliphate. In July 751 Gao led about 30,000 men to Talas, near modern Taraz in Kazakhstan. After five days the Karluks in his army changed sides, and the Tang were routed.",
+     "In 750 the Tang general Gao Xianzhi attacked the kingdom of Shi, around Tashkent, and captured its king, whose son appealed to the new Abbasid caliphate. In July 751 the Tang and the Arabs faced each other at Talas for five days. Then the Karluks in Gao's army changed sides, and the Tang were routed.",
      {
       "p": [
-       "In the early eighth century the Tang in Central Asia faced the Tibetans to the south, the Arabs advancing from the west, and Turkic peoples of the steppe such as the Türgesh and Karluks, all shown on the map around the Four Garrisons. The Tibetans reached the Tarim through Little Balur, around modern Gilgit in Pakistan. In 747 Gao Xianzhi, a general of Goguryeo descent, set out from Kucha with 10,000 men, passed Kashgar, crossed the Darkot Pass at over 4,000 metres, overwhelmed the Tibetan garrison and captured the king of Little Balur. Aurel Stein, who later followed the route, rated the feat very highly. Gao was made military governor of the Four Garrisons.",
-       "Further west, the Umayyad Caliphate on the map fell in 750 to the Abbasids, whose governor of Khurasan, Abu Muslim, ran Central Asia. That year Gao accused the king of Shi of failing in his duties as a vassal, lured him into surrender and sent him to Chang'an to be beheaded, carrying off great treasure. The prince of Shi escaped and sought Arab help. In 751 Gao struck first, marching some 700 li with 30,000 men to Talas, where he met an Arab army under Ziyad ibn Salih. After five days the Karluks turned on the Tang, and according to the Zizhi Tongjian only a few thousand survived.",
-       "The Arab historian Ibn al-Athir wrote that 50,000 Tang soldiers were killed and 20,000 captured, figures plainly inflated. One prisoner, Du Huan, spent more than ten years in the Islamic world and came home by sea in 762; fragments of his account survive in the Tongdian, compiled by his kinsman Du You, among the earliest Chinese eyewitness descriptions of the Arab lands. A later story says prisoners from Talas brought papermaking to Samarkand, but it comes from an eleventh-century writer, and paper probably reached Central Asia earlier. Talas did not end Tang power in the west; the rebellion four years later did."
+       "In the early eighth century the Tang in Central Asia faced the Tibetans to the south, the Arabs advancing from the west, and Turkic peoples of the steppe such as the Türgesh and Karluks. Gao Xianzhi, of Goguryeo descent, crossed the Darkot Pass at over 4,000 metres with 10,000 men in 747 and captured the king of Little Balur. The king of Shi he lured into surrender and sent to Chang'an to be beheaded, and he carried off great treasure. Central Asia was alarmed.",
+       "Talas is near modern Taraz in Kazakhstan. According to the Zizhi Tongjian only a few thousand of the 30,000 Tang soldiers survived. Du Huan was taken prisoner, travelled in the Arab world for over ten years, came home to Guangzhou by merchant ship in 762 and described the prayers, the fast, dates and ostriches. The map still shows the Umayyad Caliphate in the west; the Abbasids had overthrown it in 750."
+      ],
+      "voices": [
+       [
+        0,
+        "The Chinese craftsmen who began painting there are Fan Shu and Liu Ci of Chang'an …",
+        "",
+        "The prisoner Du Huan on the Arab capital, Record of My Travels"
+       ]
+      ],
+      "asides": [
+       [
+        "Was this how papermaking went west?",
+        "The story is told everywhere: captured craftsmen set up the first paper mill in Samarkand. It comes from a book of the eleventh century, more than two hundred years after the battle. Du Huan names painters and weavers and no papermaker, and in the Sogdian castle on Mount Mugh documents on paper have been found from before Talas. More likely paper had long been moving west along the Silk Road stage by stage, and prisoners may have helped."
+       ],
+       [
+        "Did the battle decide the fate of Central Asia?",
+        "Neither side saw it so at the time. The Tang histories give it a few lines, and the Arab historian al-Tabari does not mention it at all. The Abbasids did not march on, and before the end of the next year their envoys were in Chang'an; two years after the battle a Tang army was campaigning beyond the Pamirs again. It was not the Arabs who made the Tang leave Central Asia, but An Lushan."
+       ]
       ],
       "facts": [
        [
@@ -7294,37 +7474,133 @@
     ],
     [
      "An Lushan",
-     "In 755 An Lushan, military governor of three frontier commands, rose at Fanyang, modern Beijing, and within five weeks took Luoyang. In 756 Tongguan fell and Xuanzong fled towards Sichuan; at Mawei his guards killed the chief minister Yang Guozhong and forced the death of Yang Guifei. With Uyghur help the Tang retook both capitals, but the war ended only in 763.",
+     "In 755 An Lushan, who commanded the three armies of Pinglu, Fanyang and Hedong at once, rose at Fanyang to punish Yang Guozhong, as he said, and took Luoyang in little more than a month. The next summer Tong Pass fell and Xuanzong fled to Sichuan. At Mawei his guards killed Yang Guozhong and forced him to have Yang Guifei put to death. From the height of the golden age to the flight of the emperor it was less than fifteen years.",
      {
       "p": [
-       "An Lushan, a frontiersman of Sogdian and Turkic parentage from Yingzhou, spoke several languages and began as a broker in the border markets. War service and flattery won him the favour of Xuanzong and Yang Guifei, and by 751 he governed three commands with about 180,000 troops, over a third of the frontier armies. The chief minister Yang Guozhong feuded with him and kept warning that he would rebel. On 16 December 755 An marched south with 150,000 men, among them Tongluo, Xi and Khitan horsemen, claiming 200,000. Hebei gave way; the rebels crossed the Yellow River and took Luoyang, and at the new year An proclaimed himself emperor of Yan.",
-       "The Tang held the pass of Tongguan. In the sixth month of 756, pressed by Yang Guozhong, Xuanzong ordered its commander Geshu Han to attack; his army, said to be 200,000 strong, was destroyed and the pass was lost. Xuanzong fled. At the Mawei post station his guards killed Yang Guozhong and made the emperor order Yang Guifei's death. While he went on to Sichuan, the crown prince took the throne at Lingwu as Suzong. Zhang Xun and Xu Yuan held Suiyang for about ten months, blocking the road to the Yangtze. In 757 An Lushan was murdered by his son, and Guo Ziyi, with Uyghur cavalry, retook Chang'an and Luoyang.",
-       "Shi Siming, who had submitted, rebelled again, retook Luoyang in 759 and was killed by his own son Shi Chaoyi, whose suicide early in 763 ended the war. To finish quickly, the court made surrendered rebel generals military governors where they stood, and Hebei became a land of semi-independent provinces. The registered population fell from 52.9 million in 755 to 16.9 million in 764, but that mostly measures the collapse of the registers and the flight of people; the often repeated claim of 36 million dead is not credible. Du Fu, in rebel-held Chang'an, wrote that 'the state is broken, but the hills and rivers remain'."
+       "An Lushan, a frontiersman of Sogdian and Turkic parentage from Yingzhou, spoke several languages and began as a broker in the border markets. War service and flattery won him the favour of Xuanzong and Yang Guifei, and he had about 180,000 troops, over a third of the frontier armies. When he marched south, Hebei gave way. The Tang fell back on Tong Pass. Geshu Han wanted to hold it, but Xuanzong pressed him to attack; he walked into an ambush at Lingbao, and his army was all but wiped out.",
+       "Four days later, in a light rain before dawn, Xuanzong slipped out of the palace with Yang Guifei and her sisters, the princes and a few officials. By noon the emperor had not eaten. Villagers brought coarse rice mixed with wheat and beans, and the young princes ate it with their hands until it was gone. The next day at Mawei the soldiers, hungry and exhausted, killed Yang Guozhong, then stood round the post station and would not disperse, until the emperor had Gao Lishi strangle his consort."
+      ],
+      "voices": [
+       [
+        0,
+        "Behind red gates meat and wine go bad; on the road lie the bones of the frozen.",
+        "",
+        "Du Fu, 'Five Hundred Words on the Road to Fengxian', eleventh month of 755, before news of the rising had come"
+       ],
+       [
+        2,
+        "The state is broken, its hills and rivers remain; in the city it is spring, and grass and trees grow deep.",
+        "",
+        "Du Fu, 'Spring View', 757, in Chang'an under the rebels"
+       ]
+      ],
+      "asides": [
+       [
+        "Why did An Lushan rebel?",
+        "Yang Guozhong said again and again that he would, arrested his men in the capital and all but drove him to it. The deeper cause was the system. Military governors had at first only fought; later they also ran money, civil government and appointments, and they stayed longer and longer. An Lushan owed his place to one man's trust. The crown prince and the chief minister hated him, the emperor was seventy, and when he died An would be lost."
+       ],
+       [
+        "Why would Xuanzong not believe it?",
+        "He had himself carried out two palace coups, and the people he watched were his own sons and ministers. A foreign general who played the fool, danced the whirl and called the consort his mother seemed to have no roots at court, and so to be the safest of all. Those who accused An Lushan he had tied up and sent to him, and after that nobody spoke."
+       ]
       ],
       "facts": [
        [
-        "Duration",
-        "December 755 – early 763"
+        "The rising",
+        "16 December 755, at Fanyang"
        ],
        [
-        "Rebel army at the outset",
+        "Rebel army",
         "150,000, said to be 200,000"
        ],
        [
-        "Registered population",
-        "52.9 million (755); 16.9 million (764)"
+        "Mawei",
+        "15 July 756"
+       ]
+      ]
+     }
+    ],
+    [
+     "Suiyang and the Two Capitals",
+     "In the autumn of 757 Tang troops and Uyghur horsemen won back Chang'an and Luoyang. Almost at the same time Suiyang fell after ten months of siege. Zhang Xun and his officers were killed, but they had saved the grain lands of the south. The war dragged on for more than five years and ended early in 763.",
+     {
+      "p": [
+       "After Xuanzong's flight the crown prince Li Heng took the throne at Lingwu as Emperor Suzong and borrowed horsemen from the Uyghurs. In the ninth month of 757 his army routed the rebels by the Xiangji Temple south-west of Chang'an, and in the tenth it took Luoyang.",
+       "Suiyang, today's Shangqiu, barred the rebels' way to the Huai and the Yangtze. Zhang Xun and Xu Yuan had fewer than seven thousand men against well over a hundred thousand, and fought four hundred actions. When the grain was gone they ate tea and paper, horses, sparrows and rats, and in the end people. Nan Jiyun broke out to ask for help. Helan Jinming, who was near with an army, gave him a banquet and would not move; Nan bit off a finger and left. A relief force came three days after the city fell.",
+       "In Hebei too men had refused to submit. As soon as the rebels had taken Luoyang, Yan Zhenqing and his cousin Yan Gaoqing raised seventeen commanderies and cut their road home. Changshan was soon stormed, and more than thirty of Yan Gaoqing's family died.",
+       "After the capitals were retaken several hundred thousand Tang troops broke and ran at Ye, and Luoyang was lost again. In the first month of 763 Shi Chaoyi, the last leader of the rebels, hanged himself. The court wanted an end and let the rebel generals who surrendered stay on as governors. Hebei never really obeyed Chang'an again."
+      ],
+      "voices": [
+       [
+        0,
+        "The land and its people shall be the Tang's; the gold and silk, the women and children, shall all be the Uyghurs'.",
+        "",
+        "The Tang's bargain with the Uyghurs, Zizhi tongjian"
+       ],
+       [
+        3,
+        "The father was taken, the son killed; the nest was overturned and the eggs were broken.",
+        "",
+        "Yan Zhenqing, Draft of a Eulogy for My Nephew, 758, for Yan Gaoqing's son Yan Jiming"
+       ]
+      ],
+      "asides": [
+       [
+        "How should one judge defenders who ate people?",
+        "Better to give up the city and save the people than to eat them, said Zhang Xun's critics at the time. Decades later Han Yu defended him: he had 'held one city and shielded the empire', and Zhang Xun became a model of loyalty. But Wang Fuzhi, in the seventeenth century, wrote that a city may be lost and a man may die, and that eating people may not be done. Of the twenty or thirty thousand who were eaten the histories give no name."
+       ],
+       [
+        "Did thirty-six million people really die?",
+        "The figure comes from taking the 16.9 million registered in 764 from the 52.9 million of 755. What was lost was above all the registers. Hebei and the north-west no longer reported, the files of many districts had burned, and still more people had fled south or put themselves under great landowners. The dead were without doubt millions, but nobody can say how many."
+       ]
+      ],
+      "facts": [
+       [
+        "Chang'an and Luoyang retaken",
+        "9th and 10th months of 757"
+       ],
+       [
+        "Garrison of Suiyang",
+        "about 6,800, ten months"
+       ],
+       [
+        "End of the rebellion",
+        "1st month of 763"
        ]
       ]
      }
     ],
     [
      "Tibet and the provinces",
-     "To fight the rebels the Tang pulled its troops out of the north-west, and Tibet moved in. It had taken Longyou by 763, when its army briefly held Chang'an; over the next decades it took the Hexi Corridor, and the cut-off garrisons of Anxi and Beiting fell. The map shows the end of 763: Tibet reaches almost to Chang'an, and Hexi and the Western Regions, still Tang, are cut off from the rest. Inside China military governors ran their provinces, and those in Hebei paid no taxes at all.",
+     "To fight the rebels the Tang pulled its troops out of the north-west. Tibet took Longyou and in 763 briefly held Chang'an. The map shows the end of that year: Hexi and the Western Regions, still Tang, are cut off from the rest, and in the following decades they fell. Inside China military governors ran their provinces, and the three in Hebei paid no taxes.",
      {
       "p": [
-       "In the tenth month of 763, just as the rebellion ended, over 200,000 Tibetans with Tuyuhun and Tangut allies marched east, and Emperor Daizong fled. The Tibetans held Chang'an for about two weeks, set up a puppet emperor and left loaded with plunder. For decades they raided the capital region almost every autumn, and the court had to send troops each year to 'guard against the autumn'. The Hexi oases, cut off, fell one by one: Liangzhou in 764, then Ganzhou, Suzhou and Guazhou; Shazhou, modern Dunhuang, held out until about 786. Beiting, out of contact with the court, held on until about 790 and Anxi longer still.",
-       "The Uyghurs had replaced the Turks as masters of the steppe in 744. Twice their cavalry helped the Tang retake the capitals, plundering Luoyang for their pains. Afterwards they sold horses to the Tang for silk, often at forty bolts a horse, a heavy drain on the treasury. In 763 the Uyghur qaghan converted to Manichaeism, a rare case of a major state adopting it. In 787 the minister Li Mi urged Emperor Dezong to ally with the Uyghurs, Nanzhao and the Arabs against Tibet, and the next year a Tang princess married the Uyghur qaghan. On the map Tibet lies between Nanzhao to the south-west and the Uyghurs to the north.",
-       "Inside China the provinces became the dynasty's chronic illness. In Hebei, Weibo, Chengde and Lulong were held by former rebel officers, who passed them from father to son or let the soldiers choose, and sent no taxes. Dezong's attempt to bring them to heel in 781 set off a chain of revolts, and in 783 mutinous troops drove him from Chang'an. In 780 Yang Yan's two-tax system, levied twice a year on property and land, replaced the old taxes tied to the equal-field system. With the revenues of the Yangtze and Huai and the palace armies of the Shence, the Tang lasted another century, and in 821–822 made peace with Tibet."
+       "In the tenth month of 763 over 200,000 Tibetans with Tuyuhun and Tangut allies marched east, and Emperor Daizong fled. The Tibetans held Chang'an for about two weeks and left loaded with plunder. For decades they raided almost every autumn, and the court had to send troops each year to 'guard against the autumn'. The Hexi oases fell one by one; Shazhou, modern Dunhuang, held out until about 786, and Anxi longer still.",
+       "The Uyghurs had twice helped the Tang retake the capitals. Afterwards they sold horses for silk, a heavy drain on the treasury. In 787 the minister Li Mi advised an alliance with them in the north and with Nanzhao in the south against Tibet, and the next year a Tang princess married the Uyghur qaghan. In 821–822 it made peace with Tibet."
+      ],
+      "voices": [
+       [
+        0,
+        "In quiet times Anxi was ten thousand li away; today the frontier is at Fengxiang.",
+        "",
+        "Bai Juyi, 'The Players from Western Liang', about 809. Fengxiang lies just west of Chang'an."
+       ],
+       [
+        1,
+        "The people of the prefecture all wore foreign dress and were subjects of the barbarians. When they sacrificed to their fathers at the seasons of the year, they put on Chinese clothes, wept aloud, and hid them away again.",
+        "",
+        "Dunhuang after its fall, New Book of Tang"
+       ]
+      ],
+      "asides": [
+       [
+        "Why could Hebei never be won back?",
+        "Dezong's attempt nearly cost him his throne. Around 819 Xianzong for once made all the governors bow, and within two years of his death Hebei had revolted again. The three commands there raised their own taxes, appointed their own officials and passed from father to son, and for the soldiers they were a livelihood. A governor who truly wished to submit was often killed first by his own men."
+       ],
+       [
+        "How did the Tang last another century and a half?",
+        "It lived on the south. Liu Yan put the salt monopoly and the grain transport in order; about half of the court's income came from salt, and rice arrived boat by boat along the canal. The two-tax law of 780 taxed property and no longer depended on counting heads, which suited the times better. Only when Huang Chao had marched through the south and cut the canal could the dynasty no longer get up."
+       ]
       ],
       "facts": [
        [
@@ -8464,7 +8740,7 @@
      "On the lunar New Year, 2 February 1421, the Yongle emperor received his court in the new palaces of Beijing, now formally the capital. Under him the Ming reached farther than ever before or after. In the south Vietnam became the province of Jiaozhi; in the north-east a commission was set up at Nurgan on the lower Amur; and he led five campaigns across the Gobi himself. The map shows 1420. The paler lands were left to local chiefs who held Ming titles.",
      {
       "p": [
-       "Beijing had been his seat as prince, it stood close to the Mongols, and he meant from early on to move there. The palaces were ordered in 1406, and great timbers were cut in Sichuan and Huguang. In 1411 Song Li reopened the Huitong canal and in 1415 Chen Xuan dug the Qingjiangpu, so that grain boats could go from the south to Tongzhou. Work began in earnest in 1417, with up to a million craftsmen and labourers, it is said, and was done by the end of 1420; Nanjing became the second capital. Within four months lightning burned down the three great halls. Officials murmured, and the emperor took no notice. In Nanjing he had also had Xie Jin, Yao Guangxiao and others compile the Yongle Encyclopedia, over 22,000 chapters and some 370 million characters.",
+       "Beijing had been his seat as prince, it stood close to the Mongols, and he meant from early on to move there. The palaces were ordered in 1406, and great timbers were cut in Sichuan and Huguang. In 1411 Song Li reopened the Huitong canal and in 1415 Chen Xuan dug the Qingjiangpu, so that grain boats could go from the south to Tongzhou. Work began in earnest in 1417, with up to a million craftsmen and labourers, it is said, and was done by the end of 1420; Nanjing became the second capital. Within four months lightning burned down the three great halls. Officials criticised the move, and the emperor punished them and stayed. In Nanjing he had also had Xie Jin, Yao Guangxiao and others compile the Yongle Encyclopedia, over 22,000 chapters and some 370 million characters.",
        "In Vietnam the minister Hồ Quý Ly had taken the throne of the Trần in 1400, and in 1406 his men killed a Trần claimant whom the Ming were escorting home. Zhang Fu and Mu Sheng invaded, captured the Hồ in 1407, and the country became the province of Jiaozhi. It rose again and again, and from 1418, when Lê Lợi rebelled at Lam Sơn, the Ming sank ever deeper. In the north-east the court won over the Jurchen tribes and in 1409 decided on a commission at Nurgan. The eunuch Yishiha led several fleets down the Amur; in 1413 he built the Yongning Temple at Telin, with a stele in Chinese, Mongol and Jurchen.",
        "The steppe was divided between the Tatars in the east and the Oirats in the west. In 1409 Qiu Fu led a hundred thousand horsemen north and lost them all, and the emperor went himself. In 1410 he beat Bunyashiri on the Onon, and in 1414 Mahamud of the Oirats, his guns doing much of the work. From 1422 he went out three years running and never found the enemy's main force. Xia Yuanji, the finance minister, objected and was put in prison. In the seventh month of 1424 the emperor died on the way home from his fifth campaign, aged sixty-four. Three years later the Ming gave up Jiaozhi."
       ],
@@ -10959,7 +11235,10 @@
   "post-road-yunnan": "Post road to Yunnan",
   "shangdu-to-dadu": "The Shangdu army comes south",
   "tugh-temur-north": "Tugh Temür goes north to the throne",
-  "kusala-east": "Kusala comes south, 1329"
+  "kusala-east": "Kusala comes south, 1329",
+  "kentoshi-sea": "Japanese envoys to Chang'an",
+  "guo-ziyi-back": "Tang and Uyghurs retake the capitals, 757",
+  "tang-to-xiangzhou": "Nine governors besiege Ye, 758–759"
  },
  "art": {
   "xia-shang-zhou": [
@@ -11150,11 +11429,11 @@
    "Empress Wu on an outing (detail)",
    "Attributed to Zhang Xuan · Tang"
   ],
-  "tang/3": [
+  "tang/4": [
    "Lady of Guo's Spring Outing (detail)",
    "Song copy after Zhang Xuan · Liaoning Provincial Museum"
   ],
-  "tang/5": [
+  "tang/7": [
    "Emperor Minghuang's flight to Sichuan",
    "After Li Zhaodao · National Palace Museum, Taipei"
   ],

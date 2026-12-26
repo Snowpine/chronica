@@ -6,7 +6,7 @@ Errors make the page show raw keys or break a feature; warnings are gaps it cove
 mountain name missing from a locale shows the source's English name; a region missing a language shows English).
 Exits with status 1 if there are errors.
 """
-import json, os, re, sys
+import glob, json, os, re, sys
 
 import build_globe
 import build_pages
@@ -83,6 +83,7 @@ def check_fonts():
                 a, _, b = r.strip()[2:].partition("-")
                 have.update(range(int(a, 16), int(b or a, 16) + 1))
     texts = [f"{ROOT}/locales/zh.json"] + [f"{ROOT}/regions/{d}/locales/zh.json" for d in sorted(os.listdir(f"{ROOT}/regions"))]
+    texts += sorted(glob.glob(f"{ROOT}/regions/*/read/zh/*.json"))
     used = set("".join(open(p, encoding="utf-8").read() for p in texts if os.path.exists(p)))
     lacking = "".join(sorted(c for c in used if ord(c) >= 0x2e80 and ord(c) not in have))
     if lacking:
@@ -258,6 +259,8 @@ def check_region(rid, langs, types):
     rivers = {r[0] for r in phys["riverLabels"]} if phys else set()
     ranges = {r[0] for r in phys["rangeLabels"]} if phys else set()
 
+    check_told(rdir, where, stories, langs)
+    extras = {}  # (chapter, step): {language file: how many quotations and questions}
     for code in langs:
         path = f"{rdir}/locales/{code}.json"
         tag = f"{where}/locales/{code}.json"
@@ -296,6 +299,11 @@ def check_region(rid, langs, types):
                 long = st[2] if len(st) > 2 else None
                 if long is not None and not (isinstance(long.get("p"), list) and all(len(f) == 2 for f in long.get("facts", []))):
                     errors.append(f"{tag} stories.{ch['id']} step {i + 1}: full text should be {{\"p\": [...], \"facts\": [[k, v], ...]}}")
+                elif long is not None:
+                    v, a = long.get("voices", []), long.get("asides", [])
+                    if not all(len(x) == 4 and 0 <= x[0] <= len(long["p"]) and x[1] and x[3] for x in v) or not all(len(x) == 2 and all(x) for x in a):
+                        errors.append(f"{tag} stories.{ch['id']} step {i + 1}: voices should be [after which paragraph, words, plain words or \"\", source], asides [question, answer]")
+                    extras.setdefault((ch["id"], i + 1), {})[tag] = (len(v), len(a))
         ov = sec("overviews")
         odd = sorted(k for k in ov if not k.lstrip("-").isdigit() or int(k) not in years)
         if odd:
@@ -360,6 +368,45 @@ def check_region(rid, langs, types):
         for other, own in sec("spellings").items():
             if own and own not in text:
                 warnings.append(f"{tag} spellings: {other!r} leads to {own!r}, which no text contains")
+    for (chapter, n), by in sorted(extras.items()):
+        if len(set(by.values())) > 1:
+            errors.append(f"{where} stories.{chapter} step {n}: the languages differ in quotations and questions: {by}")
+
+
+def check_told(rdir, where, stories, langs):
+    """the chapters told at length: read/<language>/<chapter>.json, the same blocks in every language"""
+    parts = {"h": 2, "q": 4, "w": 4, "a": 3, "pic": 1}
+    for ch in stories:
+        shapes = {}
+        for lang in langs:
+            path = f"{rdir}/read/{lang}/{ch['id']}.json"
+            if not os.path.exists(path):
+                if ch.get("read"):
+                    errors.append(f"{where}/read/{lang}/{ch['id']}.json: missing, stories.json says \"read\"")
+                continue
+            if not ch.get("read"):
+                errors.append(f"{where}/read/{lang}/{ch['id']}.json: stories.json does not say \"read\"")
+            told = load(path)
+            if not (isinstance(told, dict) and isinstance(told.get("steps"), list) and told.get("sources") and all(len(x) == 2 and all(x) for x in told["sources"])):
+                errors.append(f"{where}/read/{lang}/{ch['id']}.json: should be {{\"steps\": [[block, …], …], \"sources\": [[title, note], …]}}")
+                continue
+            told = told["steps"]
+            if len(told) != len(ch["steps"]):
+                errors.append(f"{where}/read/{lang}/{ch['id']}.json: {len(told)} steps, stories.json has {len(ch['steps'])}")
+            for n, step in enumerate(told, 1):
+                for b in step:
+                    fine = bool(b) if isinstance(b, str) else isinstance(b, list) and b and parts.get(b[0]) == len(b) and all(
+                        isinstance(v, str) and (v or (b[0] == "q" and k == 2)) for k, v in enumerate(b))
+                    if not fine:
+                        errors.append(f"{where}/read/{lang}/{ch['id']}.json step {n}: not a block: {str(b)[:80]}")
+            shapes[lang] = [["p" if isinstance(b, str) else b[0] for b in step] for step in told]
+        if len({str(s) for s in shapes.values()}) > 1:
+            n = next((k for k, steps in enumerate(zip(*shapes.values()), 1) if any(s != steps[0] for s in steps)), 0)
+            errors.append(f"{where}/read: {ch['id']} step {n}: the languages differ in their blocks")
+    known = {ch["id"] for ch in stories}
+    for path in sorted(glob.glob(f"{rdir}/read/*/*.json")):
+        if os.path.basename(path)[:-5] not in known:
+            errors.append(f"{where}/read: {os.path.basename(path)} belongs to no chapter")
 
 
 def texts_of(v):
@@ -367,7 +414,7 @@ def texts_of(v):
     if isinstance(v, str):
         yield v
     else:
-        for x in v.values() if isinstance(v, dict) else v:
+        for x in v.values() if isinstance(v, dict) else v if isinstance(v, list) else ():
             yield from texts_of(x)
 
 

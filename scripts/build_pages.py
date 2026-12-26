@@ -107,6 +107,7 @@ def page(url, langs, lang, path, up, title, about, image, main, *, bar, extra=""
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}fonts/fonts.css">
 <link rel="stylesheet" href="{up}css/read.css">
+<script src="{up}js/read.js" defer></script>
 </head>
 <body>
 <header class="bar">{bar}<nav>{others}</nav></header>
@@ -116,7 +117,57 @@ def page(url, langs, lang, path, up, title, about, image, main, *, bar, extra=""
 """
 
 
-def chapter_page(url, langs, lang, region, chapters, i, art, years, maps):
+def contents(t, rows):
+    """the page's own contents: beside the text and always in view, on a phone behind a button (js/read.js); a row is
+    (link, year, title, [(link, year, title) under it])"""
+    row = lambda href, year, title: f'<a href="{href}">{f"<span>{year}</span>" if year else ""}{esc(title)}</a>'
+    under = lambda rows: f'<ol>{"".join(f"<li>{row(*r)}</li>" for r in rows)}</ol>' if rows else ""
+    name = esc(t.tr("page.toc"))
+    return f"""<nav class="toc" aria-label="{name}">
+<h2>{name}</h2>
+<ol>{"".join(f"<li>{row(href, year, title)}{under(more)}</li>" for href, year, title, more in rows)}</ol>
+<a class="up" href="../../">{esc(t.tr("page.all"))}</a>
+</nav>"""
+
+
+def telling(t, n, blocks, shot):
+    """a step of a chapter told at length (regions/<id>/read/<language>/<chapter>.json) and its headings for the contents.
+    A block is a paragraph or ["h", heading], ["q", words of the time, plain words, source], ["w", person, years, who it
+    was], ["a", question, answer], or ["pic"], where the step's picture stands if not after the first paragraph
+    (and what a paragraph leads up to)"""
+    out, heads, put = [], [], ["pic"] in blocks
+    for b in blocks:
+        if isinstance(b, str):
+            out.append(f"<p>{esc(b)}</p>")
+            if shot and not put and b[-1] not in "：:":
+                out.append(shot.rstrip())
+                put = True
+        elif b[0] == "pic":
+            out.append(shot.rstrip())
+        elif b[0] == "h":
+            heads.append((f"#{n}-{len(heads) + 1}", "", b[1]))
+            out.append(f'<h3 id="{heads[-1][0][1:]}">{esc(b[1])}</h3>')
+        elif b[0] == "q":
+            plain = f'<p class="plain">{esc(b[2])}</p>' if b[2] else ""
+            out.append(f"<blockquote><p>{esc(b[1])}</p>{plain}<footer>{esc(b[3])}</footer></blockquote>")
+        elif b[0] == "w":
+            out.append(f'<aside class="who"><small>{esc(t.tr("page.who"))}</small><h4>{esc(b[1])} <span>{esc(b[2])}</span></h4><p>{esc(b[3])}</p></aside>')
+        else:
+            out.append(f'<aside class="ask"><h4>{esc(b[1])}</h4><p>{esc(b[2])}</p></aside>')
+    return "\n".join(out) + "\n", heads
+
+
+def words(lang, texts):
+    """how long a text is: characters in Chinese, words elsewhere; and the minutes it takes"""
+    n = sum(len(re.findall(r"[\u3400-\u9fff]|\d+", s)) if lang == "zh" else len(s.split()) for s in texts)
+    return f"{round(n, -2):,}", max(1, round(n / (400 if lang == "zh" else 230)))
+
+
+def flat(o):
+    return [o] if isinstance(o, str) else [s for v in o for s in flat(v)] if isinstance(o, list) else []
+
+
+def chapter_page(url, langs, lang, region, chapters, i, art, years, maps, events):
     t, up = Text(lang, region), "../../../../"
     c = chapters[i]
     tx, pic = t.stories[c["id"]], art.get(c["id"])
@@ -124,7 +175,8 @@ def chapter_page(url, langs, lang, region, chapters, i, art, years, maps):
     atlas = f"{up}?region={region}&amp;lang={lang}"
     at = lambda n: f"{atlas}#{c['id']}" + (f"/{n}" if n > 1 else "")
     when = lambda s: s.get("when", s["y"])
-    toc, steps = [], []
+    rich = load(f"regions/{region}/read/{lang}/{c['id']}.json") if c.get("read") else None
+    toc, steps, told = [], [], []
     for n, (s, (title, lead, *more)) in enumerate(zip(c["steps"], tx["steps"]), 1):
         more = more[0] if more else {}
         shown = max((y for y in years if y <= s["y"]), default=years[0])
@@ -144,15 +196,37 @@ def chapter_page(url, langs, lang, region, chapters, i, art, years, maps):
             shot = f"""<figure class="pic"><a href="{up}regions/{region}/art/{own["file"]}"><img src="{up}regions/{region}/art/{own["file"]}" width="{own["w"]}" height="{own["h"]}" alt="{esc(cap)}" style="aspect-ratio: {max(1.25, own["w"] / own["h"]):.3f}" loading="lazy"></a>
 <figcaption>{esc(cap)}<br>{esc(by)} · <a href="{esc(own["source"])}" rel="noopener">{esc(own.get("via", "Wikimedia Commons"))}</a></figcaption></figure>
 """
+        heads = []
         paras = [f"<p>{esc(p)}</p>" + chr(10) for p in more.get("p", [])]
-        body = "".join(paras[:1]) + shot + "".join(paras[1:])
-        toc.append(f'<li><a href="#{n}"><span>{t.fy(when(s))}</span>{esc(title)}</a></li>')
+        said = lambda k: "".join(f"""<blockquote><p>{esc(words)}</p>{f'<p class="plain">{esc(plain)}</p>' if plain else ""}<footer>{esc(source)}</footer></blockquote>\n"""
+                                 for at_p, words, plain, source in more.get("voices", []) if at_p == k)
+        body = said(0) + "".join(p + (shot if k == 1 else "") + said(k) for k, p in enumerate(paras, 1)) if paras else shot
+        body += "".join(f'<details class="aside"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>\n' for q, a in more.get("asides", []))
+        if rich:
+            body, heads = telling(t, n, rich["steps"][n - 1], shot)
+        told += [lead, *flat(rich["steps"][n - 1] if rich else [more.get("p", []), [v[1:] for v in more.get("voices", [])], more.get("asides", [])])]
+        toc.append((f"#{n}", t.fy(when(s)), title, heads))
         steps.append(f"""<section id="{n}">
 <p class="when">{t.fy(when(s))}</p>
 <h2>{esc(title)}</h2>
 <p class="lead">{esc(lead)}</p>
 {see}
 {body}{f'<dl aria-label="{esc(t.tr("read.facts"))}">{facts}</dl>' + chr(10) if facts else ""}</section>""")
+    # what happened in the chapter, year by year: the events marked on its maps
+    keys = {k for s in c["steps"] for k in s.get("ev", [])}
+    dates = [(y, k, *t.events[k]) for k, y, *_ in events if k in keys]
+    toc.append(("#dates", "", t.tr("page.dates"), []))
+    steps.append(f"""<section id="dates" class="dates">
+<h2>{esc(t.tr("page.dates"))}</h2>
+{chr(10).join(f'<details><summary><span>{t.fy(y)}</span>{esc(name)}</summary><p>{esc(text)} <a href="{atlas}#{f"{-y}bc" if y < 0 else y}/event:{k}">{esc(t.tr("page.map"))}</a></p></details>' for y, k, name, text in dates)}
+</section>""")
+    if rich:  # the books a long text rests on: [title, note]
+        toc.append(("#sources", "", t.tr("page.sources"), []))
+        steps.append(f"""<section id="sources" class="sources">
+<h2>{esc(t.tr("page.sources"))}</h2>
+<ul>{"".join(f"<li><b>{esc(title)}</b> {esc(note)}</li>" for title, note in rich["sources"])}</ul>
+</section>""")
+    n, minutes = words(lang, told)
     figure = ""
     if pic:
         cap, by = t.art.get(c["id"], ["", ""])
@@ -171,14 +245,19 @@ def chapter_page(url, langs, lang, region, chapters, i, art, years, maps):
           f'if (n !== null) location.replace("{up}?region={region}&lang={lang}#{c["id"]}" + (+n > 1 ? "/" + +n : "")); }}</script>\n')
     main = f"""<main>
 <article>
-{figure}<div class="head">
+{figure}<div class="book">
+<div class="head">
 <p class="span">{t.fyr(*c["span"])}</p>
 <h1>{esc(tx["title"])}</h1>
 <p>{esc(tx["lede"])}</p>
+<p class="size">{esc(t.tr("page.size", n=n, m=minutes))}</p>
 <a class="open" href="{at(1)}">{esc(t.tr("page.map"))}</a>
-<ol>{"".join(toc)}</ol>
 </div>
+{contents(t, toc)}
+<div class="text">
 {chr(10).join(steps)}
+</div>
+</div>
 </article>
 <nav class="more">{link(i - 1, "page.prev")}{link(i + 1, "page.next")}</nav>
 </main>"""
@@ -189,8 +268,8 @@ def chapter_page(url, langs, lang, region, chapters, i, art, years, maps):
 
 def index_page(url, langs, lang, regions):
     t, up = Text(lang), "../../"
-    parts = []
-    for r, chapters, art, _ in regions:
+    parts, jump = [], []
+    for r, chapters, art, *_ in regions:
         rt = Text(lang, r)
         cards, themes = [], []
         for c in chapters:
@@ -199,10 +278,11 @@ def index_page(url, langs, lang, regions):
             img = f'<img src="{up}regions/{r}/art/{pic["file"][:-5]}-s.webp" alt="" loading="lazy" width="640" height="336"{pos}>' if pic else ""
             (themes if c.get("theme") else cards).append(f'<li><a href="{r}/{c["id"]}/">{img}<span>{rt.fyr(*c["span"])}</span><b>{esc(tx["title"])}</b><small>{esc(tx["lede"])}</small></a></li>')
         name, sub = t.regions[r]
+        jump.append(f'<a href="#{r}">{esc(name)}</a>')
         more = f'\n<h3>{esc(t.tr("stories.theme"))}</h3>\n<ul>{chr(10).join(themes)}</ul>' if themes else ""
         parts.append(f'<section id="{r}">\n<h2>{esc(name)}</h2>\n<p>{esc(sub)} · <a href="{up}?region={r}&amp;lang={lang}">{esc(t.tr("page.open"))}</a></p>\n<ul>{chr(10).join(cards)}</ul>{more}\n</section>')
     title = f'{t.tr("page.all")} · {t.tr("site")}'
-    main = f'<main class="all">\n<h1>{esc(t.tr("page.all"))}</h1>\n<p>{esc(t.tr("page.about"))}</p>\n{chr(10).join(parts)}\n</main>'
+    main = f'<main class="all">\n<h1>{esc(t.tr("page.all"))}</h1>\n<p>{esc(t.tr("page.about"))}</p>\n<p class="jump">{"".join(jump)}</p>\n{chr(10).join(parts)}\n</main>'
     bar = f'<a class="home" href="{up}?lang={lang}">{esc(t.tr("site"))}</a>'
     return page(url, langs, lang, "read/{lang}/", up, title, t.tr("page.about"), ("og.png", *CARD), main, bar=bar, kind="website")
 
@@ -239,18 +319,18 @@ def build():
     """every file and what it should hold: {path: text}"""
     url, langs, ids = site()
     regions = [(r, load(f"regions/{r}/stories.json"), load(f"regions/{r}/art.json") if os.path.exists(f"{ROOT}/regions/{r}/art.json") else {},
-                load(f"regions/{r}/borders.json")["years"]) for r in ids]
+                load(f"regions/{r}/borders.json")["years"], load(f"regions/{r}/events.json")) for r in ids]
     out, pages = {}, ["read/{lang}/"]
     for lang in langs:
         out[f"read/{lang}/index.html"] = index_page(url, langs, lang, regions)
-    for r, chapters, art, years in regions:
+    for r, chapters, art, years, events in regions:
         drawer = step_maps.Region(r)
         maps = {(c["id"], n): drawer.step(c["id"], n, s) for c in chapters for n, s in enumerate(c["steps"], 1)}
         out.update(maps.values())
         for i, c in enumerate(chapters):
             pages.append(f"read/{{lang}}/{r}/{c['id']}/")
             for lang in langs:
-                out[f"read/{lang}/{r}/{c['id']}/index.html"] = chapter_page(url, langs, lang, r, chapters, i, art, years, maps)
+                out[f"read/{lang}/{r}/{c['id']}/index.html"] = chapter_page(url, langs, lang, r, chapters, i, art, years, maps, events)
     alts = lambda p: "".join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{url}{p.format(lang=code)}"/>' for code in langs)
     rows = [f"<url><loc>{url}</loc></url>"] + [f"<url><loc>{url}{p.format(lang=lang)}</loc>{alts(p)}</url>" for p in pages for lang in langs]
     out["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
