@@ -115,7 +115,10 @@
   "story.read": "阅读全文",
   "story.more": "细说这一步",
   "story.full": "有全文",
+  "story.ref": "“{t}”一章",
   "read.close": "返回地图",
+  "read.on": "接着读：",
+  "read.done": "已读 {n}%",
   "read.step": "第 {n} 步",
   "read.facts": "要点",
   "cmp.knob": "拖动比较左右两年",
@@ -160,6 +163,7 @@
   "open.line": "{places}的疆域、事件与故事，放在同一条时间轴上",
   "open.world": "世界各地",
   "open.enter": "进入地图",
+  "open.stories": "读故事",
   "open.before": "地图从{y}年开始",
   "open.after": "地图到 {y} 年为止",
   "open.silk": "丝绸之路",
@@ -185,13 +189,13 @@
   "offmap": "{name}在画面以外，点击移至该处"
  },
  "regions": {
-  "europe": [
-   "欧洲历史地图",
-   "欧洲 · 前700–2000"
-  ],
   "china": [
    "中国历史地图",
    "中国 · 约前2070–1912"
+  ],
+  "europe": [
+   "欧洲历史地图",
+   "欧洲 · 前700–2000"
   ]
  },
  "types": {

@@ -1,5 +1,8 @@
 // The stories as plain pages (read/, written by scripts/build_pages.py): the contents follow the reader, and on a phone
-// open from a button. Without this script they are a plain list under the title.
+// open from a button. Without this script they are a plain list under the title. And the place where the reader left off
+// is kept (js/place.js) and offered again.
+import { blockAt, headingOf, latest, note, place } from "./place.js";
+
 const root = document.documentElement, toc = document.querySelector(".toc");
 if (toc) {
   root.classList.add("js");
@@ -50,4 +53,46 @@ if (toc) {
   addEventListener("scroll", soon, { passive: true });
   addEventListener("resize", soon);
   follow();
+}
+
+// a chapter: opened at its top, it offers the place where the reader left off; followed from "Continue" (#continue) it goes there
+const text = document.querySelector("article[data-chapter]");
+if (text) {
+  const chapter = text.dataset.chapter, steps = [...text.querySelectorAll("section[id]")].filter(n => +n.id);
+  const line = () => Math.min(140, innerHeight * .2);
+  const go = p => { const n = blockAt(steps, p); if (n) scrollTo(0, n.getBoundingClientRect().top + scrollY - line() + 8); };
+  let offer = null, timer = 0;
+  const p = place(chapter), was = p && blockAt(steps, p) && p, on = location.hash === "#continue";
+  if (on) history.replaceState(null, "", location.pathname + location.search);
+  if (was && on) go(was);
+  else if (was && !location.hash && scrollY < innerHeight / 2) {
+    offer = Object.assign(document.createElement("button"), { className: "go-on", type: "button" });
+    offer.append(text.dataset.on, Object.assign(document.createElement("b"), { textContent: headingOf(blockAt(steps, was)) }));
+    offer.addEventListener("click", () => { go(was); drop(); });
+    document.body.append(offer);
+  }
+  const drop = () => { if (offer) offer.remove(); offer = null; };
+  const keep = () => { clearTimeout(timer); timer = 0; if (!offer) note(chapter, steps, line()); };
+  addEventListener("scroll", () => {
+    if (scrollY > innerHeight) drop(); // read on from the top instead
+    clearTimeout(timer);
+    timer = setTimeout(keep, 900); // where the reader rests, not what flies past
+  }, { passive: true });
+  addEventListener("pagehide", () => { if (timer) keep(); });
+}
+
+// the page of all stories: the chapter read last, before the others
+const list = document.querySelector("main.all");
+if (list) {
+  const show = () => {
+    const p = latest(), card = p && list.querySelector(`a[href="${CSS.escape(p.id)}/"]`), old = list.querySelector(".go-on");
+    if (old) old.remove();
+    if (!card) return;
+    const a = Object.assign(document.createElement("a"), { className: "go-on", href: `${p.id}/#continue` });
+    a.append(list.dataset.on, Object.assign(document.createElement("b"), { textContent: card.querySelector("b").textContent }),
+      Object.assign(document.createElement("small"), { textContent: list.dataset.done.replace("{n}", Math.max(1, Math.round(p.f * 100))) }));
+    list.querySelector(".jump").after(a);
+  };
+  show();
+  addEventListener("pageshow", ev => { if (ev.persisted) show(); });
 }

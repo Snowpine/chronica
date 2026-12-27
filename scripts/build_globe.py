@@ -5,7 +5,7 @@ usage: python3 scripts/build_globe.py
 Run it after a region's borders, colours, eras, names or overviews change; check.py reports when it is out of date.
 
 globe/atlas.json, by region:
-  years, eras (first years), end, window
+  years, eras (first years), end, window; stories: how many chapters it tells
   colors   { lineage: "#rrggbb" }, the region's lineage colours
   arcs     borders on a grid of 1/50 degree, simplified, delta-encoded: [x0, y0, dx, dy, …]
   states   { year: [[colour, vassal, [ring, …]], …] }; colour is a lineage, 0-4 for a state without one, or -1 for a
@@ -134,6 +134,7 @@ def region(rid):
         states[y] = rows
         labels[y] = named[:LABELS]
     return {"years": years, "eras": rc["eras"], "end": rc["end"], "window": rc["window"], "circa": rc.get("circa"),
+            "stories": len(json.load(open(f"{ROOT}/regions/{rid}/stories.json", encoding="utf-8"))),
             "colors": {k: v[0] for k, v in {**rc["lineages"], **rc.get("colours", {})}.items()}, "arcs": arcs, "states": states, "labels": labels}
 
 

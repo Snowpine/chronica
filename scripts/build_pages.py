@@ -107,7 +107,7 @@ def page(url, langs, lang, path, up, title, about, image, main, *, bar, extra=""
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}fonts/fonts.css">
 <link rel="stylesheet" href="{up}css/read.css">
-<script src="{up}js/read.js" defer></script>
+<script type="module" src="{up}js/read.js"></script>
 </head>
 <body>
 <header class="bar">{bar}<nav>{others}</nav></header>
@@ -130,6 +130,14 @@ def contents(t, rows):
 </nav>"""
 
 
+def refs(t, html, to):
+    """a chapter named in a text (locale "story.ref": the chapter 'The Silk Road') is a link to it"""
+    for cid, tx in t.stories.items():
+        name = esc(t.tr("story.ref", t=tx["title"]))
+        html = html.replace(name, name.replace(esc(tx["title"]), f'<a href="{to.format(id=cid)}">{esc(tx["title"])}</a>'))
+    return html
+
+
 def telling(t, n, blocks, shot):
     """a step of a chapter told at length (regions/<id>/read/<language>/<chapter>.json) and its headings for the contents.
     A block is a paragraph or ["h", heading], ["q", words of the time, plain words, source], ["w", person, years, who it
@@ -138,7 +146,7 @@ def telling(t, n, blocks, shot):
     out, heads, put = [], [], ["pic"] in blocks
     for b in blocks:
         if isinstance(b, str):
-            out.append(f"<p>{esc(b)}</p>")
+            out.append(f"<p>{refs(t, esc(b), '../{id}/')}</p>")
             if shot and not put and b[-1] not in "：:":
                 out.append(shot.rstrip())
                 put = True
@@ -244,7 +252,7 @@ def chapter_page(url, langs, lang, region, chapters, i, art, years, maps, events
     go = (f'<script>{{ const n = new URLSearchParams(location.search).get("map"); // shared from the atlas: on to the map\n'
           f'if (n !== null) location.replace("{up}?region={region}&lang={lang}#{c["id"]}" + (+n > 1 ? "/" + +n : "")); }}</script>\n')
     main = f"""<main>
-<article>
+<article data-chapter="{region}/{c["id"]}" data-on="{esc(t.tr("read.on"))}">
 {figure}<div class="book">
 <div class="head">
 <p class="span">{t.fyr(*c["span"])}</p>
@@ -269,7 +277,7 @@ def chapter_page(url, langs, lang, region, chapters, i, art, years, maps, events
 def index_page(url, langs, lang, regions):
     t, up = Text(lang), "../../"
     parts, jump = [], []
-    for r, chapters, art, *_ in regions:
+    for r, chapters, art, *_ in sorted(regions, key=lambda g: list(t.regions).index(g[0])):  # in the order of the locale's "regions"
         rt = Text(lang, r)
         cards, themes = [], []
         for c in chapters:
@@ -282,7 +290,7 @@ def index_page(url, langs, lang, regions):
         more = f'\n<h3>{esc(t.tr("stories.theme"))}</h3>\n<ul>{chr(10).join(themes)}</ul>' if themes else ""
         parts.append(f'<section id="{r}">\n<h2>{esc(name)}</h2>\n<p>{esc(sub)} · <a href="{up}?region={r}&amp;lang={lang}">{esc(t.tr("page.open"))}</a></p>\n<ul>{chr(10).join(cards)}</ul>{more}\n</section>')
     title = f'{t.tr("page.all")} · {t.tr("site")}'
-    main = f'<main class="all">\n<h1>{esc(t.tr("page.all"))}</h1>\n<p>{esc(t.tr("page.about"))}</p>\n<p class="jump">{"".join(jump)}</p>\n{chr(10).join(parts)}\n</main>'
+    main = f'<main class="all" data-on="{esc(t.tr("read.on"))}" data-done="{esc(t.tr("read.done", n="{n}"))}">\n<h1>{esc(t.tr("page.all"))}</h1>\n<p>{esc(t.tr("page.about"))}</p>\n<p class="jump">{"".join(jump)}</p>\n{chr(10).join(parts)}\n</main>'
     bar = f'<a class="home" href="{up}?lang={lang}">{esc(t.tr("site"))}</a>'
     return page(url, langs, lang, "read/{lang}/", up, title, t.tr("page.about"), ("og.png", *CARD), main, bar=bar, kind="website")
 

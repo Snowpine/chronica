@@ -462,13 +462,22 @@ h2 + .row, h3 + .row { border-top: 0; }
 
 /* ---------- stories ---------- */
 .stories { display: flex; flex-direction: column; gap: 14px; }
-.stories > h2 { font-size: 22px; font-weight: 900; }
+.stories h2 { font-size: 22px; font-weight: 900; }
 /* two lists of chapters: in order of time, and on themes */
-.st-tabs { position: sticky; top: 8px; z-index: 2; box-shadow: 0 0 0 8px var(--panel); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--wash); }
+.st-top { position: sticky; top: 8px; z-index: 2; display: grid; gap: 8px; background: var(--panel); box-shadow: 0 0 0 8px var(--panel); }
+.st-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--wash); }
 .st-tabs button { height: 38px; border: 0; border-radius: 9px; background: none; cursor: pointer; font: 700 16px var(--f-display); color: var(--muted); }
 .st-tabs button:hover { color: var(--ink); }
 .st-tabs button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 4px rgba(16, 32, 40, .14); }
 .st-tabs span { margin-left: 7px; font: 400 13px var(--f-num); color: var(--muted); }
+/* where the reader left off: a line over the list, and a button at the foot of the reading view */
+.go-on { display: flex; align-items: baseline; width: 100%; padding: 9px 14px; border: 1px solid var(--rule); border-radius: 11px; background: var(--panel); color: var(--muted); font-size: 13.5px; line-height: 1.5; text-align: left; white-space: pre; cursor: pointer; }
+.go-on b { min-width: 0; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.go-on small { flex: none; margin-left: auto; padding-left: 12px; font-size: 13px; }
+.go-on:hover { border-color: var(--ink); }
+.rd-on { position: sticky; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 3; display: grid; justify-items: center; height: 44px; margin-top: -44px; padding: 0 18px; pointer-events: none; }
+.rd-on .go-on { width: auto; max-width: 100%; height: 44px; pointer-events: auto; align-items: center; padding: 0 20px; border: 0; border-radius: 22px; background: var(--ink); color: color-mix(in srgb, var(--panel) 78%, transparent); font-size: 14.5px; box-shadow: 0 6px 20px rgba(16, 32, 40, .24); }
+.rd-on b { color: var(--panel); }
 .chapter { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--wash); text-align: left; cursor: pointer; }
 .chapter .art { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
 .chapter:hover .art { transform: scale(1.045); }
@@ -529,7 +538,7 @@ h2 + .row, h3 + .row { border-top: 0; }
 .rd-src li { padding: 8px 0; border-top: 1px solid var(--rule); font-size: 14.5px; line-height: 1.75; color: var(--muted); }
 .rd-src b { margin-right: 4px; font-weight: 600; color: var(--ink); }
 /* a chapter told at length: its headings, a person, a question with its answer */
-.rd-step h4 { margin: 34px 0 10px; font: 700 21px/1.5 var(--f-display); color: var(--ink); }
+.rd-step h4 { margin: 34px 0 10px; font: 700 21px/1.5 "Noto Serif SC Read", var(--f-display); color: var(--ink); }
 .who, .ask { margin: 26px 0; padding: 16px 20px 18px; border-radius: 12px; background: var(--wash); }
 .who small { font-size: 12.5px; color: var(--muted); }
 :is(.who, .ask) h5 { margin: 0 0 5px; font: 600 16px/1.6 var(--f-body); }
@@ -626,6 +635,8 @@ h2 + .row, h3 + .row { border-top: 0; }
 .rd-step h3 { margin: 4px 0 16px; font: 900 28px/1.35 var(--f-display); letter-spacing: .03em; color: var(--ink); }
 .rd-step p { margin: 0 0 1.1em; font-size: 17px; line-height: 1.95; text-wrap: pretty; }
 .rd-step .rd-lead { font-weight: 500; font-size: 17.5px; }
+.rd-step > p a { color: inherit; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+.rd-step > p a:hover { color: var(--accent); }
 .rd-step mark, .st-rows mark { padding: 1px 0; border-radius: 3px; background: color-mix(in srgb, var(--accent) 17%, transparent); color: inherit; } /* what was searched for */
 .rd-end { display: flex; flex-wrap: wrap; gap: 8px; padding: 26px 36px 55vh; }
 .rd-end .btn { height: 42px; padding: 0 18px; font-size: 14px; border-radius: 11px; }
@@ -820,6 +831,10 @@ h2 + .row, h3 + .row { border-top: 0; }
 .op:not(.zh) .op-sub { font: 700 15px/1 var(--f-display); }
 .op-line { margin: 2px 0 0; font-size: 14px; letter-spacing: .06em; color: rgba(241, 234, 217, .82); text-shadow: 0 0 8px rgba(4, 10, 14, .9); }
 .op:not(.zh) .op-line { letter-spacing: .01em; }
+.op-read { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 8px; padding: 0 18px; border: 1px solid rgba(227, 185, 106, .55); border-radius: 20px; background: rgba(9, 18, 24, .6); color: var(--gold); font-size: 14.5px; font-weight: 600; text-decoration: none; pointer-events: auto; transition: background .2s, color .2s; }
+.op-read[hidden] { display: none; }
+.op-read:hover { background: var(--gold); color: #101a20; }
+.op-read small { font-size: 13px; font-weight: 400; opacity: .85; }
 .op-lang { position: absolute; right: 24px; top: 22px; min-height: 36px; padding: 0 14px; border: 1px solid rgba(241, 234, 217, .28); border-radius: 18px; background: rgba(8, 16, 22, .4); color: inherit; font: 500 14px var(--f-body); cursor: pointer; }
 .op-lang:hover { border-color: var(--gold); color: var(--gold); }
 .op-card { position: absolute; bottom: calc(var(--deck, 110px) + 36px); width: min(400px, 31vw); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 14px; align-items: baseline; padding: 14px 18px 14px; border-radius: 14px; background: rgba(9, 18, 24, .7); box-shadow: inset 0 0 0 1px rgba(241, 234, 217, .14), 0 18px 50px rgba(0, 0, 0, .35); backdrop-filter: blur(14px) saturate(1.2); color: inherit; text-decoration: none; transition: box-shadow .25s, transform .35s cubic-bezier(.2, .7, .2, 1), opacity .5s; }

@@ -122,7 +122,7 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
   root.className = `op${many ? " many" : ""}`;
   root.innerHTML = `<canvas class="op-globe" role="img"></canvas><canvas class="op-road" aria-hidden="true"></canvas>
     <div class="op-names" aria-hidden="true"></div>
-    <header class="op-head"><h1></h1><p class="op-sub"></p><p class="op-line"></p></header>
+    <header class="op-head"><h1></h1><p class="op-sub"></p><p class="op-line"></p><a class="op-read"></a></header>
     <button class="op-lang" type="button"></button>
     <nav class="op-cards">${order.map(id => `<a class="op-card ${many ? "" : id === order[0] ? "left" : "right"}" data-region="${id}"><span class="op-place"></span><b></b><p></p><span class="op-go"></span></a>`).join("")}</nav>
     <section class="op-deck">
@@ -158,6 +158,10 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
     $(".op-sub").textContent = tr("open.sub");
     const places = new Intl.ListFormat(UI.meta.lang, { type: "conjunction" }).format(order.map(id => TEXT[id].place));
     $(".op-line").textContent = tr("open.line", { places: order.length > 4 ? tr("open.world") : places });
+    const told = order.reduce((n, id) => n + (ATLAS[id].stories || 0), 0);
+    $(".op-read").hidden = !told;
+    $(".op-read").href = `read/${lang}/`;
+    $(".op-read").innerHTML = `${esc(tr("open.stories"))}<small>${esc(tr("stories.count", { n: told }))}</small>`;
     cv.setAttribute("aria-label", tr("open.globe", { places }));
     timeEl.setAttribute("aria-label", tr("timeline"));
     timeEl.title = "";
@@ -661,6 +665,7 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
     u.searchParams.set("y", Math.round(year) || 1);
     history.replaceState(null, "", u);
   }
+  $(".op-read").addEventListener("click", keepYear);
   root.querySelectorAll(".op-card").forEach(a => {
     const id = a.dataset.region;
     a.addEventListener("click", ev => {

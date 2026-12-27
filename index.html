@@ -65,6 +65,7 @@ window.BOOT = (() => {
     : [...["region", "borders", "physical", "events", "stories", "cities", "overviews", "routes", "art"].map(f => `${RDIR}/${f}.json`), `${RDIR}/locales/${lang}.json`];
   for (const url of [`locales/${lang}.json`, ...files]) early.set(url, start(fetchJSON(url)));
   const modules = start(import(opening ? "./js/opening.js" : "./js/ground.js"));
+  const places = opening ? null : start(import("./js/place.js")); // where the reader left off in the stories
   const libraries = opening ? null : start(Promise.all([script("js/vendor/d3-7.9.0.min.js"), script("js/vendor/topojson-3.0.2.min.js")])); // the opening does without them
   // the largest files of a region the reader seems about to open
   const warmed = new Set();
@@ -76,7 +77,7 @@ window.BOOT = (() => {
       document.head.append(Object.assign(document.createElement("link"), { rel: "prefetch", href: `regions/${id}/${f}`, as: data ? "fetch" : "image", crossOrigin: data ? "anonymous" : null }));
     }
   };
-  return { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening, modules, libraries, warm };
+  return { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening, modules, places, libraries, warm };
 })();
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -164,7 +165,7 @@ window.BOOT = (() => {
 <script>
 (async function () {
   const $ = s => document.querySelector(s);
-  const { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening: isOpening, modules, libraries, warm } = window.BOOT;
+  const { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening: isOpening, modules, places, libraries, warm } = window.BOOT;
   const LANES_KEY = "chronica.lanes", RULER_KEY = "chronica.ruler", FOUND_KEY = "chronica.found";
   // The bare address opens on the globe, with both histories on one time axis (js/opening.js); an address that names a
   // region or a view goes straight to the map.
@@ -274,6 +275,7 @@ window.BOOT = (() => {
   // OVERVIEWS: the main powers of a snapshot, { year: [identity ids] }, which its overview (locale "overviews") lists
   const [RC, data, phys, eventRows, storyRows, cityRows, OVERVIEWS, ROUTES, ART] = await pData; // RC: the region's region.json; ROUTES: journeys drawn at story steps; ART: chapters' pictures
   const { Ground, paintScene, blend, roughen } = await modules;
+  const KEPT = await places;
   await libraries; // d3, topojson
 
   const YEARS = data.years, LIN = data.lineages, IDENTS = data.idents, CHANGES = data.changes, topo = data.topo;
@@ -2105,10 +2107,15 @@ window.BOOT = (() => {
     if (!c.read || told[k]) return;
     getJSON(`${RDIR}/read/${k}.json`).then(t => { told[k] = t; if (state.reading) renderReader(); }, () => {}); // without it the shorter text stays
   }
+  // a chapter named in it (locale "story.ref": the chapter 'The Silk Road') is a link to it
+  const refs = html => STORIES.reduce((t, c) => {
+    const name = esc(tr("story.ref", { t: c.title }));
+    return t.includes(name) ? t.replaceAll(name, name.replace(esc(c.title), `<a href="#${c.id}/read">${esc(c.title)}</a>`)) : t;
+  }, html);
   function toldBody(blocks, art) {
     let put = blocks.some(b => b[0] === "pic");
     const pic = () => { put = true; return art; };
-    return blocks.map(b => typeof b === "string" ? `<p>${esc(b)}</p>${put || /[：:]$/.test(b) ? "" : pic()}`
+    return blocks.map(b => typeof b === "string" ? `<p>${refs(esc(b))}</p>${put || /[：:]$/.test(b) ? "" : pic()}`
       : b[0] === "pic" ? art : b[0] === "h" ? `<h4>${esc(b[1])}</h4>` : b[0] === "q" ? voices({ voices: [b] }, () => true)
       : b[0] === "w" ? `<div class="who"><small>${esc(tr("page.who"))}</small><h5>${esc(b[1])} <span>${esc(b[2])}</span></h5><p>${esc(b[3])}</p></div>`
       : `<div class="ask"><h5>${esc(b[1])}</h5><p>${esc(b[2])}</p></div>`).join("");
@@ -2126,7 +2133,10 @@ window.BOOT = (() => {
       const tab = (on, key) => `<button data-act="st-tab" data-k="${on ? "theme" : "time"}" aria-pressed="${state.themes === on}">${esc(tr(key))}<span>${STORIES.filter(c => c.theme === on).length}</span></button>`;
       const head = THEMES < 0 ? `<h2>${esc(tr("stories"))} <span>${esc(tr("stories.count", { n: STORIES.length }))}</span></h2>`
         : `<h2 class="sr">${esc(tr("stories"))}</h2><div class="st-tabs" role="group" aria-label="${esc(tr("stories"))}">${tab(false, "stories.time")}${tab(true, "stories.theme")}</div>`;
-      return `<section class="stories">${head}${STORIES.map((c, i) => c.theme !== state.themes ? "" :
+      // the chapter read last, to be read on
+      const left = KEPT.latest(`${RID}/`), at = left ? STORIES.findIndex(c => readKey(c) === left.id) : -1;
+      const goOn = at < 0 ? "" : `<button class="go-on" data-act="go-on" data-i="${at}">${esc(tr("read.on"))}<b>${esc(STORIES[at].title)}</b><small>${esc(tr("read.done", { n: Math.max(1, Math.round(left.f * 100)) }))}</small></button>`;
+      return `<section class="stories"><div class="st-top">${head}${goOn}</div>${STORIES.map((c, i) => c.theme !== state.themes ? "" :
         `<button class="chapter" data-act="chapter" data-i="${i}">${artImg(c, "art")}<span class="ch-tx"><span class="ch-yr">${fyr(...c.span)}<span class="ch-n">${esc(tr("story.steps", { n: c.steps.length }))}${hasLong(c) ? ` · ${esc(tr("story.full"))}` : ""}</span></span><b>${esc(c.title)}</b>
           <small>${esc(c.lede)}</small></span></button>`).join("")}</section>`;
     }
@@ -2275,11 +2285,13 @@ window.BOOT = (() => {
   addEventListener("resize", () => { if (state.reading && oneColumn.matches) watchSteps(); });
   // the first step scrolls to the top, so the chapter's title and contents show above it
   function scrollToStep(i) {
-    if (landing && showFound()) return;
-    const n = side.querySelector(`.rd-step[data-i="${i}"]`);
-    if (i && n) n.scrollIntoView({ block: "start" });
-    else if (oneColumn.matches) scrollTo(0, 0);
-    else side.scrollTop = 0;
+    if (!landing || !showFound()) {
+      const n = side.querySelector(`.rd-step[data-i="${i}"]`);
+      if (i && n) n.scrollIntoView({ block: "start" });
+      else if (oneColumn.matches) scrollTo(0, 0);
+      else side.scrollTop = 0;
+    }
+    if (state.reading) showOffer();
   }
   // marks what was looked for in these parts of the panel, and nowhere else
   function markWords(nodes, words) {
@@ -2298,31 +2310,82 @@ window.BOOT = (() => {
     }
   }
   // A section found by the search, or named in a link (#silk-road/3/read/2: the second heading of the third step): the view
-  // opens there, the words looked for marked, as soon as the long text is in. { step, sec, words }
+  // opens there, the words looked for marked, as soon as the long text is in: { step, sec, words }. Or the paragraph where
+  // the reader left off: { step, k }, k as in js/place.js
   let landing = null;
   function readFrom(g) {
-    landing = { step: g.step, sec: g.sec, words: g.words || [] };
-    if (state.reading) scrollToStep(g.step); else setReading(true);
+    landing = { step: g.step, sec: g.sec, k: g.k, words: g.words || [] };
+    if (!state.reading) return setReading(true);
+    offer = null;
+    if (g.k == null) offer = KEPT.place(readKey()); // looked something up: the way back to where they were
+    scrollToStep(g.step);
   }
   function showFound() {
-    const g = landing, head = told[toldKey(STORIES[state.story.ch])] && side.querySelectorAll(`.rd-step[data-i="${g.step}"] h4`)[g.sec - 1];
-    if (!head) return false;
-    const sec = [head];
-    for (let n = head.nextElementSibling; n && !n.matches("h4, .facts"); n = n.nextElementSibling) sec.push(n);
-    markWords(sec, g.words);
+    const g = landing;
+    if (!told[toldKey(STORIES[state.story.ch])]) return false;
+    let head, par, mark = null;
+    if (g.k != null) {
+      par = KEPT.blockAt(rdSteps(), { s: g.step + 1, k: g.k });
+      head = par && par.previousElementSibling && par.previousElementSibling.matches("h4") ? par.previousElementSibling : null;
+    } else {
+      head = side.querySelectorAll(`.rd-step[data-i="${g.step}"] h4`)[g.sec - 1];
+      const sec = head ? [head] : [];
+      for (let n = head && head.nextElementSibling; n && !n.matches("h4, .facts"); n = n.nextElementSibling) sec.push(n);
+      markWords(sec, g.words);
+      mark = sec.slice(1).map(n => n.querySelector("mark")).find(Boolean);
+      par = mark ? mark.closest("p, h5") : head;
+    }
+    if (!par) return false;
     // the paragraph at the reading line, under its heading if that is right above it, and the first mark in sight
-    const mark = sec.slice(1).map(n => n.querySelector("mark")).find(Boolean), par = mark ? mark.closest("p, h5") : head, to = par.previousElementSibling === head ? head : par;
+    const to = head && par.previousElementSibling === head ? head : par;
     const page = oneColumn.matches, bar = side.querySelector(".rd-bar"), box = page ? { top: parseFloat(getComputedStyle(bar).top) + bar.offsetHeight, bottom: innerHeight } : side.getBoundingClientRect();
     const by = to.getBoundingClientRect().top - box.top - (page ? 22 : side.clientHeight * .27), low = (mark || to).getBoundingClientRect().bottom - box.bottom + 70;
     if (page) scrollBy(0, Math.max(by, low)); else side.scrollTop += Math.max(by, low);
     setTimeout(() => { if (landing === g) landing = null; }, 600); // whatever lays the view out again in the meantime comes back here
     return true;
   }
+  // Where the reader left off in this chapter (js/place.js). It is noted wherever they rest. The view opens there at once
+  // when it is in the step they open (or, exact, when they come Back); otherwise a button at the foot offers it until
+  // they have read on for a screen, and until then nothing new is noted.
+  let offer = null, offerY = 0, noteTimer = 0;
+  const readKey = (c = STORIES[state.story.ch]) => `${RID}/${c.id}`;
+  const rdSteps = () => [...side.querySelectorAll(".rd-step")];
+  const readY = () => oneColumn.matches ? scrollY : side.scrollTop;
+  function takeUp(exact) {
+    const p = KEPT.place(readKey());
+    offer = landing && landing.k != null ? null : p;
+    if (!p || landing || p.s - 1 !== state.story.step || p.s === 1 && !exact) return;
+    offer = null;
+    landing = { step: p.s - 1, k: p.k, words: [] };
+  }
+  function showOffer() {
+    const old = side.querySelector(".rd-on"), n = offer && told[toldKey(STORIES[state.story.ch])] && KEPT.blockAt(rdSteps(), offer);
+    if (old) old.remove();
+    offerY = readY();
+    if (n) side.querySelector(".reader").insertAdjacentHTML("beforeend", `<div class="rd-on"><button class="go-on" data-act="rd-on">${esc(tr("read.on"))}<b>${esc(KEPT.headingOf(n))}</b></button></div>`);
+  }
+  function keepPlace() {
+    clearTimeout(noteTimer);
+    noteTimer = 0;
+    if (!state.reading || offer || !told[toldKey(STORIES[state.story.ch])]) return;
+    const page = oneColumn.matches, bar = side.querySelector(".rd-bar"), box = side.getBoundingClientRect();
+    KEPT.note(readKey(), rdSteps(), page ? parseFloat(getComputedStyle(bar).top) + bar.offsetHeight + 30 : box.top + side.clientHeight * .3);
+  }
+  for (const n of [side, window]) n.addEventListener("scroll", () => {
+    if (!state.reading) return;
+    if (offer && Math.abs(readY() - offerY) > innerHeight) { offer = null; showOffer(); }
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(keepPlace, 900); // where they rest, not what flies past
+  }, { passive: true });
+  addEventListener("pagehide", () => { if (noteTimer) keepPlace(); });
   // the contents in the bar close on a choice, a click elsewhere and Escape
   const shutMenu = () => { const m = side.querySelector(".rd-menu[open]"); if (m) m.open = false; return !!m; };
   addEventListener("click", e => { if (!e.target.closest(".rd-menu")) shutMenu(); });
   function setReading(on) {
+    if (!on) keepPlace();
+    const opens = !state.reading;
     state.reading = !!on && !!state.story && hasLong(STORIES[state.story.ch]);
+    if (state.reading && opens) takeUp();
     $(".app").classList.toggle("reading", state.reading);
     if (!state.reading && readObs) readObs.disconnect();
     sideKey = "";
@@ -2438,6 +2501,13 @@ window.BOOT = (() => {
     }
     else if (act === "pic") openPic(b.dataset.k);
     else if (act === "chapter") { listY = scrollY; openStory(+b.dataset.i); }
+    else if (act === "go-on") {
+      const i = +b.dataset.i, p = KEPT.place(readKey(STORIES[i]));
+      listY = scrollY;
+      openStory(i, p.s - 1);
+      readFrom({ step: state.story.step, k: p.k });
+    }
+    else if (act === "rd-on") readFrom({ step: offer.s - 1, k: offer.k });
     else if (act === "st-tab") {
       state.themes = b.dataset.k === "theme";
       listY = scrollY;
@@ -2699,7 +2769,7 @@ window.BOOT = (() => {
     if (oneColumn.matches) return scrollTo(0, listY);
     if (state.themes) side.scrollTop = 0;
     const ch = !state.themes && storyFor(state.year), el = ch && side.querySelector(`.chapter[data-i="${ch.i}"]`);
-    if (el) side.scrollTop = ch.i ? el.offsetTop - (THEMES < 0 ? 44 : 84) : 0; // clear of the two tabs
+    if (el) side.scrollTop = ch.i ? el.offsetTop - side.querySelector(".st-top").offsetHeight - 38 : 0; // clear of the two tabs
   }
   function refreshStory() {
     setRoutes();
@@ -2709,13 +2779,18 @@ window.BOOT = (() => {
     renderSide(true);
   }
   function openStory(ch, step = 0) {
+    keepPlace(); // of the chapter being left
     state.story = { ch, step: 0 };
     state.rows = [];
     fetchTold(STORIES[ch]); // at hand when the reading view opens
     state.themes = STORIES[ch].theme; // the list to go back to
     if (state.reading && !hasLong(STORIES[ch])) setReading(false);
     if (state.mode !== "story") setMode("story");
+    offer = null;
     goStep(step);
+    if (!state.reading) return;
+    takeUp();
+    scrollToStep(state.story.step);
   }
   function closeStory() {
     if (state.reading) setReading(false);
@@ -3230,12 +3305,16 @@ window.BOOT = (() => {
     $("#play").setAttribute("aria-label", tr(state.playing ? "pause" : "play"));
   }
   async function setLang(code) {
+    let loc;
     try {
-      LOC = await loadLocale(code);
+      loc = await loadLocale(code);
     } catch (e) {
       console.error(e);
       return;
     }
+    keepPlace();
+    if (state.reading && !offer) takeUp(true); // the same paragraph in the other language
+    LOC = loc;
     try { localStorage.setItem(LANG_KEY, code); } catch (e) { /* storage unavailable */ }
     if (params.has("lang")) { // the address would otherwise win over this choice on the next visit
       params.set("lang", code);
@@ -3371,6 +3450,7 @@ window.BOOT = (() => {
     clearTimeout(hashTimer);
     here = placeNow();
     if (state.mode !== was && views[state.mode]) { viewBack = views[state.mode]; restoreView(); }
+    if (state.reading && !landing) { takeUp(true); scrollToStep(state.story.step); }
     if (state.mode !== "story") { // the panel as it was left; on a phone, with its small card closed, the map
       const y = state.mode !== was ? mapY : 0;
       if (oneColumn.matches) scrollTo(0, y); else if (y) side.scrollTop = y;

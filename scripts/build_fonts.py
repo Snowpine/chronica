@@ -12,7 +12,9 @@ Body text is set in the reader's own system font and needs no file.
 The Chinese face is one variable font (weights 500-900) in slices, each fetched only when one of its characters is on
 the page: "core" (the interface, Latin, and characters in the titles and names of more than one region), one slice per
 region, and "more-<n>", which hold every other character of the texts and of GB 2312 level 1 (the 3755 common ones), so
-that a new title seldom needs a new build. scripts/check.py reports a character that no slice has.
+that a new title seldom needs a new build. The headings inside the long texts, which a map does without, have a family of
+their own, "Noto Serif SC Read", in the one weight they are set in and without the characters of the core: "read" holds
+what several groups of chapters need, "read-<n>" what one group does. scripts/check.py reports a character that no slice has.
 Writes fonts/<name>.<hash>.woff2 (the hash lets browsers keep them for good, see _headers) and fonts/fonts.css.
 Needs fontTools and brotli."""
 import glob, hashlib, io, json, os, re, sys
@@ -23,6 +25,7 @@ from fontTools.varLib import instancer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MORE = 400  # characters in a "more" slice
+GROUP, READ_WEIGHT = 7, 700  # chapters whose headings share a "read-<n>" slice; the weight of css/read.css h3 and css/atlas.css .rd-step h4
 LATIN = {chr(c) for c in range(0x20, 0x7f)} | set("\u00a0·×–—‘’“”…‹›→←↔−°²")
 # in every text file: the keys whose values are set in the display face
 TITLES = ("eras", "erasShort", "periods", "lanes", "lineages", "presets", "names", "short", "cities", "rivers", "ranges", "seas", "ui")
@@ -53,16 +56,15 @@ def load(path):
 
 
 def told(rid):
-    """the long texts of a region's chapters: read/zh/<chapter>.json"""
-    return [load(p) for p in sorted(glob.glob(f"{ROOT}/regions/{rid}/read/zh/*.json"))]
+    """the long texts of a region's chapters, in their order: read/zh/<chapter>.json"""
+    return [load(p) for p in (f"{ROOT}/regions/{rid}/read/zh/{c['id']}.json" for c in load(f"{ROOT}/regions/{rid}/stories.json")) if os.path.exists(p)]
 
 
-def titles(t, long=()):
-    """the characters of a region's titles and names, with the headings of its long texts"""
+def titles(t):
+    """the characters of a region's titles and names"""
     out = chars([t.get(k, "") for k in TITLES])
     out |= chars([row[0] for k in ("events", "overviews") for row in t.get(k, {}).values()])
     out |= chars([[s["title"]] + [step[0] for step in s["steps"]] for s in t["stories"].values()])
-    out |= chars([b[1] for chapter in long for step in chapter["steps"] for b in step if b[0] == "h"])
     return out | chars([part["h"] for part in t.get("about", [])])
 
 
@@ -70,13 +72,22 @@ def slices():
     """[(name, characters)] of the Chinese face; no character is in two of them"""
     ui = chars(load(f"{ROOT}/locales/zh.json"))
     texts = {p.split(os.sep)[-3]: load(p) for p in sorted(glob.glob(f"{ROOT}/regions/*/locales/zh.json"))}
-    by = {rid: wide(titles(t, told(rid))) for rid, t in texts.items()}
+    by = {rid: wide(titles(t)) for rid, t in texts.items()}
     core = wide(ui) | LATIN | {c for a in by for b in by if a != b for c in by[a] & by[b]}
     out = [("core", core)] + [(rid, cs - core) for rid, cs in by.items()]
     level1 = {bytes([a, b]).decode("gb2312") for a in range(0xb0, 0xd8) for b in range(0xa1, 0xff) if (a, b) < (0xd7, 0xfa)}
     used = wide(chars([list(texts.values()), [told(rid) for rid in texts]])) | wide(chars(load(f"{ROOT}/globe/text.zh.json")))
     rest = sorted((used | level1) - set().union(*(cs for _, cs in out)))
     return out + [(f"more-{i // MORE + 1}", set(rest[i:i + MORE])) for i in range(0, len(rest), MORE)]
+
+
+def read_slices(core):
+    """[(name, characters)] of the face of the long texts' headings, as far as they are not in the core"""
+    regions = [p.split(os.sep)[-2] for p in sorted(glob.glob(f"{ROOT}/regions/*/stories.json"))]
+    heads = [wide(chars([b[1] for step in c["steps"] for b in step if b[0] == "h"])) - core for rid in regions for c in told(rid)]
+    groups = [set().union(*heads[i:i + GROUP]) for i in range(0, len(heads), GROUP)]
+    shared = {c for i, a in enumerate(groups) for b in groups[:i] for c in a & b}
+    return [("read", shared)] + [(f"read-{i}", g - shared) for i, g in enumerate(groups, 1)]
 
 
 def ranges(cs):
@@ -119,10 +130,15 @@ def main(src):
     serif = instancer.instantiateVariableFont(serif, {"wght": (500, 900)})
     buf = io.BytesIO(); serif.save(buf)
     jobs = [(f"serif-{n}", buf.getvalue(), cs, ["kern", "locl", "ccmp"], None) for n, cs in parts]
+    reads = read_slices(dict(parts)["core"])
+    one = instancer.instantiateVariableFont(serif, {"wght": READ_WEIGHT})
+    buf = io.BytesIO(); one.save(buf)
+    jobs += [(f"serif-{n}", buf.getvalue(), cs, ["kern", "locl", "ccmp"], None) for n, cs in reads]
     for f, family, w, style in LATIN_FACES:
         name = f.lower().replace("ibmplexsanscondensed", "figures")
         jobs.append((name, open(f"{src}/{f}.ttf", "rb").read(), latin, ["kern", "liga", "ccmp", "locl", "mark", "lnum", "tnum", "pnum", "onum"], family if family != "Spectral" else None))
     faces = {f"serif-{n}": ("Noto Serif SC", "500 900", "normal") for n, _ in parts}
+    faces |= {f"serif-{n}": ("Noto Serif SC Read", READ_WEIGHT, "normal") for n, _ in reads}
     faces |= {f.lower().replace("ibmplexsanscondensed", "figures"): (family, w, style) for f, family, w, style in LATIN_FACES}
     os.makedirs(f"{ROOT}/fonts", exist_ok=True)
     for f in glob.glob(f"{ROOT}/fonts/*.woff2"): os.remove(f)
