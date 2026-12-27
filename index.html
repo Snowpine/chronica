@@ -165,7 +165,7 @@ window.BOOT = (() => {
 (async function () {
   const $ = s => document.querySelector(s);
   const { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening: isOpening, modules, libraries, warm } = window.BOOT;
-  const LANES_KEY = "chronica.lanes", RULER_KEY = "chronica.ruler";
+  const LANES_KEY = "chronica.lanes", RULER_KEY = "chronica.ruler", FOUND_KEY = "chronica.found";
   // The bare address opens on the globe, with both histories on one time axis (js/opening.js); an address that names a
   // region or a view goes straight to the map.
   if (isOpening) {
@@ -2090,6 +2090,13 @@ window.BOOT = (() => {
     return `<div class="folds st-rows">${rows.map(([t, html], n) => { const on = state.rows.includes(n);
       return `<section><h5><button class="fold" data-act="row" data-i="${n}" aria-expanded="${on}">${esc(t)}</button></h5>${on ? html : ""}</section>`; }).join("")}</div>`;
   }
+  function openRow(n, words = []) {
+    state.rows = [...state.rows, n];
+    renderSide(true);
+    const row = side.querySelectorAll(".st-rows section")[n];
+    if (row) markWords([row], words);
+    if (row) row.scrollIntoView({ block: "nearest", behavior: motion(1) ? "smooth" : "auto" }); // clear of the buttons at the foot
+  }
   // A chapter told at length (stories.json, "read") has that text in a file of its own, regions/<id>/read/<language>/<chapter>.json,
   // fetched when the reading view opens: for each step its blocks, as scripts/build_pages.py sets them on the plain pages.
   const told = {}, toldKey = c => `${LOC.meta.code}/${c.id}`;
@@ -2268,10 +2275,48 @@ window.BOOT = (() => {
   addEventListener("resize", () => { if (state.reading && oneColumn.matches) watchSteps(); });
   // the first step scrolls to the top, so the chapter's title and contents show above it
   function scrollToStep(i) {
+    if (landing && showFound()) return;
     const n = side.querySelector(`.rd-step[data-i="${i}"]`);
     if (i && n) n.scrollIntoView({ block: "start" });
     else if (oneColumn.matches) scrollTo(0, 0);
     else side.scrollTop = 0;
+  }
+  // marks what was looked for in these parts of the panel, and nowhere else
+  function markWords(nodes, words) {
+    side.querySelectorAll("mark").forEach(m => { const p = m.parentNode; m.replaceWith(...m.childNodes); p.normalize(); });
+    if (!words.length) return;
+    const re = new RegExp(words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "gi");
+    for (const n of nodes) {
+      const walk = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), all = [];
+      while (walk.nextNode()) all.push(walk.currentNode);
+      for (const t of all) for (const m of [...t.data.matchAll(re)].reverse()) { // from the end, so the places before stay right
+        if (latin(m[0]) && /[\p{L}\p{N}]/u.test(t.data[m.index - 1] || "")) continue; // in an alphabet, only from the start of a word
+        const hit = t.splitText(m.index);
+        hit.splitText(m[0].length);
+        hit.replaceWith(Object.assign(document.createElement("mark"), { textContent: m[0] }));
+      }
+    }
+  }
+  // A section found by the search, or named in a link (#silk-road/3/read/2: the second heading of the third step): the view
+  // opens there, the words looked for marked, as soon as the long text is in. { step, sec, words }
+  let landing = null;
+  function readFrom(g) {
+    landing = { step: g.step, sec: g.sec, words: g.words || [] };
+    if (state.reading) scrollToStep(g.step); else setReading(true);
+  }
+  function showFound() {
+    const g = landing, head = told[toldKey(STORIES[state.story.ch])] && side.querySelectorAll(`.rd-step[data-i="${g.step}"] h4`)[g.sec - 1];
+    if (!head) return false;
+    const sec = [head];
+    for (let n = head.nextElementSibling; n && !n.matches("h4, .facts"); n = n.nextElementSibling) sec.push(n);
+    markWords(sec, g.words);
+    // the paragraph at the reading line, under its heading if that is right above it, and the first mark in sight
+    const mark = sec.slice(1).map(n => n.querySelector("mark")).find(Boolean), par = mark ? mark.closest("p, h5") : head, to = par.previousElementSibling === head ? head : par;
+    const page = oneColumn.matches, bar = side.querySelector(".rd-bar"), box = page ? { top: parseFloat(getComputedStyle(bar).top) + bar.offsetHeight, bottom: innerHeight } : side.getBoundingClientRect();
+    const by = to.getBoundingClientRect().top - box.top - (page ? 22 : side.clientHeight * .27), low = (mark || to).getBoundingClientRect().bottom - box.bottom + 70;
+    if (page) scrollBy(0, Math.max(by, low)); else side.scrollTop += Math.max(by, low);
+    setTimeout(() => { if (landing === g) landing = null; }, 600); // whatever lays the view out again in the meantime comes back here
+    return true;
   }
   // the contents in the bar close on a choice, a click elsewhere and Escape
   const shutMenu = () => { const m = side.querySelector(".rd-menu[open]"); if (m) m.open = false; return !!m; };
@@ -2410,10 +2455,10 @@ window.BOOT = (() => {
     else if (act === "ov-story") { jump = true; openStory(+b.dataset.i, +b.dataset.s); }
     else if (act === "fold") { state.open[b.dataset.k] = !state.open[b.dataset.k]; renderSide(true); }
     else if (act === "row") {
-      const n = +b.dataset.i, shut = state.rows.includes(n);
-      state.rows = shut ? state.rows.filter(k => k !== n) : [...state.rows, n];
+      const n = +b.dataset.i;
+      if (!state.rows.includes(n)) return openRow(n);
+      state.rows = state.rows.filter(k => k !== n);
       renderSide(true);
-      if (!shut) side.querySelectorAll(".st-rows section")[n].scrollIntoView({ block: "nearest", behavior: motion(1) ? "smooth" : "auto" }); // clear of the buttons at the foot
     }
     else if (act === "about") openAbout();
     else if (act === "ev") {
@@ -2682,6 +2727,7 @@ window.BOOT = (() => {
   function goStep(i, fromScroll) {
     const c = STORIES[state.story.ch];
     if (i !== state.story.step) state.rows = [];
+    landing = null;
     state.story.step = Math.max(0, Math.min(c.steps.length - 1, i));
     const st = c.steps[state.story.step];
     stopPlay();
@@ -2916,6 +2962,8 @@ window.BOOT = (() => {
     for (const [other, own] of Object.entries(loc.spellings || {})) if (nq.includes(norm(other))) out.push(nq.replace(norm(other), norm(own)));
     return out.filter(Boolean);
   }
+  // for the texts also word by word, where they hold no such phrase (李白 月亮)
+  const asked = (q, loc) => ({ nqs: queries(q, loc), terms: q.trim().split(/[\s,，、;；]+/).map(w => queries(w, loc).pop()).filter(Boolean) });
   function findMatches(q) {
     const nqs = queries(q);
     if (!nqs.length) return [];
@@ -2994,26 +3042,71 @@ window.BOOT = (() => {
     const all = far = { code, regions: [] };
     await Promise.all(OPEN.filter(id => id !== RID).map(async id => {
       const [loc, stories, events] = await Promise.all([`locales/${code}`, "stories", "events"].map(f => getJSON(`regions/${id}/${f}.json`)));
-      all.regions.push({ id, loc: complete(loc), docs: texts.docs({
-        locs: [loc], stories: stories.map(c => ({ id: c.id, steps: c.steps.map(st => ({ year: st.when ?? st.y })) })),
+      const chapters = stories.map(c => ({ id: c.id, title: (loc.stories[c.id] || {}).title || c.id, read: !!c.read, steps: c.steps.map(st => ({ year: st.when ?? st.y })) }));
+      all.regions.push({ id, loc: complete(loc), chapters, docs: texts.docs({
+        locs: [loc], stories: chapters,
         events: events.map(e => ({ key: e[0], year: e[1] })), aliases: key => loc.aliases.events && loc.aliases.events[key] || [],
       }) });
     }).map(p => p.catch(() => {})));
-    if (all === far && document.activeElement === qIn && qIn.value.trim()) renderResults();
+    if (all === far) again();
   }
-  const MOST = 8;
+  // The chapters told at length, one file each and about 450 KB in all for a region: fetched when something is first looked
+  // for that the texts can answer. Those of this region are then at hand for the reading view too (told).
+  const longs = {}; // "region/language" → { docs, have: the chapters in, wait: how many are on their way, since, at }
+  let asks = 0; // counts what is typed: what failed to come is fetched again only for a new search
+  function loadLong(rid, chapters) {
+    const code = LOC.meta.code, l = longs[`${rid}/${code}`] = longs[`${rid}/${code}`] || { docs: [], have: new Set(), wait: 0 };
+    if (l.wait || l.at === asks) return l;
+    l.at = asks;
+    const due = chapters.filter(c => c.read && !l.have.has(c.id)); // after a failure only what is still missing
+    l.wait = due.length;
+    l.since = performance.now();
+    due.forEach(async c => {
+      try {
+        const own = rid === RID, t = own && told[`${code}/${c.id}`] || await getJSON(`regions/${rid}/read/${code}/${c.id}.json`);
+        if (own) told[`${code}/${c.id}`] = t;
+        l.docs.push(...texts.sections(c, t));
+        l.have.add(c.id);
+      } catch (e) { /* offline: tried again with the next search */ }
+      if (!--l.wait || longIn(l)) again();
+    });
+    return l;
+  }
+  const longIn = l => !l.wait || performance.now() - l.since > 6000; // on a slow line, what has come so far
+  const again = () => { if (document.activeElement === qIn && qIn.value.trim()) renderResults(); };
+  const ownChapters = () => STORIES.map(c => ({ id: c.id, title: c.title, read: c.read, steps: c.steps.map(st => ({ year: st.when })) }));
+
+  const MOST = 8, LONG = 5;
+  let longTimer = 0, longN = LONG, waiting = false; // longN: how many sections are listed; waiting: more may still be found
+  // the results in the order of the list: names, short texts, sections of the long ones ({ part }), then other regions'
   function findAll(q) {
-    const named = findMatches(q);
+    const named = findMatches(q), ask = asked(q);
+    clearTimeout(farTimer);
+    clearTimeout(longTimer);
+    waiting = false;
     if (!texts || texts.then) return named.length ? named : nearMatches(q);
     const seen = new Set(named.map(r => r.kind === "event" ? "event" + r.e.key : r.kind + r.id));
-    const told = texts.find(ownDocs(q), queries(q), MOST, d => seen.has(d.kind + d.id)).map(d => d.kind === "event" ? { ...d, e: EVENTS.find(e => e.key === d.id) } : d);
-    const some = named.slice(0, Math.max(6, MOST - told.length)), out = [...some, ...told.slice(0, MOST - some.length)];
-    clearTimeout(farTimer);
-    if (out.length > 2 || OPEN.length < 2 && out.length) return out;
-    if (OPEN.length < 2) return nearMatches(q);
-    if (!far || far.code !== LOC.meta.code) farTimer = setTimeout(loadFar, 300); // once the typing rests
-    else for (const r of far.regions) out.push(...texts.find(r.docs, queries(q, r.loc), 4).map(d => ({ ...d, far: r.id })));
-    return out.length ? out : nearMatches(q);
+    const short = texts.find(ownDocs(q), ask, MOST, d => seen.has(d.kind + d.id)).map(d => d.kind === "event" ? { ...d, e: EVENTS.find(e => e.key === d.id) } : d);
+    const some = named.slice(0, Math.max(6, MOST - short.length)), out = [...some, ...short.slice(0, MOST - some.length)];
+    if (!ask.nqs.some(texts.deep)) return out.length ? out : nearMatches(q);
+    const own = longs[`${RID}/${LOC.meta.code}`];
+    if (!own || !own.wait && own.at !== asks && own.have.size < STORIES.filter(c => c.read).length) longTimer = setTimeout(() => { loadLong(RID, ownChapters()); again(); }, 250); // once the typing rests
+    waiting = !own || !longIn(own);
+    if (own) {
+      const { total, take } = texts.findSections(own.docs, ask);
+      out.push(...take(longN).map(d => ({ ...d, total })));
+      if (total > longN) out.push({ kind: "more", n: Math.min(10, total - longN) });
+    }
+    if (waiting || out.length > 2) return out;
+    if (OPEN.length > 1) {
+      if (!far || far.code !== LOC.meta.code) { waiting = true; farTimer = setTimeout(loadFar, 300); }
+      else for (const r of far.regions) {
+        const there = asked(q, r.loc), l = loadLong(r.id, r.chapters);
+        out.push(...texts.find(r.docs, there, 4).map(d => ({ ...d, far: r.id })), ...texts.findSections(l.docs, there).take(4).map(d => ({ ...d, far: r.id })));
+        waiting = waiting || !longIn(l);
+      }
+    }
+    return out.length || waiting ? out : nearMatches(q);
   }
 
   const qIn = $("#q"), qList = $("#qlist");
@@ -3027,13 +3120,18 @@ window.BOOT = (() => {
     if (!q.trim()) return closeResults();
     qRes = findAll(q);
     qSel = Math.min(qSel, Math.max(0, qRes.length - 1));
-    const sub = r => r.snip ? `<span class="q-sub q-text">${esc(fy(r.year))} · ${esc(r.snip[0])}<mark>${esc(r.snip[1])}</mark>${esc(r.snip[2])}</span>`
+    const sub = r => r.snip || r.kind === "part" ? `<span class="q-sub q-text">${esc(r.chapter || fy(r.year))}${r.snip ? ` · ${esc(r.snip[0])}<mark>${esc(r.snip[1])}</mark>${esc(r.snip[2])}` : ""}</span>`
       : `<span class="q-sub">${r.via ? markHit(r.via, q) + " · " : ""}${esc(r.sub ?? fy(r.year))}</span>`;
-    const group = (r, i) => r.near && !i ? `<li class="q-group" role="presentation">${esc(tr("search.near", { q: q.trim() }))}</li>` : r.far && (!i || qRes[i - 1].far !== r.far) ? `<li class="q-group" role="presentation">${esc(tr("search.far", { r: (LOC.regions[r.far] || [r.far])[0] }))}</li>` : "";
-    qList.innerHTML = qRes.length ? qRes.map((r, i) => `${group(r, i)}<li role="option" id="qo-${i}" data-i="${i}" aria-selected="${i === qSel}">
-        <span class="q-name">${markHit(r.name, q)}</span><span class="q-type">${esc(tr("kind." + r.kind))}</span>${sub(r)}</li>`).join("")
-      : `<li class="q-empty" role="option" aria-disabled="true">${tr("search.none", { q: esc(q.trim()) })}</li>`;
+    const head = t => `<li class="q-group" role="presentation">${esc(t)}</li>`;
+    const group = (r, i) => r.near && !i ? head(tr("search.near", { q: q.trim() })) : r.far && (!i || qRes[i - 1].far !== r.far) ? head(tr("search.far", { r: (LOC.regions[r.far] || [r.far])[0] }))
+      : r.total && (!i || !qRes[i - 1].total) ? head(tr("search.long", { n: r.total })) : "";
+    const option = (r, i) => `<li role="option" id="qo-${i}" data-i="${i}" aria-selected="${i === qSel}"${r.kind === "more" ? ` class="q-more">${esc(tr("search.more", { n: r.n }))}</li>`
+      : `><span class="q-name">${markHit(r.name, q)}</span><span class="q-type">${esc(r.kind === "part" ? fy(r.year) : tr("kind." + r.kind))}</span>${sub(r)}</li>`}`;
+    const top = qList.scrollTop; // more results, or late ones, leave the list where it was
+    qList.innerHTML = qRes.map((r, i) => group(r, i) + option(r, i)).join("")
+      + (waiting ? `<li class="q-empty" role="presentation">${esc(tr("search.wait"))}</li>` : qRes.length ? "" : `<li class="q-empty" role="option" aria-disabled="true">${tr("search.none", { q: esc(q.trim()) })}</li>`);
     qList.hidden = false;
+    qList.scrollTop = top;
     qIn.setAttribute("aria-expanded", "true");
     qIn.setAttribute("aria-activedescendant", qRes.length ? `qo-${qSel}` : "");
   }
@@ -3050,19 +3148,23 @@ window.BOOT = (() => {
     qList.querySelector(`#qo-${qSel}`).scrollIntoView({ block: "nearest" });
   }
   function choose(r) {
+    if (r.kind === "more") { longN += 10; return renderResults(); } // the first of them takes this row's place
     jump = true;
     closeResults();
     qIn.blur();
     if (r.far) { // in another region's map
       const to = new URLSearchParams(params);
       to.set("region", r.far);
-      location.href = `?${to}#${r.kind === "step" ? `${r.id}/${r.step + 1}` : `${hy(r.year)}/event:${r.id}`}`;
+      if (r.kind === "part") try { sessionStorage.setItem(FOUND_KEY, JSON.stringify(r.words)); } catch (e) { /* storage unavailable: nothing is marked */ }
+      location.href = `?${to}#${r.kind === "part" ? `${r.id}/${r.step + 1}/read/${r.sec}` : r.kind === "step" ? `${r.id}/${r.step + 1}` : `${hy(r.year)}/event:${r.id}`}`;
       return;
     }
     if (r.kind === "story") return openStory(r.i);
-    if (r.kind === "step") {
+    if (r.kind === "step" || r.kind === "part") {
       openStory(STORIES.findIndex(c => c.id === r.id), r.step);
-      if (r.long !== state.reading) setReading(r.long); // the words are in the full text: open it there
+      if (r.kind === "part") return readFrom(r);
+      if (state.reading) setReading(false);
+      if (r.row != null) openRow(r.row, r.words); // the words are in one of the step's rows
       return;
     }
     if (state.mode === "story") setMode("explore");
@@ -3105,7 +3207,7 @@ window.BOOT = (() => {
     }, 960);
   }
 
-  qIn.addEventListener("input", () => { qSel = 0; loadTexts(); renderResults(); });
+  qIn.addEventListener("input", () => { qSel = qList.scrollTop = 0; longN = LONG; asks++; loadTexts(); renderResults(); });
   qIn.addEventListener("focus", () => { loadAlt(); loadTexts(); qIn.select(); if (qIn.value.trim()) renderResults(); });
   qIn.addEventListener("blur", closeResults);
   qIn.addEventListener("keydown", e => {
@@ -3163,8 +3265,8 @@ window.BOOT = (() => {
   new ResizeObserver(() => drawTimeline()).observe($("#timewrap"));
 
   // ---------- links ----------
-  // #1650, #1650/state:Serbia, #1215/event:magna-carta, #napoleon/3 (story step), #napoleon/3/read (in the reading layout),
-  // #stories, #compare-1914-1920; BC years are written 500bc
+  // #1650, #1650/state:Serbia, #1215/event:magna-carta, #napoleon/3 (story step), #napoleon/3/read (in the reading layout;
+  // with /2 after it, from the step's second heading), #stories, #compare-1914-1920; BC years are written 500bc
   function stateHash() {
     if (state.mode === "story") return state.story ? STORIES[state.story.ch].id + (state.story.step ? `/${state.story.step + 1}` : "") + (state.reading ? "/read" : "") : "stories";
     const s = state.sel;
@@ -3216,9 +3318,14 @@ window.BOOT = (() => {
     const head = cut < 0 ? anchor : anchor.slice(0, cut), tail = cut < 0 ? "" : anchor.slice(cut + 1);
     const ch = STORIES.findIndex(c => c.id === head);
     if (ch >= 0) {
-      const parts = tail.split("/"), n = +parts.find(t => /^\d+$/.test(t)) || 1, read = parts.includes("read");
+      const [, no, reads, sec] = tail.match(/^(\d+)?\/?(read)?(?:\/(\d+))?/), n = +no || 1, read = !!reads;
       openStory(ch);
       if (n > 1) goStep(n - 1);
+      if (read && sec) {
+        let words = [];
+        try { words = JSON.parse(sessionStorage.getItem(FOUND_KEY)) || []; sessionStorage.removeItem(FOUND_KEY); } catch (e) { /* storage unavailable */ }
+        return readFrom({ step: state.story.step, sec: +sec, words });
+      }
       if (read !== state.reading) setReading(read);
       return;
     }

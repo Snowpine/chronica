@@ -2,9 +2,9 @@
 
 [中文说明](README.zh.md)
 
-Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧洲历史地图), which covers Europe from 700 BC to AD 2000: 73 border snapshots, the territory that changed hands between each pair of them, 406 events and 26 story chapters, three of them on themes (the Renaissance, the ocean and the slave trade, science). Every story step has a short lead plus a full text written for reading at length. The interface and all content are available in English and Chinese.
+Chronica is a historical atlas built region by region. The first region is *Europe Through the Ages* (欧洲历史地图), which covers Europe from 700 BC to AD 2000: 73 border snapshots, the territory that changed hands between each pair of them, 418 events and 28 story chapters, three of them on themes (the Renaissance, the ocean and the slave trade, science). Every story step has a short lead beside the map and a long text for the reading view and the plain pages. The interface and all content are available in English and Chinese.
 
-The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中国历史地图), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 80 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 417 events, 88 cities with their names through history, and 23 story chapters, all with full texts; four are on themes (the Silk Road, the sea trade, inventions and science, literature).
+The page code itself is region-neutral: everything specific to a region lives in its folder under `regions/`, so another region (East Asia, the Middle East, …) can be added next to Europe without changing the page's code. The second region, *China Through the Ages* (中国历史地图), covers China and its neighbours from the traditional start of the Xia (c. 2070 BC) to the end of the Qing in 1912: 82 border snapshots, every one of them corrected or redrawn for this atlas because the source is coarse for China, 444 events, 88 cities with their names through history, and 26 story chapters, all told at length; four are on themes (the Silk Road, the sea trade, inventions and science, literature).
 
 The site opens on a 3D globe that shows both regions in the same year on one time axis. The maps are drawn on shaded terrain, which can be tilted into relief.
 
@@ -16,7 +16,7 @@ The site opens on a 3D globe that shows both regions in the same year on one tim
 - **Explore**: choose an era, then one of its maps by name, at the foot of the page; or press play to watch borders change. The full timeline opens with the button beside play, and by itself while the map plays. Hatched areas mark this snapshot's territorial changes. Click a state to read about it, see its name history and an area chart, and go on to a story that tells of it. On a phone a small card over the map names what you tapped; tap it for the rest. Click an event to read about it; most lead on to the story that tells it. Click a coloured lane (the "Powers" button left of the full timeline opens them) to follow a lineage such as France or Russia across renamings.
 - **Story**: chapters such as *The Century of Athens* or *The Age of Napoleon*, each a sequence of steps that moves the map. The list has two tabs: "By period" follows the course of time, "Themes" holds chapters that cross many periods, such as *The Silk Road*. Campaigns, voyages, migrations and trade routes draw themselves on it, each chapter opens with a historical picture, and most steps show one of their own, with its maker, date and collection; click a picture to see it whole and large. Under its lead each step shows a few key facts, and in some chapters words of the time with their source; the rest waits in rows that open in place: "More on this step" for the full text, and in some chapters questions that weigh causes or a dispute among historians. "Read in full" opens the reading view: the chapter on the right, the map on the left following the section you are reading.
 - **Compare**: two maps side by side with a draggable divider. Click the left or the right card at the foot of the page, then choose that side's era and map as in Explore. The panel lists the largest states of both maps next to each other, the states that grew or shrank most, and the events in between.
-- **Search** (`/`): states, lineages, cities (also under their former names), events and stories, including common nicknames such as *HRE*, *WWII*, 神罗, 一战. It also reads the texts themselves, so a person or thing that has no entry of its own (*Nightingale*, 秦始皇) leads to the story step or event that tells of it, in this region or in another. When nothing matches, it offers the names a slip or two away (*napolean*, 拿坡仑).
+- **Search** (`/`): states, lineages, cities (also under their former names), events and stories, including common nicknames such as *HRE*, *WWII*, 神罗, 一战. It also reads the texts themselves, so a person or thing that has no entry of its own (*Nightingale*, 秦始皇) leads to the story step or event that tells of it, in this region or in another. The chapters told at length are searched section by section: a result opens the reading view at the paragraph, with the words marked. They are fetched only when you type (about 450 KB for a region), so the page itself stays light. Two words with a space between them find the sections that hold both. When nothing matches, it offers the names a slip or two away (*napolean*, 拿坡仑).
 - **Regions**: the title at the top left opens a picture for each region; click one to go there. The year stays the same.
 - **Links**: the address always reflects the view, so any view can be shared (see [Links](#links)). The browser's Back button goes from the reading view to the chapter, to the list, to the map, as each was left.
 
@@ -57,7 +57,7 @@ chronica/
   404.html                   what an unknown address shows                                  — built
   js/ground.js               the map's ground: terrain, painted states, dissolves, tilt (WebGL 2)
   js/opening.js              the opening globe
-  js/search.js               the search in the texts of stories, events and descriptions
+  js/search.js               the search in the texts: stories (short and long), events, descriptions
   js/read.js                 the contents of the plain story pages
   js/vendor/                 d3 and TopoJSON client, unchanged
   fonts/                     the fonts, cut to the characters in use (see Fonts)            — built
@@ -243,7 +243,7 @@ The part of the address after `#` follows the current view:
   - `#1914/state:Serbia`, `#1650/lineage:poland`, `#1215/event:magna-carta`: a year with a state, lineage or event selected (keys as in the region's data).
 - **Story:**
   - `#napoleon`, `#napoleon/3`: a chapter, at a given step.
-  - `#napoleon/3/read`: the same step in the reading view.
+  - `#napoleon/3/read`: the same step in the reading view; `#napoleon/3/read/2` opens it at the step's second heading.
   - `#stories`: the chapter list.
 - **Compare:** `#compare-1914-1920`: two years side by side, optionally followed by `/state:…` and the like.
 
