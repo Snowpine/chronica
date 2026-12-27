@@ -58,7 +58,7 @@ chronica/
   js/ground.js               the map's ground: terrain, painted states, dissolves, tilt (WebGL 2)
   js/opening.js              the opening globe
   js/search.js               the search in the texts: stories (short and long), events, descriptions
-  js/read.js                 the contents of the plain story pages, and going on where the reader left off
+  js/read.js                 the plain story pages: their contents, going on where the reader left off, finding people
   js/place.js                where the reader left off in each chapter (atlas and plain pages)
   js/vendor/                 d3 and TopoJSON client, unchanged
   fonts/                     the fonts, cut to the characters in use (see Fonts)            — built
@@ -343,6 +343,8 @@ The atlas is one page that draws itself in the browser, so a search engine or a 
 
 Every page has its contents: beside the text on a wide window, following the reader and opening the headings of the step being read; on a phone behind a button at the foot (`js/read.js`; without scripts they are a list under the title). Each chapter ends with a timeline made of the events its steps refer to, whose descriptions open in place.
 
+`read/<language>/people/` is the index of people: everyone with a short life in a long text, by region and era. A field finds them by name (in any of the languages) or by calling. It is reached from the list of all stories, from the foot of the atlas's panel and from each life. Names stand in the system font there, since the display face would need nearly all its slices.
+
 Where the reader rests is noted in the browser (`js/place.js`, `localStorage`): the step and the paragraph, which are the same in the reading view, on the plain pages and in every language. The place is let go once the chapter has been read to its end.
 
 The panel beside the map has to be short, the text version may be long. A chapter can have a long text of its own, `regions/<id>/read/<language>/<chapter>.json`, with `"read": true` on the chapter in `stories.json`. The plain pages and "Read in full" in the atlas both use it, while the panel keeps the short text of the locales. The file has the form `{"steps": [[block, …], …], "sources": [[title, note], …]}`: one list of blocks per step, and the histories and studies the chapter rests on, shown at its end, which may differ between languages. A block is:
@@ -350,7 +352,7 @@ The panel beside the map has to be short, the text version may be long. A chapte
 - a string: a paragraph;
 - `["h", heading]`;
 - `["q", words of the time, the same in plain words or "", source]`;
-- `["w", person, years, short life]`;
+- `["w", person, years, short life, year, who]`: the last two are for the index of people, the year they are filed under (the same in every language) and a few words on who they were (*Tang poet*);
 - `["a", question, answer]`;
 - `["pic"]`: the step's picture goes here; without it, after the first paragraph.
 

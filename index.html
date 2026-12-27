@@ -2014,7 +2014,7 @@ window.BOOT = (() => {
     const leg = Object.keys(TYPES).map(type => `<span>${typeMark(type)}${esc(typeName(type))}</span>`).join("") +
       ["chg", "dep"].map(k => `<span><i class="lg-${k}"></i>${esc(tr(`legend.${k}`))}</span>`).join("");
     const about = LOC.about ? `<button class="link" data-act="about">${esc(tr("about"))}</button>` : "";
-    return `<section class="foot"><div class="legend">${leg}</div>${about || credits()}<a class="foot-text" href="read/${LOC.meta.code}/">${esc(tr("page.text"))}</a></section>`;
+    return `<section class="foot"><div class="legend">${leg}</div>${about || credits()}<p class="foot-text"><a href="read/${LOC.meta.code}/">${esc(tr("page.text"))}</a><a href="read/${LOC.meta.code}/people/">${esc(tr("page.people"))}</a></p></section>`;
   }
   function credits() {
     const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;

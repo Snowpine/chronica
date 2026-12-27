@@ -1,6 +1,6 @@
 // The stories as plain pages (read/, written by scripts/build_pages.py): the contents follow the reader, and on a phone
 // open from a button. Without this script they are a plain list under the title. And the place where the reader left off
-// is kept (js/place.js) and offered again.
+// is kept (js/place.js) and offered again. The index of people has a field to find them by name or calling.
 import { blockAt, headingOf, latest, note, place } from "./place.js";
 
 const root = document.documentElement, toc = document.querySelector(".toc");
@@ -61,20 +61,27 @@ if (text) {
   const chapter = text.dataset.chapter, steps = [...text.querySelectorAll("section[id]")].filter(n => +n.id);
   const line = () => Math.min(140, innerHeight * .2);
   const go = p => { const n = blockAt(steps, p); if (n) scrollTo(0, n.getBoundingClientRect().top + scrollY - line() + 8); };
-  let offer = null, timer = 0;
+  let offer = null, timer = 0, ready = false, from = 0;
   const p = place(chapter), was = p && blockAt(steps, p) && p, on = location.hash === "#continue";
   if (on) history.replaceState(null, "", location.pathname + location.search);
-  if (was && on) go(was);
-  else if (was && !location.hash && scrollY < innerHeight / 2) {
+  // opened at a place of its own (a person from the index, a step), it still offers the way back to where they were
+  const start = () => {
+    ready = true;
+    from = scrollY;
+    if (!was || on) return;
+    const at = blockAt(steps, was).getBoundingClientRect();
+    if (at.top < innerHeight && at.bottom > 0) return; // a page loaded again comes back to its place by itself
     offer = Object.assign(document.createElement("button"), { className: "go-on", type: "button" });
     offer.append(text.dataset.on, Object.assign(document.createElement("b"), { textContent: headingOf(blockAt(steps, was)) }));
     offer.addEventListener("click", () => { go(was); drop(); });
     document.body.append(offer);
-  }
+  };
+  if (was && on) go(was);
+  if (document.readyState === "complete") start(); else addEventListener("load", () => setTimeout(start)); // once the browser has gone to its place
   const drop = () => { if (offer) offer.remove(); offer = null; };
-  const keep = () => { clearTimeout(timer); timer = 0; if (!offer) note(chapter, steps, line()); };
+  const keep = () => { clearTimeout(timer); timer = 0; if (ready && !offer) note(chapter, steps, line()); };
   addEventListener("scroll", () => {
-    if (scrollY > innerHeight) drop(); // read on from the top instead
+    if (ready && Math.abs(scrollY - from) > innerHeight) drop(); // read on from here instead
     clearTimeout(timer);
     timer = setTimeout(keep, 900); // where the reader rests, not what flies past
   }, { passive: true });
@@ -95,4 +102,26 @@ if (list) {
   };
   show();
   addEventListener("pageshow", ev => { if (ev.persisted) show(); });
+}
+
+// the index of people: what is typed is looked for in the name, in every language, and in the line on who they were
+const folk = document.querySelector("main.people");
+if (folk) {
+  const FOLD = { ł: "l", ø: "o", æ: "ae", œ: "oe", ß: "ss", đ: "d", ı: "i" };
+  const fold = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[łøæœßđı]/g, c => FOLD[c]).replace(/[·’'\-–—,，.、（）()《》“”]/g, "");
+  const form = folk.querySelector(".find"), field = form.querySelector("input"), out = form.querySelector("output");
+  const rows = [...folk.querySelectorAll("li")].map(li => ({ li, s: fold(`${li.textContent} ${li.dataset.s}`), tight: fold(`${li.textContent} ${li.dataset.s}`).replace(/\s/g, "") }));
+  const parts = [...folk.querySelectorAll("section")];
+  const look = () => {
+    const q = fold(field.value).trim(), words = q.split(/\s+/).filter(Boolean), whole = q.replace(/\s/g, "");
+    let n = 0;
+    for (const r of rows) n += !(r.li.hidden = !(words.every(w => r.s.includes(w)) || r.tight.includes(whole)));
+    for (const s of parts) s.hidden = !s.querySelector("li:not([hidden])");
+    folk.classList.toggle("asked", !!whole);
+    out.textContent = !whole ? "" : n ? folk.dataset.found.replace("{n}", n) : folk.dataset.none;
+  };
+  form.hidden = false;
+  field.addEventListener("input", look);
+  form.addEventListener("submit", ev => { ev.preventDefault(); field.blur(); });
+  addEventListener("pageshow", look); // Back brings the word in the field with it
 }

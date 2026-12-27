@@ -375,7 +375,7 @@ def check_region(rid, langs, types):
 
 def check_told(rdir, where, stories, langs):
     """the chapters told at length: read/<language>/<chapter>.json, the same blocks in every language"""
-    parts = {"h": 2, "q": 4, "w": 4, "a": 3, "pic": 1}
+    parts = {"h": 2, "q": 4, "w": 6, "a": 3, "pic": 1}
     for ch in stories:
         shapes = {}
         for lang in langs:
@@ -396,10 +396,10 @@ def check_told(rdir, where, stories, langs):
             for n, step in enumerate(told, 1):
                 for b in step:
                     fine = bool(b) if isinstance(b, str) else isinstance(b, list) and b and parts.get(b[0]) == len(b) and all(
-                        isinstance(v, str) and (v or (b[0] == "q" and k == 2)) for k, v in enumerate(b))
+                        isinstance(v, int) and v != 0 if b[0] == "w" and k == 4 else isinstance(v, str) and (v or (b[0] == "q" and k == 2)) for k, v in enumerate(b))
                     if not fine:
                         errors.append(f"{where}/read/{lang}/{ch['id']}.json step {n}: not a block: {str(b)[:80]}")
-            shapes[lang] = [["p" if isinstance(b, str) else b[0] for b in step] for step in told]
+            shapes[lang] = [["p" if isinstance(b, str) else f"w{b[4:5]}" if b[0] == "w" else b[0] for b in step] for step in told]  # a life is filed under the same year
         if len({str(s) for s in shapes.values()}) > 1:
             n = next((k for k, steps in enumerate(zip(*shapes.values()), 1) if any(s != steps[0] for s in steps)), 0)
             errors.append(f"{where}/read: {ch['id']} step {n}: the languages differ in their blocks")

@@ -4,6 +4,7 @@
     python3 scripts/build_pages.py cards    the pictures of the cards too (needs Pillow)
 
 read/<lang>/                       every chapter of every published region
+read/<lang>/people/                everyone whose life is told in a long text, by era
 read/<lang>/<region>/<chapter>/    one chapter in full, each step with a small map and a link to the large one
 read/maps/<region>/<chapter>-<step>.svg   the small maps (scripts/step_maps.py)
 404.html                           what an unknown address shows, in every language (wrangler.jsonc, "not_found_handling")
@@ -46,7 +47,7 @@ class Text:
         base = load(f"locales/{lang}.json")
         loc = load(f"regions/{region}/locales/{lang}.json") if region else {}
         self.ui, self.regions = {**base["ui"], **loc.get("ui", {})}, base["regions"]
-        self.stories, self.art = loc.get("stories", {}), loc.get("art", {})
+        self.stories, self.art, self.eras = loc.get("stories", {}), loc.get("art", {}), loc.get("eras", [])
         self.names, self.short, self.events = loc.get("names", {}), loc.get("short", {}), loc.get("events", {})
         self.circa = load(f"regions/{region}/region.json").get("circa", -10**6) if region else -10**6
 
@@ -140,10 +141,10 @@ def refs(t, html, to):
 
 def telling(t, n, blocks, shot):
     """a step of a chapter told at length (regions/<id>/read/<language>/<chapter>.json) and its headings for the contents.
-    A block is a paragraph or ["h", heading], ["q", words of the time, plain words, source], ["w", person, years, who it
-    was], ["a", question, answer], or ["pic"], where the step's picture stands if not after the first paragraph
-    (and what a paragraph leads up to)"""
-    out, heads, put = [], [], ["pic"] in blocks
+    A block is a paragraph or ["h", heading], ["q", words of the time, plain words, source], ["w", person, years, life,
+    the year they are filed under, who they were], ["a", question, answer], or ["pic"], where the step's picture stands
+    if not after the first paragraph (and what a paragraph leads up to)"""
+    out, heads, lives, put = [], [], 0, ["pic"] in blocks
     for b in blocks:
         if isinstance(b, str):
             out.append(f"<p>{refs(t, esc(b), '../{id}/')}</p>")
@@ -159,7 +160,8 @@ def telling(t, n, blocks, shot):
             plain = f'<p class="plain">{esc(b[2])}</p>' if b[2] else ""
             out.append(f"<blockquote><p>{esc(b[1])}</p>{plain}<footer>{esc(b[3])}</footer></blockquote>")
         elif b[0] == "w":
-            out.append(f'<aside class="who"><small>{esc(t.tr("page.who"))}</small><h4>{esc(b[1])} <span>{esc(b[2])}</span></h4><p>{esc(b[3])}</p></aside>')
+            lives += 1
+            out.append(f'<aside class="who" id="{n}-w{lives}"><small><a href="../../people/">{esc(t.tr("page.who"))}</a></small><h4>{esc(b[1])} <span>{esc(b[2])}</span></h4><p>{esc(b[3])}</p></aside>')
         else:
             out.append(f'<aside class="ask"><h4>{esc(b[1])}</h4><p>{esc(b[2])}</p></aside>')
     return "\n".join(out) + "\n", heads
@@ -172,7 +174,7 @@ def words(lang, texts):
 
 
 def flat(o):
-    return [o] if isinstance(o, str) else [s for v in o for s in flat(v)] if isinstance(o, list) else []
+    return [o] if isinstance(o, str) else [s for v in (o[:4] if o[:1] == ["w"] else o) for s in flat(v)] if isinstance(o, list) else []
 
 
 def chapter_page(url, langs, lang, region, chapters, i, art, years, maps, events):
@@ -274,6 +276,43 @@ def chapter_page(url, langs, lang, region, chapters, i, art, years, maps, events
     return page(url, langs, lang, path, up, title, about, image, main, bar=bar, extra=head)
 
 
+def people_page(url, langs, lang, regions):
+    """everyone whose life stands in a chapter told at length: by region and era, with a field to find them (js/read.js)"""
+    t, up, count = Text(lang), "../../../", 0
+    parts, jump = [], []
+    for r, chapters, *_ in sorted(regions, key=lambda g: list(t.regions).index(g[0])):
+        rt, conf, folk = Text(lang, r), load(f"regions/{r}/region.json"), []
+        for c in (c for c in chapters if c.get("read")):
+            told = {code: load(f"regions/{r}/read/{code}/{c['id']}.json")["steps"] for code in langs}
+            for n, step in enumerate(told[lang], 1):
+                lives = lambda code: [b for b in told[code][n - 1] if b[0] == "w"]
+                for k, (_, name, years, _, year, who) in enumerate(lives(lang), 1):
+                    # the name in the other languages is searched too
+                    folk.append((year, name, years, who, f"../{r}/{c['id']}/#{n}-w{k}", " ".join(lives(code)[k - 1][1] for code in langs if code != lang)))
+        count += len(folk)
+        folk.sort(key=lambda p: p[0])
+        names, starts = rt.eras, conf["eras"]
+        groups = [(names[i], f"{rt.bare(a)}–{rt.bare(b)}", a, b) for i, (a, b) in enumerate(zip(starts, starts[1:]))]
+        groups.append((rt.tr("page.after", y=conf["end"]), "", starts[-1], 10**6))
+        links, sections = [], []
+        for i, (era, span, a, b) in enumerate(groups):
+            rows = "\n".join(f'<li data-s="{esc(other)}"><a href="{href}"><b>{esc(name)}</b> <span>{esc(years)}</span><small>{esc(who)}</small></a></li>'
+                             for year, name, years, who, href, other in folk if a <= year < b)
+            if rows:
+                links.append(f'<a href="#{r}-{i}">{esc(era)}</a>')
+                sections.append(f'<section id="{r}-{i}">\n<h3>{esc(era)}{f" <span>{span}</span>" if span else ""}</h3>\n<ul>{rows}</ul>\n</section>')
+        name = t.tr(f"place.{r}") if f"place.{r}" in t.ui else t.regions[r][0]
+        jump.append(f'<p class="jump"><b>{esc(name)}</b>{"".join(links)}</p>')
+        parts.append(f'<div class="land">\n<h2>{esc(name)}</h2>\n{chr(10).join(sections)}\n</div>')
+    about = t.tr("page.peopleAbout", n=count)
+    title = f'{t.tr("page.people")} · {t.tr("site")}'
+    main = (f'<main class="all people" data-found="{esc(t.tr("page.found", n="{n}"))}" data-none="{esc(t.tr("page.none"))}">\n<h1>{esc(t.tr("page.people"))}</h1>\n<p>{esc(about)}</p>\n'
+            f'<form class="find" role="search" hidden><input type="search" aria-label="{esc(t.tr("page.find"))}" placeholder="{esc(t.tr("page.find"))}" autocomplete="off" spellcheck="false"><output></output></form>\n'
+            f'<nav class="eras">{chr(10).join(jump)}</nav>\n{chr(10).join(parts)}\n</main>')
+    bar = f'<a class="home" href="{up}?lang={lang}">{esc(t.tr("site"))}</a><a href="../">{esc(t.tr("page.all"))}</a>'
+    return page(url, langs, lang, "read/{lang}/people/", up, title, about, ("og.png", *CARD), main, bar=bar, kind="website")
+
+
 def index_page(url, langs, lang, regions):
     t, up = Text(lang), "../../"
     parts, jump = [], []
@@ -289,6 +328,7 @@ def index_page(url, langs, lang, regions):
         jump.append(f'<a href="#{r}">{esc(name)}</a>')
         more = f'\n<h3>{esc(t.tr("stories.theme"))}</h3>\n<ul>{chr(10).join(themes)}</ul>' if themes else ""
         parts.append(f'<section id="{r}">\n<h2>{esc(name)}</h2>\n<p>{esc(sub)} · <a href="{up}?region={r}&amp;lang={lang}">{esc(t.tr("page.open"))}</a></p>\n<ul>{chr(10).join(cards)}</ul>{more}\n</section>')
+    jump.append(f'<a href="people/">{esc(t.tr("page.people"))}</a>')
     title = f'{t.tr("page.all")} · {t.tr("site")}'
     main = f'<main class="all" data-on="{esc(t.tr("read.on"))}" data-done="{esc(t.tr("read.done", n="{n}"))}">\n<h1>{esc(t.tr("page.all"))}</h1>\n<p>{esc(t.tr("page.about"))}</p>\n<p class="jump">{"".join(jump)}</p>\n{chr(10).join(parts)}\n</main>'
     bar = f'<a class="home" href="{up}?lang={lang}">{esc(t.tr("site"))}</a>'
@@ -328,9 +368,10 @@ def build():
     url, langs, ids = site()
     regions = [(r, load(f"regions/{r}/stories.json"), load(f"regions/{r}/art.json") if os.path.exists(f"{ROOT}/regions/{r}/art.json") else {},
                 load(f"regions/{r}/borders.json")["years"], load(f"regions/{r}/events.json")) for r in ids]
-    out, pages = {}, ["read/{lang}/"]
+    out, pages = {}, ["read/{lang}/", "read/{lang}/people/"]
     for lang in langs:
         out[f"read/{lang}/index.html"] = index_page(url, langs, lang, regions)
+        out[f"read/{lang}/people/index.html"] = people_page(url, langs, lang, regions)
     for r, chapters, art, years, events in regions:
         drawer = step_maps.Region(r)
         maps = {(c["id"], n): drawer.step(c["id"], n, s) for c in chapters for n, s in enumerate(c["steps"], 1)}
