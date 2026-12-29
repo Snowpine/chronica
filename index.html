@@ -139,9 +139,11 @@ window.BOOT = (() => {
   </header>
 
   <aside id="side" tabindex="-1"></aside>
-  <button class="side-tog" id="side-tog" aria-expanded="true" aria-controls="side" title="收起文字" data-i18n-attr="title:side.hide,aria-label:side.hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="side-tog" id="side-tog" aria-expanded="true" aria-controls="side" title="收起文字"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="side-grip" id="side-grip" role="separator" aria-orientation="vertical" aria-controls="side" tabindex="0" data-i18n-attr="title:side.size,aria-label:side.size"></div>
 
   <div class="deck" id="deck">
+    <button class="deck-tog" id="deck-tog" aria-expanded="true" aria-controls="timewrap" title="收起这一栏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
     <div class="clock">
       <div class="yearbox"><div class="year" id="yearline"><span id="year">&nbsp;</span><small data-i18n="yearUnit">年</small></div><div class="era" id="era">&nbsp;</div></div>
       <div class="sides" id="sides" role="group" data-i18n-attr="aria-label:cmp.sides" hidden></div>
@@ -166,7 +168,7 @@ window.BOOT = (() => {
 (async function () {
   const $ = s => document.querySelector(s);
   const { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening: isOpening, modules, places, libraries, warm } = window.BOOT;
-  const LANES_KEY = "chronica.lanes", RULER_KEY = "chronica.ruler", FOUND_KEY = "chronica.found";
+  const LANES_KEY = "chronica.lanes", RULER_KEY = "chronica.ruler", FOUND_KEY = "chronica.found", TUCK_KEY = "chronica.tuck", SIDE_KEY = "chronica.side";
   // The bare address opens on the globe, with both histories on one time axis (js/opening.js); an address that names a
   // region or a view goes straight to the map.
   if (isOpening) {
@@ -343,7 +345,7 @@ window.BOOT = (() => {
   // lanes: the timeline's per-power lanes are open; chgAll: the side panel lists all of this snapshot's changes, not just the largest;
   // wide: the side panel is put away; tilt: which modes show the terrain in relief, tilted;
   // reading: a story is open in the reading layout (its full text beside the map); open: the side panel's folded sections
-  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, themes: false, yearA: null, snapA: -1, side: "a", lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), chgAll: false, wide: false, reading: false, rows: [], open: { chg: false, note: false, stat: false, pre: false }, tilt: { explore: false, story: true, compare: false } };
+  const state = { year: null, t: tf(START), snap: -1, sel: null, show: { chg: true, ev: true, modern: false, phys: false }, playing: false, mode: "explore", story: null, themes: false, yearA: null, snapA: -1, side: "a", lanes: stored(LANES_KEY), ruler: stored(RULER_KEY), tuck: stored(TUCK_KEY), chgAll: false, wide: false, reading: false, rows: [], open: { chg: false, note: false, stat: false, pre: false }, tilt: { explore: false, story: true, compare: false } };
   const STORIES = storyRows.map(ch => ({
     id: ch.id, span: ch.span, chart: ch.chart, theme: !!ch.theme, read: !!ch.read, title: ch.id, lede: "",
     // a step's year y sets the map; "when" is the year it tells of, where the map that shows it is of another year
@@ -681,14 +683,15 @@ window.BOOT = (() => {
     invalidate();
   }
 
+  const tucked = () => app.classList.contains("tucked"); // the time deck is folded to a card in the corner
   function layout() { // which part of the map the panels leave free, in px from the map's edges
     if (oneColumn.matches) return { l: 0, t: state.reading ? 0 : $(".app > header").offsetHeight + 4, r: 0, b: 0 };
     const s = state.wide && !state.reading ? 16 : side.offsetWidth + 32;
-    return state.reading ? { l: 0, t: 0, r: s, b: 0 } : { l: 0, t: 68, r: s, b: deck.offsetHeight + 32 };
+    return state.reading ? { l: 0, t: 0, r: s, b: 0 } : { l: 0, t: 68, r: s, b: tucked() ? 0 : deck.offsetHeight + 32 };
   }
   function measureCovered() {
     const r = mapEl.getBoundingClientRect();
-    covered = [...document.querySelectorAll(".zoomctl, .brand, .modes")].map(n => {
+    covered = [...document.querySelectorAll(`.zoomctl, .brand, .modes, .deck-tog${tucked() ? ", .deck" : ""}`)].map(n => {
       const c = n.getBoundingClientRect();
       return [c.left - r.left - 6, c.top - r.top - 6, c.right - r.left + 6, c.bottom - r.top + 6];
     });
@@ -1320,7 +1323,7 @@ window.BOOT = (() => {
     tip.innerHTML = html;
     tip.hidden = false;
     const r = mapEl.getBoundingClientRect();
-    const right = Math.min(r.right, side.getBoundingClientRect().left) - r.left, bottom = Math.min(r.bottom, deck.getBoundingClientRect().top) - r.top;
+    const right = Math.min(r.right, side.getBoundingClientRect().left) - r.left, bottom = (tucked() ? r.bottom : Math.min(r.bottom, deck.getBoundingClientRect().top)) - r.top;
     let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
     const tw = tip.offsetWidth, th = tip.offsetHeight;
     if (x + tw > right - 8) x = ev.clientX - r.left - tw - 14;
@@ -1458,11 +1461,75 @@ window.BOOT = (() => {
   $("#side-tog").onclick = () => {
     state.wide = !state.wide;
     app.classList.toggle("wide", state.wide);
-    const b = $("#side-tog"), key = state.wide ? "side.show" : "side.hide";
-    b.setAttribute("aria-expanded", !state.wide);
-    b.title = tr(key);
-    b.setAttribute("aria-label", tr(key));
+    nameFolds();
     fit();
+  };
+  function nameFolds() { // the two tabs that put the text and the time deck away
+    for (const [id, away, key] of [["#side-tog", state.wide, "side"], ["#deck-tog", state.tuck, "deck"]]) {
+      const b = $(id), name = tr(`${key}.${away ? "show" : "hide"}`);
+      b.setAttribute("aria-expanded", !away);
+      b.setAttribute("aria-label", b.title = name);
+    }
+  }
+  // The time deck folds to the year and its buttons. Comparing needs the picker to choose its maps by, and on a phone
+  // the deck scrolls away with the map: there it stays whole.
+  function tuck() {
+    const on = state.tuck && !comparing() && !playing() && !oneColumn.matches;
+    if (tucked() && !on) pkKeys[2] = ""; // the rows are marked and centred afresh
+    app.classList.toggle("tucked", on);
+  }
+  $("#deck-tog").onclick = ev => {
+    state.tuck = !state.tuck;
+    store(TUCK_KEY, state.tuck);
+    letGo(ev.currentTarget, ev);
+    tuck();
+    nameFolds();
+    drawTimeline();
+    fit();
+  };
+  oneColumn.addEventListener("change", () => { tuck(); drawTimeline(); fit(); });
+
+  // The text panel's left edge can be drawn to another width, which is kept; a double click brings back the usual one.
+  // The map is laid out afresh once the edge is let go of.
+  const grip = $("#side-grip"), SIDE_MIN = 340, SIDE_MAX = 640;
+  function sizeSide(w) { // null: the usual width, which the styles choose by the window's
+    const root = document.documentElement.style;
+    if (w) root.setProperty("--side", `min(${Math.max(SIDE_MIN, Math.min(SIDE_MAX, Math.round(w)))}px, 50vw)`);
+    else root.removeProperty("--side");
+  }
+  function keepSide() {
+    const w = parseInt((document.documentElement.style.getPropertyValue("--side").match(/\d+/) || [])[0]) || null;
+    try { w ? localStorage.setItem(SIDE_KEY, w) : localStorage.removeItem(SIDE_KEY); } catch (e) { /* storage unavailable */ }
+    fit();
+  }
+  try { sizeSide(+localStorage.getItem(SIDE_KEY)); } catch (e) { /* storage unavailable */ }
+  grip.onpointerdown = ev => {
+    if (ev.button) return;
+    ev.preventDefault(); // no text is selected on the way
+    const x0 = ev.clientX, w0 = side.offsetWidth;
+    let moved = false;
+    grip.setPointerCapture(ev.pointerId);
+    grip.onpointermove = e => {
+      if (!moved && Math.abs(e.clientX - x0) < 3) return;
+      moved = true;
+      app.classList.add("sizing");
+      sizeSide(w0 + x0 - e.clientX);
+      app.style.setProperty("--in-r", `${side.offsetWidth + 32}px`); // the map's buttons come along
+    };
+    grip.onlostpointercapture = () => {
+      grip.onpointermove = grip.onlostpointercapture = null;
+      app.classList.remove("sizing");
+      if (moved) keepSide();
+    };
+  };
+  grip.ondblclick = () => { sizeSide(null); keepSide(); };
+  grip.onkeydown = e => {
+    const by = { ArrowLeft: 20, ArrowRight: -20 }[e.key];
+    if (!by && e.key !== "Enter" || e.altKey || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    e.stopPropagation(); // elsewhere the arrows go from map to map
+    sizeSide(by ? side.offsetWidth + by : null);
+    keepSide();
   };
 
   // ---------- picker ----------
@@ -1640,7 +1707,7 @@ window.BOOT = (() => {
 
   function drawTimeline() {
     const w = $("#timewrap").clientWidth;
-    if (!w) return;
+    if (!w) return state.playing || nameSteps(); // the deck is folded, or put away
     const narrow = w < 640, slim = picking(), tb = $("#tl-tog");
     deck.classList.toggle("picking", slim);
     deck.classList.toggle("cmp", comparing());
@@ -1839,7 +1906,7 @@ window.BOOT = (() => {
   };
 
   function movePlayhead() {
-    if (!TL) return;
+    if (!TL) return state.playing || nameSteps(); // opened with the deck folded
     tl.select(".ph").attr("transform", `translate(${TL.X(state.year)},0)`);
     if (comparing() && state.yearA != null) tl.select(".ph-a").attr("transform", `translate(${TL.X(state.yearA)},0)`);
     if (state.snap >= 0) {
@@ -2784,8 +2851,12 @@ window.BOOT = (() => {
     const [x0, x1] = d3.extent(pts, p => p[0]), [y0, y1] = d3.extent(pts, p => p[1]);
     // on a phone the map's buttons stand over its right edge: keep the step clear of them
     const side = oneColumn.matches ? $("#tilt").parentElement.offsetWidth + 14 : 0;
-    const k = Math.max(.5, Math.min(8, .94 * Math.min((V[2] - V[0] - side) / (x1 - x0), (V[3] - V[1]) / (y1 - y0))));
-    aim(centred((x0 + x1) / 2 + side / 2 / k, (y0 + y1) / 2, k), 1500, () => zoomToBox(box));
+    const [mx, my] = open(), scale = h => Math.max(.5, Math.min(8, .94 * Math.min((V[2] - V[0] - side) / (x1 - x0), h / (y1 - y0))));
+    let k = scale(V[3] - V[1]), y = my;
+    // the folded time deck stands in the lower left corner: a view that would reach under it ends above it
+    const top = deck.offsetTop, right = deck.offsetLeft + deck.offsetWidth;
+    if (tucked() && !state.reading && my + k * (y1 - y0) / 2 > top && mx - k * (x1 - x0) / 2 < right) { k = scale(top - V[1]); y = (V[1] + top) / 2; }
+    aim(centred((x0 + x1) / 2 + side / 2 / k, (y0 + y1) / 2, k, [mx, y]), 1500, () => zoomToBox(box));
   }
   let mapY = 0; // how far down the panel (on a phone the page) was when a story was opened from it
   function setMode(m) {
@@ -2796,6 +2867,7 @@ window.BOOT = (() => {
     if (m !== "story") state.story = null;
     if (m === "play") { stopPlay(); state.sel = viewBack = null; if (state.wide) $("#side-tog").click(); }
     app.classList.toggle("playing", m === "play");
+    tuck();
     document.querySelectorAll(".modes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
     $(".app").classList.toggle("side-first", m === "story"); // on phones the story card goes right under the map; compare keeps the picker there
     if (m === "compare" && was !== "compare") {
@@ -3387,6 +3459,7 @@ window.BOOT = (() => {
   // ---------- language ----------
   function applyStatic() {
     applyText();
+    nameFolds();
     $("#play").setAttribute("aria-label", tr(state.playing ? "pause" : "play"));
   }
   async function setLang(code) {
@@ -3549,6 +3622,7 @@ window.BOOT = (() => {
 
   readTheme();
   applyStatic();
+  tuck();
   drawTimeline(); // first: its height sets the free part of the map, so the map is fitted once at its final size
   // names are measured again in the web font once it, or a further slice of it, has loaded
   const refont = () => {
