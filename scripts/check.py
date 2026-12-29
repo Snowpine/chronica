@@ -407,6 +407,30 @@ def check_told(rdir, where, stories, langs):
     for path in sorted(glob.glob(f"{rdir}/read/*/*.json")):
         if os.path.basename(path)[:-5] not in known:
             errors.append(f"{where}/read: {os.path.basename(path)} belongs to no chapter")
+    # "find the place" (play/<lang>.json): the same events in every language, in order of time, each of them inside a view;
+    # and the names of today's areas in every language (where they stand is in play/areas.json)
+    where_at = {e[0]: e[2:4] for e in load(f"{rdir}/events.json")}
+    order, asked, snaps = list(where_at), {}, load(f"{rdir}/borders.json")["years"]
+    spots = load(f"{rdir}/play/areas.json") if os.path.exists(f"{rdir}/play/areas.json") else {"views": [], "areas": {}}
+    for path in sorted(set(glob.glob(f"{rdir}/play/*.json")) - {f"{rdir}/play/areas.json"}):
+        told = load(path)
+        if set(told["areas"]) != set(spots["areas"]):
+            errors.append(f"{where}/play/{os.path.basename(path)}: areas differ from areas.json: {sorted(set(told['areas']) ^ set(spots['areas']))}")
+        told = told["clues"]
+        asked[os.path.basename(path)[:-5]] = keys = list(told)
+        for k, v in told.items():
+            if not (isinstance(v, list) and len(v) in (2, 3) and all(isinstance(x, str) and x for x in v[:2]) and (len(v) == 2 or v[2] in snaps)):
+                errors.append(f"{where}/play/{os.path.basename(path)}: {k} should be [clue, today's region, (a snapshot's year)]")
+        for k in set(keys) - set(order):
+            errors.append(f"{where}/play/{os.path.basename(path)}: no event {k!r}")
+        for k in set(keys) & set(order):
+            lat, lon = where_at[k]
+            if not any(w + 1 < lon < e - 1 and s + 1 < lat < n - 1 for (w, s), (e, n) in spots["views"]):
+                errors.append(f"{where}/play/areas.json: no view has {k!r} well inside")
+        if [k for k in order if k in keys] != [k for k in keys if k in order]:
+            errors.append(f"{where}/play/{os.path.basename(path)}: not in the order of events.json")
+    if asked and (set(langs) - set(asked) or len({tuple(v) for v in asked.values()}) > 1):
+        errors.append(f"{where}/play: the languages do not ask for the same events")
 
 
 def texts_of(v):

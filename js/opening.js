@@ -122,7 +122,7 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
   root.className = `op${many ? " many" : ""}`;
   root.innerHTML = `<canvas class="op-globe" role="img"></canvas><canvas class="op-road" aria-hidden="true"></canvas>
     <div class="op-names" aria-hidden="true"></div>
-    <header class="op-head"><h1></h1><p class="op-sub"></p><p class="op-line"></p><a class="op-read"></a></header>
+    <header class="op-head"><h1></h1><p class="op-sub"></p><p class="op-line"></p><div class="op-ways"><a class="op-read"></a><a class="op-quiz"></a></div></header>
     <button class="op-lang" type="button"></button>
     <nav class="op-cards">${order.map(id => `<a class="op-card ${many ? "" : id === order[0] ? "left" : "right"}" data-region="${id}"><span class="op-place"></span><b></b><p></p><span class="op-go"></span></a>`).join("")}</nav>
     <section class="op-deck">
@@ -162,6 +162,12 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
     $(".op-read").hidden = !told;
     $(".op-read").href = `read/${lang}/`;
     $(".op-read").innerHTML = `${esc(tr("open.stories"))}<small>${esc(tr("stories.count", { n: told }))}</small>`;
+    // the game is played on one region's map, first on the one the language puts first
+    const home = Object.keys(UI.regions || {}).find(id => order.includes(id)) || order[0], q = new URLSearchParams(params);
+    q.delete("y");
+    q.set("region", home);
+    $(".op-quiz").href = `?${q}#play`;
+    $(".op-quiz").textContent = tr("play.name");
     cv.setAttribute("aria-label", tr("open.globe", { places }));
     timeEl.setAttribute("aria-label", tr("timeline"));
     timeEl.title = "";
@@ -665,7 +671,7 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
     u.searchParams.set("y", Math.round(year) || 1);
     history.replaceState(null, "", u);
   }
-  $(".op-read").addEventListener("click", keepYear);
+  for (const way of [".op-read", ".op-quiz"]) $(way).addEventListener("click", keepYear);
   root.querySelectorAll(".op-card").forEach(a => {
     const id = a.dataset.region;
     a.addEventListener("click", ev => {

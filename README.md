@@ -59,6 +59,7 @@ chronica/
   js/opening.js              the opening globe
   js/search.js               the search in the texts: stories (short and long), events, descriptions
   js/read.js                 the plain story pages: their contents, going on where the reader left off, finding people
+  js/play.js                 "find the place": the questions, the distances and the result; loaded when first opened
   js/place.js                where the reader left off in each chapter (atlas and plain pages)
   js/vendor/                 d3 and TopoJSON client, unchanged
   fonts/                     the fonts, cut to the characters in use (see Fonts)            — built
@@ -336,6 +337,16 @@ The borders of states are drawn past the source's coarse coast and cut at this c
 Titles, years and names on the map have fonts of their own, served with the site; body text uses the reader's system font. The Chinese face is cut into slices, and a browser fetches only those with characters that are on the page. The headings inside the long texts have a family of their own, *Noto Serif SC Read*, so that a map can do without their characters.
 
 `python3 scripts/build_fonts.py <folder>` (needs fontTools and brotli) cuts them from the source fonts, which its docstring lists. Run it when `check.py` reports a character that no slice has, or after adding a region, which gets a slice of its own. Until then such characters show in a system font.
+
+### Find the place: `#play`
+
+Five questions to a round, each of them an event: the reader marks on the map where it took place, and is told how many kilometres off the mark was. It is reached from the opening, and changing the region keeps to it. The questions are the `clues` of `regions/<id>/play/<language>.json`, as `{event key: [clue, today's region]}` (with the year of another map after them where the latest one before the event is out of date), in the order of `events.json` and the same in every language (`check.py` looks). A clue is one sentence that helps to work out the place without naming it; today's region is told with the answer.
+
+Every part of the map should have a name to go by. The states of the time are all named as far as there is room; today's provinces and countries are named on small plates (`areas` in `play/areas.json`: `{key: [longitude, latitude, how far the name may move aside, in degrees of latitude]}`, with the names in each language's own `areas`), as names only, without borders; and the towns are named, except any within 12 km of the answer. The towns, rivers and mountains that a clue speaks of are placed first, so a clue should use names the map has. A question opens with the first of the `views` in `areas.json` that has its place well inside; many questions share a view, so it does not give the answer away.
+
+Choose events whose place is known, for whose year the map is not out of date, and no massacres.
+
+The list is cut into five spans of time and a round takes one question from each; those already asked wait until the others have had their turn. Which have been asked, and the best round, are kept in the reader's own browser only (`chronica.play` in `localStorage`).
 
 ### Story pages: `read/`
 

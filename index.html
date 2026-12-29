@@ -249,7 +249,7 @@ window.BOOT = (() => {
     rgnNav.innerHTML = OPEN.map(id => {
       const q = new URLSearchParams(params), inner = `<img src="regions/${id}/cover.webp" alt="" width="360" height="270">${esc(tr(`place.${id}`))}`;
       q.set("region", id); // the year is kept
-      return id === RID ? `<span class="rg-card" aria-current="true">${inner}</span>` : `<a class="rg-card" data-region="${id}" href="?${esc(q)}${y == null ? "" : `#${hy(y)}`}">${inner}</a>`;
+      return id === RID ? `<span class="rg-card" aria-current="true">${inner}</span>` : `<a class="rg-card" data-region="${id}" href="?${esc(q)}${y == null ? "" : playing() ? "#play" : `#${hy(y)}`}">${inner}</a>`;
     }).join("");
   }
   if (OPEN.length > 1) {
@@ -447,9 +447,9 @@ window.BOOT = (() => {
   // the terrain and the painted states are on the canvas (js/ground.js); names, cities, events and routes lie over it
   const ground = new Ground($("#ground"));
   const gOver = svg.append("g");
-  const gPhysLabels = gOver.append("g"), gRoutes = gOver.append("g"), gCities = gOver.append("g"), gLabels = gOver.append("g");
+  const gPhysLabels = gOver.append("g"), gRoutes = gOver.append("g"), gToday = gOver.append("g"), gCities = gOver.append("g"), gLabels = gOver.append("g");
   const gLabelsA = gOver.append("g").attr("clip-path", "url(#clip-a-ov)").style("display", "none");
-  const gRouteNames = gOver.append("g"), gEvents = gOver.append("g"), gCmp = gOver.append("g").style("display", "none");
+  const gRouteNames = gOver.append("g"), gPlay = gOver.append("g"), gEvents = gOver.append("g"), gCmp = gOver.append("g").style("display", "none");
 
   // region.json "projection": a d3-geo projection name and its settings, e.g. { "type": "ConicConformal", "rotate": … }
   const { type: projType, ...projSet } = RC.projection;
@@ -469,6 +469,8 @@ window.BOOT = (() => {
   let covered = []; // boxes over the map (title, buttons) that names and labels keep clear of
   let featsA = [], divX = .5; // compare mode: left-year features and the divider position as a share of the map width
   const comparing = () => state.mode === "compare";
+  let game = null; // "find the place", once it has been opened (js/play.js)
+  const playing = () => state.mode === "play";
   const cutX = () => V[0] + divX * (V[2] - V[0]);
 
   const RIVERS = phys ? topojson.feature(phys.topo, phys.topo.objects.rivers).features : [];
@@ -562,7 +564,7 @@ window.BOOT = (() => {
     const run = drawRoutes(now, camMoved);
     if (tilting || fadeRun || run) invalidate();
   }
-  function placeOverlay() { placeLabels(); renderCities(); renderEvents(); if (comparing()) updateClips(); }
+  function placeOverlay() { placeLabels(); renderCities(); renderEvents(); if (comparing()) updateClips(); if (game) game.overlay(playing()); }
 
   // ---------- paint: the states on the ground ----------
   // Colours are worked out here rather than in CSS, as they go to a canvas: a state's pigment (its lineage's colour, or
@@ -608,7 +610,7 @@ window.BOOT = (() => {
       if (off) { fill = blend(fill, low, off); edge = blend(edge, low, off); }
       return { d: ft._d, b: ft._bounds, kind: p.p ? "people" : "state", fill, edge, vassal: !!p.v, on };
     });
-    const many = state.show.phys;
+    const many = physOn();
     return {
       lands, borders: bordersOf(look.y), coast: !!ground.map, reach: ground.map ? 30 / ground.kmPerPx : 0, colors: theme.paint,
       chosen: f ? new Path2D(path(topojson.mesh(topo, topo.objects["s" + look.y], (a, b) => a !== b && f.hit(a.properties) !== f.hit(b.properties))) || "") : null,
@@ -653,11 +655,12 @@ window.BOOT = (() => {
     if (late) settle = setTimeout(() => { refreshSheets(performance.now(), true); invalidate(); }, 140);
   }
   let hotChange = null;
+  const physOn = () => state.show.phys || playing(); // rivers and mountains help to find a place
   // how: "snap" dissolves the old snapshot into the new one, "focus" fades between two states of the same one, "now"
   function repaint(how) {
     if (!W || state.snap < 0) return;
     syncCam();
-    const f = focus(), look = { y: YEARS[state.snap], f, chg: state.show.chg && !comparing(), hot: hotChange, fk: focusKey() };
+    const f = focus(), look = { y: YEARS[state.snap], f, chg: state.show.chg && !comparing() && !playing(), hot: hotChange, fk: focusKey() };
     fadeRun = null;
     if (comparing()) {
       sheets[0].look = { y: YEARS[state.snapA], f };
@@ -823,10 +826,34 @@ window.BOOT = (() => {
     const fo = focus(), x0 = cutX();
     labelBoxes = covered.slice();
     placeOff();
+    if (playing() && game) labelBoxes.push(...game.boxes());
     reserveEvents();
     placeRouteNames();
+    placeSaid();
     placeLabelSet(feats, gLabels, fo, comparing() ? x => x > x0 : null);
     placeLabelSet(comparing() ? featsA : [], gLabelsA, fo, x => x < x0);
+    if (game) game.names(playing(), labelBoxes, playing() ? townBoxes() : []);
+  }
+  // In "find the place" the towns, rivers and mountains that a question's clue speaks of come first, so that their names
+  // are there to go by; the others make room for them.
+  let said = new Map();
+  function placeSaid() {
+    said = new Map();
+    if (!playing() || !game) return;
+    const take = (key, ...spots) => {
+      const s = spots.find(({ b }) => b[0] > V[0] && b[2] < V[2] && b[1] > V[1] && b[3] < V[3] && !hits(labelBoxes, b));
+      if (s) { labelBoxes.push(s.b); said.set(key, s); }
+    };
+    for (const c of CITIES) {
+      const key = !game.hides(c) && cityName(c, state.year), [x, y] = at(c.lon, c.lat);
+      if (key && game.says(cityLabel(key))) take(c, { b: [x - 4, y - 9, x + 10 + textW(cityLabel(key), 12), y + 8] });
+    }
+    if (!phys) return;
+    const along = (o, d) => { // the same name, a little way up or down its river
+      const dx = d * Math.cos(o.a * Math.PI / 180), dy = d * Math.sin(o.a * Math.PI / 180);
+      return { ...o, x: o.x + dx, y: o.y + dy, b: [o.b[0] + dx, o.b[1] + dy, o.b[2] + dx, o.b[3] + dy] };
+    };
+    for (const o of [...phys.riverLabels.map(riverSpot), ...phys.rangeLabels.map(rangeSpot)]) if (game.says(o.label)) take(o.label, ...[0, 12, -12, 24, -24, 36, -36].map(d => along(o, d)));
   }
   // Picking a state in the panel leaves the map where it is, so the state may lie outside the view: a mark at the edge of
   // the map then names it and points the way. Pressed, it takes the map there (closing the card brings the view back).
@@ -892,7 +919,7 @@ window.BOOT = (() => {
       const p = ft.properties;
       if (!p.n || p.i === "_none") continue;
       let [x, y, z] = at(p.x, p.y), moved = false, a = ft._area * k * k * z * z * Math.cos(view.pitch);
-      if (a < 260) continue;
+      if (a < (playing() ? 60 : 260)) continue;
       if (x < V[0] || x > V[2] || y < V[1] || y > V[3]) {
         const v = inView(ft);
         if (!v) continue;
@@ -914,7 +941,7 @@ window.BOOT = (() => {
         if (c.p.v) fs = Math.max(LABEL_MIN, fs * .85);
         if (c.p.p) fs = Math.min(14, fs);
         const w = textW(txt, fs);
-        if (w > s * 1.6) fs = fs * s * 1.6 / w;
+        if (w > s * 1.6) fs = playing() && textW(txt, LABEL_MIN) < s * 3 ? Math.max(LABEL_MIN, fs * s * 1.6 / w) : fs * s * 1.6 / w;
         return { txt, fs };
       }).filter(o => o.fs >= LABEL_MIN);
       if (!fits.length) return true;
@@ -979,6 +1006,11 @@ window.BOOT = (() => {
           if (spot) break;
         }
       }
+      // in "find the place" every state should have its name: elsewhere on its land, or beside it for a small one
+      if (!spot && playing()) spot = onLand(c.x, c.y);
+      if (!spot && playing() && loose) for (const [dx, dy] of ASIDE) {
+        if (Math.hypot(dx, dy) > Math.min(26, s) || (spot = at(c.x + dx, c.y + dy))) break;
+      }
       if (!spot) return false;
       // an event's mark would lie on the name: the nearest place clear of it, no further off the polity's land than now
       // (a small name may reach a little over the border), or else the same for a large name in a smaller size; where there
@@ -1020,22 +1052,27 @@ window.BOOT = (() => {
   // a city's name in a year; a null name means it no longer exists
   const cityName = (c, y) => { let n = null; for (const [from, nm] of c.names) if (y >= from) n = nm; return n; };
   const cityModern = c => c.names.filter(n => n[1]).pop()[1];
+  const townBoxes = () => CITIES.flatMap(c => { // the towns "find the place" shows, with their names
+    const key = !game.hides(c) && cityName(c, state.year), [x, y] = at(c.lon, c.lat);
+    return key ? [[x - 4, y - 9, x + 10 + textW(cityLabel(key), 12), y + 8]] : [];
+  });
   function renderCities() {
     const k = zt.k, Y = state.year, boxes = labelBoxes.slice();
     cityBoxes = [];
     const rows = [];
     const cut = comparing() ? cutX() : -Infinity;
     for (const c of CITIES) {
-      if (c.rank === 1 ? k < .85 : k < 2.2) continue;
+      if (playing() && game && game.hides(c)) continue;
+      if (!playing() && (c.rank === 1 ? k < .85 : k < 2.2)) continue;
       const [x, y] = at(c.lon, c.lat);
       if (x < V[0] - 10 || x > V[2] + 10 || y < V[1] - 10 || y > V[3] + 10) continue;
       const key = cityName(c, x < cut ? state.yearA : Y);
       if (!key) continue;
       const nm = cityLabel(key), modern = cityModern(c);
       const now = key !== modern && k >= 2.6 ? tr("cityNow", { name: cityLabel(modern) }) : "";
-      const w = textW(nm, 12) + 6, b = [x + 4, y - 9, x + 4 + w, y + (now ? 19 : 8)];
-      const free = !boxes.some(q => q[0] < b[2] && b[0] < q[2] && q[1] < b[3] && b[1] < q[3]);
-      if (free) { boxes.push(b); cityBoxes.push(b); }
+      const w = textW(nm, 12) + 6, b = [x + (playing() ? -4 : 4), y - 9, x + 4 + w, y + (now ? 19 : 8)];
+      const free = said.has(c) || !boxes.some(q => q[0] < b[2] && b[0] < q[2] && q[1] < b[3] && b[1] < q[3]);
+      if (free) { boxes.push(b); cityBoxes.push(b); } else if (playing()) continue; // a dot without its name is nothing to go by
       rows.push({ x, y, nm: free ? nm : "", now: free ? now : "" });
     }
     const g = gCities.selectAll("g.city").data(rows).join(enter => {
@@ -1051,8 +1088,10 @@ window.BOOT = (() => {
     g.select("tspan.now").text(d => d.now);
   }
 
+  const selEvent = () => playing() ? game ? game.told() : -1 : state.sel && state.sel.kind === "event" ? state.sel.id : -1;
   function visibleEvents() {
-    const Y = state.year, selId = state.sel && state.sel.kind === "event" ? state.sel.id : -1;
+    const Y = state.year, selId = selEvent();
+    if (playing()) return EVENTS.filter(e => e.id === selId);
     const storyIds = (curStep() || {}).evIds || [];
     return EVENTS.filter(e => e.id === selId || storyIds.includes(e.id) || (state.show.ev && !comparing() && e.year <= Y && e.year > Y - windowAt(Y)));
   }
@@ -1078,7 +1117,7 @@ window.BOOT = (() => {
     labelBoxes.push(...marks, ...reserved.values());
   }
   function renderEvents() {
-    const Y = state.year, selId = state.sel && state.sel.kind === "event" ? state.sel.id : -1;
+    const Y = state.year, selId = selEvent();
     const vis = visibleEvents().map(e => {
       const [x, y] = at(e.lon, e.lat);
       return { e, x, y, age: Math.max(0, Y - e.year) };
@@ -1125,11 +1164,25 @@ window.BOOT = (() => {
 
   const SEA_TRY = d3.cross(d3.range(-48, 49, 12), d3.range(-36, 37, 12)).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
   const SEA_AT = d3.cross(d3.range(-.5, .51, .1), [-13, 0, 13]);
+  const rangeSpot = ([key, lon, lat]) => {
+    const label = LOC.ranges[key] || key, [x, y] = at(lon, lat), w = textW(label, 11) + label.length * (LOC.meta.code === "zh" ? 3.5 : 1.5);
+    return { cls: "phys-l mt", label, x, y, a: 0, b: [x - w / 2, y - 8, x + w / 2, y + 8] };
+  };
+  const riverSpot = ([key, lon, lat, lon2, lat2]) => {
+    const label = LOC.rivers[key] || key, [x1, y1] = at(lon, lat), [x2, y2] = at(lon2, lat2);
+    let a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    if (a > 90) a -= 180;
+    if (a < -90) a += 180;
+    const x = (x1 + x2) / 2, y = (y1 + y2) / 2, w = textW(label, 11) + label.length * 2, r = a * Math.PI / 180;
+    const hw = Math.abs(w / 2 * Math.cos(r)) + Math.abs(7 * Math.sin(r)), hh = Math.abs(w / 2 * Math.sin(r)) + Math.abs(7 * Math.cos(r));
+    return { cls: "phys-l rv", label, x, y, a, b: [x - hw, y - hh, x + hw, y + hh] };
+  };
   function placePhysLabels() {
     const k = zt.k, out = [], boxes = occupied.slice(), off = (x, y) => x < V[0] || x > V[2] || y < V[1] || y > V[3];
     for (const [key, lon, lat, rank] of RC.seas || []) {
-      if (k < [0, 0, .9, 1.8][rank]) continue;
-      const label = LOC.seas[key] || key, [x0, y0] = at(lon, lat), w = textW(label, 14) + label.length * (LOC.meta.code === "zh" ? 6 : 2.5);
+      const label = LOC.seas[key] || key;
+      if (k < [0, 0, .9, 1.8][rank] && !(playing() && game && game.says(label))) continue;
+      const [x0, y0] = at(lon, lat), w = textW(label, 14) + label.length * (LOC.meta.code === "zh" ? 6 : 2.5);
       if (off(x0, y0)) continue;
       // on open water only: at its place, or a little way off, or not at all
       for (const [dx, dy] of SEA_TRY) {
@@ -1141,31 +1194,22 @@ window.BOOT = (() => {
         break;
       }
     }
-    if (phys && state.show.phys) {
+    if (phys && physOn()) {
       const free = b => !boxes.some(q => q[0] < b[2] && b[0] < q[2] && q[1] < b[3] && b[1] < q[3]);
-      const mtMin = [0, .9, .9, 1.5, 2.3, 3.2], tracking = LOC.meta.code === "zh" ? 3.5 : 1.5;
-      for (const [key, lon, lat, rank] of phys.rangeLabels.slice().sort((a, b) => a[3] - b[3])) {
-        if (k < mtMin[rank]) continue;
-        const label = LOC.ranges[key] || key;
-        const [x, y] = at(lon, lat), w = textW(label, 11) + label.length * tracking;
-        const b = [x - w / 2, y - 8, x + w / 2, y + 8];
-        if (off(x, y) || !free(b)) continue;
-        boxes.push(b);
-        out.push({ cls: "phys-l mt", label, x, y, a: 0 });
+      const put = o => {
+        if (said.has(o.label)) return out.push(said.get(o.label));
+        if (off(o.x, o.y) || !free(o.b)) return;
+        boxes.push(o.b);
+        out.push(o);
+      };
+      const mtMin = [0, .9, .9, 1.5, 2.3, 3.2];
+      for (const row of phys.rangeLabels.slice().sort((a, b) => a[3] - b[3])) {
+        const o = rangeSpot(row);
+        if (k >= mtMin[row[3]] || said.has(o.label)) put(o);
       }
-      for (const [key, lon, lat, lon2, lat2, rank] of phys.riverLabels.slice().sort((a, b) => a[5] - b[5])) {
-        if (k < (rank <= 4 ? 1.3 : rank <= 6 ? 2 : 3)) continue;
-        const label = LOC.rivers[key] || key;
-        const [x1, y1] = at(lon, lat), [x2, y2] = at(lon2, lat2);
-        let a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
-        if (a > 90) a -= 180;
-        if (a < -90) a += 180;
-        const x = (x1 + x2) / 2, y = (y1 + y2) / 2, w = textW(label, 11) + label.length * 2, r = a * Math.PI / 180;
-        const hw = Math.abs(w / 2 * Math.cos(r)) + Math.abs(7 * Math.sin(r)), hh = Math.abs(w / 2 * Math.sin(r)) + Math.abs(7 * Math.cos(r));
-        const b = [x - hw, y - hh, x + hw, y + hh];
-        if (off(x, y) || !free(b)) continue;
-        boxes.push(b);
-        out.push({ cls: "phys-l rv", label, x, y, a });
+      for (const row of phys.riverLabels.slice().sort((a, b) => a[5] - b[5])) {
+        const o = riverSpot(row), rank = row[5];
+        if (k >= (rank <= 4 ? playing() ? .5 : 1.3 : rank <= 6 ? 2 : 3) || said.has(o.label)) put(o);
       }
     }
     gPhysLabels.selectAll("text").data(out).join("text")
@@ -1300,6 +1344,7 @@ window.BOOT = (() => {
     const pt = ground.unproject(sx, sy), left = comparing() && sx < cutX();
     return { left, chg: !comparing() && state.show.chg && chgFeats.find(f => inside(f, pt)), poly: (left ? featsA : feats).find(f => inside(f, pt)) };
   }
+  const placeAt = (sx, sy) => proj.invert(ground.unproject(sx, sy)); // [lon, lat]
   let turn = null; // the right button (or Ctrl) turns and tilts the map
   svg.on("pointerdown.turn", ev => {
     if (!ground.can3d || !(ev.button === 2 || (ev.button === 0 && ev.ctrlKey))) return;
@@ -1322,6 +1367,7 @@ window.BOOT = (() => {
     tipAt(resting, ev.target);
   }).on("pointerleave", () => { resting = null; hideTip(); });
   function tipAt(ev, t) {
+    if (playing()) return hideTip();
     const evG = t.closest && t.closest(".ev");
     if (evG) return showTip(evTip(d3.select(evG).datum().e), ev);
     if (t.closest && t.closest(".cmp-div")) return hideTip();
@@ -1338,6 +1384,7 @@ window.BOOT = (() => {
   }
 
   svg.on("click", ev => {
+    if (playing()) return game && game.mark(placeAt(...d3.pointer(ev, svg.node())));
     chooseAt(ev);
     uncover(d3.pointer(ev, svg.node()));
   });
@@ -2448,12 +2495,12 @@ window.BOOT = (() => {
       else {
         sideKey = key;
         const a = document.activeElement, refocus = a !== side && side.contains(a) ? focusSel(a) : null;
-        const body = comparing() ? compareSec() : eventsSec() + `<div class="folds">${meanwhileSec()}${changesSec()}${notesSec()}</div>`;
+        const body = playing() ? "" : comparing() ? compareSec() : eventsSec() + `<div class="folds">${meanwhileSec()}${changesSec()}${notesSec()}</div>`;
         const card = selCard(body);
         // on a phone a selected state's card comes first, where its top shows under the map
-        side.innerHTML = storySec() + (oneColumn.matches ? card + overviewSec() : overviewSec(card)) + (state.mode === "story" && !state.story ? "" : body) + footer();
+        side.innerHTML = playing() ? game ? game.html() : "" : storySec() + (oneColumn.matches ? card + overviewSec() : overviewSec(card)) + (state.mode === "story" && !state.story ? "" : body) + footer();
         fillCharts();
-        if (refocus !== null) (refocus && side.querySelector(refocus) || side.querySelector("[data-act=snext]") || side).focus({ preventScroll: true });
+        if (refocus !== null) (refocus && side.querySelector(refocus) || side.querySelector(".pl-go, [data-act=snext]") || side).focus({ preventScroll: true });
       }
     }
     const Y = state.year, x = sparkX(Y);
@@ -2479,7 +2526,9 @@ window.BOOT = (() => {
     const b = ev.target.closest("[data-act]");
     if (!b) return;
     const act = b.dataset.act;
-    if (act === "close") select(null);
+    if (act === "pl-x") setMode("explore");
+    else if (act.startsWith("pl-")) game.act(act, b);
+    else if (act === "close") select(null);
     else if (act === "read") setReading(true);
     else if (act === "share") share(b);
     else if (act === "unread") setReading(false);
@@ -2559,7 +2608,7 @@ window.BOOT = (() => {
   let saying = 0;
   function say() {
     clearTimeout(saying);
-    if (state.year === null) return; // the page has just opened
+    if (state.year === null || playing()) return; // the page has just opened; the game says its own
     saying = setTimeout(() => {
       if (state.playing || state.reading) return;
       const st = curStep(), y = YEARS[state.snap], ov = LOC.overviews[y];
@@ -2690,6 +2739,10 @@ window.BOOT = (() => {
     if (aboutEl.open || picEl.open) return; // the dialog has the keys (Esc closes it)
     // leave modified keys to the browser (Cmd/Alt+← is Back, Ctrl+Home scrolls)
     if (target.closest("input, textarea, select") || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (playing() && e.key !== "/") {
+      if (e.key === "Escape") return layersMenu.hidden ? setMode("explore") : openLayers(false);
+      return game && game.key(e, !!target.closest("button, a"));
+    }
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
       const dir = e.key === "ArrowRight" ? 1 : -1, row = target.closest(".pk-top, .pk-row");
@@ -2741,6 +2794,8 @@ window.BOOT = (() => {
     if (m !== "story" && state.reading) setReading(false); // before the mode changes: compare isn't set up yet
     state.mode = m;
     if (m !== "story") state.story = null;
+    if (m === "play") { stopPlay(); state.sel = viewBack = null; if (state.wide) $("#side-tog").click(); }
+    app.classList.toggle("playing", m === "play");
     document.querySelectorAll(".modes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
     $(".app").classList.toggle("side-first", m === "story"); // on phones the story card goes right under the map; compare keeps the picker there
     if (m === "compare" && was !== "compare") {
@@ -2757,11 +2812,41 @@ window.BOOT = (() => {
       renderCompare();
       updateClock();
     }
+    if (m === "play" || was === "play") repaint("now"); // without the changes, with the rivers
     fit(); // on phones the map's height differs by mode
     applyTilt();
     refreshStory();
     if (m !== was && !oneColumn.matches) side.scrollTop = 0;
     if (m === "story" && !state.story) showChapter();
+    if (m === "play") startGame();
+  }
+  // "Find the place": the questions and the panel are js/play.js's, the map and the year are ours
+  const clues = () => getJSON(`${RDIR}/play/${LOC.meta.code}.json`);
+  // whether the state that holds this place is named so on the map already
+  const named = (name, lon, lat) => gLabels.selectAll("text").data().some(d => d.txt.includes(name) && feats.some(f => f.properties.i === d.p.i && inside(f, proj([lon, lat]))));
+  async function startGame() {
+    try {
+      const { createPlay } = await import("./js/play.js");
+      game = game || createPlay({
+        d3, tr, esc, fy, at, region: RID, events: EVENTS, link: storyLink, year: setYear, mid, g: gPlay, under: gToday, place: placeAt, textW, named,
+        inside: (x, y) => x > V[0] && x < V[2] && y > V[1] && y < V[3],
+        lang: () => LOC.meta.lang, shown: () => YEARS[state.snap], say: t => { $("#say").textContent = t; },
+        show() { placeOverlay(); renderSide(true); if (oneColumn.matches) scrollTo(0, 0); },
+        look: zoomToBox, home: wholeMap,
+        both([a, b], [c, d]) { // both places in view, with some country around them
+          const x = Math.max(4, Math.abs(a - c) * .3), y = Math.max(3, Math.abs(b - d) * .3);
+          zoomToBox([[Math.min(a, c) - x, Math.min(b, d) - y], [Math.max(a, c) + x, Math.max(b, d) + y]]);
+        },
+      });
+      await game.open(Promise.all([clues(), getJSON(`${RDIR}/play/areas.json`)]));
+    } catch (e) {
+      console.error(e);
+      if (playing()) setMode("explore");
+    }
+  }
+  function wholeMap() {
+    viewBack = null;
+    aim(d3.zoomIdentity, 900, wholeMap);
   }
   // the list of chapters opens at the one about the year on the map, the end of the one before it showing above
   let listY = 0; // on a phone: how far down the list was when a chapter was opened
@@ -3242,7 +3327,7 @@ window.BOOT = (() => {
       if (r.row != null) openRow(r.row, r.words); // the words are in one of the step's rows
       return;
     }
-    if (state.mode === "story") setMode("explore");
+    if (state.mode === "story" || playing()) setMode("explore");
     stopPlay();
     const nearest = idx => idx.includes(snapIndexFor(state.year)) ? null
       : idx.reduce((b, i) => Math.abs(YEARS[i] - state.year) < Math.abs(YEARS[b] - state.year) ? i : b, idx[0]);
@@ -3335,6 +3420,7 @@ window.BOOT = (() => {
     drawTimeline();
     updateClock();
     if (comparing()) renderCompare();
+    if (game) game.words(await clues());
     renderSide(true);
   }
   $("#lang").onclick = () => setLang($("#lang").dataset.next);
@@ -3345,9 +3431,10 @@ window.BOOT = (() => {
 
   // ---------- links ----------
   // #1650, #1650/state:Serbia, #1215/event:magna-carta, #napoleon/3 (story step), #napoleon/3/read (in the reading layout;
-  // with /2 after it, from the step's second heading), #stories, #compare-1914-1920; BC years are written 500bc
+  // with /2 after it, from the step's second heading), #stories, #play, #compare-1914-1920; BC years are written 500bc
   function stateHash() {
     if (state.mode === "story") return state.story ? STORIES[state.story.ch].id + (state.story.step ? `/${state.story.step + 1}` : "") + (state.reading ? "/read" : "") : "stories";
+    if (playing()) return "play";
     const s = state.sel;
     const sel = !s ? "" : "/" + (s.kind === "event" ? `event:${EVENTS[s.id].key}` : `${s.kind === "ident" ? "state" : "lineage"}:${encodeURIComponent(s.id)}`);
     return (comparing() ? `compare-${hy(state.yearA)}-${hy(state.year)}` : hy(state.year)) + sel;
@@ -3408,6 +3495,7 @@ window.BOOT = (() => {
       if (read !== state.reading) setReading(read);
       return;
     }
+    if (head === "play") return playing() || setMode("play");
     if (head === "stories") {
       setMode("story");
       if (state.story) closeStory();
