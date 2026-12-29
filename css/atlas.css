@@ -104,6 +104,8 @@ html.opening .app { visibility: hidden; }
 /* journeys: campaigns, voyages, migrations and trade roads of a story step (routes.json) */
 .route { pointer-events: none; --rc: var(--accent); }
 .route.tone-b { --rc: var(--route-b); }
+#map .route { transition: opacity .2s; }
+#map .route.dim { opacity: .22; }
 .route path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .route .bed { stroke: var(--panel); stroke-opacity: .7; stroke-width: 6px; }
 .route .way { stroke: var(--rc); stroke-width: 2.8px; }
@@ -144,6 +146,7 @@ html.opening .app { visibility: hidden; }
 }
 .tip b { display: block; font: 700 15px/1.4 var(--f-display); }
 .tip span { display: block; color: var(--muted); }
+.tip p { margin: 5px 0 0; font-size: 13px; line-height: 1.6; }
 .loading { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; color: var(--muted); background: var(--g-void); }
 .cmp-div line { stroke: var(--ink); stroke-width: 2; pointer-events: none; }
 .cmp-div .hit { fill: transparent; cursor: ew-resize; }
@@ -557,9 +560,14 @@ h2 + .row, h3 + .row { border-top: 0; }
 .story p { margin: 0; font-size: 15px; line-height: 1.9; }
 .story .link { margin-top: 14px; }
 /* the routes drawn on the map at this step */
-.keys-r { display: flex; flex-wrap: wrap; gap: 5px 20px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
-.keys-r li { display: flex; align-items: center; gap: 10px; }
-.keys-r svg { flex: none; width: 34px; height: 10px; overflow: visible; }
+/* what the lines on the map are: the row of the line being drawn, or pointed at, is marked */
+.keys-r { display: grid; gap: 2px; margin: 12px -10px 0; padding: 0; list-style: none; }
+.rt { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; width: 100%; padding: 7px 10px; border: 0; border-radius: 9px; background: none; text-align: left; cursor: pointer; pointer-events: auto; transition: background .25s; }
+.rt:hover, .rt.on { background: var(--wash); }
+.rt svg { width: 34px; height: 10px; margin-top: 6px; overflow: visible; }
+.rt b { font: 600 14px/1.55 var(--f-body); color: var(--ink); }
+.rt i { margin-left: 5px; font: 500 12.5px/1.55 var(--f-num); color: var(--muted); }
+.rt small { display: block; font-size: 13px; line-height: 1.65; color: var(--muted); }
 /* a step at a glance: under the lead the words of the time, then a row for the full text and for each question, then the facts */
 .voice { margin: 16px 0 0; padding: 0 0 0 16px; border-left: 3px solid var(--accent); }
 .story .voice p, .rd-step .voice p { margin: 0; font: 400 17px/1.75 "Kaiti SC", "STKaiti", "KaiTi", "AR PL UKai CN", serif; text-wrap: pretty; } /* the reader's own Kai, the hand of quotations */

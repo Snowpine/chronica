@@ -1225,8 +1225,10 @@ window.BOOT = (() => {
 
   // ---------- journeys: routes.json, { chapter: { step (from 1): [{ id, kind, tone?, path: [[lon, lat], …] }] } } ----------
   // A step's campaigns, voyages, migrations and roads draw themselves once the map has arrived, one after the other, and
-  // then stay. Their names are in the region's locale ("routes") and also listed under the step's text.
-  let routes = { key: "", t0: 0, list: [] };
+  // then stay. What each of them is stands in the region's locale, "routes": { id: [name, when, a sentence] }: in a row
+  // under the step's text, which is marked while its line is drawn, and beside the pointer on the line itself. Pointing
+  // at either picks the line out from the others; a click on either draws it once more.
+  let routes = { key: "", t0: 0, list: [], drawn: null, lit: null };
   const routeRows = () => state.story ? (ROUTES[STORIES[state.story.ch].id] || {})[state.story.step + 1] || [] : [];
   function setRoutes() {
     const key = state.story ? `${state.story.ch}/${state.story.step}` : "";
@@ -1239,7 +1241,7 @@ window.BOOT = (() => {
       start += ms * .55;
       return o;
     });
-    routes = { key, t0: performance.now() + (motion(1) ? 1200 : -1e6), list };
+    routes = { key, t0: performance.now() + (motion(1) ? 1200 : -1e6), list, drawn: null, lit: null };
     const g = gRoutes.selectAll("g.route").data(list, r => key + r.id).join(enter => {
       const e = enter.append("g").attr("class", r => `route ${r.kind} tone-${r.tone || "a"}`);
       e.append("path").attr("class", "bed");
@@ -1277,7 +1279,7 @@ window.BOOT = (() => {
         const f = (e - r.cum[n - 1]) / (r.cum[n] - r.cum[n - 1] || 1), [a, b] = [r.pts[n - 1], r.pts[n]];
         pts.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
       }
-      const px = pts.map(p => at(...p)), d = "M" + px.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("L"), z = px[px.length - 1];
+      const px = r.px = pts.map(p => at(...p)), d = "M" + px.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("L"), z = px[px.length - 1];
       let k = px.length - 2;
       while (k > 0 && Math.hypot(z[0] - px[k][0], z[1] - px[k][1]) < 9) k--;
       const y = px[Math.max(0, k)];
@@ -1285,15 +1287,58 @@ window.BOOT = (() => {
       g.select("circle").attr("cx", px[0][0]).attr("cy", px[0][1]);
       g.select(".head").attr("transform", `translate(${z[0].toFixed(1)},${z[1].toFixed(1)}) rotate(${(Math.atan2(z[1] - y[1], z[0] - y[0]) * 180 / Math.PI).toFixed(1)})`);
     });
+    const now1 = run && routes.list.filter(r => r.t > 0 && r.t < 1).pop(), id = now1 ? now1.id : null;
+    if (id !== routes.drawn) { routes.drawn = id; markRoutes(); }
     return run;
   }
-  const routeName = r => (LOC.routes || {})[r.id] || r.id;
+  const routeText = r => (LOC.routes || {})[r.id] || [r.id, "", ""];
+  // the years in "788—791 年", "209–206 BC", "October 1813 – March 1814", without the months; none where it tells of a century
+  const yearsIn = when => {
+    if (/世纪|年代|centur|0s/.test(when)) return "";
+    const ys = when.split(/[—–至]/).map(p => (p.match(/(前 ?)?\d+(?!\d| ?月)/) || [""])[0]).filter(Boolean);
+    return ys.length ? (when.startsWith("AD") ? "AD " : "") + ys.join(when.includes("–") ? "–" : "—") + (/ BC$/.test(when) ? " BC" : "") : "";
+  };
+  function markRoutes() {
+    const { lit, drawn } = routes;
+    for (const g of [gRoutes.selectAll("g.route"), gRouteNames.selectAll("g.route")]) g.classed("dim", d => !!lit && (d.r || d).id !== lit);
+    side.querySelectorAll(".rt").forEach(b => b.classList.toggle("on", b.dataset.id === (lit || drawn)));
+  }
+  function lightRoute(id) {
+    if (id === routes.lit) return;
+    routes.lit = id;
+    markRoutes();
+  }
+  // the line under a point of the screen, or the one whose name is there
+  function routeAt(x, y) {
+    const named = routes.list.find(r => r.box && x > r.box[0] && x < r.box[2] && y > r.box[1] && y < r.box[3]);
+    if (named) return named;
+    let best = null, near = 8;
+    for (const r of routes.list) if (r.t > 0 && r.px) for (let i = 1; i < r.px.length; i++) {
+      const [ax, ay] = r.px[i - 1], bx = r.px[i][0] - ax, by = r.px[i][1] - ay, t = Math.max(0, Math.min(1, ((x - ax) * bx + (y - ay) * by) / (bx * bx + by * by || 1)));
+      const d = Math.hypot(x - ax - t * bx, y - ay - t * by);
+      if (d < near) { near = d; best = r; }
+    }
+    return best;
+  }
+  function redrawRoute(id) {
+    const r = routes.list.find(q => q.id === id);
+    if (!r) return;
+    if (oneColumn.matches && mapEl.getBoundingClientRect().bottom < innerHeight * .25) scrollTo({ top: 0, behavior: "smooth" });
+    if (r.pts.some(p => { const [x, y] = at(...p); return x < V[0] || x > V[2] || y < V[1] || y > V[3]; })) zoomToBox(stepBox()); // the map has been moved
+    if (!motion(1)) return;
+    r.start = performance.now() - routes.t0;
+    r.t = -1;
+    moved();
+  }
   function placeRouteNames() { // before the states' names, which give way to them
     const out = [];
+    for (const r of routes.list) r.box = null;
     for (const r of routes.list) {
-      const txt = routeName(r), w = textW(txt, 12.5) + 6;
-      let spot = null;
-      for (const f of [.5, .38, .62, .75, .26, .9]) {
+      const [name, when] = routeText(r), full = `${name} ${yearsIn(when)}`.trim();
+      let spot = null, txt, w;
+      for (const [t, f] of d3.cross([full, name], [.5, .38, .62, .75, .26, .9])) { // with its years, or without where they find no room
+        txt = t;
+        w = textW(t, 12.5) + 6;
         const i = Math.round(f * (r.pts.length - 1)), [x, y] = at(...r.pts[i]), [x2, y2] = at(...r.pts[Math.min(r.pts.length - 1, i + 2)]);
         const steep = Math.abs(y2 - y) > Math.abs(x2 - x);
         for (const [cx, cy] of steep ? [[x + w / 2 + 9, y], [x - w / 2 - 9, y]] : [[x, y - 16], [x, y + 17]]) {
@@ -1306,6 +1351,7 @@ window.BOOT = (() => {
       }
       if (!spot) continue;
       labelBoxes.push(spot.b);
+      r.box = spot.b;
       out.push({ r, txt, ...spot });
     }
     gRouteNames.selectAll("g").data(out, d => routes.key + d.r.id).join(e => {
@@ -1316,8 +1362,12 @@ window.BOOT = (() => {
   }
   const routeKeys = () => {
     const rows = routeRows();
-    return rows.length ? `<ul class="keys-r">${rows.map(r => `<li class="route ${r.kind} tone-${r.tone || "a"}"><svg viewBox="0 0 34 10" aria-hidden="true"><path class="way" d="M1 5H27"/><path class="head" d="M22 0L34 5L22 10L25 5Z"/></svg>${esc(routeName(r))}</li>`).join("")}</ul>` : "";
+    return rows.length ? `<ul class="keys-r">${rows.map(r => {
+      const [name, when, text] = routeText(r);
+      return `<li><button class="rt route ${r.kind} tone-${r.tone || "a"}" data-act="rt" data-id="${r.id}" title="${esc(tr("route.again"))}"><svg viewBox="0 0 34 10" aria-hidden="true"><path class="way" d="M1 5H27"/><path class="head" d="M22 0L34 5L22 10L25 5Z"/></svg><span><b>${esc(name)}</b> <i>${esc(when)}</i><small>${esc(text)}</small></span></button></li>`;
+    }).join("")}</ul>` : "";
   };
+  const routeTip = r => { const [name, when, text] = routeText(r); return `<b>${esc(name)}</b><span>${esc(when)}</span><p>${esc(text)}</p>`; };
   // tooltips
   function showTip(html, ev) {
     tip.innerHTML = html;
@@ -1368,11 +1418,14 @@ window.BOOT = (() => {
     if (ev.pointerType === "touch" || ev.buttons) { resting = null; return hideTip(); }
     resting = { clientX: ev.clientX, clientY: ev.clientY };
     tipAt(resting, ev.target);
-  }).on("pointerleave", () => { resting = null; hideTip(); });
+  }).on("pointerleave", () => { resting = null; lightRoute(null); hideTip(); });
   function tipAt(ev, t) {
     if (playing()) return hideTip();
     const evG = t.closest && t.closest(".ev");
+    const r = evG || !routes.list.length ? null : routeAt(...d3.pointer(ev, svg.node()));
+    lightRoute(r && r.id);
     if (evG) return showTip(evTip(d3.select(evG).datum().e), ev);
+    if (r) { svg.classed("on-land", true); return showTip(routeTip(r), ev); }
     if (t.closest && t.closest(".cmp-div")) return hideTip();
     const { chg, poly } = pick(...d3.pointer(ev, svg.node()));
     svg.classed("on-land", !!chg || (!!poly && poly.properties.i !== "_none"));
@@ -1394,6 +1447,13 @@ window.BOOT = (() => {
   function chooseAt(ev) {
     const t = ev.target, evG = t.closest && t.closest(".ev");
     if (evG) return select({ kind: "event", id: d3.select(evG).datum().e.id });
+    const r = routeAt(...d3.pointer(ev, svg.node()));
+    lightRoute(r && r.id);
+    if (r) {
+      const row = side.querySelector(`.rt[data-id="${CSS.escape(r.id)}"]`);
+      if (row) row.scrollIntoView({ block: "nearest", behavior: motion(1) ? "smooth" : "auto" });
+      return redrawRoute(r.id);
+    }
     if (t.closest && t.closest(".cmp-div")) return; // a click on the compare divider is not a click on the map
     const { chg, poly, left } = pick(...d3.pointer(ev, svg.node()));
     if (chg) return select({ kind: "ident", id: chg.properties.to });
@@ -2582,6 +2642,11 @@ window.BOOT = (() => {
     const k = ["i", "id", "k", "a", "d"].find(k => el.dataset[k] != null);
     return `[data-act="${act}"]` + [k, "col"].filter(k => el.dataset[k]).map(k => `[data-${k}="${CSS.escape(el.dataset[k])}"]`).join("");
   }
+  // a row that tells of a line on the map picks the line out
+  for (const [type, on] of [["pointerover", true], ["pointerout", false], ["focusin", true], ["focusout", false]]) side.addEventListener(type, ev => {
+    const b = ev.target.closest(".rt");
+    if (b && ev.pointerType !== "touch") lightRoute(on ? b.dataset.id : null);
+  });
   side.addEventListener("pointerdown", () => { sidePressed = true; });
   for (const type of ["pointerup", "pointercancel"]) addEventListener(type, () => {
     if (!sidePressed) return;
@@ -2595,6 +2660,7 @@ window.BOOT = (() => {
     const act = b.dataset.act;
     if (act === "pl-x") setMode("explore");
     else if (act.startsWith("pl-")) game.act(act, b);
+    else if (act === "rt") redrawRoute(b.dataset.id);
     else if (act === "close") select(null);
     else if (act === "read") setReading(true);
     else if (act === "share") share(b);

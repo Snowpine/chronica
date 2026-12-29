@@ -341,6 +341,14 @@ def check_region(rid, langs, types):
             extra = sorted(set(sec(k)) - keys)
             if extra:
                 warnings.append(f"{tag} {k}: {extra} are not used")
+        # what each line on the map is: [name, when, a sentence]
+        odd = sorted(k for k, v in sec("routes").items() if not (isinstance(v, list) and len(v) == 3 and all(isinstance(t, str) and t for t in v)))
+        if odd:
+            errors.append(f"{tag} routes: {odd} should be [name, when, a sentence]")
+        told = {v[0] for v in sec("events").values()}
+        same = sorted(k for k, v in sec("routes").items() if v[0] in told)
+        if same:
+            warnings.append(f"{tag} routes: {same} bear the name of an event, which stands on the same map")
         odd = sorted(k for k, v in sec("art").items() if not (isinstance(v, list) and len(v) == 2 and all(isinstance(t, str) and t for t in v)))
         if odd:
             errors.append(f"{tag} art: {odd} should be [title, artist, date and collection]")

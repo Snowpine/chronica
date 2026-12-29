@@ -103,6 +103,7 @@
   "pic.open": "Enlarge: {t}",
   "story.ofTime": "Story of the time: {t}",
   "story.steps": "{n} steps",
+  "route.again": "Click to draw this line on the map again",
   "story.back": "Back to this step ({y})",
   "story.map": "Map of {y}",
   "story.all": "‹ All stories",
