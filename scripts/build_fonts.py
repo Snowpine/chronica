@@ -29,6 +29,7 @@ GROUP, READ_WEIGHT = 7, 700  # chapters whose headings share a "read-<n>" slice;
 LATIN = {chr(c) for c in range(0x20, 0x7f)} | set("\u00a0·×–—‘’“”…‹›→←↔−°²")
 # in every text file: the keys whose values are set in the display face
 TITLES = ("eras", "erasShort", "periods", "lanes", "lineages", "presets", "names", "short", "cities", "rivers", "ranges", "seas", "ui")
+PLAIN = ("towns",)  # and the sections that are only ever set in the reader's own font
 LATIN_FACES = [  # source file, family, weight, style
     ("IBMPlexSansCondensed-Regular", "Chronica Figures", 400, "normal"),
     ("IBMPlexSansCondensed-Medium", "Chronica Figures", 500, "normal"),
@@ -71,7 +72,7 @@ def titles(t):
 def slices():
     """[(name, characters)] of the Chinese face; no character is in two of them"""
     ui = chars(load(f"{ROOT}/locales/zh.json"))
-    texts = {p.split(os.sep)[-3]: load(p) for p in sorted(glob.glob(f"{ROOT}/regions/*/locales/zh.json"))}
+    texts = {p.split(os.sep)[-3]: {k: v for k, v in load(p).items() if k not in PLAIN} for p in sorted(glob.glob(f"{ROOT}/regions/*/locales/zh.json"))}
     by = {rid: wide(titles(t)) for rid, t in texts.items()}
     core = wide(ui) | LATIN | {c for a in by for b in by if a != b for c in by[a] & by[b]}
     out = [("core", core)] + [(rid, cs - core) for rid, cs in by.items()]

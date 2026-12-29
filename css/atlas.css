@@ -49,6 +49,11 @@ button { font: inherit; color: inherit; }
 html:not(.i18n) [data-i18n]:not(#loading), html:not(.i18n) #lang { visibility: hidden; }
 html:not(.i18n) #q::placeholder { color: transparent; }
 html.opening .app { visibility: hidden; }
+html.opening #loading { visibility: visible; position: fixed; color: #b9c6cb; background: #050b10; animation: late 0s 1.2s both; } /* until the globe is in; not worth showing for a moment */
+@keyframes late { from { opacity: 0; } }
+.lost { position: fixed; inset: 0; z-index: 90; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; background: var(--panel); color: var(--ink); }
+.lost p { max-width: 24em; margin: 0; font-size: 16px; line-height: 1.8; }
+.lost button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 11px; background: var(--ink); color: var(--panel); font: inherit; cursor: pointer; }
 
 .app { position: relative; height: 100%; min-height: 480px; overflow: hidden; }
 
@@ -88,7 +93,8 @@ html.opening .app { visibility: hidden; }
 .phys-l.mt { fill: var(--mtn-label); letter-spacing: .32em; }
 .phys-l.sea { font-size: 14px; fill: var(--sea-label); stroke: none; letter-spacing: .42em; opacity: .85; }
 .city circle { fill: var(--panel); stroke: var(--ink); stroke-width: 1.3px; }
-.city.cap circle { fill: var(--ink); stroke: var(--panel); }
+.city.sel circle { fill: var(--accent); stroke: var(--panel); stroke-width: 2px; }
+.city.sel text { font-weight: 700; opacity: 1; }
 .city text { font-size: 12px; fill: var(--ink); opacity: .82; paint-order: stroke; stroke: var(--halo); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 .city .now { font-size: 11px; fill: var(--muted); }
 .ev { cursor: pointer; }
@@ -146,6 +152,7 @@ html.opening .app { visibility: hidden; }
 }
 .tip b { display: block; font: 700 15px/1.4 var(--f-display); }
 .tip span { display: block; color: var(--muted); }
+.tip:has(p) { max-width: 320px; }
 .tip p { margin: 5px 0 0; font-size: 13px; line-height: 1.6; }
 .loading { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; color: var(--muted); background: var(--g-void); }
 .cmp-div line { stroke: var(--ink); stroke-width: 2; pointer-events: none; }
@@ -472,6 +479,13 @@ h2 + .row, h3 + .row { border-top: 0; }
 .card.sel h4 { font-size: 24px; display: flex; align-items: center; gap: 10px; }
 .card.sel h4 i { flex: none; width: 16px; height: 16px; border-radius: 5px; }
 .card.ov .card.sel { margin-top: 14px; }
+.town .meta { display: flex; align-items: center; gap: 9px; margin-top: 12px; }
+.town .evs { margin-inline: -8px; }
+.town .evs .row { padding-inline: 8px; }
+.town .evs .row:not(.on):hover { background: var(--panel); }
+.town .evs .row.on { padding-inline: 8px; margin: 0; background: var(--panel); }
+.town div.ev-go { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 6px 0 12px; }
+.town div.ev-go .link { margin: 0; padding: 5px 13px; font-size: 13px; text-align: left; }
 .ov-ids { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 .idchip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 9px; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--ink); font-size: 13px; cursor: pointer; }
 .idchip i { width: 11px; height: 11px; border-radius: 50%; }
@@ -492,6 +506,8 @@ h2 + .row, h3 + .row { border-top: 0; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend svg { width: 12px; height: 12px; overflow: visible; }
 .legend .ev-mark { margin: 0; }
+h2 + .legend { margin: -4px 0 8px; font-size: 12px; }
+.legend .ev-mark path { fill: var(--muted); }
 .legend path { fill: var(--ink); }
 .legend i { width: 18px; height: 11px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 34%, transparent); }
 .legend .lg-chg { background: repeating-linear-gradient(135deg, var(--accent) 0 1.5px, color-mix(in srgb, var(--accent) 34%, transparent) 1.5px 4.5px); }

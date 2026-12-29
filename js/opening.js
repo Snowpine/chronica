@@ -93,7 +93,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
 
-export async function opening({ lang, langKey, locales, regions, params, json, warm }) {
+export async function opening({ lang, langKey, locales, regions, params, json, blob, warm }) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const narrow = matchMedia("(max-width: 860px)");
   let UI, TEXT;
@@ -105,6 +105,7 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
   pAtlas.catch(() => {});
   await loadText(lang);
   const tr = (k, p) => String(UI.ui[k] ?? k).replace(/\{(\w+)\}/g, (m, n) => p && p[n] != null ? p[n] : "");
+  window.BOOT.words = { lost: tr("load.lost"), again: tr("load.again") }; // should the rest not arrive (index.html, at its end)
   const fy = y => y < 0 ? tr("bc", { y: -y }) : String(y);
   // everything about a region's place follows from its window: the order from west to east, where the camera looks, and
   // what the painted states cover. Two regions have their cards left and right of the globe; more stand in a row, where
@@ -327,9 +328,7 @@ export async function opening({ lang, langKey, locales, regions, params, json, w
     if (unit < 2) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
   }
   async function loadImage(file, unit) { // shading in the upper half, coast in the lower
-    const r = await fetch(`globe/${file}`);
-    if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
-    const b = await r.blob(), all = await createImageBitmap(b), h = all.height / 2, o = { colorSpaceConversion: "none" };
+    const all = await createImageBitmap(await blob(`globe/${file}`)), h = all.height / 2, o = { colorSpaceConversion: "none" };
     const parts = await Promise.all([0, h].map(y => createImageBitmap(all, 0, y, all.width, h, o)));
     parts.forEach((p, i) => putImage(unit + i, p));
     invalidate();

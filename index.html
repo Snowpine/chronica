@@ -51,21 +51,32 @@ window.BOOT = (() => {
     return "en";
   }
   const opening = !params.has("region") && !location.hash.slice(1); // the bare address: see the page's script
-  const fetchJSON = url => fetch(url).then(r => {
-    if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-    return r.json();
+  // On a poor connection a file may be lost on its way: it is asked for twice more, after a moment. Not so one that the
+  // server says it does not have.
+  const patient = async job => {
+    for (const ms of [500, 2000]) {
+      try { return await job(ms); } catch (e) { if (e.gone) throw e; await new Promise(r => setTimeout(r, ms)); }
+    }
+    return job(0);
+  };
+  const fetched = (url, as) => patient(async () => {
+    const r = await fetch(url);
+    if (!r.ok) throw Object.assign(new Error(`${url}: HTTP ${r.status}`), { gone: r.status < 500 && r.status !== 429 });
+    return r[as]();
   });
+  const fetchJSON = url => fetched(url, "json");
+  const module = src => patient(ms => import(ms === 500 ? src : `${src}?${ms}`)); // a browser may not try the same address again
   const early = new Map();
   const getJSON = url => { const p = early.get(url); early.delete(url); return p || fetchJSON(url); };
   const start = p => { p.catch(() => {}); return p; }; // a failure surfaces where the result is awaited
-  const script = src => new Promise((ok, no) => document.head.append(Object.assign(document.createElement("script"), { src, onload: ok, onerror: () => no(new Error(src)) })));
+  const script = src => patient(() => new Promise((ok, no) => document.head.append(Object.assign(document.createElement("script"), { src, onload: ok, onerror: () => no(new Error(src)) }))));
   const lang = pickLang();
   document.documentElement.lang = LOCALES[lang][1]; // the styles choose their fonts by it
   const files = opening ? ["globe/atlas.json", `globe/text.${lang}.json`]
     : [...["region", "borders", "physical", "events", "stories", "cities", "overviews", "routes", "art"].map(f => `${RDIR}/${f}.json`), `${RDIR}/locales/${lang}.json`];
   for (const url of [`locales/${lang}.json`, ...files]) early.set(url, start(fetchJSON(url)));
-  const modules = start(import(opening ? "./js/opening.js" : "./js/ground.js"));
-  const places = opening ? null : start(import("./js/place.js")); // where the reader left off in the stories
+  const modules = start(module(opening ? "./js/opening.js" : "./js/ground.js"));
+  const places = opening ? null : start(module("./js/place.js")); // where the reader left off in the stories
   const libraries = opening ? null : start(Promise.all([script("js/vendor/d3-7.9.0.min.js"), script("js/vendor/topojson-3.0.2.min.js")])); // the opening does without them
   // the largest files of a region the reader seems about to open
   const warmed = new Set();
@@ -77,7 +88,7 @@ window.BOOT = (() => {
       document.head.append(Object.assign(document.createElement("link"), { rel: "prefetch", href: `regions/${id}/${f}`, as: data ? "fetch" : "image", crossOrigin: data ? "anonymous" : null }));
     }
   };
-  return { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening, modules, places, libraries, warm };
+  return { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, fetched, module, opening, modules, places, libraries, warm };
 })();
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -167,14 +178,14 @@ window.BOOT = (() => {
 <script>
 (async function () {
   const $ = s => document.querySelector(s);
-  const { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, opening: isOpening, modules, places, libraries, warm } = window.BOOT;
+  const { params, REGIONS, OPEN, RID, RDIR, LOCALES, LANG_KEY, pickLang, getJSON, fetched, module, opening: isOpening, modules, places, libraries, warm } = window.BOOT;
   const LANES_KEY = "chronica.lanes", RULER_KEY = "chronica.ruler", FOUND_KEY = "chronica.found", TUCK_KEY = "chronica.tuck", SIDE_KEY = "chronica.side";
   // The bare address opens on the globe, with both histories on one time axis (js/opening.js); an address that names a
   // region or a view goes straight to the map.
   if (isOpening) {
     document.documentElement.classList.add("opening");
     const { opening } = await modules;
-    return opening({ lang: pickLang(), langKey: LANG_KEY, locales: LOCALES, regions: OPEN, params, json: getJSON, warm });
+    return opening({ lang: pickLang(), langKey: LANG_KEY, locales: LOCALES, regions: OPEN, params, json: getJSON, blob: url => fetched(url, "blob"), warm });
   }
   const pData = Promise.all([
     getJSON(`${RDIR}/region.json`),
@@ -191,7 +202,7 @@ window.BOOT = (() => {
   // A locale is the interface text with the region's content laid over it, section by section (the region's "ui"
   // adds its title). A region not yet translated into the language shows its English content.
   // sections a region may leave out: a missing name falls back to the source's English name, a missing text to its key
-  const SECTIONS = ["types", "regions", "lanes", "lineages", "notes", "overviews", "profiles", "presets", "names", "short", "cities", "rivers", "ranges", "events", "stories", "routes", "art", "seas", "aliases", "spellings"];
+  const SECTIONS = ["types", "regions", "lanes", "lineages", "notes", "overviews", "profiles", "presets", "names", "short", "cities", "towns", "rivers", "ranges", "events", "stories", "routes", "art", "seas", "aliases", "spellings"];
   const complete = loc => {
     for (const k of SECTIONS) loc[k] = loc[k] || {};
     for (const k of ["eras", "erasShort", "periods"]) loc[k] = loc[k] || [];
@@ -237,6 +248,8 @@ window.BOOT = (() => {
     document.documentElement.classList.add("i18n");
   }
   applyText();
+  window.BOOT.words = { lost: tr("load.lost"), again: tr("load.again") };
+  setTimeout(() => { const el = $("#loading"); if (el) el.textContent = tr("load.slow"); }, 8000);
 
   // ---------- the region picker under the title: a picture (regions/<id>/cover.webp) and a name for each region ----------
   const rgnBtn = $("#rgn"), rgnNav = $("#regions"), brand = document.querySelector(".brand");
@@ -283,10 +296,12 @@ window.BOOT = (() => {
   const YEARS = data.years, LIN = data.lineages, IDENTS = data.idents, CHANGES = data.changes, topo = data.topo;
   // in year order whatever the file's order: "upcoming" and compare's "between" take the first ones
   const EVENTS = eventRows.slice().sort((a, b) => a[1] - b[1]).map(([key, year, lat, lon, type], id) => ({ id, key, year, lat, lon, type, title: key, note: "" }));
-  const CITIES = cityRows.map(c => ({ lat: c[0], lon: c[1], rank: c[2], names: c[3] }));
+  const CITIES = cityRows.map(([lat, lon, rank, names], id) => ({ id, lat, lon, rank, names, key: names.filter(n => n[1]).pop()[1] })); // key: its last name's
 
+  // a flag, by its corners in units of its height; a circle would look like a town
+  const FLAG = { draw(c, size) { const u = Math.sqrt(size) * 1.45; [[-.38, .5], [-.38, -.5], [-.22, -.5], [.48, -.18], [-.22, .14], [-.22, .5]].forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x * u, y * u)); c.closePath(); } };
   const TYPES = {
-    war: { sym: d3.symbolDiamond }, treaty: { sym: d3.symbolSquare }, politics: { sym: d3.symbolCircle },
+    war: { sym: d3.symbolDiamond }, treaty: { sym: d3.symbolSquare }, politics: { sym: FLAG },
     faith: { sym: d3.symbolTriangle }, culture: { sym: d3.symbolStar }, plague: { sym: d3.symbolCross },
     // a coin with a square hole
     trade: { sym: { draw(c, size) { const r = Math.sqrt(size / 2.4), q = r * .4; c.arc(0, 0, r, 0, 2 * Math.PI); c.moveTo(-q, -q); c.lineTo(-q, q); c.lineTo(q, q); c.lineTo(q, -q); c.closePath(); } } },
@@ -748,7 +763,7 @@ window.BOOT = (() => {
   function loadTerrain() {
     // light images first, and the full ones when the view comes closer (see frame()); a story step starts close. The
     // light shading is for phones: a larger screen shows the difference
-    return ground.load(`${RDIR}/relief`, curStep() ? [] : oneColumn.matches ? ["shade", "coast"] : ["coast"]).then(() => {
+    return ground.load((f, as) => fetched(`${RDIR}/relief/${f}`, as), curStep() ? [] : oneColumn.matches ? ["shade", "coast"] : ["coast"]).then(() => {
       ground.place(proj);
       ground.setWindow(new Path2D(path(EXTENT)));
       $("#tilt").hidden = !ground.can3d;
@@ -805,9 +820,10 @@ window.BOOT = (() => {
   }
 
   // what the map is focused on: a selected polity or lineage ("dim" the rest) or a story step's powers ("soft")
+  const onSpot = s => s.kind === "event" || s.kind === "city"; // chosen: a place, not a state
   function focus() {
     const s = state.sel, st = curStep();
-    if (s) return s.kind === "event" ? null : { cls: "dim", hit: p => s.kind === "ident" ? p.i === s.id : p.l === s.id };
+    if (s) return onSpot(s) ? null : { cls: "dim", hit: p => s.kind === "ident" ? p.i === s.id : p.l === s.id };
     if (st && st.hl && st.hl.length) {
       const hl = new Set(st.hl);
       return { cls: "soft", hit: p => hl.has(p.l) || hl.has(p.i) };
@@ -818,7 +834,7 @@ window.BOOT = (() => {
     sel.classed("dim", d => !!f && f.cls === "dim" && !f.hit(propsOf(d)))
       .classed("soft", d => !!f && f.cls === "soft" && !f.hit(propsOf(d)));
   }
-  const focusKey = () => state.sel ? state.sel.kind === "event" ? "" : `${state.sel.kind}:${state.sel.id}` : ((curStep() || {}).hl || []).join();
+  const focusKey = () => state.sel ? onSpot(state.sel) ? "" : `${state.sel.kind}:${state.sel.id}` : ((curStep() || {}).hl || []).join();
   function applySelection() {
     if (sheets[1].look && sheets[1].look.fk !== focusKey()) repaint("focus");
     placeLabels();
@@ -830,6 +846,7 @@ window.BOOT = (() => {
     labelBoxes = covered.slice();
     placeOff();
     if (playing() && game) labelBoxes.push(...game.boxes());
+    placeMarks();
     reserveEvents();
     placeRouteNames();
     placeSaid();
@@ -863,7 +880,7 @@ window.BOOT = (() => {
   const offBtn = $("#off");
   let offFeats = [];
   function placeOff() {
-    const s = state.sel, f = s && s.kind !== "event" && !comparing() ? focus() : null;
+    const s = state.sel, f = s && !onSpot(s) && !comparing() ? focus() : null;
     offFeats = f ? feats.filter(ft => ft.properties.n && f.hit(ft.properties)) : [];
     offBtn.hidden = !offFeats.length || offFeats.some(ft => {
       const [x, y] = at(ft.properties.x, ft.properties.y);
@@ -1054,41 +1071,90 @@ window.BOOT = (() => {
 
   // a city's name in a year; a null name means it no longer exists
   const cityName = (c, y) => { let n = null; for (const [from, nm] of c.names) if (y >= from) n = nm; return n; };
-  const cityModern = c => c.names.filter(n => n[1]).pop()[1];
+  // the names a town bore, up to the region's last year: [[key, from, to], …]
+  const cityRuns = c => c.names.flatMap(([from, key], i) => !key || from > YN ? [] : [[key, from, Math.min(YN, i + 1 < c.names.length ? c.names[i + 1][0] - 1 || -1 : YN)]]);
   const townBoxes = () => CITIES.flatMap(c => { // the towns "find the place" shows, with their names
     const key = !game.hides(c) && cityName(c, state.year), [x, y] = at(c.lon, c.lat);
     return key ? [[x - 4, y - 9, x + 10 + textW(cityLabel(key), 12), y + 8]] : [];
   });
-  function renderCities() {
-    const k = zt.k, Y = state.year, boxes = labelBoxes.slice();
-    cityBoxes = [];
-    const rows = [];
-    const cut = comparing() ? cutX() : -Infinity;
-    for (const c of CITIES) {
-      if (playing() && game && game.hides(c)) continue;
-      if (!playing() && (c.rank === 1 ? k < .85 : k < 2.2)) continue;
+  const selTown = () => state.sel && state.sel.kind === "city" ? CITIES[state.sel.id] : null;
+  // the towns on the map, the chosen one whatever the zoom; box: where the name stands, if there is room for it
+  let towns = [];
+  function townsShown() {
+    const k = zt.k, cut = comparing() ? cutX() : -Infinity, sel = selTown();
+    return CITIES.flatMap(c => {
+      if (playing() ? game && game.hides(c) : c !== sel && (c.rank === 1 ? k < .5 : k < 2.2)) return [];
       const [x, y] = at(c.lon, c.lat);
-      if (x < V[0] - 10 || x > V[2] + 10 || y < V[1] - 10 || y > V[3] + 10) continue;
-      const key = cityName(c, x < cut ? state.yearA : Y);
-      if (!key) continue;
-      const nm = cityLabel(key), modern = cityModern(c);
-      const now = key !== modern && k >= 2.6 ? tr("cityNow", { name: cityLabel(modern) }) : "";
-      const w = textW(nm, 12) + 6, b = [x + (playing() ? -4 : 4), y - 9, x + 4 + w, y + (now ? 19 : 8)];
-      const free = said.has(c) || !boxes.some(q => q[0] < b[2] && b[0] < q[2] && q[1] < b[3] && b[1] < q[3]);
-      if (free) { boxes.push(b); cityBoxes.push(b); } else if (playing()) continue; // a dot without its name is nothing to go by
-      rows.push({ x, y, nm: free ? nm : "", now: free ? now : "" });
+      if (x < V[0] - 10 || x > V[2] + 10 || y < V[1] - 10 || y > V[3] + 10) return [];
+      const key = cityName(c, x < cut ? state.yearA : state.year);
+      return key ? [{ c, key, x, y, left: x < cut }] : [];
+    }).sort((a, b) => (b.c === sel) - (a.c === sel) || a.c.rank - b.c.rank);
+  }
+  // Many events share a town with others. Each has a mark of its own: where it happened, or, where a town's dot or
+  // another mark is already, in the nearest free place round it, on the right (where the town's name stands) last.
+  let evAt = new Map(); // event id: [x, y]
+  const BESIDE = [6, 12, 18].flatMap((n, ring) => d3.range(n).map(i => { // rings round it, from the top down
+    const a = i / n * 2 * Math.PI, x = Math.sin(a), y = -Math.cos(a), r = 12.5 + ring * 11.5;
+    return { x: x * r, y: y * r, last: ring + (x > .1 ? 1.5 : 0) + y / 9 };
+  })).sort((a, b) => a.last - b.last);
+  function placeMarks() {
+    towns = townsShown();
+    evAt = new Map();
+    const Y = state.year, own = (curStep() || {}).evIds || [], put = [];
+    const turn = e => own.includes(e.id) ? 0 : e.year <= Y && e.year > Y - windowAt(Y) ? 1 : 2;
+    const clear = ([x, y]) => !put.some(q => Math.hypot(q[0] - x, q[1] - y) < 11) && !towns.some(t => Math.hypot(t.x - x, t.y - y) < 10);
+    for (const e of visibleEvents().sort((a, b) => turn(a) - turn(b) || a.year - b.year || a.id - b.id)) { // the older ones stay put when a new one comes
+      let spot = at(e.lon, e.lat).slice(0, 2);
+      if (!playing() && !clear(spot)) {
+        const { x, y } = towns.find(t => Math.hypot(t.x - spot[0], t.y - spot[1]) < 10) || { x: spot[0], y: spot[1] };
+        spot = BESIDE.map(d => [x + d.x, y + d.y]).find(clear) || spot;
+      }
+      put.push(spot);
+      evAt.set(e.id, spot);
     }
+  }
+  const markBox = ([x, y], r = 5) => [x - r, y - r, x + r, y + r];
+  // where a town's name can stand: right, left, below, above, and the four corners; [x0, y0, x1, y1, anchor, dx, dy]; h: more height, for its present name
+  const townSpots = (x, y, w, h) => [[1, 0], [-1, 0], [0, 13], [0, -13 - h], [1, 11], [1, -11 - h], [-1, 11], [-1, -11 - h]].map(([to, dy]) => {
+    const dx = to * (dy ? 5 : 6), x0 = to ? x + dx - to * 2 - (to < 0 ? w : 0) : x - w / 2;
+    return [x0, y + dy - 7, x0 + w, y + dy + 7 + h, to > 0 ? "start" : to ? "end" : "middle", dx, dy];
+  });
+  function renderCities() {
+    placeMarks();
+    const k = zt.k, boxes = labelBoxes.slice(), marks = [...evAt.values()].map(p => markBox(p)), rows = [], sel = selTown();
+    cityBoxes = [];
+    for (const t of towns) {
+      const { c, key, x, y } = t, nm = cityLabel(key);
+      const now = key !== c.key && k >= 2.6 ? tr("cityNow", { name: cityLabel(c.key) }) : "";
+      const w = Math.max(textW(nm, 12), textW(now, 11)) + 6, spots = townSpots(x, y, w, now ? 11 : 0);
+      let o = c === sel ? spots[0] : null;
+      if (playing()) {
+        const b = [x - 4, y - 9, x + 4 + w, y + (now ? 19 : 8)];
+        if (said.has(c) || !hits(boxes, b)) o = Object.assign(spots[0].slice(), b);
+      } else {
+        const others = towns.filter(q => q !== t).map(q => markBox([q.x, q.y], 4));
+        o = spots.find(b => fitsIn(b) && !hits(boxes, b) && !hits(marks, b) && !hits(others, b)) || o;
+      }
+      if (!o) continue; // a dot without its name is nothing to go by; closer up there is room for it
+      boxes.push(o);
+      cityBoxes.push(o);
+      t.box = o;
+      rows.push({ x, y, nm, now, o, sel: c === sel });
+    }
+    towns = towns.filter(t => t.box);
     const g = gCities.selectAll("g.city").data(rows).join(enter => {
       const e = enter.append("g").attr("class", "city");
-      e.append("circle").attr("r", 2.6);
-      const t = e.append("text").attr("x", 6).attr("dy", "0.35em");
+      e.append("circle");
+      const t = e.append("text").attr("dy", "0.35em");
       t.append("tspan").attr("class", "nm");
-      t.append("tspan").attr("class", "now").attr("x", 6).attr("dy", "1.2em");
+      t.append("tspan").attr("class", "now").attr("dy", "1.2em");
       return e;
     });
-    g.attr("transform", d => `translate(${d.x},${d.y})`);
-    g.select("tspan.nm").text(d => d.nm);
-    g.select("tspan.now").text(d => d.now);
+    g.attr("transform", d => `translate(${d.x},${d.y})`).classed("sel", d => d.sel);
+    g.select("circle").attr("r", d => d.sel ? 5 : 2.6);
+    g.select("text").attr("text-anchor", d => d.o[4]).attr("y", d => d.o[6]);
+    g.select("tspan.nm").attr("x", d => d.o[5]).text(d => d.nm);
+    g.select("tspan.now").attr("x", d => d.o[5]).text(d => d.now);
   }
 
   const selEvent = () => playing() ? game ? game.told() : -1 : state.sel && state.sel.kind === "event" ? state.sel.id : -1;
@@ -1104,14 +1170,14 @@ window.BOOT = (() => {
   const fitsIn = b => b[0] >= V[0] + 2 && b[2] <= V[2] - 2 && b[1] >= V[1] + 2 && b[3] <= V[3] - 2;
   const hits = (boxes, b) => boxes.some(q => q[0] < b[2] && b[0] < q[2] && q[1] < b[3] && b[1] < q[3]);
   // a story step's own events come first: the routes' and the states' names keep clear of them
-  let reserved = new Map(), evMarks = []; // evMarks: the other events' marks, which names step aside for where they can
+  let reserved = new Map(), evMarks = []; // evMarks: the other events' marks and the towns' dots, which names step aside for where they can
   function reserveEvents() {
     reserved = new Map();
     const own = (curStep() || {}).evIds || [];
-    evMarks = visibleEvents().filter(e => !own.includes(e.id)).map(e => at(e.lon, e.lat)).filter(([x, y]) => x > V[0] && x < V[2] && y > V[1] && y < V[3])
-      .map(([x, y]) => [x - 7, y - 7, x + 7, y + 7]);
+    evMarks = [...evAt].filter(([id]) => !own.includes(id)).map(([, p]) => p).filter(([x, y]) => x > V[0] && x < V[2] && y > V[1] && y < V[3]).map(p => markBox(p, 7));
+    if (!playing()) evMarks.push(...towns.map(t => markBox([t.x, t.y], 5)));
     const evs = own.map(id => EVENTS.find(e => e.id === id)).filter(e => e && e.id !== (state.sel && state.sel.kind === "event" ? state.sel.id : -1))
-      .map(e => { const [x, y] = at(e.lon, e.lat); return { e, x, y }; }).filter(d => fitsIn([d.x, d.y, d.x, d.y]));
+      .map(e => { const [x, y] = evAt.get(e.id); return { e, x, y }; }).filter(d => fitsIn([d.x, d.y, d.x, d.y]));
     const marks = evs.map(d => [d.x - 8, d.y - 8, d.x + 8, d.y + 8]);
     evs.forEach((d, i) => {
       const o = evSpots(d.x, d.y, textW(d.e.title, 12) + 4).find(b => fitsIn(b) && !hits(marks.filter((m, j) => j !== i), b) && !hits([...reserved.values()], b));
@@ -1119,10 +1185,11 @@ window.BOOT = (() => {
     });
     labelBoxes.push(...marks, ...reserved.values());
   }
+  let evRows = []; // the marks as they stand, for pointing at them
   function renderEvents() {
     const Y = state.year, selId = selEvent();
     const vis = visibleEvents().map(e => {
-      const [x, y] = at(e.lon, e.lat);
+      const [x, y] = evAt.get(e.id);
       return { e, x, y, age: Math.max(0, Y - e.year) };
     }).filter(d => d.y > V[1] - 12 && d.x > V[0] - 20 && d.x < W + 20 && d.y < H + 20);
     const storyIds = new Set((curStep() || {}).evIds || []);
@@ -1141,7 +1208,7 @@ window.BOOT = (() => {
       .attr("opacity", d => d.e.id === selId ? 1 : 1 - Math.min(1, d.age / windowAt(Y)) * .7)
       .classed("now", d => d.age <= 1 || storyIds.has(d.e.id))
       .classed("sel", d => d.e.id === selId);
-    const boxes = labelBoxes.concat(cityBoxes);
+    const boxes = labelBoxes.concat(cityBoxes), marks = vis.map(d => markBox([d.x, d.y])).concat(towns.map(t => markBox([t.x, t.y], 4)));
     occupied = boxes;
     const order = vis.filter(d => labelled.has(d.e.id))
       .sort((a, b) => (b.e.id === selId) - (a.e.id === selId) || storyIds.has(b.e.id) - storyIds.has(a.e.id) || a.age - b.age);
@@ -1150,7 +1217,7 @@ window.BOOT = (() => {
     for (const d of order) {
       if (reserved.has(d.e.id)) { pos.set(d.e.id, reserved.get(d.e.id)); continue; }
       const opts = evSpots(d.x, d.y, textW(label(d), 12) + 4);
-      let o = opts.find(b => fitsIn(b) && !hits(boxes, b));
+      let o = opts.find(b => fitsIn(b) && !hits(boxes, b) && !hits(marks, b)) || opts.find(b => fitsIn(b) && !hits(boxes, b));
       if (!o && d.e.id === selId) o = opts[0];
       if (!o) continue;
       boxes.push(o);
@@ -1162,6 +1229,7 @@ window.BOOT = (() => {
       .attr("y", d => pos.has(d.e.id) ? pos.get(d.e.id)[6] : 0)
       .attr("text-anchor", d => pos.has(d.e.id) ? pos.get(d.e.id)[4] : "start");
     g.filter(d => d.e.id === selId).raise();
+    evRows = vis.map(d => ({ ...d, box: pos.get(d.e.id) }));
     placePhysLabels();
   }
 
@@ -1390,6 +1458,30 @@ window.BOOT = (() => {
   }
   const chgTip = p => `<b>${esc(tr("changeRow", { to: pname(p.toK), from: pname(p.fromK) }))}</b>` +
     `<span>${esc(tr("snapRange", { a: fy(YEARS[state.snap - 1]), b: fy(YEARS[state.snap]) }))} · ${esc(approx(p.a))}</span>`;
+  // The town or the event's mark at a point of the screen: the one it stands on or whose name it stands on, or the
+  // nearest within reach, which for a finger is further.
+  function markAt(x, y, finger) {
+    let best = null, near = finger ? 17 : 8;
+    const on = (d, o) => {
+      const far = d.box && x > d.box[0] && x < d.box[2] && y > d.box[1] && y < d.box[3] ? 3 : Math.hypot(d.x - x, d.y - y);
+      if (far < near) { near = far; best = o; }
+    };
+    for (const d of evRows) on(d, { e: d.e });
+    for (const d of towns) on(d, { town: d });
+    return best;
+  }
+  // the state a town lies in; a port may stand a little outside its simplified coast
+  function stateAt(c, left) {
+    const [x, y] = proj([c.lon, c.lat]), list = (left ? featsA : feats).filter(f => f.properties.i !== "_none");
+    for (const r of [0, 2, 4, 7]) for (let i = 0; i < (r ? 8 : 1); i++) {
+      const f = list.find(f => inside(f, [x + r * Math.sin(i * Math.PI / 4), y - r * Math.cos(i * Math.PI / 4)]));
+      if (f) return f.properties;
+    }
+    return null;
+  }
+  const townText = c => LOC.towns[c.key] || [c.key === cityName(c, state.year) ? "" : tr("cityNow", { name: cityLabel(c.key) }), ""]; // [where it is today, a few sentences]
+  const townWhen = (c, left) => { const p = stateAt(c, left), [now] = townText(c); return [now, p && !now.includes(pname(p.n)) && tr("town.in", { name: pname(p.n) })].filter(Boolean).join(" · "); };
+  const townTip = ({ c, key, left }) => `<b>${esc(cityLabel(key))}</b><span>${esc(townWhen(c, left))}</span>` + (townText(c)[1] ? `<p>${esc(townText(c)[1])}</p>` : "");
   const evTip = e => `<b>${fy(e.year)} · ${esc(e.title)}</b><span>${esc(typeName(e.type))}</span>`;
 
   // what lies under a point of the screen: a changed area, a state, the side of compare's divider
@@ -1420,13 +1512,12 @@ window.BOOT = (() => {
     tipAt(resting, ev.target);
   }).on("pointerleave", () => { resting = null; lightRoute(null); hideTip(); });
   function tipAt(ev, t) {
-    if (playing()) return hideTip();
-    const evG = t.closest && t.closest(".ev");
-    const r = evG || !routes.list.length ? null : routeAt(...d3.pointer(ev, svg.node()));
+    if (playing() || t.closest && t.closest(".cmp-div")) return hideTip();
+    const m = markAt(...d3.pointer(ev, svg.node()));
+    const r = m || !routes.list.length ? null : routeAt(...d3.pointer(ev, svg.node()));
     lightRoute(r && r.id);
-    if (evG) return showTip(evTip(d3.select(evG).datum().e), ev);
+    if (m) { svg.classed("on-land", true); return showTip(m.e ? evTip(m.e) : townTip(m.town), ev); }
     if (r) { svg.classed("on-land", true); return showTip(routeTip(r), ev); }
-    if (t.closest && t.closest(".cmp-div")) return hideTip();
     const { chg, poly } = pick(...d3.pointer(ev, svg.node()));
     svg.classed("on-land", !!chg || (!!poly && poly.properties.i !== "_none"));
     if (chg) return showTip(chgTip(chg.properties), ev);
@@ -1445,8 +1536,9 @@ window.BOOT = (() => {
     uncover(d3.pointer(ev, svg.node()));
   });
   function chooseAt(ev) {
-    const t = ev.target, evG = t.closest && t.closest(".ev");
-    if (evG) return select({ kind: "event", id: d3.select(evG).datum().e.id });
+    if (ev.target.closest && ev.target.closest(".cmp-div")) return; // a click on the compare divider is not a click on the map
+    const m = markAt(...d3.pointer(ev, svg.node()), ev.pointerType === "touch");
+    if (m) return select(m.e ? { kind: "event", id: m.e.id } : { kind: "city", id: m.town.c.id, side: m.town.left ? "a" : "b" });
     const r = routeAt(...d3.pointer(ev, svg.node()));
     lightRoute(r && r.id);
     if (r) {
@@ -1454,7 +1546,6 @@ window.BOOT = (() => {
       if (row) row.scrollIntoView({ block: "nearest", behavior: motion(1) ? "smooth" : "auto" });
       return redrawRoute(r.id);
     }
-    if (t.closest && t.closest(".cmp-div")) return; // a click on the compare divider is not a click on the map
     const { chg, poly, left } = pick(...d3.pointer(ev, svg.node()));
     if (chg) return select({ kind: "ident", id: chg.properties.to });
     if (poly && poly.properties.i !== "_none") return select({ kind: "ident", id: poly.properties.i, side: left ? "a" : "b" });
@@ -1995,6 +2086,7 @@ window.BOOT = (() => {
       .filter((e, i) => i < 8 || e.id === sel).reverse();
   }
   const typeMark = type => `<svg class="ev-mark" viewBox="-7 -7 14 14" role="img" aria-label="${esc(typeName(type))}"><path d="${d3.symbol(TYPES[type].sym, 60)()}"></path></svg>`;
+  const evKey = list => list.length ? `<p class="legend">${Object.keys(TYPES).filter(t => list.some(e => e.type === t)).map(t => `<span>${typeMark(t)}${esc(typeName(t))}</span>`).join("")}</p>` : ""; // what the marks of these mean
   // an event's row in the panel, one line; the selected one is marked and opens in place (a second press lets go of it)
   const evRow = (e, cls = "") => {
     const on = !!state.sel && state.sel.kind === "event" && state.sel.id === e.id;
@@ -2104,6 +2196,34 @@ window.BOOT = (() => {
       ${storyBtn(ch)}`}</div>`;
   }
 
+  // A town's card: where it is, whose it was that year, what it was, its names, and what happened there. The events are
+  // those nearer to it than to any other town, within 35 km. They open in place; the year stays, until asked for.
+  const KM = 6371;
+  let townOf = null;
+  function townEvents(c) {
+    townOf = townOf || EVENTS.map(e => {
+      const far = CITIES.map(t => d3.geoDistance([t.lon, t.lat], [e.lon, e.lat]) * KM), i = d3.minIndex(far);
+      return far[i] < 35 ? i : -1;
+    });
+    return EVENTS.filter((e, i) => townOf[i] === c.id);
+  }
+  function townCard(s, top) {
+    const c = CITIES[s.id], left = s.side === "a" && comparing(), y = left ? state.yearA : state.year, key = cityName(c, y) || c.key;
+    if (!altWanted) loadAlt();
+    const name = cityLabel(key), en = ALT ? ALT.cities[key] : "", [now, text] = townText(c), p = stateAt(c, left), runs = cityRuns(c);
+    const all = townEvents(c), MOST = 6, shown = state.open.tevs || all.length <= MOST + 1 ? all : all.slice().sort((a, b) => Math.abs(a.year - y) - Math.abs(b.year - y)).slice(0, MOST).sort((a, b) => a.id - b.id);
+    const row = e => {
+      const on = !!state.open[`tev-${e.id}`];
+      return `<button class="row${on ? " on" : ""}" data-act="tev" data-id="${e.id}" aria-expanded="${on}"><span class="yr">${fy(e.year)}</span>${typeMark(e.type)}<span><b>${esc(e.title)}</b>${on ? `<small>${esc(typeName(e.type))} · ${esc(e.note)}</small>` : ""}</span></button>` +
+        (on ? `<div class="ev-go">${e.year === state.year ? "" : `<button class="link" data-act="tev-go" data-id="${e.id}">${esc(tr("town.go", { y: fy(e.year) }))}&nbsp;→</button>`}${storyLink(e)}</div>` : "");
+    };
+    return `<div class="card sel town">${top(tr("kind.city"))}<h4>${esc(name)}</h4>${LOC.meta.code !== "en" && en && en !== name ? `<p class="en">${esc(en)}</p>` : ""}
+      ${now ? `<p class="when">${esc(now)}</p>` : ""}${text ? `<p class="prof">${esc(text)}</p>` : ""}
+      ${p ? `<p class="meta">${esc(tr("town.then", { y: fy(y) }))} <button class="idchip" data-act="ident" data-id="${esc(p.i)}"><i style="background:${fillOf(p)}"></i>${esc(pname(p.n))}</button></p>` : ""}
+      ${runs.length > 1 ? `<h3>${esc(tr("town.names"))}</h3><ol class="runs">${runs.map(([k, a, b]) => `<li><span>${esc(cityLabel(k))}</span><span class="yr">${fyr(a, b)}</span></li>`).join("")}</ol>` : ""}
+      ${all.length ? `<h3>${esc(tr("town.here"))}</h3><div class="evs">${shown.map(row).join("")}</div>${shown.length < all.length ? `<button class="link" data-act="fold" data-k="tevs">${esc(tr("town.more", { n: all.length - shown.length }))}</button>` : ""}` : ""}</div>`;
+  }
+
   // body: the rest of the panel. What is listed there is shown by its row, marked, with no card of its own: an event,
   // and in compare a state, whose card opens under its row.
   function selCard(body = "") {
@@ -2115,6 +2235,7 @@ window.BOOT = (() => {
       if (body.includes(`data-act="ev" data-id="${e.id}"`)) return "";
       return `<div class="card sel">${top(`${typeName(e.type)} · ${fy(e.year)}`)}<h4>${esc(e.title)}</h4><p>${esc(e.note)}</p>${storyLink(e)}</div>`;
     }
+    if (s.kind === "city") return townCard(s, top);
     if (body.includes('class="card sel"')) return "";
     // compare mode describes both snapshots, left year first
     const snaps = comparing() ? [[state.snapA, featsA], [state.snap, feats]] : [[state.snap, feats]];
@@ -2179,14 +2300,13 @@ window.BOOT = (() => {
 
   function eventsSec() {
     const Y = state.year, rec = recentEvents(), up = upcomingEvents();
-    return `<section><h2>${esc(tr("recent"))} <span class="rng">${recentRange(Y)}</span></h2>
+    return `<section><h2>${esc(tr("recent"))} <span class="rng">${recentRange(Y)}</span></h2>${evKey(rec.concat(up))}
       ${rec.length ? "" : `<p class="empty">${esc(tr("recent.none", { n: windowAt(Y) }))}</p>`}
       <div class="evs">${rec.map(e => evRow(e)).join("")}${up.length ? `<h3>${esc(tr("upcoming"))}</h3>${up.map(e => evRow(e, "later")).join("")}` : ""}</div></section>`;
   }
 
   function footer() {
-    const leg = Object.keys(TYPES).map(type => `<span>${typeMark(type)}${esc(typeName(type))}</span>`).join("") +
-      ["chg", "dep"].map(k => `<span><i class="lg-${k}"></i>${esc(tr(`legend.${k}`))}</span>`).join("");
+    const leg = ["chg", "dep"].map(k => `<span><i class="lg-${k}"></i>${esc(tr(`legend.${k}`))}</span>`).join("");
     const about = LOC.about ? `<button class="link" data-act="about">${esc(tr("about"))}</button>` : "";
     return `<section class="foot"><div class="legend">${leg}</div>${about || credits()}<p class="foot-text"><a href="read/${LOC.meta.code}/">${esc(tr("page.text"))}</a><a href="read/${LOC.meta.code}/people/">${esc(tr("page.people"))}</a></p></section>`;
   }
@@ -2584,6 +2704,9 @@ window.BOOT = (() => {
       if (s.kind === "event") {
         const e = EVENTS[s.id];
         [name, when, text] = [e.title, `${fy(e.year)} · ${typeName(e.type)}`, e.note];
+      } else if (s.kind === "city") {
+        const c = CITIES[s.id], left = s.side === "a" && comparing();
+        [name, when, text] = [cityLabel(cityName(c, left ? state.yearA : state.year) || c.key), townWhen(c, left), townText(c)[1]];
       } else {
         const list = s.side === "a" ? featsA : feats, f = s.kind === "ident" ? list.filter(f => f.properties.i === s.id).sort((a, b) => b.properties.a - a.properties.a)[0] : null;
         const names = s.kind === "ident" ? (IDENTS[s.id] || {}).names : null, key = f ? f.properties.n : names && names[names.length - 1][0];
@@ -2615,7 +2738,7 @@ window.BOOT = (() => {
     if (state.reading) return renderReader();
     const rec = recentEvents(), up = upcomingEvents(), s = state.sel;
     const key = [state.snap, eraIndex(state.year), s && s.kind, s && s.id, s && s.side, rec.map(e => e.id).join(","), up.map(e => e.id).join(","),
-      state.show.chg, state.chgAll, Object.keys(state.open).filter(k => state.open[k]).join(), state.rows.join(), state.playing, oneColumn.matches, state.mode, state.story ? `${state.story.ch}-${state.story.step}-${curStep().y === state.year}` : "",
+      s && s.kind === "city" ? state.year : "", state.show.chg, state.chgAll, Object.keys(state.open).filter(k => state.open[k]).join(), state.rows.join(), state.playing, oneColumn.matches, state.mode, state.story ? `${state.story.ch}-${state.story.step}-${curStep().y === state.year}` : "",
       comparing() ? `${state.yearA}-${state.year}` : ""].join("|");
     if (key !== sideKey || force) {
       if (sidePressed) sidePending = true; // rebuild once the button is released, so its click still lands
@@ -2713,6 +2836,14 @@ window.BOOT = (() => {
       renderSide(true);
     }
     else if (act === "about") openAbout();
+    else if (act === "tev") { const k = `tev-${b.dataset.id}`; state.open[k] = !state.open[k]; renderSide(true); }
+    else if (act === "tev-go") {
+      const e = EVENTS[+b.dataset.id];
+      if (state.mode === "story") setMode("explore");
+      setYear(e.year);
+      select({ kind: "event", id: e.id });
+      revealPoint(e.lon, e.lat);
+    }
     else if (act === "ev") {
       const e = EVENTS[+b.dataset.id];
       if (b.getAttribute("aria-pressed") === "true") return select(null);
@@ -2761,7 +2892,7 @@ window.BOOT = (() => {
     // Exploring, a selection that the new year no longer shows is let go, or its card would stay over a map that has
     // nothing to do with it: an event that has left the list of recent events, a state that is not on the snapshot.
     const s = state.mode === "explore" && state.sel, e = s && s.kind === "event" && EVENTS[s.id];
-    const stale = s && (e ? !(e.year <= y && e.year > y - windowAt(y)) : s.kind === "ident" && !(IDENTS[s.id] && IDENTS[s.id].s[i]));
+    const stale = s && (e ? !(e.year <= y && e.year > y - windowAt(y)) : s.kind === "ident" && !(IDENTS[s.id] && IDENTS[s.id].s[i]) || s.kind === "city" && !cityName(CITIES[s.id], y));
     if (stale) state.sel = viewBack = null;
     if (i !== state.snap) {
       if (state.snap >= 0) crossfade();
@@ -2964,7 +3095,7 @@ window.BOOT = (() => {
   const named = (name, lon, lat) => gLabels.selectAll("text").data().some(d => d.txt.includes(name) && feats.some(f => f.properties.i === d.p.i && inside(f, proj([lon, lat]))));
   async function startGame() {
     try {
-      const { createPlay } = await import("./js/play.js");
+      const { createPlay } = await module("./js/play.js");
       game = game || createPlay({
         d3, tr, esc, fy, at, region: RID, events: EVENTS, link: storyLink, year: setYear, mid, g: gPlay, under: gToday, place: placeAt, textW, named,
         inside: (x, y) => x > V[0] && x < V[2] && y > V[1] && y < V[3],
@@ -3199,7 +3330,7 @@ window.BOOT = (() => {
     ALT = await enLocale;
     SEARCH = buildSearch();
     if (document.activeElement === qIn && qIn.value.trim()) renderResults();
-    if (state.sel && state.sel.kind === "ident") renderSide(true);
+    if (state.sel && ["ident", "city"].includes(state.sel.kind)) renderSide(true);
   }
   const alts = (name, ...ns) => [...new Set(ns.filter(n => n && n !== name))];
   // locale "aliases": nicknames and other common names (神罗, 沙俄, WWII) that search also finds, from this locale and
@@ -3235,13 +3366,8 @@ window.BOOT = (() => {
       out.push({ kind: "lineage", id, name, alt, idx, sub: names.slice(0, 4).join(" → ") + (names.length > 4 ? " …" : "") });
     }
     for (const c of CITIES) {
-      const modern = cityModern(c), byKey = new Map();
-      c.names.forEach(([from, key], j) => {
-        if (!key || from > YN) return; // a city that ceased to exist, or a name from after the region's last year
-        const to = Math.min(YN, j + 1 < c.names.length ? c.names[j + 1][0] - 1 || -1 : YN);
-        if (!byKey.has(key)) byKey.set(key, []);
-        byKey.get(key).push([from, to]);
-      });
+      const modern = c.key, byKey = new Map();
+      for (const [key, from, to] of cityRuns(c)) byKey.set(key, [...byKey.get(key) || [], [from, to]]);
       for (const [key, ranges] of byKey) {
         const sub = ranges.map(r => fyr(r[0], r[1])).join(tr("listSep")) + (key !== modern ? " · " + tr("cityNow", { name: cityLabel(modern) }) : "");
         const now = key !== modern ? [cityLabel(modern), ALT && ALT.cities[modern]] : [];
@@ -3321,7 +3447,7 @@ window.BOOT = (() => {
   // Then the texts (js/search.js): this region's, and where they hold next to nothing, the other regions', whose texts
   // are fetched for it. A step already found by its name isn't listed twice.
   let texts = null, textDocs = null, far = null, farTimer = 0;
-  const loadTexts = () => texts = texts || import("./js/search.js").then(m => m.textSearch(norm)).then(t => { texts = t; if (document.activeElement === qIn && qIn.value.trim()) renderResults(); return t; }).catch(() => texts = null);
+  const loadTexts = () => texts = texts || module("./js/search.js").then(m => m.textSearch(norm)).then(t => { texts = t; if (document.activeElement === qIn && qIn.value.trim()) renderResults(); return t; }).catch(() => texts = null);
   const latin = q => !/[\u3400-\u9fff]/.test(q);
   function ownDocs(q) {
     const alt = latin(q) && ALT; // the English texts, for a name typed in English
@@ -3484,8 +3610,8 @@ window.BOOT = (() => {
         const ys = r.ranges.map(([a, b]) => Math.min(b, Math.max(a, state.year)));
         setYear(ys.reduce((best, y) => Math.abs(y - state.year) < Math.abs(best - state.year) ? y : best));
       }
-      select(null);
-      zoomToPoint(r.c.lon, r.c.lat);
+      select({ kind: "city", id: r.c.id });
+      zoomToPoint(r.c.lon, r.c.lat, true);
       ping(r.c.lon, r.c.lat);
     } else if (r.kind === "map") {
       setYear(r.year);
@@ -3569,13 +3695,13 @@ window.BOOT = (() => {
   new ResizeObserver(() => drawTimeline()).observe($("#timewrap"));
 
   // ---------- links ----------
-  // #1650, #1650/state:Serbia, #1215/event:magna-carta, #napoleon/3 (story step), #napoleon/3/read (in the reading layout;
+  // #1650, #1650/state:Serbia, #1215/event:magna-carta, #742/city:xian, #napoleon/3 (story step), #napoleon/3/read (in the reading layout;
   // with /2 after it, from the step's second heading), #stories, #play, #compare-1914-1920; BC years are written 500bc
   function stateHash() {
     if (state.mode === "story") return state.story ? STORIES[state.story.ch].id + (state.story.step ? `/${state.story.step + 1}` : "") + (state.reading ? "/read" : "") : "stories";
     if (playing()) return "play";
     const s = state.sel;
-    const sel = !s ? "" : "/" + (s.kind === "event" ? `event:${EVENTS[s.id].key}` : `${s.kind === "ident" ? "state" : "lineage"}:${encodeURIComponent(s.id)}`);
+    const sel = !s ? "" : "/" + (s.kind === "event" ? `event:${EVENTS[s.id].key}` : s.kind === "city" ? `city:${CITIES[s.id].key}` : `${s.kind === "ident" ? "state" : "lineage"}:${encodeURIComponent(s.id)}`);
     return (comparing() ? `compare-${hy(state.yearA)}-${hy(state.year)}` : hy(state.year)) + sel;
   }
   // Back goes to the place before in the atlas. The places are the map being explored (on a phone also the map with
@@ -3658,10 +3784,13 @@ window.BOOT = (() => {
       return;
     }
     const decode = t => { try { return decodeURIComponent(t); } catch (e) { return null; } }; // a malformed link selects nothing
-    const m = tail.match(/^(state|lineage|event):(.+)$/), id = m && decode(m[2]);
+    const m = tail.match(/^(state|lineage|event|city):(.+)$/), id = m && decode(m[2]);
     if (m && m[1] === "event") {
       const e = EVENTS.find(e => e.key === id);
       if (e) { select({ kind: "event", id: e.id }); revealPoint(e.lon, e.lat); }
+    } else if (m && m[1] === "city") {
+      const c = CITIES.find(c => c.key === id);
+      if (c && cityName(c, state.year)) { select({ kind: "city", id: c.id }); revealPoint(c.lon, c.lat); }
     } else if (m && (m[1] === "state" ? IDENTS[id] : LIN[id])) {
       const kind = m[1] === "state" ? "ident" : "lineage", hit = kind === "ident" ? p => p.i === id : p => p.l === id;
       select({ kind, id });
@@ -3713,9 +3842,14 @@ window.BOOT = (() => {
   yearNow = () => { if (state.playing) stopPlay(); return state.year; };
   loadElsewhere();
 })().catch(err => {
-  const el = document.getElementById("loading");
-  if (el) el.textContent = `边界数据没能载入 · Couldn't load the map data (${err.message})`;
   console.error(err);
+  if (!document.querySelector("#loading, .op:not(.in)")) return; // it is on show already
+  const { lost = "没能载入，网络可能断开了 · Could not load: the connection may be down", again = "重新载入 · Try again" } = window.BOOT.words || {};
+  const el = document.body.appendChild(Object.assign(document.createElement("div"), { className: "lost", innerHTML: `<p role="alert"></p><button></button>` }));
+  el.firstElementChild.textContent = lost;
+  el.lastElementChild.textContent = again;
+  el.lastElementChild.onclick = () => location.reload();
+  addEventListener("online", () => location.reload());
 });
 </script>
 </body>

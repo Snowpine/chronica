@@ -151,18 +151,13 @@ export class Ground {
 
   // fetches the baked images; the map draws without them until they are in. lite: which of them ("shade", "coast") to
   // take in their light versions, which do for the whole region in view; sharpen() then brings the full ones
-  async load(dir, lite = []) {
-    const get = async f => {
-      const r = await fetch(`${dir}/${f}`);
-      if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`);
-      return r;
-    };
+  async load(get, lite = []) { // get(file, "json" or "blob") fetches one of them
     const image = this.image = async f => {
-      const blob = await (await get(`${f}.webp`)).blob();
+      const blob = await get(`${f}.webp`, "blob");
       try { return await createImageBitmap(blob, { colorSpaceConversion: "none", premultiplyAlpha: "none" }); } catch (e) { return createImageBitmap(blob); }
     };
     const first = f => image(lite.includes(f) ? `${f}-lite` : f);
-    const [meta, shade, height, coast] = await Promise.all([get("relief.json").then(r => r.json()), first("shade"), image("height"), first("coast")]);
+    const [meta, shade, height, coast] = await Promise.all([get("relief.json", "json"), first("shade"), image("height"), first("coast")]);
     this.blurred = lite.slice();
     this.meta = meta;
     this.images = [shade, height, coast];

@@ -84,7 +84,8 @@ def check_fonts():
                 have.update(range(int(a, 16), int(b or a, 16) + 1))
     texts = [f"{ROOT}/locales/zh.json"] + [f"{ROOT}/regions/{d}/locales/zh.json" for d in sorted(os.listdir(f"{ROOT}/regions"))]
     texts += sorted(glob.glob(f"{ROOT}/regions/*/read/zh/*.json"))
-    used = set("".join(open(p, encoding="utf-8").read() for p in texts if os.path.exists(p)))
+    # what the towns were ("towns") is only ever set in the reader's own font
+    used = set("".join(json.dumps({**t, "towns": 0} if isinstance(t, dict) else t, ensure_ascii=False) for t in (load(p) for p in texts if os.path.exists(p))))
     lacking = "".join(sorted(c for c in used if ord(c) >= 0x2e80 and ord(c) not in have))
     if lacking:
         warnings.append(f"fonts: no slice has {lacking!r} (shown in a system font; scripts/build_fonts.py adds them)")
@@ -331,6 +332,15 @@ def check_region(rid, langs, types):
         missing = sorted(k for k in city_keys if k not in sec("cities"))
         if missing:
             errors.append(f"{tag} cities: missing {missing}")
+        # what the card of a town says, under the key of its last name: [where it is today, a few sentences]
+        towns, own = sec("towns"), {[k for _, k in c[3] if k][-1] for c in cities}
+        odd = sorted(k for k, v in towns.items() if not (isinstance(v, list) and len(v) == 2 and all(isinstance(t, str) and t for t in v)))
+        if odd:
+            errors.append(f"{tag} towns: {odd} should be [where it is today, text]")
+        if towns and own - set(towns):
+            warnings.append(f"{tag} towns: nothing on {sorted(own - set(towns))}")
+        if set(towns) - own:
+            warnings.append(f"{tag} towns: {sorted(set(towns) - own)} are not the last name of a town in cities.json")
         missing = sorted(k for k in names if k not in sec("names") and k.split("|")[0] not in sec("names"))
         if missing:
             warnings.append(f"{tag} names: {len(missing)} polity names untranslated, e.g. {missing[:5]}")
